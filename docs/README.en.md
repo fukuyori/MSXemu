@@ -16,10 +16,10 @@ C-BIOS 0.33 international ROMs (MSX1/MSX2/MSX2+ main and logo, Sub, MSX-MUSIC)
 are bundled. Games are not.
 
 MSX2/MSX2+ are in development: `--machine msx2` or `--machine msx2+`. Working now:
-C-BIOS boot, SCREEN 0 (40 columns) to 5, sprite mode 1, the HMMC/HMMV/HMMM/YMMM
-VDP commands, 512 KiB memory mapper, RTC and `SIGMSX02` quick states. Not yet:
-SCREEN 6-8 and 10-12, 80 columns, sprite mode 2, logical VDP commands,
-horizontal scroll and MSX-MUSIC sound. `--bios` is MSX1 only. See the plan.
+C-BIOS boot, SCREEN 0 to 8 (80 columns included), sprite modes 1 and 2, the
+HMMC/HMMV/HMMM/YMMM VDP commands, 512 KiB memory mapper, RTC and `SIGMSX02` quick
+states. Not yet: logical VDP commands, SCREEN 10-12, horizontal scroll, interlace
+and MSX-MUSIC sound. `--bios` is MSX1 only. See the plan.
 Plain ROMs: 8/16/32 KiB. MegaROMs: 64/128/256/512 KiB. ZIP: exactly one `.rom`/`.mx1`.
 `--mapper auto` is the default, for both raw ROMs and ZIP members. Small ROMs
 are treated as plain; larger ROMs use a static instruction heuristic for ASCII8,

@@ -2,10 +2,14 @@
 \ Register, status, palette and table layouts follow the V9938 Technical Data Book
 \ (Grauw edition) and the Grauw VDP tutorial; see docs/PLAN.md for references.
 \ Each scanline is drawn whole at its end, so register writes take effect per line.
-\ Stage-2 scope: TEXT1, GRAPHIC1-4, MULTICOLOR, sprite mode 1, HMMC/HMMV/HMMM/YMMM.
+\ Display: TEXT1-2, GRAPHIC1-7, MULTICOLOR, sprite modes 1 and 2. Commands: HMMC/HMMV/HMMM/YMMM.
+\ Mode, sprite and colour details were checked against the Yamaha/ASCII V9938 MSX-VIDEO
+\ Technical Data Book (1985); items it does not state are listed as A-numbers in docs/PLAN.md.
 VARIABLE V2-ADDR VARIABLE V2-FH VARIABLE V2-PALFIRST VARIABLE V2-PALLATCH VARIABLE V2-S7
 VARIABLE CMD VARIABLE CMD-END VARIABLE CMD-TR
 VARIABLE CMD-X VARIABLE CMD-Y VARIABLE CMD-LEFT VARIABLE CMD-ROWS VARIABLE CMD-NXB
+\ TEXT2 blink phase, the frame's GRAPHIC7 flag and the latched sprite collision point.
+VARIABLE BLINK-ON VARIABLE BLINK-COUNT VARIABLE SHOW-G7 VARIABLE S2-X VARIABLE S2-Y VARIABLE S2-HIT
 CREATE PALREG 32 ALLOT
 \ Host RGB for GFX-INDEXED: entries 0..15 follow the palette registers.
 CREATE V2-RGB 256 CELLS ALLOT V2-RGB 256 CELLS ERASE
@@ -23,6 +27,16 @@ CREATE PAL-DEFAULT
   w 4 RSHIFT 7 AND 4 LSHIFT w 7 AND OR PALREG I 2* + C!
   w 8 RSHIFT 7 AND PALREG I 2* + 1+ C! I PAL-RGB! LOOP ;
 : PAL-ALL ( -- ) 16 0 DO I PAL-RGB! LOOP ;
+\ GRAPHIC7 bytes are GGGRRRBB. Two blue bits map to levels 0, 2, 4, 7 (Grauw VDP guide;
+\ the data book gives only the bit layout).
+CREATE G7-RGB 256 CELLS ALLOT CREATE B2LEVEL 0 C, 2 C, 4 C, 7 C,
+: G7-RGB-INIT ( -- )
+ 256 0 DO I 2 RSHIFT 7 AND LEVEL 16 LSHIFT I 5 RSHIFT LEVEL 8 LSHIFT OR
+  B2LEVEL I 3 AND + C@ LEVEL OR G7-RGB I CELLS + ! LOOP ;
+G7-RGB-INIT
+\ Fixed GRAPHIC7 sprite colours (data book, Setting the Sprite Colors) as GRAPHIC7 bytes.
+CREATE G7-SPR 0 C, 1 C, 12 C, 13 C, 96 C, 97 C, 108 C, 109 C,
+ 157 C, 3 C, 28 C, 31 C, 224 C, 227 C, 252 C, 255 C,
 \ Mode number M5 M4 M3 M2 M1: G1 0, T1 1, MC 2, G2 4, G3 8, T2 9, G4 12, G5 16, G6 20, G7 28.
 : V2-MODE ( -- mode ) 1 VR@ 4 RSHIFT 1 AND 1 VR@ 2 RSHIFT 2 AND OR 0 VR@ 1 LSHIFT 28 AND OR ;
 : ACTIVE-LINES ( -- n ) MACHINE @ IF 9 VR@ 128 AND IF 212 EXIT THEN THEN 192 ;
@@ -121,7 +135,9 @@ CREATE PAL-DEFAULT
   1 OF V2-FH @ 0<> 1 AND MACHINE @ 2 = IF 4 OR THEN 0 V2-FH ! V2-IRQ ENDOF
   2 OF CMD-TR @ IF 128 ELSE 0 THEN VLINE @ ACTIVE-LINES >= IF 64 OR THEN
    V2-HR? IF 32 OR THEN 12 OR CMD @ 0<> 1 AND OR ENDOF
-  4 OF 254 ENDOF 6 OF 252 ENDOF 7 OF V2-S7 @ ENDOF 9 OF 254 ENDOF
+  3 OF S2-X @ 255 AND ENDOF 4 OF S2-X @ 8 RSHIFT 1 AND 254 OR ENDOF
+  5 OF S2-Y @ 255 AND 0 S2-X ! 0 S2-Y ! 0 S2-HIT ! ENDOF 6 OF S2-Y @ 8 RSHIFT 3 AND 252 OR ENDOF
+  7 OF V2-S7 @ ENDOF 9 OF 254 ENDOF
   0 SWAP
  ENDCASE ;
 \ ---- Rendering ----
@@ -131,11 +147,35 @@ CREATE MASKD 16 CELLS ALLOT
 MASKD-INIT
 VARIABLE B-BACK VARIABLE B-TP CREATE G4T 256 CELLS ALLOT VARIABLE G4T-KEY -1 G4T-KEY !
 : OPQ2 ( color -- color ) DUP 0= B-TP @ 0= AND IF DROP B-BACK @ THEN ;
+\ G4T: one byte to four doubled GRAPHIC4 dots. G6T: one byte to two GRAPHIC6 dots.
+CREATE G6T 256 CELLS ALLOT
 : G4T-BUILD ( -- )
  B-BACK @ B-TP @ IF 16 OR THEN DUP G4T-KEY @ = IF DROP EXIT THEN G4T-KEY !
- 256 0 DO I 4 RSHIFT OPQ2 $0101 * I 15 AND OPQ2 $0101 * 16 LSHIFT OR G4T I CELLS + ! LOOP ;
+ 256 0 DO I 4 RSHIFT OPQ2 $0101 * I 15 AND OPQ2 $0101 * 16 LSHIFT OR G4T I CELLS + !
+  I 4 RSHIFT OPQ2 I 15 AND OPQ2 8 LSHIFT OR G6T I CELLS + ! LOOP ;
+\ GRAPHIC5: four 2-bit dots per byte; colour 0 shows the even (R#7 bits 3-2) or odd
+\ (bits 1-0) backdrop for its dot position (hardware tiling).
+CREATE G5T 256 CELLS ALLOT VARIABLE G5T-KEY -1 G5T-KEY !
+: G5-BACK ( odd -- color ) IF 7 VR@ 3 AND ELSE 7 VR@ 2 RSHIFT 3 AND THEN ;
+: OPQ5 ( color odd -- color ) OVER 0= B-TP @ 0= AND IF NIP G5-BACK ELSE DROP THEN ;
+: G5T-BUILD ( -- )
+ 7 VR@ 15 AND B-TP @ IF 16 OR THEN DUP G5T-KEY @ = IF DROP EXIT THEN G5T-KEY !
+ 256 0 DO 0 4 0 DO J 6 I 2* - RSHIFT 3 AND I 1 AND OPQ5 I 8 * LSHIFT OR LOOP G5T I CELLS + ! LOOP ;
+\ GRAPHIC7: each byte is one dot shown twice; byte 0 is the 8-bit backdrop R#7 when TP=0.
+CREATE G7T 256 CELLS ALLOT VARIABLE G7T-KEY -1 G7T-KEY !
+: G7T-BUILD ( -- )
+ 7 VR@ B-TP @ IF 256 OR THEN DUP G7T-KEY @ = IF DROP EXIT THEN G7T-KEY !
+ 256 0 DO I $0101 * G7T I CELLS + ! LOOP B-TP @ 0= IF 7 VR@ $0101 * G7T ! THEN ;
 : V2-OFFSET ( -- rows ) 9 VR@ 128 AND IF 0 ELSE 10 THEN ;
-: FILL-ROW ( row color -- ) ONES * SWAP 64 0 DO 2DUP I CELLS + ! LOOP 2DROP ;
+: FILL-CELL ( row x -- ) SWAP 64 0 DO 2DUP I CELLS + ! LOOP 2DROP ;
+: FILL-ROW ( row color -- ) ONES * FILL-CELL ;
+\ Backdrop as eight 512-wide dots: 8-bit in GRAPHIC7, even/odd tiled in GRAPHIC5.
+: BACK-CELL ( -- x )
+ V2-MODE CASE
+  28 OF 7 VR@ ONES * ENDOF
+  16 OF 7 VR@ 2 RSHIFT 3 AND 7 VR@ 3 AND 8 LSHIFT OR $0001000100010001 * ENDOF
+  7 VR@ 15 AND ONES * SWAP
+ ENDCASE ;
 : CHAR-CELLS { vy row mode | name pat col pm ph cm ch cell offset bits pair fg bg -- }
  2 VR@ 127 AND 10 LSHIFT TO name
  4 VR@ 63 AND 11 LSHIFT TO pat 10 VR@ 7 AND 14 LSHIFT 3 VR@ 6 LSHIFT OR TO col
@@ -171,28 +211,124 @@ VARIABLE B-BACK VARIABLE B-TP CREATE G4T 256 CELLS ALLOT VARIABLE G4T-KEY -1 G4T
   name vy 3 RSHIFT 40 * + I + 131071 AND VRAM + C@ 3 LSHIFT pat + vy 7 AND + VRAM + C@ TO bits
   6 0 DO bits 128 I RSHIFT AND IF fg $0101 * row J 6 * I + 8 + 2* + W! THEN LOOP
  LOOP ;
+: TEXT2-ROW { vy row | name pat col fg bg bfg bbg bits n f b -- }
+ 2 VR@ 124 AND 10 LSHIFT TO name 4 VR@ 63 AND 11 LSHIFT TO pat
+ 10 VR@ 7 AND 14 LSHIFT 3 VR@ 248 AND 6 LSHIFT OR TO col
+ 7 VR@ 4 RSHIFT OPQ2 TO fg B-BACK @ TO bg 12 VR@ 4 RSHIFT OPQ2 TO bfg 12 VR@ 15 AND OPQ2 TO bbg
+ row bg FILL-ROW
+ 80 0 DO
+  vy 3 RSHIFT 80 * I + TO n fg TO f bg TO b
+  BLINK-ON @ IF col n 3 RSHIFT + 131071 AND VRAM + C@ 128 n 7 AND RSHIFT AND IF bfg TO f bbg TO b THEN THEN
+  name n + 131071 AND VRAM + C@ 3 LSHIFT pat + vy 7 AND + 131071 AND VRAM + C@ TO bits
+  6 0 DO bits 128 I RSHIFT AND IF f ELSE b THEN row J 6 * I + 16 + + C! LOOP
+ LOOP ;
+\ Blink period R#13 counts 10 frames per step (data book TEXT2 table). A zero on-time keeps
+\ R#7 colours and a zero off-time keeps R#12 colours (assumption A13).
+: BLINK-STEP ( -- )
+ 13 VR@ 240 AND 0= IF 0 BLINK-ON ! 0 BLINK-COUNT ! EXIT THEN
+ 13 VR@ 15 AND 0= IF 1 BLINK-ON ! 0 BLINK-COUNT ! EXIT THEN
+ 1 BLINK-COUNT +!
+ BLINK-ON @ IF 13 VR@ 4 RSHIFT ELSE 13 VR@ 15 AND THEN 10 *
+ BLINK-COUNT @ <= IF BLINK-ON @ 0= 1 AND BLINK-ON ! 0 BLINK-COUNT ! THEN ;
+\ Alternate pages (data book, Special Functions 1): R#2 names the odd page; the even page is
+\ shown in the R#13 on-time, or on even frames when R#9 EO is set (frame parity: A14).
+: SHOW-EVEN? ( -- flag ) 9 VR@ 4 AND IF VFRAMES @ 1 AND 0= ELSE BLINK-ON @ 0<> THEN ;
+: PAGE4 ( -- address ) 2 VR@ 5 RSHIFT 3 AND SHOW-EVEN? IF 2 AND THEN 15 LSHIFT ;
+: PAGE6 ( -- address ) 2 VR@ 5 RSHIFT 1 AND SHOW-EVEN? IF DROP 0 THEN 16 LSHIFT ;
 : G4-ROW { vy row | address -- }
- G4T-BUILD 2 VR@ 5 RSHIFT 3 AND 15 LSHIFT vy 7 LSHIFT + TO address
+ G4T-BUILD PAGE4 vy 7 LSHIFT + TO address
  64 0 DO
   address I 2* + VRAM + C@ CELLS G4T + @ address I 2* + 1+ VRAM + C@ CELLS G4T + @ 32 LSHIFT OR
   row I CELLS + !
  LOOP ;
+: G5-ROW { vy row | address -- }
+ G5T-BUILD PAGE4 vy 7 LSHIFT + TO address
+ 64 0 DO
+  address I 2* + VRAM + C@ CELLS G5T + @ address I 2* + 1+ VRAM + C@ CELLS G5T + @ 32 LSHIFT OR
+  row I CELLS + !
+ LOOP ;
+\ GRAPHIC6/7: 256 bytes per line; R#2 bit 5 is A16 (the page).
+: G67-ROW { vy row table | address -- }
+ PAGE6 vy 8 LSHIFT + VRAM + TO address
+ 64 0 DO
+  address I 4 * + DUP C@ CELLS table + @ OVER 1+ C@ CELLS table + @ 16 LSHIFT OR
+  OVER 2 + C@ CELLS table + @ 32 LSHIFT OR SWAP 3 + C@ CELLS table + @ 48 LSHIFT OR
+  row I CELLS + !
+ LOOP ;
+\ ---- Sprite mode 2 (GRAPHIC3-7) ----
+\ SPR2 per dot: 0 empty, else 16 + colour, plus 32 for a dot that takes part in collisions.
+\ CC=1 lines show only after a CC=0 sprite on the same line and OR their colour into the
+\ dots below; IC=1 dots never collide; EC shifts 32 dots left (data book SPRITE MODE 2).
+CREATE SPR2 256 ALLOT
+: SPR2-ATTR ( -- address ) 11 VR@ 3 AND 15 LSHIFT 5 VR@ 252 AND 7 LSHIFT OR ;
+: SPR2-HIT ( x y -- )
+ VSTATUS @ 32 OR VSTATUS !
+ S2-HIT @ 8 VR@ 192 AND OR IF 2DROP EXIT THEN 8 + S2-Y ! 12 + S2-X ! 1 S2-HIT ! ;
+: SPR2-DOT { px y c cc ic | e -- }
+ SPR2 px + C@ TO e
+ cc IF e IF e 15 AND c OR e 240 AND OR ELSE c 16 OR THEN SPR2 px + C! EXIT THEN
+ e IF e 32 AND ic 0= AND IF px y SPR2-HIT THEN EXIT THEN
+ c 16 OR ic 0= IF 32 OR THEN SPR2 px + C! ;
+: SPRITE-LINE2 { y | count height mag address sy row sx pat cbyte c cc ic shown px -- }
+ SPR2 256 ERASE
+ 1 VR@ 2 AND IF 16 ELSE 8 THEN TO height 1 VR@ 1 AND 1+ TO mag
+ 32 0 DO
+  SPR2-ATTR I 4 * + TO address address SV@ TO sy
+  sy 216 = IF LEAVE THEN
+  y sy - 1- 255 AND TO row
+  row height mag * < IF
+   count 8 = IF VSTATUS @ 64 AND 0= IF VSTATUS @ 224 AND 64 OR I OR VSTATUS ! THEN LEAVE THEN
+   count 1+ TO count row mag / TO row
+   address 1+ SV@ TO sx address 2 + SV@ TO pat
+   SPR2-ATTR 512 - I 16 * + row + SV@ TO cbyte
+   cbyte 15 AND TO c cbyte 64 AND TO cc cbyte 32 AND TO ic
+   cbyte 128 AND IF sx 32 - TO sx THEN
+   height 16 = IF pat 252 AND TO pat THEN
+   cc 0= shown OR IF
+    cc 0= IF 1 TO shown THEN
+    c B-TP @ OR IF
+     height 0 DO
+      pat 8 * row + I 8 / 16 * + SPR-PAT-BASE + SV@ 128 I 7 AND RSHIFT AND IF
+       mag 0 DO sx J mag * + I + TO px
+        px 0 256 WITHIN IF px y c cc ic SPR2-DOT THEN
+       LOOP
+      THEN
+     LOOP
+    THEN
+   THEN
+  THEN
+ LOOP ;
+\ GRAPHIC5 sprite dots: colour bits 3-2 on the even dot and 1-0 on the odd dot (tiling).
+: SPR2-PUT { row mode | c -- }
+ 256 0 DO SPR2 I + C@ ?DUP IF 15 AND TO c
+  mode CASE
+   16 OF c 2 RSHIFT row I 2* + C! c 3 AND row I 2* + 1+ C! ENDOF
+   28 OF G7-SPR c + C@ $0101 * row I 2* + W! ENDOF
+   c $0101 * row I 2* + W!
+  ENDCASE
+ THEN LOOP ;
+: SPRITES2 ( vy row mode -- )
+ 8 VR@ 2 AND IF DROP 2DROP EXIT THEN ROT SPRITE-LINE2 SPR2-PUT ;
 : V2-LINE { y | row vy -- }
  PICTURE y V2-OFFSET + 512 * + TO row y 23 VR@ + 255 AND TO vy
  7 VR@ 15 AND B-BACK ! 8 VR@ 32 AND B-TP !
- 1 VR@ 64 AND 0= IF row B-BACK @ FILL-ROW EXIT THEN
+ 1 VR@ 64 AND 0= IF row BACK-CELL FILL-CELL EXIT THEN
  V2-MODE CASE
   0 OF vy row 0 CHAR-CELLS vy row SPRITES1 ENDOF
   2 OF vy row 2 CHAR-CELLS vy row SPRITES1 ENDOF
   4 OF vy row 4 CHAR-CELLS vy row SPRITES1 ENDOF
-  8 OF vy row 8 CHAR-CELLS ENDOF
+  8 OF vy row 8 CHAR-CELLS vy row 8 SPRITES2 ENDOF
   1 OF vy row TEXT1-ROW ENDOF
-  12 OF vy row G4-ROW ENDOF
-  row B-BACK @ FILL-ROW
+  9 OF vy row TEXT2-ROW ENDOF
+  12 OF vy row G4-ROW vy row 12 SPRITES2 ENDOF
+  16 OF vy row G5-ROW vy row 16 SPRITES2 ENDOF
+  20 OF G4T-BUILD vy row G6T G67-ROW vy row 20 SPRITES2 ENDOF
+  28 OF G7T-BUILD vy row G7T G67-ROW vy row 28 SPRITES2 ENDOF
+  row BACK-CELL FILL-CELL
  ENDCASE ;
 : V2-BORDERS ( -- )
- V2-OFFSET 0= IF EXIT THEN 7 VR@ 15 AND
- 10 0 DO PICTURE I 512 * + OVER FILL-ROW PICTURE I 202 + 512 * + OVER FILL-ROW LOOP DROP ;
+ V2-OFFSET 0= IF EXIT THEN BACK-CELL
+ 10 0 DO PICTURE I 512 * + OVER FILL-CELL PICTURE I 202 + 512 * + OVER FILL-CELL LOOP DROP ;
 : V2-TO { tick | edge line -- }
  BEGIN VSTART @ LINE-TICKS + TO edge tick edge >= WHILE
   VLINE @ TO line
@@ -200,8 +336,11 @@ VARIABLE B-BACK VARIABLE B-TP CREATE G4T 256 CELLS ALLOT VARIABLE G4T-KEY -1 G4T
   line 256 < IF line 23 VR@ + 255 AND 19 VR@ = IF 1 V2-FH ! V2-IRQ THEN THEN
   edge VSTART !
   line 1+ DUP FRAME-LINES = IF DROP 0 1 VFRAMES +! THEN DUP VLINE !
-  ACTIVE-LINES = IF VSTATUS @ 128 OR VSTATUS ! V2-BORDERS V2-IRQ THEN
+  ACTIVE-LINES = IF
+   VSTATUS @ 128 OR VSTATUS ! V2-BORDERS V2-MODE 28 = 1 AND SHOW-G7 ! BLINK-STEP V2-IRQ
+  THEN
  REPEAT CMD-UPDATE ;
 : V2-RESET ( -- )
  V-RESET 0 V2-ADDR ! 0 V2-FH ! 0 V2-PALLATCH ! 0 V2-PALFIRST ! 0 V2-S7 !
- 0 CMD ! 0 CMD-TR ! 0 CMD-END ! -1 G4T-KEY ! PAL-RESET ;
+ 0 CMD ! 0 CMD-TR ! 0 CMD-END ! -1 G4T-KEY ! -1 G5T-KEY ! -1 G7T-KEY ! PAL-RESET
+ 0 BLINK-ON ! 0 BLINK-COUNT ! 0 SHOW-G7 ! 0 S2-X ! 0 S2-Y ! 0 S2-HIT ! ;

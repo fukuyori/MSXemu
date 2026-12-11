@@ -86,7 +86,7 @@ sigma play.fs --bios D:\bios\MSX.ROM --cart D:\games\game.rom
 
 外部BIOSは32 KiBのMain ROMです。国際配列・NTSC以外の地域や機種は未確認です。BASICの確認はオリジナルROMが用意できてから行います。同梱C-BIOS構成でのROM起動を、オリジナルBASICの確認とは扱いません。
 
-MSX2／MSX2+は開発中です（`--machine msx2`／`msx2+`）。現在はC-BIOSの起動、SCREEN 0（40桁）〜5、スプライトモード1、VDPの高速コマンド（HMMC／HMMV／HMMM／YMMM）、512 KiBのメモリーマッパー、RTC、途中セーブ（形式`SIGMSX02`）まで動きます。SCREEN 6〜8・10〜12、80桁表示、スプライトモード2、論理演算付きVDPコマンド、横スクロール、MSX-MUSICの音は未実装です。`--bios`はMSX1だけで使えます。進み具合は[計画](docs/PLAN.md)を参照してください。
+MSX2／MSX2+は開発中です（`--machine msx2`／`msx2+`）。現在はC-BIOSの起動、SCREEN 0〜8（80桁表示を含む）、スプライトモード1・2、VDPの高速コマンド（HMMC／HMMV／HMMM／YMMM）、512 KiBのメモリーマッパー、RTC、途中セーブ（形式`SIGMSX02`）まで動きます。論理演算付きのVDPコマンド、SCREEN 10〜12、横スクロール、インターレース表示、MSX-MUSICの音は未実装です。`--bios`はMSX1だけで使えます。進み具合は[計画](docs/PLAN.md)を参照してください。
 
 PAL、ディスク、カセット、SCC、FM-PAC、SRAM付きカートリッジ、機種固有機能は対象外です。VDPは表示モードと走査位置を再現しますが、アナログ信号や全ての未定義動作までは再現しません。
 

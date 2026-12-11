@@ -54,7 +54,7 @@ F11で保存、F12で復元、左Ctrl＋F11で再起動。`--swap-buttons`と左
 
 ## MSX2／MSX2+拡張計画
 
-2026-12-11作成。同日、未決定事項をクロの推奨案で決定した（レモンの指示「おすすめですすめて」）。段階1（計測）と段階2（描画の高速化とMSX2の骨組み）は実施済み。段階3以降は未着手。
+2026-12-11作成。同日、未決定事項をクロの推奨案で決定した（レモンの指示「おすすめですすめて」）。段階1（計測）、段階2（描画の高速化とMSX2の骨組み）、段階3（MSX2の表示）は実施済み。段階4以降は未着手。
 
 ### 決定事項
 
@@ -122,7 +122,7 @@ C-BIOS 0.33の国際版MSX2・MSX2+用Main ROM、Sub ROM、Logo ROM、Music ROM�
 
 1. **計測と決定**：完了（2026-12-11）。
 2. **描画の高速化とMSX2の骨組み**（2026-12-11完了。結果はVALIDATION.md）：ライン単位の描画への置き換えを先に行う。MSX1の全画素比較試験が変わらず合格し、描画時間が短くなったことを計測で確かめる。続けてメモリーマッパー、Sub ROM、RTC、V9938の基本部分、`--machine`を実装する。C-BIOS MSX2のロゴが表示され、MSX1用ROMがMSX2構成で起動すること。
-3. **MSX2の表示**：GRAPHIC3〜7、TEXT2、スプライトモード2、縦スクロール、ライン割り込み。各モードを独立した参照モデルと画素単位で比較する。
+3. **MSX2の表示**（2026-12-11完了。結果はVALIDATION.md）：GRAPHIC3〜7、TEXT2、スプライトモード2、縦スクロール、ライン割り込み。各モードを独立した参照モデルと画素単位で比較する。資料に手順があった2ページの交互表示（R#13、R#9のEO）も含めた。インターレース表示（D7）、R#18の表示位置調整は対象外。
 4. **VDPコマンド**：全コマンドと論理演算を、コマンド単位の試験で検証する。
 5. **V9958とMSX2+**：横スクロール、YJK／YAE、音を出さないMSX-MUSICのスロット。C-BIOS MSX2+のロゴが表示され、起動すること。
 6. **MegaROMの上限拡大**：D10の範囲で読み込みとバンク切り替えを試験する。
@@ -147,6 +147,22 @@ C-BIOS 0.33の国際版MSX2・MSX2+用Main ROM、Sub ROM、Logo ROM、Music ROM�
 | A11 | 192ライン表示 | 212ライン分の画像の上下に10ラインずつ背景色を置き、中央に表示する |
 | A12 | 描画の単位 | 各ラインを走査の終わりにまとめて描く。ライン途中のレジスター変更は、そのライン全体に効く |
 
+### 段階3で資料に記載がなく決めた事項（要検証）
+
+段階3の表示とスプライトは、Yamaha／ASCIIのV9938 Technical Data Book原本（1985年版のスキャン）で確認した。次の事項は原本に記載がないため推測で実装した。
+
+| 番号 | 事項 | 現在の実装 |
+|---|---|---|
+| A13 | R#13のオン時間・オフ時間が0 | オン時間0ならR#7の色（偶数ページは出さない）のまま、オフ時間0ならR#12の色（偶数ページ）のままとする。点滅はR#7側から始める |
+| A14 | R#9のEOによる交互表示 | 偶数フレームで偶数ページを出す。インターレースは行わない（D7） |
+| A15 | TEXT2の横位置 | 480ドットを、512ドット幅の左右16ドットずつ空けて置く（TEXT1の8ドットを2倍にした位置） |
+| A16 | GRAPHIC7の色の段階 | 3ビットの緑・赤は0〜7段階、2ビットの青は0、2、4、7段階（Grauw VDP解説）。1フレームの中にGRAPHIC7と他のモードのラインが混ざると、表示はフレーム末尾のモードの色で行う |
+| A17 | スプライトモード2のY座標 | 表示ライン＝(ライン−Y−1)の下位8ビットがスプライトの高さ未満のときに表示する。モード1と同じく、Y=255が画面最上段に当たる |
+| A18 | R#5の下位ビット | モード2の属性表はR#5のビット7〜2（A14〜A9）とR#11から作る。ビット1〜0は使わない |
+| A19 | CC=1のスプライト | 同じラインで先にCC=0のスプライトがあれば、空いたドットにも自分の色で描き、描かれたドットには色をORで重ねる。先にCC=0がなければ描かない。表示しない場合も1ラインあたり8個の数には入れる |
+| A20 | 衝突座標 | 最初の衝突だけを記録し、S#5を読むまで保持する。Yは縦スクロール後のラインで数える |
+| A21 | GRAPHIC5のスプライト色 | 偶数ドット・奇数ドットの2ビットが0でも、パレット0で描く |
+
 ### 危険と対策
 
 - **性能**：段階1の結果では、512画素モードとMSX2の追加処理を1画素ずつのまま実装すると、実時間に収まらない見込みが高い。段階2で描画を高速化し、計測しながら進める。※Forthのままで十分に速くなるかは未確認。Sigma本体へ処理を移す場合は本体の変更になるため、別途レモンの判断を得る。
@@ -156,10 +172,11 @@ C-BIOS 0.33の国際版MSX2・MSX2+用Main ROM、Sub ROM、Logo ROM、Music ROM�
 ### 参照資料（拡張分）
 
 - C-BIOS 0.33同梱の構成ファイルと文書（`build/cbios-release.zip`）
-- V9938 Technical Data Book（Grauw版）：https://map.grauw.nl/resources/video/v9938/v9938.xhtml （2026-12-11参照。後半の一部は要約のみで、逐語では未確認）
+- V9938 MSX-VIDEO Technical Data Book（Yamaha／ASCII、1985年。原本のスキャン）：https://map.grauw.nl/resources/video/yamaha_v9938.pdf （2026-12-11参照。段階3ではTEXT2、GRAPHIC5〜7、スプライトモード2、スプライト色、特殊機能のページを直接確認）
+- 同書のGrauw版（HTML）：https://map.grauw.nl/resources/video/v9938/v9938.xhtml （2026-12-11参照）
 - Grauw VDP解説：https://map.grauw.nl/articles/vdp_tut.php
 - MSX Assembly Page I/Oポート一覧：https://map.grauw.nl/resources/msx_io_ports.php
 - YJK解説：https://map.grauw.nl/articles/yjk/
 - msx.org wiki：https://www.msx.org/wiki/VDP_Status_Registers 、 https://www.msx.org/wiki/VDP_Mode_Registers 、 https://www.msx.org/wiki/VDP_Display_Registers 、 https://www.msx.org/wiki/Memory_Mapper 、 https://www.msx.org/wiki/Real_Time_Clock_Programming
 - C-BIOS 0.33のソース：https://github.com/cbios/cbios/tree/v0.33/src （起動時に使うハードウェアの確認だけに使用）
-- V9958 Technical Data Book：未入手。https://map.grauw.nl/resources/video/v9958.pdf は2026-12-11に404。段階5の着手前に入手元を探す
+- V9958 Technical Data Book：未入手。https://map.grauw.nl/resources/video/v9958.pdf は2026-12-11に404。GrauwのYJK解説が https://map.grauw.nl/resources/video/yamaha_v9958.pdf を参照している（内容は未確認）。段階5の着手前に確認する

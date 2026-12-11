@@ -386,22 +386,97 @@ T7-RTC
  244 PORT-READ 255 = ASSERT 128 244 PORT-WRITE 244 PORT-READ 127 = ASSERT
  DEVICES 13 + C@ 6 = ASSERT 0 MUSICROM 16384 CRC32 0<> ASSERT ; T1''')
 
-def msx2_reference(vram, regs, lines=192):
-    # Independent per-dot model of the V9938 table layouts (data book, Grauw edition).
+G7_SPRITE = [0, 1, 12, 13, 96, 97, 108, 109, 157, 3, 28, 31, 224, 227, 252, 255]
+
+def msx2_sprites2(get, regs, vy, mode, line, st):
+    # Sprite mode 2 as described in the data book (SPRITE MODE 2, 2.1-2.8, Setting the
+    # Sprite Colors): 8 per line, Y=216 ends the list, per-line colour/EC/CC/IC bytes at
+    # attribute base - 512, CC ORs onto earlier sprites, collisions at X+12 / Y+8.
+    if regs[8] & 2: return
+    size = 16 if regs[1] & 2 else 8; mag = 2 if regs[1] & 1 else 1
+    attr = ((regs[11] & 3) << 15) | ((regs[5] & 0xfc) << 7)
+    pat = (regs[6] & 63) << 11; tp = regs[8] & 32
+    buf = [None]*256; count = 0; shown = False
+    for n in range(32):
+        a = attr + 4*n
+        if get(a) == 216: break
+        r = (vy - get(a) - 1) & 255
+        if r >= size*mag: continue
+        if count == 8:
+            if not st['s0'] & 64: st['s0'] = (st['s0'] & 224) | 64 | n
+            break
+        count += 1; r //= mag
+        sx = get(a+1); p = get(a+2) & (252 if size == 16 else 255)
+        cb = get(attr - 512 + 16*n + r); c = cb & 15; cc = cb & 64; ic = cb & 32
+        if cb & 128: sx -= 32
+        if cc and not shown: continue
+        if not cc: shown = True
+        if c == 0 and not tp: continue
+        for i in range(size):
+            if not get(pat + p*8 + r + (i//8)*16) & (128 >> (i % 8)): continue
+            for m in range(mag):
+                x = sx + i*mag + m
+                if not 0 <= x < 256: continue
+                e = buf[x]
+                if cc:
+                    buf[x] = (e[0] | c, e[1]) if e else (c, False)
+                elif e:
+                    if e[1] and not ic:
+                        st['s0'] |= 32
+                        if not st['hit'] and not regs[8] & 192:
+                            st['hit'] = 1; st['x'] = x + 12; st['y'] = vy + 8
+                else:
+                    buf[x] = (c, not ic)
+    for x in range(256):
+        if buf[x] is None: continue
+        c = buf[x][0]
+        if mode == 16: line[2*x], line[2*x+1] = c >> 2, c & 3
+        elif mode == 28: line[2*x] = line[2*x+1] = G7_SPRITE[c]
+        else: line[2*x] = line[2*x+1] = c
+
+def msx2_reference(vram, regs, lines=192, blink=False, st=None, frame=0):
+    # Independent per-dot model of the V9938 table layouts (Yamaha/ASCII data book).
     def get(a): return vram[a & 0x1ffff]
     back = regs[7] & 15; tp = regs[8] & 32
     def opaque(c): return c if c or tp else back
     mode = ((regs[1]>>4)&1) | ((regs[1]>>2)&2) | ((regs[0]<<1)&28)
     off = 0 if regs[9] & 128 else 10
     pic = bytearray(512*212)
+    st = st if st is not None else {'s0': 0, 'hit': 0, 'x': 0, 'y': 0}
+    # Special Functions 1: R#2 holds the odd page; the even page shows in the R#13 on-time
+    # (blink) or, with R#9 EO, on even frames.
+    even = (frame % 2 == 0) if regs[9] & 4 else blink
+    page4 = ((regs[2]>>5)&3) & (2 if even else 3)
+    page6 = ((regs[2]>>5)&1) & (0 if even else 1)
     for y in range(lines):
         vy = (y + regs[23]) & 255
-        for x in range(256):
+        line = bytearray(512)
+        for X in range(512):
+            x = X // 2
             if not regs[1] & 64:
-                c = back
+                c = regs[7] if mode == 28 else ((regs[7]>>2)&3 if X % 2 == 0 else regs[7]&3) if mode == 16 else back
+            elif mode == 28:
+                c = get(page6*65536 + vy*256 + x)
+                if c == 0 and not tp: c = regs[7]
+            elif mode == 20:
+                b = get(page6*65536 + vy*256 + X//2)
+                c = opaque(b >> 4 if X % 2 == 0 else b & 15)
+            elif mode == 16:
+                b = get(page4*32768 + vy*128 + X//4)
+                c = (b >> (6 - 2*(X % 4))) & 3
+                if c == 0 and not tp: c = (regs[7]>>2)&3 if X % 2 == 0 else regs[7]&3
             elif mode == 12:
-                b = get(((regs[2]>>5)&3)*32768 + vy*128 + x//2)
+                b = get(page4*32768 + vy*128 + x//2)
                 c = opaque(b >> 4 if x % 2 == 0 else b & 15)
+            elif mode == 9:
+                if not 16 <= X < 496: c = back
+                else:
+                    n = (vy//8)*80 + (X-16)//6
+                    f, b = opaque(regs[7] >> 4), back
+                    if blink and get(((regs[10]&7)<<14) + ((regs[3]&0xf8)<<6) + n//8) & (128 >> (n % 8)):
+                        f, b = opaque(regs[12] >> 4), opaque(regs[12] & 15)
+                    bits = get(((regs[4]&63)<<11) + get(((regs[2]&0x7c)<<10) + n)*8 + vy % 8)
+                    c = f if bits & (128 >> ((X-16) % 6)) else b
             elif mode == 1:
                 if not 8 <= x < 248: c = back
                 else:
@@ -422,7 +497,10 @@ def msx2_reference(vram, regs, lines=192):
                         bits = get(((regs[4]&60)<<11) | (o & (((regs[4]&3)<<11)|2047)))
                         pair = get(((regs[10]&7)<<14) | ((regs[3]&128)<<6) | (o & (((regs[3]&127)<<6)|63)))
                     c = opaque(pair >> 4 if bits & (128 >> (x % 8)) else pair & 15)
-            pic[(y+off)*512 + 2*x] = pic[(y+off)*512 + 2*x + 1] = c
+            line[X] = c
+        if regs[1] & 64 and mode in (8, 12, 16, 20, 28):
+            msx2_sprites2(get, regs, vy, mode, line, st)
+        pic[(y+off)*512:(y+off+1)*512] = line
     return pic
 
 def msx2_video_tests():
@@ -435,22 +513,60 @@ def msx2_video_tests():
         'mc': [0, 0x48, 0x06, 0, 0x01, 0, 0, 0x07, 0x08, 0],
         't1': [0, 0x50, 0x0a, 0, 0x02, 0, 0, 0xf4, 0x08, 0],
         'off': [6, 0x20, 0x1f, 0, 0, 0, 0, 0x09, 0x08, 0],
+        't2': [4, 0x50, 0x7f, 0xaf, 0x15, 0, 0, 0xf4, 0x08, 0],
+        't2-blink': [4, 0x50, 0x4b, 0x6f, 0x2a, 0, 0, 0x37, 0x28, 0x80],
+        'g5': [8, 0x40, 0x5f, 0, 0, 0, 0, 0x0d, 0x08, 0x80],
+        'g5-tp-scroll': [8, 0x40, 0x3f, 0, 0, 0, 0, 0x06, 0x28, 0],
+        'g5-off': [8, 0x00, 0x3f, 0, 0, 0, 0, 0x09, 0x08, 0x80],
+        'g6': [0x0a, 0x40, 0x3f, 0, 0, 0, 0, 0x05, 0x08, 0x80],
+        'g7': [0x0e, 0x40, 0x1f, 0, 0, 0, 0, 0xb7, 0x08, 0x80],
+        'g7-page-tp-scroll': [0x0e, 0x40, 0x3f, 0, 0, 0, 0, 0x6b, 0x28, 0x80],
+        'g7-off': [0x0e, 0x00, 0x1f, 0, 0, 0, 0, 0xd3, 0x08, 0x80],
+        'g4-blink-page': [6, 0x60, 0x7f, 0, 0, 0, 0, 0x05, 0x08, 0x80],
+        'g5-blink-page': [8, 0x40, 0x3f, 0, 0, 0, 0, 0x05, 0x08, 0x80],
+        'g6-eo-even': [0x0a, 0x40, 0x3f, 0, 0, 0, 0, 0x05, 0x08, 0x84],
+        'g7-eo-odd': [0x0e, 0x40, 0x3f, 0, 0, 0, 0, 0x05, 0x08, 0x84],
+        'g7-blink-page': [0x0e, 0x40, 0x3f, 0, 0, 0, 0, 0x05, 0x08, 0x80],
+        'g3-spr16': [4, 0x42, 0x06, 0xff, 0x03, 0, 0, 0x04, 0x08, 0],
+        'g4-spr': [6, 0x40, 0x1f, 0, 0, 0, 0, 0x05, 0x08, 0x80],
+        'g4-spr-tp-mag-scroll': [6, 0x43, 0x1f, 0, 0, 0, 0, 0x05, 0x28, 0x80],
+        'g5-spr': [8, 0x42, 0x1f, 0, 0, 0, 0, 0x0b, 0x08, 0x80],
+        'g6-spr-mag': [0x0a, 0x41, 0x1f, 0, 0, 0, 0, 0x05, 0x08, 0x80],
+        'g7-spr16': [0x0e, 0x42, 0x1f, 0, 0, 0, 0, 0x6b, 0x08, 0x80],
     }
     for name, base in cases.items():
         vram = bytearray(rnd.randbytes(131072))
         regs = base + [0]*54
-        regs[10] = 3 if 'high' in name else 0
+        regs[10] = 3 if 'high' in name else 2 if 't2' in name else 0
+        regs[12] = 0x3a if 't2' in name else 0
         regs[23] = 37 if 'scroll' in name else 0
-        regs[5] = 0xff; regs[11] = 3; regs[6] = 0x3f; regs[8] |= 2  # sprites off (SPD)
+        regs[5] = 0xff; regs[11] = 3; regs[6] = 0x3f
+        if 'spr' in name:
+            # Attribute table 1FE00h: on-screen Y values so lines carry 0-9+ sprites;
+            # the 216 terminator stops the list at sprite 27 in some cases.
+            for n in range(32): vram[0x1fe00 + 4*n] = rnd.randrange(20, 27) if n % 2 else rnd.randrange(0, 212)
+            for n in range(1, 32, 2):  # odd sprites: CC=0, IC=0, colour 1-15, so collisions occur
+                for r in range(16): vram[0x1fc00 + 16*n + r] = rnd.randrange(1, 16)
+            if 'mag' in name or '16' in name: vram[0x1fe00 + 4*27] = 216
+        else:
+            regs[8] |= 2  # sprites off (SPD)
         lines = 212 if regs[9] & 128 else 192
         (OUT/'vram2.bin').write_bytes(vram)
         body = 'S" build/validation/vram2.bin" R/O BIN OPEN-FILE THROW >R VRAM 131072 R@ READ-FILE THROW DROP R> CLOSE-FILE THROW\n'
         body += '\n'.join(f'{v} VREG {i} + C!' for i, v in enumerate(regs))
+        frame = 1 if 'odd' in name else 0
+        body += f'\n{1 if "blink" in name else 0} BLINK-ON ! {frame} VFRAMES ! 0 VSTATUS ! 0 S2-X ! 0 S2-Y ! 0 S2-HIT !'
         body += f'\nPICTURE 108544 ERASE : DRAW {lines} 0 DO I V2-LINE LOOP ; DRAW\n' + write_file('PICTURE', 108544, f'msx2-{name}.bin')
+        body += '\nCREATE OUTV 32 ALLOT VSTATUS @ OUTV ! S2-X @ OUTV 8 + ! S2-Y @ OUTV 16 + ! S2-HIT @ OUTV 24 + !\n'
+        body += write_file('OUTV', 32, f'msx2-{name}-status.bin')
         msx2_forth('msx2-video', 1, body)
         actual = (OUT/f'msx2-{name}.bin').read_bytes()
-        expected = msx2_reference(vram, regs, lines)
+        st = {'s0': 0, 'hit': 0, 'x': 0, 'y': 0}
+        expected = msx2_reference(vram, regs, lines, 'blink' in name, st, frame)
         assert actual == expected, (name, next((i for i, (a, b) in enumerate(zip(actual, expected)) if a != b), None))
+        got = struct.unpack('<4q', (OUT/f'msx2-{name}-status.bin').read_bytes())
+        assert got == (st['s0'], st['x'], st['y'], st['hit']), (name, got, st)
+        if 'spr' in name: assert st['s0'] & 64 and st['hit'], (name, st)  # the case exercises 9th sprite and collision
     # Sprite mode 1 under the V9938: R#11 high attribute bits, doubled output and collision.
     body = r''': VW! ( value reg -- ) VREG + C! ;
 0 0 VW! 66 1 VW! 6 2 VW! 0 4 VW! 128 3 VW! 0 10 VW! 0 8 VW! 7 7 VW!
@@ -463,6 +579,41 @@ PICTURE 20 512 * + 80 + C@ 3 = ASSERT PICTURE 20 512 * + 81 + C@ 3 = ASSERT
 PICTURE 20 512 * + 78 + C@ 3 <> ASSERT VSTATUS @ 32 AND 32 = ASSERT
 '''
     msx2_forth('msx2-sprites', 1, body)
+    # Sprite mode 2 directed cases from the data book's figures: the CC=1 OR example
+    # (8, 8|4=12, 8|4|2=14, 4|2=6, 2), CC=1 alone hidden, collision point X+12/Y+8 reset by
+    # S#5, IC, EC, GRAPHIC7 fixed colours and GRAPHIC5 even/odd tiling.
+    body = r'''VARIABLE CHECK2
+: VW! ( value reg -- ) VREG + C! ;
+: SREG ( n -- byte ) 15 VW! V2-STATUS@ ;
+: SPR ( y x colour n -- ) { y x c n -- } y VRAM $7600 + n 4 * + C! x VRAM $7601 + n 4 * + C!
+ 0 VRAM $7602 + n 4 * + C! VRAM $7400 + n 16 * + 16 c FILL ;
+: DOT ( x -- c ) 2* PICTURE 20 512 * + + C@ ;
+: SETUP 6 0 VW! 64 1 VW! 31 2 VW! 239 5 VW! 0 11 VW! 15 6 VW! 8 8 VW! 0 7 VW! 0 9 VW! 0 23 VW!
+ VRAM 131072 ERASE VRAM $7800 + 8 255 FILL 216 VRAM $7600 + 12 + C! 0 VSTATUS ! 0 S2-HIT ! 0 S2-X ! 0 S2-Y ! ;
+: T-CC SETUP 9 40 8 0 SPR 9 44 68 1 SPR 9 46 66 2 SPR 10 V2-LINE
+ 40 DOT 8 = ASSERT 43 DOT 8 = ASSERT 44 DOT 12 = ASSERT 45 DOT 12 = ASSERT 46 DOT 14 = ASSERT
+ 47 DOT 14 = ASSERT 48 DOT 6 = ASSERT 51 DOT 6 = ASSERT 52 DOT 2 = ASSERT 53 DOT 2 = ASSERT 54 DOT 0= ASSERT
+ VSTATUS @ 32 AND 0= ASSERT
+ 100 40 8 0 SPR 10 V2-LINE 44 DOT 0= ASSERT 52 DOT 0= ASSERT ;
+T-CC
+: T-HIT SETUP 9 40 8 0 SPR 9 44 4 1 SPR 10 V2-LINE VSTATUS @ 32 AND ASSERT 44 DOT 8 = ASSERT 48 DOT 4 = ASSERT
+ 3 SREG 56 = ASSERT 4 SREG 254 = ASSERT 6 SREG 252 = ASSERT 5 SREG 18 = ASSERT 3 SREG 0= ASSERT 5 SREG 0= ASSERT
+ 0 VSTATUS ! 9 44 36 1 SPR 10 V2-LINE VSTATUS @ 32 AND 0= ASSERT S2-HIT @ 0= ASSERT
+ SETUP 9 40 136 0 SPR 10 V2-LINE 8 DOT 8 = ASSERT 15 DOT 8 = ASSERT 16 DOT 0= ASSERT 40 DOT 0= ASSERT ;
+T-HIT
+: T-G7 SETUP 14 0 VW! 9 40 8 0 SPR 10 V2-LINE 40 DOT 157 = ASSERT 48 DOT 0= ASSERT
+ 200 7 VW! 9 40 0 0 SPR 10 V2-LINE 40 DOT 200 = ASSERT 32 8 VW! 10 V2-LINE 40 DOT 0= ASSERT ;
+T-G7
+: T-G5 SETUP 8 0 VW! 9 40 13 0 SPR 10 V2-LINE 40 DOT 3 = ASSERT PICTURE 20 512 * + 81 + C@ 1 = ASSERT ;
+T-G5
+\ TEXT2 blink: R#13 on/off steps of 10 frames, starting in the off (R#7) phase.
+: T-BLINK 0 BLINK-ON ! 0 BLINK-COUNT ! $12 13 VW!
+ 19 0 DO BLINK-STEP LOOP BLINK-ON @ 0= ASSERT BLINK-STEP BLINK-ON @ 1 = ASSERT
+ 9 0 DO BLINK-STEP LOOP BLINK-ON @ 1 = ASSERT BLINK-STEP BLINK-ON @ 0= ASSERT
+ $10 13 VW! BLINK-STEP BLINK-ON @ 1 = ASSERT $02 13 VW! BLINK-STEP BLINK-ON @ 0= ASSERT ;
+T-BLINK
+'''
+    msx2_forth('msx2-sprites2', 1, body)
 
 def msx2_boot_and_states():
     # C-BIOS MSX2 shows its GRAPHIC4 logo (HMMC) and then the no-cartridge text screen.
@@ -521,7 +672,7 @@ try:
     check('invalid CLI / ambiguous ZIP / oversized input',rejected_cli)
     check('auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection',auto_mapper_tests)
     check('MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h', msx2_port_tests)
-    check('MSX2 TEXT1 / GRAPHIC1-2 / MULTICOLOR / GRAPHIC4 / sprite mode 1 independent reference', msx2_video_tests)
+    check('MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference', msx2_video_tests)
     check('MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch', msx2_boot_and_states)
     check('MSX2 CLI options', msx2_cli)
 finally:
