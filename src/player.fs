@@ -20,12 +20,18 @@ CREATE SILENCE 6400 ALLOT SILENCE 6400 ERASE
 \ MSX2/MSX2+: the 512x212 picture is shown line-doubled in a 4:3 576x432 canvas,
 \ centred on the backdrop colour (GFX-INDEXED does not scale).
 CREATE SHOWBUF 248832 ALLOT
+CREATE SHOWRGB 995328 ALLOT
 : COMPOSE2 ( -- )
  BACK-CELL SHOWBUF 31104 0 DO 2DUP I CELLS + ! LOOP 2DROP
  212 0 DO PICTURE I 512 * + SHOWBUF I 2* 4 + 576 * + 32 + 2DUP 512 MOVE 576 + 512 MOVE LOOP ;
+: COMPOSE3 ( -- )
+ SHOWRGB 248832 RGB-BACK
+ 212 0 DO RGB-PICTURE I 2048 * + SHOWRGB I 2* 4 + 2304 * + 128 +
+  2DUP 2048 MOVE 2304 + 2048 MOVE LOOP ;
 : HOST-SHOW ( -- )
- MACHINE @ IF COMPOSE2 SHOWBUF 576 432 SHOW-G7 @ IF G7-RGB ELSE V2-RGB THEN 0 0 -1 GFX-INDEXED
- ELSE PICTURE 256 192 PALETTE 0 0 -1 GFX-INDEXED THEN
+ MACHINE @ 2 = IF COMPOSE3 SHOWRGB 576 432 0 0 0 -1 GFX-RGB
+ ELSE MACHINE @ IF COMPOSE2 SHOWBUF 576 432 SHOW-G7 @ IF G7-RGB ELSE V2-RGB THEN 0 0 -1 GFX-INDEXED
+ ELSE PICTURE 256 192 PALETTE 0 0 -1 GFX-INDEXED THEN THEN
  UTIME DROP NOTICE-UNTIL @ < IF
   255 255 255 COLOR
   BUTTONS-SWAPPED @ IF S" Buttons: 1 <-> 2" ELSE S" Buttons: 1 -> 1, 2 -> 2" THEN 4 4 TEXT
@@ -62,7 +68,9 @@ CREATE SHOWBUF 248832 ALLOT
  REQUEST-LOAD @ IF STATE-PATH STATE-PATH# @ ['] MSX-LOAD CATCH TO code code IF 2DROP THEN
   code IF ." MSX: restore failed, error " code . CR ELSE SOUND-OPEN REBASE ." MSX: state restored" CR THEN THEN ;
 : PLAY-LOOP ( -- )
- HEADLESS @ 0= IF HOST-OPEN SOUND-OPEN THEN REBASE
+ \ The first GAMEPAD-POLL can initialize the host backend for hundreds of ms.
+ \ Finish it before opening PCM and starting the emulation's real-time clock.
+ HEADLESS @ 0= IF HOST-OPEN HOST-PAD-POLL DROP SOUND-OPEN THEN REBASE
  BEGIN STOPPED @ 0= WHILE
   HEADLESS @ 0= IF
    BEGIN INKEY -1 <> WHILE REPEAT
@@ -85,6 +93,7 @@ CREATE SHOWBUF 248832 ALLOT
  ." --bios FILE       MSX1 only: external 32 KiB main ROM" CR
  ." --basic           start without a cartridge; original BASIC BIOS needed" CR
  ." --mapper TYPE     auto (default), normal, ascii8, ascii16, konami (no SCC)" CR
+ ." ROM limits: normal 32 KiB; ascii8/konami 2 MiB; ascii16 4 MiB (power-of-two sizes)." CR
  ." Auto uses ROM instructions, including inside ZIPs; uncertain/unsupported types stop." CR
  ." --state FILE      quick save/load path (default: LOCALAPPDATA/SigmaMSX1/states)" CR
  ." --load-state FILE restore at startup; also quick path unless --state is given" CR

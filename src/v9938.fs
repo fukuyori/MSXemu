@@ -2,12 +2,13 @@
 \ Register, status, palette and table layouts follow the V9938 Technical Data Book
 \ (Grauw edition) and the Grauw VDP tutorial; see docs/PLAN.md for references.
 \ Each scanline is drawn whole at its end, so register writes take effect per line.
-\ Display: TEXT1-2, GRAPHIC1-7, MULTICOLOR, sprite modes 1 and 2. Commands: HMMC/HMMV/HMMM/YMMM.
+\ Display: TEXT1-2, GRAPHIC1-7, MULTICOLOR, sprite modes 1 and 2. All twelve V9938 commands.
 \ Mode, sprite and colour details were checked against the Yamaha/ASCII V9938 MSX-VIDEO
 \ Technical Data Book (1985); items it does not state are listed as A-numbers in docs/PLAN.md.
 VARIABLE V2-ADDR VARIABLE V2-FH VARIABLE V2-PALFIRST VARIABLE V2-PALLATCH VARIABLE V2-S7
 VARIABLE CMD VARIABLE CMD-END VARIABLE CMD-TR
 VARIABLE CMD-X VARIABLE CMD-Y VARIABLE CMD-LEFT VARIABLE CMD-ROWS VARIABLE CMD-NXB
+VARIABLE V2-BD VARIABLE V2-BX
 \ TEXT2 blink phase, the frame's GRAPHIC7 flag and the latched sprite collision point.
 VARIABLE BLINK-ON VARIABLE BLINK-COUNT VARIABLE SHOW-G7 VARIABLE S2-X VARIABLE S2-Y VARIABLE S2-HIT
 CREATE PALREG 32 ALLOT
@@ -18,9 +19,11 @@ CREATE PAL-DEFAULT
  $000 , $000 , $611 , $733 , $117 , $327 , $151 , $627 ,
  $171 , $373 , $661 , $664 , $411 , $265 , $555 , $777 ,
 : LEVEL ( 0..7 -- 0..255 ) 255 * 7 / ;
+: PAL-LEVEL ( 0..7 -- 0..255 )
+ MACHINE @ 2 = IF DUP 2 LSHIFT SWAP 1 RSHIFT OR 255 * 31 / ELSE LEVEL THEN ;
 : PAL-RGB! { i | b1 b2 -- }
  PALREG i 2* + C@ TO b1 PALREG i 2* + 1+ C@ TO b2
- b1 4 RSHIFT 7 AND LEVEL 16 LSHIFT b2 7 AND LEVEL 8 LSHIFT OR b1 7 AND LEVEL OR
+ b1 4 RSHIFT 7 AND PAL-LEVEL 16 LSHIFT b2 7 AND PAL-LEVEL 8 LSHIFT OR b1 7 AND PAL-LEVEL OR
  V2-RGB i CELLS + ! ;
 : PAL-RESET ( -- )
  16 0 DO PAL-DEFAULT I CELLS + @ { w -- }
@@ -52,65 +55,161 @@ CREATE G7-SPR 0 C, 1 C, 12 C, 13 C, 96 C, 97 C, 108 C, 109 C,
  0 VLATCH ! VBUFFER @ V2-ADDR @ VRAM + C@ VBUFFER ! V2-INC ;
 : V2-DATA! ( byte -- ) 0 VLATCH ! V2-ADDR @ VRAM + C! V2-INC ;
 \ ---- Commands ----
-: DOTS/BYTE ( -- n ) V2-MODE CASE 12 OF 2 ENDOF 16 OF 4 ENDOF 20 OF 2 ENDOF 28 OF 1 ENDOF 0 SWAP ENDCASE ;
-: LINE-BYTES ( -- n ) V2-MODE 20 < IF 128 ELSE 256 THEN ;
-: SCREEN-W ( -- dots ) V2-MODE DUP 16 = SWAP 20 = OR IF 512 ELSE 256 THEN ;
+\ V9958 R#25 CMD makes non-bitmap command coordinates identical to GRAPHIC7.
+: CMD-MODE ( -- mode )
+ V2-MODE DUP 12 = OVER 16 = OR OVER 20 = OR OVER 28 = OR IF EXIT THEN
+ MACHINE @ 2 = 25 VR@ 64 AND 0<> AND IF DROP 28 THEN ;
+: DOTS/BYTE ( -- n ) CMD-MODE CASE 12 OF 2 ENDOF 16 OF 4 ENDOF 20 OF 2 ENDOF 28 OF 1 ENDOF 0 SWAP ENDCASE ;
+: LINE-BYTES ( -- n ) CMD-MODE 20 < IF 128 ELSE 256 THEN ;
+: SCREEN-W ( -- dots ) CMD-MODE DUP 16 = SWAP 20 = OR IF 512 ELSE 256 THEN ;
 : BADDR ( x y -- address ) 1023 AND LINE-BYTES * SWAP DOTS/BYTE / + 131071 AND ;
 : R16@ ( reg -- n ) DUP VR@ SWAP 1+ VR@ 8 LSHIFT OR ;
+: R16! { n reg -- } n 255 AND VREG reg + C! n 8 RSHIFT VREG reg 1+ + C! ;
+: XSTEP ( -- n ) 45 VR@ 4 AND IF -1 ELSE 1 THEN ;
 : DIX ( -- step ) 45 VR@ 4 AND IF DOTS/BYTE NEGATE ELSE DOTS/BYTE THEN ;
 : DIY ( -- step ) 45 VR@ 8 AND IF -1 ELSE 1 THEN ;
 \ Bytes per row, clipped at the screen edge in the X direction (DIX).
 : ROW-BYTES { x n -- bytes }
- 45 VR@ 4 AND IF x DOTS/BYTE / 1+ ELSE SCREEN-W x - DOTS/BYTE / THEN n MIN 0 MAX ;
-: NX-BYTES ( -- n ) 40 R16@ 511 AND ?DUP 0= IF 512 THEN DOTS/BYTE / 1 MAX ;
+ x 0 SCREEN-W WITHIN 0= IF 0 EXIT THEN
+ 45 VR@ 4 AND IF x DOTS/BYTE / 1+ ELSE SCREEN-W DOTS/BYTE / x DOTS/BYTE / - THEN n MIN ;
+: NX-DOTS ( -- n ) 40 R16@ 511 AND ?DUP 0= IF 512 THEN ;
+: NX-BYTES ( -- n ) 40 R16@ 511 AND DOTS/BYTE / ?DUP 0= IF 512 DOTS/BYTE / THEN ;
 : NY-ROWS ( -- n ) 42 R16@ 1023 AND ?DUP 0= IF 1024 THEN ;
+\ Completion clears only the command nibble. LMCM can leave its final dot ready (TR=1).
+: CMD-DONE ( -- ) 0 CMD ! 46 VR@ 15 AND VREG 46 + C! ;
+: CMD-STOP ( -- ) CMD-DONE 0 CMD-TR ! ;
+: CMD-UPDATE ( -- ) CMD @ IF CMD-END @ CYCLES @ <= IF CMD-STOP THEN THEN ;
+\ Result registers follow the data book's table on printed page 85. As with VRAM,
+\ non-CPU command results are computed at start; CE remains busy for the estimate.
+: RECT-END { rows source dest -- }
+ source IF 34 R16@ rows DIY * + 1023 AND 34 R16! THEN
+ dest IF 38 R16@ rows DIY * + 1023 AND 38 R16! THEN
+ 0 42 R16! ;
 \ Command duration estimate (decision D8): CPU clocks per byte plus per row; not measured.
 : CMD-BUSY ( bytes rows per-byte -- ) ROT * SWAP 32 * + CYCLES @ + CMD-END ! ;
 : HMMV ( -- ) { | dx dy n rows -- }
  36 R16@ 511 AND TO dx 38 R16@ 1023 AND TO dy
  dx NX-BYTES ROW-BYTES TO n NY-ROWS TO rows
  rows 0 ?DO n 0 ?DO 44 VR@ dx DIX I * + dy BADDR VRAM + C! LOOP dy DIY + 1023 AND TO dy LOOP
- 12 CMD ! n rows * rows 8 CMD-BUSY ;
+ 12 CMD ! n rows * rows 8 CMD-BUSY rows FALSE TRUE RECT-END ;
 : HMMM ( -- ) { | sx sy dx dy n rows -- }
  32 R16@ 511 AND TO sx 34 R16@ 1023 AND TO sy 36 R16@ 511 AND TO dx 38 R16@ 1023 AND TO dy
  sx NX-BYTES ROW-BYTES dx SWAP ROW-BYTES TO n NY-ROWS TO rows
  rows 0 ?DO
   n 0 ?DO sx DIX I * + sy BADDR VRAM + C@ dx DIX I * + dy BADDR VRAM + C! LOOP
   sy DIY + 1023 AND TO sy dy DIY + 1023 AND TO dy
- LOOP 13 CMD ! n rows * rows 16 CMD-BUSY ;
+ LOOP 13 CMD ! n rows * rows 16 CMD-BUSY rows TRUE TRUE RECT-END ;
 : YMMM ( -- ) { | sy dx dy n rows -- }
  34 R16@ 1023 AND TO sy 36 R16@ 511 AND TO dx 38 R16@ 1023 AND TO dy
  dx 1024 ROW-BYTES TO n NY-ROWS TO rows
  rows 0 ?DO
   n 0 ?DO dx DIX I * + sy BADDR VRAM + C@ dx DIX I * + dy BADDR VRAM + C! LOOP
   sy DIY + 1023 AND TO sy dy DIY + 1023 AND TO dy
- LOOP 14 CMD ! n rows * rows 16 CMD-BUSY ;
-\ HMMC: R#44 is written to the destination at start and on every later R#44 write.
-: HMMC-PUT ( byte -- )
- CMD-X @ CMD-Y @ BADDR VRAM + C!
- CMD-X @ DIX + CMD-X ! -1 CMD-LEFT +!
+ LOOP 14 CMD ! n rows * rows 16 CMD-BUSY rows TRUE TRUE RECT-END ;
+\ Logical operations work on one packed dot, preserving the other dots in its byte.
+: DOT-MASK ( -- n ) CMD-MODE CASE 16 OF 3 ENDOF 28 OF 255 ENDOF 15 SWAP ENDCASE ;
+: DOT-SHIFT ( x -- n ) DOTS/BYTE MOD DOTS/BYTE 1- SWAP - 8 DOTS/BYTE / * ;
+: DOT@ { x y -- color } x y BADDR VRAM + C@ x DOT-SHIFT RSHIFT DOT-MASK AND ;
+: LOGIC { src dst | op -- color }
+ src DOT-MASK AND TO src 46 VR@ 15 AND TO op
+ op 8 AND src 0= AND IF dst EXIT THEN
+ op 7 AND CASE
+  0 OF src ENDOF 1 OF src dst AND ENDOF 2 OF src dst OR ENDOF
+  3 OF src dst XOR ENDOF 4 OF src INVERT ENDOF dst SWAP
+ ENDCASE DOT-MASK AND ;
+: DOT! { color x y | address shift mask -- }
+ x y BADDR VRAM + TO address x DOT-SHIFT TO shift DOT-MASK shift LSHIFT TO mask
+ color x y DOT@ LOGIC shift LSHIFT address C@ mask INVERT AND OR address C! ;
+: ROW-DOTS { x n -- dots }
+ x 0 SCREEN-W WITHIN 0= IF 0 EXIT THEN
+ 45 VR@ 4 AND IF x 1+ ELSE SCREEN-W x - THEN n MIN ;
+: LMMV ( -- ) { | dx dy n rows -- }
+ 36 R16@ 511 AND TO dx 38 R16@ 1023 AND TO dy
+ dx NX-DOTS ROW-DOTS TO n NY-ROWS TO rows
+ rows 0 ?DO n 0 ?DO 44 VR@ dx XSTEP I * + dy DOT! LOOP dy DIY + 1023 AND TO dy LOOP
+ 8 CMD ! n rows * rows 16 CMD-BUSY rows FALSE TRUE RECT-END ;
+: LMMM ( -- ) { | sx sy dx dy n rows -- }
+ 32 R16@ 511 AND TO sx 34 R16@ 1023 AND TO sy
+ 36 R16@ 511 AND TO dx 38 R16@ 1023 AND TO dy
+ sx NX-DOTS ROW-DOTS dx SWAP ROW-DOTS TO n NY-ROWS TO rows
+ rows 0 ?DO
+  n 0 ?DO sx XSTEP I * + sy DOT@ dx XSTEP I * + dy DOT! LOOP
+  sy DIY + 1023 AND TO sy dy DIY + 1023 AND TO dy
+ LOOP 9 CMD ! n rows * rows 24 CMD-BUSY rows TRUE TRUE RECT-END ;
+\ CPU transfers retain their row position, width and remaining rows in snapshot fields.
+: STREAM-ADVANCE ( -- )
+ CMD-X @ CMD @ 15 = IF DIX ELSE XSTEP THEN + CMD-X ! -1 CMD-LEFT +!
  CMD-LEFT @ 0> IF EXIT THEN
- -1 CMD-ROWS +! CMD-ROWS @ 0> IF
-  36 R16@ 511 AND CMD-X ! CMD-Y @ DIY + 1023 AND CMD-Y ! CMD-NXB @ CMD-LEFT !
- ELSE 0 CMD ! 0 CMD-TR ! THEN ;
-: HMMC ( -- )
- 36 R16@ 511 AND CMD-X ! 38 R16@ 1023 AND CMD-Y !
- CMD-X @ NX-BYTES ROW-BYTES DUP CMD-NXB ! CMD-LEFT ! NY-ROWS CMD-ROWS !
- CMD-NXB @ 0= IF 0 CMD ! EXIT THEN
- 15 CMD ! NEVER CMD-END ! 1 CMD-TR ! 44 VR@ HMMC-PUT ;
+ -1 CMD-ROWS +! CMD-ROWS @ 42 R16!
+ CMD-Y @ DIY + 1023 AND CMD-Y !
+ CMD @ 10 = IF 34 ELSE 38 THEN CMD-Y @ SWAP R16!
+ CMD-ROWS @ 0> IF
+  CMD @ 10 = IF 32 ELSE 36 THEN R16@ 511 AND CMD-X ! CMD-NXB @ CMD-LEFT !
+ ELSE CMD-DONE THEN ;
+: STREAM-PUT { color -- }
+ CMD @ 15 = IF color CMD-X @ CMD-Y @ BADDR VRAM + C!
+ ELSE color CMD-X @ CMD-Y @ DOT! THEN
+ STREAM-ADVANCE CMD @ 0= IF 0 CMD-TR ! THEN ;
+: LMCM-NEXT ( -- )
+ CMD-X @ CMD-Y @ DOT@ DUP V2-S7 ! VREG 44 + C!
+ STREAM-ADVANCE 1 CMD-TR ! ;
+: COLOR@ ( -- color )
+ V2-S7 @ 0 CMD-TR ! CMD @ 10 = IF LMCM-NEXT THEN ;
+: STREAM-START ( -- )
+ CMD @ 10 = IF 32 ELSE 36 THEN DUP R16@ 511 AND CMD-X ! 2 + R16@ 1023 AND CMD-Y !
+ CMD-X @ CMD @ 15 = IF NX-BYTES ROW-BYTES ELSE NX-DOTS ROW-DOTS THEN
+ DUP CMD-NXB ! CMD-LEFT ! NY-ROWS CMD-ROWS !
+ CMD-NXB @ 0= IF CMD-STOP EXIT THEN
+ NEVER CMD-END ! 1 CMD-TR ! CMD @ 10 = IF LMCM-NEXT ELSE 44 VR@ STREAM-PUT THEN ;
+: POINT-CMD ( -- )
+ 32 R16@ 511 AND 34 R16@ 1023 AND DOT@ DUP V2-S7 ! VREG 44 + C!
+ 1 1 16 CMD-BUSY ;
+: PSET-CMD ( -- )
+ 44 VR@ 36 R16@ 511 AND 38 R16@ 1023 AND DOT! 1 1 16 CMD-BUSY ;
+\ The English data book reverses EQ. The MSX2 Technical Handbook and MSX Wiki
+\ specify EQ=0 for equality, EQ=1 for inequality; use that interpretation.
+: SRCH-CMD ( -- ) { | x y count found -- }
+ 0 V2-BD ! 32 R16@ 511 AND TO x 34 R16@ 1023 AND TO y
+ BEGIN x 0 SCREEN-W WITHIN found 0= AND WHILE
+  1 +TO count x y DOT@ 44 VR@ DOT-MASK AND =
+  45 VR@ 2 AND 0= = TO found
+  found IF 1 V2-BD ! ELSE x XSTEP + TO x THEN
+ REPEAT
+ x 511 AND V2-BX ! count 1 16 CMD-BUSY ;
+\ Bresenham with half-major initial error, strict negative tie test (A22).
+: LINE-CMD ( -- ) { | x y major minor error n vertical -- }
+ 36 R16@ 511 AND TO x 38 R16@ 1023 AND TO y
+ 40 R16@ 1023 AND TO major 42 R16@ 511 AND TO minor
+ major 2/ TO error 45 VR@ 1 AND TO vertical
+ major 1+ 0 DO
+  x 0 SCREEN-W WITHIN 0= IF LEAVE THEN
+  44 VR@ x y DOT! 1 +TO n
+  vertical IF y DIY + 1023 AND TO y ELSE x XSTEP + TO x THEN
+  I major < IF
+   error minor - TO error error 0< IF
+    error major + TO error
+    vertical IF x XSTEP + TO x ELSE y DIY + 1023 AND TO y THEN
+   THEN
+  THEN
+ LOOP y 38 R16! n 1 24 CMD-BUSY ;
 : CMD-START ( -- )
- 0 CMD ! 0 CMD-TR ! DOTS/BYTE 0= IF EXIT THEN
- 46 VR@ 4 RSHIFT CASE
-  12 OF HMMV ENDOF 13 OF HMMM ENDOF 14 OF YMMM ENDOF 15 OF HMMC ENDOF
+ 0 CMD ! 0 CMD-TR ! 46 VR@ 4 RSHIFT DUP CMD !
+ DOTS/BYTE 0= IF DROP CMD-STOP EXIT THEN
+ CASE
+  4 OF POINT-CMD ENDOF 5 OF PSET-CMD ENDOF 6 OF SRCH-CMD ENDOF 7 OF LINE-CMD ENDOF
+  8 OF LMMV ENDOF 9 OF LMMM ENDOF 10 OF STREAM-START ENDOF 11 OF STREAM-START ENDOF
+  12 OF HMMV ENDOF 13 OF HMMM ENDOF 14 OF YMMM ENDOF 15 OF STREAM-START ENDOF
+  CMD-STOP
  ENDCASE ;
-: CMD-UPDATE ( -- ) CMD @ IF CMD-END @ CYCLES @ <= IF 0 CMD ! 0 CMD-TR ! THEN THEN ;
 \ ---- Registers and ports ----
+\ R#25 WTE is retained, but the standard MSX2+ profile has no VDP-to-CPU WAIT
+\ connection (MSX-Datapack 8.2.2); it adds no CPU wait states.
 : V2-REG! { value reg -- }
- reg 47 >= IF EXIT THEN value reg VREG + C!
+ CMD-UPDATE reg 47 >= IF EXIT THEN value reg VREG + C!
  reg CASE
   14 OF V2-ADDR @ 16383 AND value 7 AND 14 LSHIFT OR V2-ADDR ! ENDOF
   16 OF 0 V2-PALLATCH ! ENDOF
-  44 OF CMD @ 15 = IF value HMMC-PUT THEN ENDOF
+  44 OF CMD @ DUP 15 = SWAP 11 = OR IF value STREAM-PUT THEN ENDOF
   46 OF CMD-START ENDOF
  ENDCASE V2-IRQ ;
 : V2-CONTROL! { value -- }
@@ -134,10 +233,10 @@ CREATE G7-SPR 0 C, 1 C, 12 C, 13 C, 96 C, 97 C, 108 C, 109 C,
   0 OF VSTATUS @ 31 VSTATUS ! V2-IRQ ENDOF
   1 OF V2-FH @ 0<> 1 AND MACHINE @ 2 = IF 4 OR THEN 0 V2-FH ! V2-IRQ ENDOF
   2 OF CMD-TR @ IF 128 ELSE 0 THEN VLINE @ ACTIVE-LINES >= IF 64 OR THEN
-   V2-HR? IF 32 OR THEN 12 OR CMD @ 0<> 1 AND OR ENDOF
+   V2-HR? IF 32 OR THEN V2-BD @ IF 16 OR THEN 12 OR CMD @ 0<> 1 AND OR ENDOF
   3 OF S2-X @ 255 AND ENDOF 4 OF S2-X @ 8 RSHIFT 1 AND 254 OR ENDOF
   5 OF S2-Y @ 255 AND 0 S2-X ! 0 S2-Y ! 0 S2-HIT ! ENDOF 6 OF S2-Y @ 8 RSHIFT 3 AND 252 OR ENDOF
-  7 OF V2-S7 @ ENDOF 9 OF 254 ENDOF
+  7 OF COLOR@ ENDOF 8 OF V2-BX @ 255 AND ENDOF 9 OF V2-BX @ 8 RSHIFT 1 AND 254 OR ENDOF
   0 SWAP
  ENDCASE ;
 \ ---- Rendering ----
@@ -329,18 +428,22 @@ CREATE SPR2 256 ALLOT
 : V2-BORDERS ( -- )
  V2-OFFSET 0= IF EXIT THEN BACK-CELL
  10 0 DO PICTURE I 512 * + OVER FILL-CELL PICTURE I 202 + 512 * + OVER FILL-CELL LOOP DROP ;
+INCLUDE src/v9958.fs
 : V2-TO { tick | edge line -- }
  BEGIN VSTART @ LINE-TICKS + TO edge tick edge >= WHILE
   VLINE @ TO line
-  line ACTIVE-LINES < IF line V2-LINE THEN
+  line ACTIVE-LINES < IF line MACHINE @ 2 = IF V3-LINE ELSE V2-LINE THEN THEN
   line 256 < IF line 23 VR@ + 255 AND 19 VR@ = IF 1 V2-FH ! V2-IRQ THEN THEN
   edge VSTART !
   line 1+ DUP FRAME-LINES = IF DROP 0 1 VFRAMES +! THEN DUP VLINE !
   ACTIVE-LINES = IF
-   VSTATUS @ 128 OR VSTATUS ! V2-BORDERS V2-MODE 28 = 1 AND SHOW-G7 ! BLINK-STEP V2-IRQ
+   VSTATUS @ 128 OR VSTATUS ! V2-BORDERS MACHINE @ 2 = IF RGB-BORDERS THEN
+   V2-MODE 28 = 1 AND SHOW-G7 ! BLINK-STEP V2-IRQ
   THEN
  REPEAT CMD-UPDATE ;
 : V2-RESET ( -- )
  V-RESET 0 V2-ADDR ! 0 V2-FH ! 0 V2-PALLATCH ! 0 V2-PALFIRST ! 0 V2-S7 !
  0 CMD ! 0 CMD-TR ! 0 CMD-END ! -1 G4T-KEY ! -1 G5T-KEY ! -1 G7T-KEY ! PAL-RESET
+ 0 CMD-X ! 0 CMD-Y ! 0 CMD-LEFT ! 0 CMD-ROWS ! 0 CMD-NXB ! 0 V2-BD ! 0 V2-BX !
+ RGB-PICTURE RGB-PICTURE# ERASE
  0 BLINK-ON ! 0 BLINK-COUNT ! 0 SHOW-G7 ! 0 S2-X ! 0 S2-Y ! 0 S2-HIT ! ;

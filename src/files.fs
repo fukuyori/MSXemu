@@ -34,9 +34,9 @@ INCLUDE src/mapper.fs
  MACHINE @ IF S" firmware/cbios/cbios_sub.rom" SUBROM ROM16! THEN
  MACHINE @ 2 = IF S" firmware/cbios/cbios_music.rom" MUSICROM ROM16! THEN ;
 : CART! { bytes size | kind target -- }
- size 8192 < size 524288 > OR size 1- size AND 0<> OR IF BAD-ROM THROW THEN
+ size 8192 < size MAX-CART > OR size 1- size AND 0<> OR IF BAD-ROM THROW THEN
  MAPPER-AUTO @ IF bytes size DETECT-MAPPER ELSE MAPPER @ THEN TO kind
- kind 0= size 32768 > AND IF BAD-ROM THROW THEN
+ size kind MAPPER-LIMIT > IF BAD-ROM THROW THEN
  size ALLOCATE THROW TO target bytes target size MOVE
  CART @ ?DUP IF FREE DROP THEN target CART ! size CART# ! kind MAPPER !
  MAPPER-AUTO @ IF ." Mapper auto: " kind MAPPER-NAME TYPE ."  (heuristic; --mapper overrides)" CR THEN ;
@@ -47,7 +47,7 @@ INCLUDE src/mapper.fs
 : ZIP-CART { zip | count index bytes size code -- }
  zip ZIP-COUNT 0 ?DO I zip ZIP-NAME ROM-NAME? IF count 1+ TO count I TO index THEN LOOP
  count 1 <> IF BAD-ROM THROW THEN
- index zip ZIP-SIZE TO size size 524288 > size 8192 < OR IF BAD-ROM THROW THEN
+ index zip ZIP-SIZE TO size size MAX-CART > size 8192 < OR IF BAD-ROM THROW THEN
  size ALLOCATE THROW TO bytes
  bytes size index zip ZIP-READ TO code
  code 0= IF size <> IF BAD-ROM TO code ELSE bytes size ['] CART! CATCH TO code code IF 2DROP THEN THEN ELSE DROP THEN
@@ -57,7 +57,7 @@ INCLUDE src/mapper.fs
  4 = PAD 4 S\" PK\x03\x04" COMPARE 0= AND IF
   a n ZIP-OPEN THROW TO zip zip ['] ZIP-CART CATCH TO code code IF DROP THEN zip ZIP-CLOSE DROP code THROW
  ELSE
-  a n 524288 READ-BOUNDED FILE-BUFFER @ FILE-BYTES @ ['] CART! CATCH TO code code IF 2DROP THEN
+  a n MAX-CART READ-BOUNDED FILE-BUFFER @ FILE-BYTES @ ['] CART! CATCH TO code code IF 2DROP THEN
   FILE-BUFFER @ FREE DROP code THROW
  THEN
  a CART-PATH n MOVE n CART-PATH# ! ;

@@ -11,6 +11,9 @@ import time
 import zipfile
 import zlib
 from generate_fixtures import generate
+from vdp_commands import command_tests, state_tests as command_state_tests
+from v9958 import video_tests as v9958_video_tests, port_tests as v9958_port_tests, state_tests as v9958_state_tests
+from large_roms import large_rom_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build' / 'validation'
@@ -46,14 +49,14 @@ def write_file(address, count, name):
 def mapper_tests():
     body = ': ASSERT 0= IF -1 THROW THEN ;\n'
     for mapper in range(4):
-        sizes = [8192, 16384, 32768] if mapper == 0 else [65536, 131072, 262144, 524288]
+        sizes = [8192, 16384, 32768] if mapper == 0 else [65536, 131072, 262144, 524288, 1048576, 2097152] + ([4194304] if mapper == 2 else [])
         for size in sizes:
             body += f'{mapper} MAPPER ! S" build/fixtures/banks-{size}.rom" LOAD-CART MSX-RESET 20 SLOT-A ! REMAP\n'
             for window in range(4):
                 expected = (window if mapper in [0,3] else window%2 if mapper==2 else 0) % (size//8192)
                 body += f'{16384+window*8192} READ {expected} = ASSERT\n'
             if mapper:
-                for bank in [0, 1, 7, 255]:
+                for bank in [0, 1, 7, 31, 63, 64, 127, 128, 255]:
                     for window in range(4):
                         if mapper == 1:
                             register = 24576+window*2048
@@ -66,7 +69,8 @@ def mapper_tests():
                                 continue
                             register = 16384+window*8192
                             expected = bank % (size//8192)
-                        body += f'{bank} {register} WRITE {16384+window*8192} READ {expected} = ASSERT\n'
+                        body += f'{bank} {register} WRITE {16384+window*8192} READ {expected & 255} = ASSERT\n'
+                        body += f'{16385+window*8192} READ {expected >> 8} = ASSERT\n'
     body += 'DEPTH 0= ASSERT'
     forth('mappers', body)
 
@@ -278,7 +282,7 @@ def rejected_cli():
         with zipfile.ZipFile(name,'w') as z:
             for i in range(count):z.writestr(f'{i}.rom',bytes(8192))
         reject(['--cart',str(name),'--headless','--frames','1'])
-    (OUT/'oversized.rom').write_bytes(bytes(524289))
+    (OUT/'oversized.rom').write_bytes(bytes(4194305))
     reject(['--cart',str(OUT/'oversized.rom'),'--headless','--frames','1'])
 
 def auto_mapper_tests():
@@ -659,12 +663,23 @@ def msx2_cli():
         reject(options)
     assert '--machine' in run(['play.fs', '--help'])
 
+
+def msx2_diagnostics():
+    for machine, cart, mode in [(1, 'msx2-demo', 20), (2, 'msx2plus-demo', 28)]:
+        msx2_forth(cart, machine, f'''0 MAPPER ! S" build/fixtures/{cart}.rom" LOAD-CART MSX-RESET
+VARIABLE SCROLL-HIGH
+: FRAMES 600 0 DO RUN-FRAME 26 VR@ 32 AND IF 1 SCROLL-HIGH ! THEN LOOP ; FRAMES
+V2-MODE {mode} = ASSERT ACTIVE-LINES 212 = ASSERT 1 VR@ 64 AND 0<> ASSERT
+ZX-REGS @ 180 = ASSERT ZX-REGS 2 CELLS + @ 127 = ASSERT ZX-REGS 4 CELLS + @ 96 = ASSERT
+''' + ('25 VR@ 27 = ASSERT SCROLL-HIGH @ 1 = ASSERT\n' if machine == 2 else ''))
+
 try:
     generate(ROOT/'build/fixtures')
     check('core 2075 assertions', lambda:run(['tests/core.fs'],'Core checks: 2075'))
     check('upstream Z80 default wait regression 61 assertions',lambda:run(['tests/z80-regression.fs'],'61 checks, 0 failures'))
     check('keyboard / controls / quick states / palette 29 assertions', lambda:run(['tests/input.fs'],'Input checks: 29'))
     check('normal / ASCII8 / ASCII16 / Konami bank and size coverage', mapper_tests)
+    check('large MegaROM ceilings / highest banks / ZIP and auto / snapshots / rejection', lambda: large_rom_tests(ROOT, OUT, msx2_forth, run))
     check('all primary/subslot combinations / AY period zero and retrigger',additional_bus_tests)
     check('four video modes / sprites independent reference', video_tests)
     check('16 AY envelopes / PCM independent reference', audio_tests)
@@ -672,9 +687,15 @@ try:
     check('invalid CLI / ambiguous ZIP / oversized input',rejected_cli)
     check('auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection',auto_mapper_tests)
     check('MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h', msx2_port_tests)
+    check('V9938 twelve commands / ten logical operations / four bitmap modes', lambda: command_tests(ROOT, OUT, msx2_forth))
+    check('V9938 in-flight CPU transfer snapshots / STOP / CE and TR', lambda: command_state_tests(ROOT, OUT, msx2_forth))
     check('MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference', msx2_video_tests)
+    check('V9958 horizontal scroll / YJK and YAE / RGB independent reference', lambda: v9958_video_tests(ROOT, OUT, msx2_forth, lambda v, r, s: msx2_reference(v, r, lines=212, st=s), msx2_sprites2))
+    check('V9958 non-bitmap commands / silent MSX-MUSIC ports / identification', lambda: v9958_port_tests(ROOT, OUT, msx2_forth))
+    check('V9958 RGB and scroll snapshots / palette history / Stage 4 migration', lambda: v9958_state_tests(ROOT, OUT, msx2_forth))
     check('MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch', msx2_boot_and_states)
     check('MSX2 CLI options', msx2_cli)
+    check('MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll', msx2_diagnostics)
 finally:
     (OUT/'commands.json').write_text(json.dumps(log,ensure_ascii=False,indent=2),encoding='utf8')
     (OUT/'results.json').write_text(json.dumps(results,indent=2),encoding='utf8')

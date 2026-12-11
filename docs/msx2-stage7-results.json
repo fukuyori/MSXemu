@@ -1,0 +1,284 @@
+{
+  "date": "2026-12-11",
+  "sigma": "0.15.0",
+  "status": "phase 7 complete",
+  "automatic_test_groups": [
+    {
+      "name": "core 2075 assertions",
+      "passed": true,
+      "seconds": 0.078
+    },
+    {
+      "name": "upstream Z80 default wait regression 61 assertions",
+      "passed": true,
+      "seconds": 0.039
+    },
+    {
+      "name": "keyboard / controls / quick states / palette 29 assertions",
+      "passed": true,
+      "seconds": 0.436
+    },
+    {
+      "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+      "passed": true,
+      "seconds": 0.111
+    },
+    {
+      "name": "large MegaROM ceilings / highest banks / ZIP and auto / snapshots / rejection",
+      "passed": true,
+      "seconds": 5.757
+    },
+    {
+      "name": "all primary/subslot combinations / AY period zero and retrigger",
+      "passed": true,
+      "seconds": 0.106
+    },
+    {
+      "name": "four video modes / sprites independent reference",
+      "passed": true,
+      "seconds": 0.441
+    },
+    {
+      "name": "16 AY envelopes / PCM independent reference",
+      "passed": true,
+      "seconds": 1.158
+    },
+    {
+      "name": "snapshot restart / rejection / identity / ZIP / CLI",
+      "passed": true,
+      "seconds": 5.875
+    },
+    {
+      "name": "invalid CLI / ambiguous ZIP / oversized input",
+      "passed": true,
+      "seconds": 0.827
+    },
+    {
+      "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+      "passed": true,
+      "seconds": 2.051
+    },
+    {
+      "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+      "passed": true,
+      "seconds": 0.139
+    },
+    {
+      "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+      "passed": true,
+      "seconds": 1.915
+    },
+    {
+      "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+      "passed": true,
+      "seconds": 1.567
+    },
+    {
+      "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+      "passed": true,
+      "seconds": 2.88
+    },
+    {
+      "name": "V9958 horizontal scroll / YJK and YAE / RGB independent reference",
+      "passed": true,
+      "seconds": 1.311
+    },
+    {
+      "name": "V9958 non-bitmap commands / silent MSX-MUSIC ports / identification",
+      "passed": true,
+      "seconds": 0.142
+    },
+    {
+      "name": "V9958 RGB and scroll snapshots / palette history / Stage 4 migration",
+      "passed": true,
+      "seconds": 1.153
+    },
+    {
+      "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch",
+      "passed": true,
+      "seconds": 10.431
+    },
+    {
+      "name": "MSX2 CLI options",
+      "passed": true,
+      "seconds": 0.274
+    },
+    {
+      "name": "MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll",
+      "passed": true,
+      "seconds": 8.824
+    }
+  ],
+  "source_and_test_sha256": {
+    "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+    "src\\files.fs": "4f4d55196d67023a62075b6f97b2ebad63c1e8fc6ba61986a217e885cfcf8418",
+    "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+    "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+    "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+    "src\\msx.fs": "68b7dbce05ac836e75ab02c72c6266e4948694fb4284f44c64be4205d276b508",
+    "src\\player.fs": "51f08e4c9d852daeeaa12dd879c4a0fc594c503993aa99e614f9f202ad13dbbf",
+    "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+    "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+    "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+    "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+    "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+    "tests\\generate_fixtures.py": "a7b40cae73df001e727328bd59d84bd767565b5555df223f0245e5ae36a8ffd2",
+    "tests\\large_roms.py": "663e3ec17c45a802226e99757070e8c53e40757b15347d06049602cd0126a703",
+    "tests\\v9958.py": "9c5cd30a7562735b3e1c878fd97bf547c109b92fb9826d812acfa3f0a4d4c925",
+    "tests\\validate.py": "7d48fed0d3d828f7935754dbb1fbc7cf9bc0db3388fb0a64dd719ac7703127ec",
+    "tests\\vdp_commands.py": "b318bea07576c3fc6a3e64a0643bcfa7a34d37630c8d243d31f0f67c2abef1db",
+    "tests\\core.fs": "5b4fb074b03971756c1ff4b15f478fdb4816cce89dfd43d65ea8c2539a3fa074",
+    "tests\\input.fs": "a5d6fdd29889b4e6b32242d0c15fd53d0869c6837423b97a7be2a5795a07d3c5",
+    "tests\\native.fs": "041ce47382312ed765d8a984efd3b07e1b04f6835d5ba9fda7bdfab8cc49e151",
+    "tests\\startup.fs": "48b5c4ca3e1c68ba8e0d494d0938cdf164853bd6721dce7a9c5b0c45d01052f1",
+    "tests\\v9958-native.fs": "4b535d08e3e3d52fbba20481324521371cb19f452e7ff08066ccb006e5ed871d",
+    "tests\\z80-regression.fs": "5fc6ffe10122fe0270e864698f04b49a17ab1d90c23945c392b552290cc24a15"
+  },
+  "startup_regression_checks": 18,
+  "missing_warmup_mutation_detected": true,
+  "benchmark_sha256": "1008a09e9f9c46b58847bf292f85f57cde8d58ac241f8ed638f4cebd88a42cb3",
+  "final_trials_passed": true,
+  "soaks": [
+    {
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx2",
+        "--cart",
+        "build/fixtures/msx2-demo.rom",
+        "--frames",
+        "35954"
+      ],
+      "machine": "msx2",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+      "seconds_requested": 600,
+      "seconds_elapsed": 600.4463363999967,
+      "frames": 35954,
+      "expected_seconds": 600.0059068959882,
+      "returncode": 0,
+      "sources_unchanged": true,
+      "sources_sha256": {
+        "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+        "src\\files.fs": "4f4d55196d67023a62075b6f97b2ebad63c1e8fc6ba61986a217e885cfcf8418",
+        "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+        "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+        "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+        "src\\msx.fs": "68b7dbce05ac836e75ab02c72c6266e4948694fb4284f44c64be4205d276b508",
+        "src\\player.fs": "51f08e4c9d852daeeaa12dd879c4a0fc594c503993aa99e614f9f202ad13dbbf",
+        "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+        "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+        "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+        "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+        "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+        "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+        "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+        "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+        "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+      },
+      "fixture_sha256": "9044e2e721016dddb84ace1e88cd9d44ef1ab1c1969d2eb8cbd36d5e01000ef7",
+      "fixture_unchanged": true,
+      "metrics_healthy": true,
+      "output": "Mapper auto: normal (heuristic; --mapper overrides)\nFrames: 35954 CPU cycles: 2147748148 Audio gaps/lost: 0 0 Late frames: 0 \nAudio queued min/max: 480 2304 Paint wait failed: 0 \n",
+      "record_directory": "build/soak-msx2-warmup",
+      "benchmark_passed": true
+    },
+    {
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx2+",
+        "--cart",
+        "build/fixtures/msx2plus-demo.rom",
+        "--frames",
+        "35954"
+      ],
+      "machine": "msx2+",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+      "seconds_requested": 600,
+      "seconds_elapsed": 600.443407200044,
+      "frames": 35954,
+      "expected_seconds": 600.0059068959882,
+      "returncode": 0,
+      "sources_unchanged": true,
+      "sources_sha256": {
+        "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+        "src\\files.fs": "4f4d55196d67023a62075b6f97b2ebad63c1e8fc6ba61986a217e885cfcf8418",
+        "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+        "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+        "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+        "src\\msx.fs": "68b7dbce05ac836e75ab02c72c6266e4948694fb4284f44c64be4205d276b508",
+        "src\\player.fs": "51f08e4c9d852daeeaa12dd879c4a0fc594c503993aa99e614f9f202ad13dbbf",
+        "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+        "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+        "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+        "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+        "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+        "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+        "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+        "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+        "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+      },
+      "fixture_sha256": "2dd61972702ccf5ca78a6551f21805974dcbb32bd141fecc956aaa3aba899084",
+      "fixture_unchanged": true,
+      "metrics_healthy": true,
+      "output": "Mapper auto: normal (heuristic; --mapper overrides)\nFrames: 35954 CPU cycles: 2147748148 Audio gaps/lost: 0 0 Late frames: 0 \nAudio queued min/max: 480 2306 Paint wait failed: 0 \n",
+      "record_directory": "build/soak-msx2plus-warmup",
+      "benchmark_passed": true
+    }
+  ],
+  "before_warmup_record": "msx2-stage7-before-warmup.json",
+  "input_latency_diagnosis": {
+    "standalone_first_poll_us": 293430,
+    "standalone_later_999_max_us": 1096,
+    "profiled_gamepad_poll_us": 289532,
+    "fix": "Poll gamepads before PCM open and real-time rebase; no Sigma modification"
+  },
+  "games": {
+    "games": [
+      {
+        "name": "relics",
+        "path": "D:\\home\\source\\forth\\msxroms\\Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+        "mapper": 1,
+        "rom_bytes": 262144,
+        "rom_sha1": "4bd533cd7859489a3b26787fb5c7e4d8662cc420",
+        "rom_sha256": "a1980b8bc2d65b21c05884464c6af908f35ca42fc45ab49610c4574589f99a95",
+        "returncode": 0,
+        "seconds": 16.013444300042465,
+        "output": "frame 1500 mode 16 pc 33101 command 0 \nframe 2130 mode 12 pc 16923 command 0 \nframe 2760 mode 12 pc 38441 command 14 \nDONE\n<0> "
+      },
+      {
+        "name": "jailbreak",
+        "path": "D:\\home\\source\\forth\\msxroms\\Jailbreak - Infinite (2010) [Passion MSX2 Contest Entry] [original] [1126].zip",
+        "mapper": 3,
+        "rom_bytes": 262144,
+        "rom_sha1": "3e18ead4dcbeef4985a43bb5d082969e2ea424ac",
+        "rom_sha256": "0ae6eec14b49ef5b10b141a174a073af7dbc76b2674f48d530199e5e6a02d8f6",
+        "returncode": 0,
+        "seconds": 17.071905700024217,
+        "output": "frame 1500 mode 28 pc 17234 command 0 \nframe 2130 mode 12 pc 22954 command 9 \nframe 2760 mode 12 pc 17232 command 0 \nDONE\n<0> "
+      }
+    ],
+    "source_sha256": {
+      "src\\files.fs": "4f4d55196d67023a62075b6f97b2ebad63c1e8fc6ba61986a217e885cfcf8418",
+      "src\\input.fs": "7c1bf1b4aca945097fc348d1ace0eb12dff4627a3e9a222646c122d21d23ab6c",
+      "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+      "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+      "src\\msx.fs": "68b7dbce05ac836e75ab02c72c6266e4948694fb4284f44c64be4205d276b508",
+      "src\\player.fs": "e0cb58c756bf30549d735f0e5f90ee34ca45b648a6d4cb771e89f128d98e7661",
+      "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+      "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+      "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+      "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+      "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc"
+    }
+  },
+  "limitations": [
+    "Generated diagnostic ROMs for native soaks; game observations limited to the recorded screens.",
+    "Physical keyboard/gamepad input, listening, original firmware and full game playthroughs not tested.",
+    "Hardware timing/boundary assumptions and excluded features remain as documented in PLAN.md."
+  ]
+}

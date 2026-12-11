@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-11",
+  "sigma": "0.15.0",
+  "status": "WAIT machine configuration pending",
+  "command": "python tests/validate.py",
+  "groups": [
+    {
+      "name": "core 2075 assertions",
+      "passed": true,
+      "seconds": 0.074
+    },
+    {
+      "name": "upstream Z80 default wait regression 61 assertions",
+      "passed": true,
+      "seconds": 0.035
+    },
+    {
+      "name": "keyboard / controls / quick states / palette 29 assertions",
+      "passed": true,
+      "seconds": 0.421
+    },
+    {
+      "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+      "passed": true,
+      "seconds": 0.073
+    },
+    {
+      "name": "all primary/subslot combinations / AY period zero and retrigger",
+      "passed": true,
+      "seconds": 0.101
+    },
+    {
+      "name": "four video modes / sprites independent reference",
+      "passed": true,
+      "seconds": 0.399
+    },
+    {
+      "name": "16 AY envelopes / PCM independent reference",
+      "passed": true,
+      "seconds": 1.071
+    },
+    {
+      "name": "snapshot restart / rejection / identity / ZIP / CLI",
+      "passed": true,
+      "seconds": 5.817
+    },
+    {
+      "name": "invalid CLI / ambiguous ZIP / oversized input",
+      "passed": true,
+      "seconds": 0.781
+    },
+    {
+      "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+      "passed": true,
+      "seconds": 1.775
+    },
+    {
+      "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+      "passed": true,
+      "seconds": 0.129
+    },
+    {
+      "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+      "passed": true,
+      "seconds": 1.751
+    },
+    {
+      "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+      "passed": true,
+      "seconds": 2.277
+    },
+    {
+      "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+      "passed": true,
+      "seconds": 2.634
+    },
+    {
+      "name": "V9958 horizontal scroll / YJK and YAE / RGB independent reference",
+      "passed": true,
+      "seconds": 1.151
+    },
+    {
+      "name": "V9958 non-bitmap commands / silent MSX-MUSIC ports / identification",
+      "passed": true,
+      "seconds": 0.129
+    },
+    {
+      "name": "V9958 RGB and scroll snapshots / palette history / Stage 4 migration",
+      "passed": true,
+      "seconds": 1.265
+    },
+    {
+      "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch",
+      "passed": true,
+      "seconds": 10.838
+    },
+    {
+      "name": "MSX2 CLI options",
+      "passed": true,
+      "seconds": 0.272
+    }
+  ],
+  "video": {
+    "cases": 248,
+    "rgb_lines": 992,
+    "pixels_per_line": 512,
+    "exhaustive_yjk": 131072
+  },
+  "native": {
+    "command": "sigma tests/v9958-native.fs",
+    "checks": 217093,
+    "output": "V9958 native checks: 217093 \nPASS\n<0> \n"
+  },
+  "mutations": [
+    {
+      "name": "scroll-direction",
+      "detected": true,
+      "code": 0,
+      "output": "PASS\n<0> "
+    },
+    {
+      "name": "yae-disabled",
+      "detected": true,
+      "code": 0,
+      "output": "PASS\n<0> "
+    },
+    {
+      "name": "sprite-color",
+      "detected": true,
+      "code": 0,
+      "output": "PASS\n<0> "
+    }
+  ],
+  "snapshots": {
+    "same_process_equal": true,
+    "separate_process_equal": true,
+    "palette_and_mode_history_equal": true,
+    "invalid_rgb_rejected_without_state_change": true,
+    "synthetic_stage3_and_stage4_upgrades_equal": true,
+    "actual_stage3_and_stage4_msx2_and_msx2plus_resumed": true
+  },
+  "performance": {
+    "description": "600 frames, CPU HALTed with interrupts disabled, self-authored VRAM, headless, no native audio; startup excluded",
+    "before": "R0/R25 6 3 600 frames us 6170045 \nR0/R25 10 3 600 frames us 6279732 \nR0/R25 14 27 600 frames us 10357656 \nPASS\n<0> \n",
+    "after": "R0/R25 6 3 600 frames us 3547235 \nR0/R25 10 3 600 frames us 3838264 \nR0/R25 14 27 600 frames us 5826801 \nPASS\n<0> \n",
+    "excluded": "performance-after.log was concurrent with other tests"
+  },
+  "rtype": {
+    "archive": "R-Type - IREM (1988) [Smooth Scroll by Saeba Ryo].zip",
+    "rom_bytes": 524288,
+    "sha1": "7c3cdd0d2b70ee9edb663fc7f57d62eb823d5b68",
+    "sha256": "ed11ebf70efe32a6648fef748aa872da79b029671e9ff4d910866a7bd9846b4c",
+    "mapper": "explicit ASCII16; exact SHA-1 match in openMSX softwaredb.xml",
+    "mapper_db": "https://github.com/openMSX/openMSX/blob/master/share/softwaredb.xml",
+    "mapper_db_sha256": "52827c270f5fbca9bb0ef98a8d708469d965380b4170ed792083644341afc7f7",
+    "auto_exit": 1,
+    "auto_output": "Mapper evidence: ascii8=33 ascii16=27 konami=5 konami-scc=8 \nCannot choose confidently; candidates: ascii8, ascii16, konami (or an unsupported mapper).\nMapper auto-detection is uncertain. Specify --mapper ascii8, ascii16, or konami.\nplay.fs:2: ERROR #-4703 !\nBACKTRACE:\n  START src/player.fs:162\nSTACK: <0> \n",
+    "initial_log": "frame 60 mode 12 pc 33053 scroll changes 0 regs 0 0 0 \nframe 1500 mode 4 pc 22656 scroll changes 0 regs 0 0 0 \nframe 2130 mode 4 pc 18185 scroll changes 0 regs 0 0 0 \nframe 2730 mode 4 pc 33290 scroll changes 0 regs 0 0 0 \nR25 values 0 \nPASS\n<0> \n",
+    "resumed_log": "frame 3360 mode 4 pc 19606 scroll changes 595 regs 2 0 1 \nframe 3960 mode 4 pc 16678 scroll changes 1675 regs 2 0 6 \nR25 values 0 2 \nPASS\n<0> ",
+    "image_and_state_equal_before_after_optimization": {
+      "rtype-3360.bin": true,
+      "rtype-3960.bin": true,
+      "rtype-playing.mss": true
+    },
+    "observation": "game scene with ship, enemies, background and score at frame 3960; logical Space only"
+  },
+  "source_sha256": {
+    "src/files.fs": "fa152ec5b0a1055ab335f67867b6f50a3bf5b53b1ca1d2b891694cf28cee52eb",
+    "src/input.fs": "7c1bf1b4aca945097fc348d1ace0eb12dff4627a3e9a222646c122d21d23ab6c",
+    "src/machine.fs": "ea481ead8f8b7fb9506280d2755d280d7f6bc8249dddd5a9d9b9ee1e0aa119b5",
+    "src/mapper.fs": "da684f76c7b42b6a5d2b439a502995b820e56095b8d22fbe2c7f1c8ecdd2e15f",
+    "src/msx.fs": "68b7dbce05ac836e75ab02c72c6266e4948694fb4284f44c64be4205d276b508",
+    "src/player.fs": "e71d32e67d750c2ad9e26b56278e137992e4f5538c7279b0de86d3b57b3771a6",
+    "src/psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+    "src/state.fs": "8b5cff96b2af148e2e0f588897726b1f8254acd33d0d09ba73705431a98bc9fe",
+    "src/v9938.fs": "67ef969bf6373d1d51fff4746edfad53ed7c011412bcd5c194a9d2b733f4d35c",
+    "src/v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+    "src/vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+    "tests/validate.py": "e3ce00e9cdca2585fc1fc092973394dcc6cea5a9fee8189ccc5f4beb40bfce79",
+    "tests/vdp_commands.py": "b318bea07576c3fc6a3e64a0643bcfa7a34d37630c8d243d31f0f67c2abef1db",
+    "tests/v9958.py": "a457ad639f167bc5a32633b39aa6392bd484bce0bdbf08615f5347a21e902f6e",
+    "tests/v9958-native.fs": "4b535d08e3e3d52fbba20481324521371cb19f452e7ff08066ccb006e5ed871d"
+  },
+  "specification": {
+    "url": "https://map.grauw.nl/resources/video/yamaha_v9958.pdf",
+    "printed_pages": "5-10",
+    "sha256": "8c63ff52c752dd5edcbeb494c65dc037d3ce3af88bd0af8e8652f0f615b46d41"
+  },
+  "remaining": [
+    "WAIT configuration decision",
+    "horizontal TEXT1/TEXT2 scrolling",
+    "Stage 6 MegaROM limits",
+    "Stage 7 full performance and ten-minute soak",
+    "real-chip boundary and color comparison",
+    "physical keyboard/gamepad and listening",
+    "full-game compatibility"
+  ]
+}

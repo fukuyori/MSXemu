@@ -15,12 +15,28 @@ sigma play.fs --help
 C-BIOS 0.33 international ROMs (MSX1/MSX2/MSX2+ main and logo, Sub, MSX-MUSIC)
 are bundled. Games are not.
 
-MSX2/MSX2+ are in development: `--machine msx2` or `--machine msx2+`. Working now:
+Experimental MSX2/MSX2+ profiles: `--machine msx2` or `--machine msx2+`. Working now:
 C-BIOS boot, SCREEN 0 to 8 (80 columns included), sprite modes 1 and 2, the
-HMMC/HMMV/HMMM/YMMM VDP commands, 512 KiB memory mapper, RTC and `SIGMSX02` quick
-states. Not yet: logical VDP commands, SCREEN 10-12, horizontal scroll, interlace
-and MSX-MUSIC sound. `--bios` is MSX1 only. See the plan.
-Plain ROMs: 8/16/32 KiB. MegaROMs: 64/128/256/512 KiB. ZIP: exactly one `.rom`/`.mx1`.
+12 VDP commands with ten logical operations, 512 KiB memory mapper, RTC and `SIGMSX02` quick
+states. MSX2+ also supports YJK/YAE (SCREEN 10-12), horizontal scrolling in
+graphics modes, commands in non-bitmap modes and RGB output. MSX-MUSIC has its
+ROM and write ports, without sound. Interlace, R#18 display adjustment and horizontal text-mode scrolling
+are excluded. The standard MSX2+ profile retains WTE without adding CPU waits
+(MSX-Datapack 8.2.2). `--bios` is MSX1 only. See the plan.
+
+```powershell
+sigma play.fs --machine msx2 --cart D:\games\game.rom
+sigma play.fs --machine msx2+ --cart D:\games\game.rom --mapper ascii16
+```
+
+Command duration is an estimate. Commands other than CPU transfers update VRAM
+at startup and hold CE for that estimate; partial VRAM writes are not rendered.
+CPU transfer positions, SRCH results and RGB pixels are saved. Stage 3 and 4
+`SIGMSX02` files are validated and upgraded with missing state; new files cannot
+be read by those older runtimes. Unverified boundary behavior and color rounding
+are listed in [the plan](PLAN.md).
+Plain ROMs: 8/16/32 KiB. MegaROMs: powers of two starting at 64 KiB, up to
+2 MiB for ASCII8/Konami without SCC and 4 MiB for ASCII16. ZIP: exactly one `.rom`/`.mx1`.
 `--mapper auto` is the default, for both raw ROMs and ZIP members. Small ROMs
 are treated as plain; larger ROMs use a static instruction heuristic for ASCII8,
 ASCII16 or Konami without SCC. The chosen type is printed at startup.
@@ -68,7 +84,7 @@ files are rejected before application. Format `SIGMSX01` does not promise
 compatibility with future versions. Saves use a temporary file and rename.
 
 `--bios FILE --basic` accepts an external 32 KiB Main ROM. Original BASIC
-and other regional/machine profiles are unverified. MSX2+, PAL, disks, tapes,
+and other regional/machine profiles are unverified. PAL, disks, tapes,
 SCC, FM-PAC, cartridge SRAM and manufacturer-specific extensions are excluded.
 
 ## Validation and distribution
@@ -78,12 +94,24 @@ python tests/generate_fixtures.py
 sigma play.fs --cart build/fixtures/demo.rom
 python tests/validate.py
 sigma tests/native.fs
+sigma tests/v9958-native.fs
+sigma tests/startup.fs
 python bench/soak.py --seconds 600
+python bench/soak.py --machine msx2 --seconds 600
+python bench/soak.py --machine msx2+ --seconds 600
 ```
 
 The self-authored demo shows stripes, generates a PSG tone and polls the
 keyboard matrix. This is diagnostic evidence, not commercial-game testing.
 Python is only needed for fixture generation and testing.
+
+The soak chooses a generated diagnostic ROM for the selected machine:
+512x212 GRAPHIC6 on MSX2, or YJK/YAE with two-page scrolling on MSX2+,
+both with three AY voices. Use `--output DIR` to preserve separate runs.
+The result includes frame counts, audio gaps/loss, lateness over 100 ms,
+paint-wait failures and source/ROM hashes. An incomplete run, unhealthy
+counters or changed inputs produce a failing exit code. This does not test
+the sound by listening.
 
 `--headless --frames N` runs without a window/audio. `--mute` disables audio.
 `--save-on-exit FILE` writes a diagnostic state at normal exit.

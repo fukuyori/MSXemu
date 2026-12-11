@@ -15,7 +15,7 @@ sigma play.fs --cart D:\games\game.rom --swap-buttons
 sigma play.fs --help
 ```
 
-通常ROMは8／16／32 KiB、MegaROMは64／128／256／512 KiBを試験しています。ZIPには`.rom`または`.mx1`を1つだけ入れます。
+通常ROMは8／16／32 KiB、MegaROMは64 KiBから2のべき乗のサイズに対応します。上限はASCII8／Konami（SCCなし）が2 MiB、ASCII16が4 MiBです。ZIPには`.rom`または`.mx1`を1つだけ入れます。
 
 マッパーは既定で自動判別（`--mapper auto`）します。8／16／32 KiBは通常ROMとして扱い、それより大きいROMはバンク切り替え先への書き込み命令からASCII8／ASCII16／Konami（SCCなし）を推定します。ZIP内のROMにも同じ処理を行い、選んだ種類を起動時に表示します。
 
@@ -86,7 +86,14 @@ sigma play.fs --bios D:\bios\MSX.ROM --cart D:\games\game.rom
 
 外部BIOSは32 KiBのMain ROMです。国際配列・NTSC以外の地域や機種は未確認です。BASICの確認はオリジナルROMが用意できてから行います。同梱C-BIOS構成でのROM起動を、オリジナルBASICの確認とは扱いません。
 
-MSX2／MSX2+は開発中です（`--machine msx2`／`msx2+`）。現在はC-BIOSの起動、SCREEN 0〜8（80桁表示を含む）、スプライトモード1・2、VDPの高速コマンド（HMMC／HMMV／HMMM／YMMM）、512 KiBのメモリーマッパー、RTC、途中セーブ（形式`SIGMSX02`）まで動きます。論理演算付きのVDPコマンド、SCREEN 10〜12、横スクロール、インターレース表示、MSX-MUSICの音は未実装です。`--bios`はMSX1だけで使えます。進み具合は[計画](docs/PLAN.md)を参照してください。
+MSX2／MSX2+にも試験的に対応しています（`--machine msx2`／`msx2+`）。現在はC-BIOSの起動、SCREEN 0〜8（80桁表示を含む）、スプライトモード1・2、VDPコマンド12種類と10種類の論理演算、512 KiBのメモリーマッパー、RTC、途中セーブ（形式`SIGMSX02`）まで動きます。MSX2+ではSCREEN 10〜12のYJK／YAE、グラフィック画面の横スクロール、文字画面でのVDPコマンド、RGB出力にも対応しています。MSX-MUSICはROMとポートを受け取り、音は出しません。インターレース、R#18の表示位置調整、TEXT1／TEXT2の横スクロールは対象に含めません。WTEは標準MSX2+の構成に合わせ、値を保持してもCPU待ちは発生させません。`--bios`はMSX1だけで使えます。進み具合は[計画](docs/PLAN.md)を参照してください。
+
+VDPコマンドの時間は転送量からの見積もりです。CPU転送以外は開始時にまとめて処理するため、VRAMへの書き込み途中の表示は再現しません。CPU転送中の位置、SRCHの結果、RGB画像も途中セーブへ保存します。段階3・4の`SIGMSX02`は検査後に読み込み、不足する状態を補います。新しいセーブは旧実行環境では読めません。実機未確認の境界動作や色の丸め方は[計画](docs/PLAN.md)に記載しています。
+
+```powershell
+sigma play.fs --machine msx2 --cart D:\games\game.rom
+sigma play.fs --machine msx2+ --cart D:\games\game.rom --mapper ascii16
+```
 
 PAL、ディスク、カセット、SCC、FM-PAC、SRAM付きカートリッジ、機種固有機能は対象外です。VDPは表示モードと走査位置を再現しますが、アナログ信号や全ての未定義動作までは再現しません。
 
@@ -95,12 +102,18 @@ PAL、ディスク、カセット、SCC、FM-PAC、SRAM付きカートリッジ�
 ```powershell
 python tests/validate.py
 sigma tests/native.fs
+sigma tests/v9958-native.fs
+sigma tests/startup.fs
 python bench/soak.py --seconds 600
+python bench/soak.py --machine msx2 --seconds 600
+python bench/soak.py --machine msx2+ --seconds 600
 .\scripts\build-release.ps1
 .\scripts\build-installer.ps1 -Sign
 ```
 
 ウィンドウ試験と継続試験は画面・音声を使います。`--headless --frames N`は出力せず指定フレームで終了します。`--mute`は音声出力のみ停止、`--save-on-exit FILE`は診断用の終了時保存です。
+
+継続試験は機種別の自作診断ROMを使い、MSX2では512×212のGRAPHIC6、MSX2+ではYJK／YAEと2ページ横スクロール、両方でAYの3音を動かします。`--output DIR`で記録先を変えられます。終了時のフレーム数、音声欠落・損失、100 msを超える遅延、描画待ちの失敗、実行ソースとROMのハッシュを記録し、基準に合わなければ失敗を返します。実際に音を聴く試験とは別です。
 
 配布物はForthソースと起動スクリプトの一式です。インストーラーでは既存の`sigma.exe`を選びます。`-Sign`は`CODESIGN_CERT`の証明書名を使ってインストーラーとアンインストーラーへ署名します。この構成には独自のアプリ実行ファイルはありません。
 

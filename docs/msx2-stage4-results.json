@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-11",
+  "sigma": "0.15.0",
+  "command": "python tests/validate.py",
+  "groups": [
+    {
+      "name": "core 2075 assertions",
+      "passed": true,
+      "seconds": 0.048
+    },
+    {
+      "name": "upstream Z80 default wait regression 61 assertions",
+      "passed": true,
+      "seconds": 0.038
+    },
+    {
+      "name": "keyboard / controls / quick states / palette 29 assertions",
+      "passed": true,
+      "seconds": 0.53
+    },
+    {
+      "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+      "passed": true,
+      "seconds": 0.049
+    },
+    {
+      "name": "all primary/subslot combinations / AY period zero and retrigger",
+      "passed": true,
+      "seconds": 0.074
+    },
+    {
+      "name": "four video modes / sprites independent reference",
+      "passed": true,
+      "seconds": 0.275
+    },
+    {
+      "name": "16 AY envelopes / PCM independent reference",
+      "passed": true,
+      "seconds": 0.658
+    },
+    {
+      "name": "snapshot restart / rejection / identity / ZIP / CLI",
+      "passed": true,
+      "seconds": 4.896
+    },
+    {
+      "name": "invalid CLI / ambiguous ZIP / oversized input",
+      "passed": true,
+      "seconds": 0.467
+    },
+    {
+      "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+      "passed": true,
+      "seconds": 1.126
+    },
+    {
+      "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+      "passed": true,
+      "seconds": 0.077
+    },
+    {
+      "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+      "passed": true,
+      "seconds": 1.495
+    },
+    {
+      "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+      "passed": true,
+      "seconds": 1.152
+    },
+    {
+      "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+      "passed": true,
+      "seconds": 1.859
+    },
+    {
+      "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch",
+      "passed": true,
+      "seconds": 8.384
+    },
+    {
+      "name": "MSX2 CLI options",
+      "passed": true,
+      "seconds": 0.159
+    }
+  ],
+  "command_reference_cases": 1227,
+  "mutations": [
+    {
+      "name": "transparent",
+      "code": 0,
+      "detected": true,
+      "mismatch": true,
+      "output": "PASS\n<0> "
+    },
+    {
+      "name": "lmcm-next",
+      "code": 1,
+      "detected": true,
+      "mismatch": true,
+      "output": "FAIL case 106 check 793 \n"
+    },
+    {
+      "name": "edge",
+      "code": 1,
+      "detected": true,
+      "mismatch": true,
+      "output": "FAIL case 224 check 8389 \n"
+    }
+  ],
+  "snapshots": {
+    "in_flight_commands": [
+      "HMMC",
+      "LMMC",
+      "LMCM"
+    ],
+    "same_process_equal": true,
+    "separate_process_equal": true,
+    "synthetic_stage3_upgrade_equal": true,
+    "actual_stage3_msx2_and_msx2plus_resumed": true,
+    "invalid_bd_bx_and_corrupt_legacy_rejected": true,
+    "rejected_load_preserved_state": true
+  },
+  "games": [
+    {
+      "name": "metal-gear",
+      "zip_sha256": "52cb8d3d7dbfdc47706e419bde0b268e578e5a0d18e4fc582eb864762d9f47a2",
+      "code": 0,
+      "seconds": 34.5,
+      "output": "frame 60 mode 12 pc 33043 command 0 counts 0 0 0 0 0 0 0 0 0 0 0 5 1 0 0 1 \nframe 1500 mode 12 pc 4321 command 0 counts 0 0 0 0 0 0 0 0 0 0 0 35 7 0 0 7 \nframe 3000 mode 0 pc 16929 command 0 counts 0 0 0 0 0 0 0 0 0 0 0 65 13 0 0 13 \nframe 7000 mode 12 pc 33043 command 0 counts 0 0 0 0 0 0 0 0 0 0 0 155 31 0 0 31 \nframe 7150 mode 12 pc 9164 command 0 counts 0 0 0 0 0 0 0 0 0 0 0 155 31 0 0 31 \nDONE\n<0> ",
+      "archive": "Metal Gear (1987) Konami [1.995 Remix + Nekura Hoka - RC-750] [Hack] [9703].zip",
+      "rom_bytes": 131072,
+      "rom_sha256": "58a41e4c7a067b788b7a1dc6f8f115178d61c332a3e6f7a7f9807b027e046451",
+      "observed": [
+        "C-BIOS logo repeats through frame 7150",
+        "cause unresolved"
+      ]
+    },
+    {
+      "name": "aleste",
+      "zip_sha256": "47a6a9a3b9f02b0c41b3e15786eed3bea177985f60eeec01334dab0eb013b1b8",
+      "code": 0,
+      "seconds": 24.803,
+      "output": "frame 60 mode 12 pc 33043 command 0 counts 0 0 0 0 0 0 0 0 0 0 0 5 1 0 0 1 \nframe 1500 mode 28 pc 27525 command 15 counts 1 0 0 0 0 0 0 0 0 38 0 5 5 2168 0 820 \nframe 3000 mode 28 pc 27185 command 0 counts 1 0 0 0 0 0 0 0 0 38 0 5 14 5314 0 3383 \nframe 7000 mode 12 pc 45054 command 0 counts 2 0 0 0 0 0 0 0 0 102 0 69 23 7416 0 4484 \nframe 7150 mode 12 pc 45549 command 0 counts 2 0 0 0 0 0 0 0 8 133 0 69 26 7416 0 4484 \nDONE\n<0> ",
+      "archive": "Aleste - Compile (1988) [Enhanced by JOM v1.00].zip",
+      "rom_bytes": 524288,
+      "rom_sha256": "d24de7ced8f559be8e8d0e3874e2cea166555c3453754e6ed1bf3cb535833538",
+      "observed": [
+        "GRAPHIC7 illustration at frame 3000",
+        "title at frame 7000",
+        "start menu at frame 7150 after logical Space",
+        "game scene at frame 7780 after second logical Space"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "src/files.fs": "fa152ec5b0a1055ab335f67867b6f50a3bf5b53b1ca1d2b891694cf28cee52eb",
+    "src/input.fs": "7c1bf1b4aca945097fc348d1ace0eb12dff4627a3e9a222646c122d21d23ab6c",
+    "src/machine.fs": "9e4cf6deb93f30f7442c01dba04b68ca3504af4e2c5234ef4a847785367b48a9",
+    "src/mapper.fs": "da684f76c7b42b6a5d2b439a502995b820e56095b8d22fbe2c7f1c8ecdd2e15f",
+    "src/msx.fs": "68b7dbce05ac836e75ab02c72c6266e4948694fb4284f44c64be4205d276b508",
+    "src/player.fs": "0554684d75cea7fb26406e348312e2282a2cb3f14e0bc86bfec7de4a51d7dd29",
+    "src/psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+    "src/state.fs": "8279f92130363399ac568ae7f155a4635cb78b50cf8889c97739a8e76c0f0423",
+    "src/v9938.fs": "ca67f7cc7cb824048fcbb88fcbd207b71d38c63b03510e498575fff0cc2f8961",
+    "src/vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+    "tests/validate.py": "99f5893972c8e6bf996fabc5ae6e66c97b01593ca7ec36c194e42161e8e17be5",
+    "tests/vdp_commands.py": "e85b9faf89d756e75ccac571f669aa630ef84113681ea0a9e5bcf32e0ff329eb"
+  },
+  "specification": {
+    "url": "https://map.grauw.nl/resources/video/yamaha_v9938.pdf",
+    "printed_pages": "54-85",
+    "sha256": "9147597f2a8c630b93fff463a94550853d53268de97180c9d6c61d633d0318e2"
+  },
+  "not_performed": [
+    "physical keyboard/gamepad",
+    "listening",
+    "MSX2 ten-minute soak",
+    "real-chip timing and undocumented boundary comparisons",
+    "full-game compatibility",
+    "packaging/signing"
+  ]
+}

@@ -22,3 +22,28 @@ No openMSX implementation code is included.
 
 Original MSX firmware and games are not included. FORTH Sigma and its runtime
 dependencies must be installed separately; they are not redistributed here.
+
+## V9938 specification references
+
+VDP commands and their tests were written from the Yamaha/ASCII V9938
+[Technical Data Book (1985)](https://map.grauw.nl/resources/video/yamaha_v9938.pdf),
+printed pages 54-85. The EQ discrepancy and LINE/boundary assumptions are
+documented in [PLAN.md](docs/PLAN.md). No implementation code from other
+emulators is incorporated. Reference documents and user game ROMs are not
+included in the distribution.
+
+V9958 extensions follow the Yamaha
+[V9958 Technical Data Book (1988)](https://map.grauw.nl/resources/video/yamaha_v9958.pdf),
+printed pages 5-10, and Grauw's
+[YJK explanation](https://map.grauw.nl/articles/yjk/) for color encoding and rounding.
+The [openMSX software database](https://github.com/openMSX/openMSX/blob/master/share/softwaredb.xml)
+was consulted only to identify the local R-Type Smooth Scroll, Relics and
+Jailbreak ROMs by SHA-1.
+No VDP implementation code or game ROM is incorporated.
+
+The standard MSX2+ WAIT wiring decision follows the note in
+[MSX-Datapack 8.2.2](https://ngs.no.coocan.jp/doc/wiki.cgi/datapack?page=8%BE%CF%20V9958%A4%CE%B9%BD%C0%AE#p5).
+The generic ROM-only mapper size limits were checked against
+[MSXgl's mapped ROM documentation](https://aoineko.org/msxgl/index.php?title=Create_a_mapped_ROM)
+and the [MSX Wiki mapper descriptions](https://www.msx.org/wiki/MegaROM_Mappers).
+These sources were used as specifications, without copying implementation code.
