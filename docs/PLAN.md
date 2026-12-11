@@ -62,7 +62,7 @@ F11で保存、F12で復元、左Ctrl＋F11で再起動。`--swap-buttons`と左
 |---|---|---|
 | D1 | 対象 | MSX2とMSX2+を加える（レモン） |
 | D2 | MSX-MUSIC（YM2413） | ROMとI/Oを受け、音は出さないスロットとして先に完成させる。FM音源は別の版で扱う |
-| D3 | 地域とキーボード | 国際版のC-BIOSとUS配列。JP版とかな配列は対象外 |
+| D3 | 地域とキーボード | 国際版C-BIOSとUS PC配列を既定とする。Metal Gearの地域ID検査の調査後、レモンの「すすめて」で日本語版C-BIOSの選択を対象へ追加（2026-12-11）。3機種で`--region jp`を選べる。PCの物理位置の割り当ては維持し、記号は日本語BIOSが解釈する。KANA信号は渡すが、C-BIOS 0.33のかな文字変換は未対応 |
 | D4 | 漢字ROM | 対応しない |
 | D5 | 完成条件 | C-BIOS MSX2／MSX2+のロゴ表示とROM起動、自作の診断ROMによる各機能の試験。市販・同人ゲームは確認対象として結果を記録し、完成の待ち条件にはしない |
 | D6 | 確認対象のゲーム | Metal Gear（konami、128 KiB）、Aleste（ascii16、512 KiB）、Relics、Jailbreak（いずれもMSX2）、R-Type Smooth Scroll（MSX2+）。ROMはリポジトリ外の`D:\home\source\forth\msxroms`に置き、リポジトリには入れない。機種の区別はファイル名からの推測で、着手時に確かめる |

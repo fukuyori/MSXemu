@@ -10,14 +10,16 @@ See [source paths and changes](vendor/forth-sigma/ORIGIN.md).
 
 ## C-BIOS 0.33
 
-The international/60 Hz main and logo ROMs for MSX1, MSX2 and MSX2+, the Sub ROM
-and the MSX-MUSIC ROM come from the
+The international and Japanese 60 Hz Main ROMs for MSX1, MSX2 and MSX2+,
+the shared Logo/Sub ROMs and the MSX-MUSIC ROM come from the
 [official release](https://github.com/cbios/cbios/releases/tag/v0.33).
 Their BSD-2-Clause copyright notices, conditions and disclaimers are retained
 in [C-BIOS.txt](licenses/C-BIOS.txt). Names, sizes and hashes are fixed in
 [manifest.json](firmware/cbios/manifest.json).
 The C-BIOS release's machine configurations were used to select these firmware
-files, the international/60 Hz profile and the MSX2/MSX2+ slot layout.
+files and the MSX2/MSX2+ slot layout. Japanese keyboard tables and the limited
+CODE/KANA handling were checked in the release's `src/scancodes_jp.asm` and
+`src/main.asm`; the firmware is distributed unmodified.
 No openMSX implementation code is included.
 
 Original MSX firmware and games are not included. FORTH Sigma and its runtime

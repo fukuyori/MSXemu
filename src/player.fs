@@ -86,10 +86,10 @@ CREATE SHOWRGB 995328 ALLOT
  SAVE-EXIT-PATH# @ IF SAVE-EXIT-PATH SAVE-EXIT-PATH# @ MSX-SAVE THEN ;
 : CLEANUP ( -- ) SOUND-CLOSE HOST-OPENED @ IF FALSE WINDOW-KEEP-OPEN WINDOW-CLOSE FALSE HOST-OPENED ! THEN ;
 : USAGE ( -- )
- ." Sigma MSX1 0.1.0 - NTSC, US keyboard; MSX2/MSX2+ in development" CR
+ ." Sigma MSX1 0.1.0 - NTSC, US PC keyboard; MSX2/MSX2+ in development" CR
  ." Usage: sigma play.fs [--machine TYPE] [--bios FILE] [--cart FILE] [options]" CR
  ." --machine TYPE    msx1 (default: 64 KiB RAM), msx2 or msx2+ (512 KiB mapper RAM)" CR
- ." Default BIOS: bundled C-BIOS 0.33 international for the machine." CR
+ ." --region TYPE     international (default) or jp; selects bundled C-BIOS 0.33" CR
  ." --bios FILE       MSX1 only: external 32 KiB main ROM" CR
  ." --basic           start without a cartridge; original BASIC BIOS needed" CR
  ." --mapper TYPE     auto (default), normal, ascii8, ascii16, konami (no SCC)" CR
@@ -104,7 +104,8 @@ CREATE SHOWRGB 995328 ALLOT
  ." --save-on-exit FILE save a snapshot after the final frame" CR
  ." --help            show this help" CR
  ." F11 save, F12 restore, Ctrl+F11 reset, Ctrl+F12 swap buttons." CR
- ." Left Ctrl=CTRL, right Ctrl=GRAPH, Scroll Lock=CODE, Pause=STOP, End=SELECT." CR
+ ." Left Ctrl=CTRL, right Ctrl=GRAPH, Scroll Lock=CODE/KANA, Pause=STOP, End=SELECT." CR
+ ." US PC key positions stay the same in jp; punctuation follows the Japanese BIOS." CR
  ." F1-F5 go to MSX; F6-F10 produce Shift+F1-F5. Close window to quit." CR
  ." Window: 1024x768 initially, 4:3 aspect, sharp scaling and black margins." CR ;
 : ARG-PATH { target count -- }
@@ -122,6 +123,9 @@ CREATE SHOWRGB 995328 ALLOT
  NEXT-ARG 2DUP S" msx1" COMPARE 0= IF 2DROP 0 MACHINE ! EXIT THEN
  2DUP S" msx2" COMPARE 0= IF 2DROP 1 MACHINE ! EXIT THEN
  S" msx2+" COMPARE 0= IF 2 MACHINE ! ELSE BAD-OPTION THROW THEN ;
+: ARG-REGION ( -- )
+ NEXT-ARG 2DUP S" international" COMPARE 0= IF 2DROP 0 REGION ! EXIT THEN
+ S" jp" COMPARE 0= IF 1 REGION ! ELSE BAD-OPTION THROW THEN ;
 : OPTION ( a n -- )
  2DUP S" --help" COMPARE 0= IF 2DROP TRUE HELP-ONLY ! EXIT THEN
  2DUP S" --bios" COMPARE 0= IF 2DROP BIOS-PATH BIOS-PATH# ARG-PATH EXIT THEN
@@ -131,6 +135,7 @@ CREATE SHOWRGB 995328 ALLOT
  2DUP S" --save-on-exit" COMPARE 0= IF 2DROP SAVE-EXIT-PATH SAVE-EXIT-PATH# ARG-PATH EXIT THEN
  2DUP S" --mapper" COMPARE 0= IF 2DROP ARG-MAPPER EXIT THEN
  2DUP S" --machine" COMPARE 0= IF 2DROP ARG-MACHINE EXIT THEN
+ 2DUP S" --region" COMPARE 0= IF 2DROP ARG-REGION EXIT THEN
  2DUP S" --swap-buttons" COMPARE 0= IF 2DROP TRUE BUTTONS-SWAPPED ! EXIT THEN
  2DUP S" --basic" COMPARE 0= IF 2DROP TRUE BASIC-ONLY ! EXIT THEN
  2DUP S" --headless" COMPARE 0= IF 2DROP TRUE HEADLESS ! TRUE MUTED ! EXIT THEN
@@ -140,6 +145,7 @@ CREATE SHOWRGB 995328 ALLOT
 : CONFIGURE ( -- )
  HEADLESS @ LIMIT-FRAMES @ 0= AND IF BAD-OPTION THROW THEN
  BASIC-ONLY @ CART-PATH# @ 0<> AND IF BAD-OPTION THROW THEN
+ BIOS-PATH# @ 0<> REGION @ AND IF ." --region jp selects bundled firmware and cannot be combined with --bios" CR BAD-OPTION THROW THEN
  MACHINE @ BIOS-PATH# @ 0<> AND IF ." --bios is MSX1 only; MSX2/MSX2+ use bundled C-BIOS" CR BAD-OPTION THROW THEN
  BIOS-PATH# @ IF BIOS-PATH BIOS-PATH# @ LOAD-BIOS ELSE
   BASIC-ONLY @ IF ." --basic requires --bios with an original BASIC ROM" CR BAD-OPTION THROW THEN LOAD-CBIOS THEN

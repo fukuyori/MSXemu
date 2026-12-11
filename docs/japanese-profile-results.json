@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-11",
+  "sigma": "0.15.0",
+  "status": "Japanese bundled BIOS selection implemented",
+  "default_region": "international",
+  "regions": [
+    "international",
+    "jp"
+  ],
+  "models": [
+    "msx1",
+    "msx2",
+    "msx2+"
+  ],
+  "host_keyboard": "US physical positions; Japanese BIOS interprets punctuation",
+  "automatic_groups": [
+    {
+      "name": "core 2075 assertions",
+      "passed": true,
+      "seconds": 0.113
+    },
+    {
+      "name": "upstream Z80 default wait regression 61 assertions",
+      "passed": true,
+      "seconds": 0.049
+    },
+    {
+      "name": "keyboard / controls / quick states / palette 29 assertions",
+      "passed": true,
+      "seconds": 0.458
+    },
+    {
+      "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+      "passed": true,
+      "seconds": 0.129
+    },
+    {
+      "name": "large MegaROM ceilings / highest banks / ZIP and auto / snapshots / rejection",
+      "passed": true,
+      "seconds": 6.864
+    },
+    {
+      "name": "all primary/subslot combinations / AY period zero and retrigger",
+      "passed": true,
+      "seconds": 0.139
+    },
+    {
+      "name": "four video modes / sprites independent reference",
+      "passed": true,
+      "seconds": 0.593
+    },
+    {
+      "name": "16 AY envelopes / PCM independent reference",
+      "passed": true,
+      "seconds": 1.556
+    },
+    {
+      "name": "snapshot restart / rejection / identity / ZIP / CLI",
+      "passed": true,
+      "seconds": 6.063
+    },
+    {
+      "name": "invalid CLI / ambiguous ZIP / oversized input",
+      "passed": true,
+      "seconds": 0.851
+    },
+    {
+      "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+      "passed": true,
+      "seconds": 1.92
+    },
+    {
+      "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+      "passed": true,
+      "seconds": 0.137
+    },
+    {
+      "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+      "passed": true,
+      "seconds": 1.889
+    },
+    {
+      "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+      "passed": true,
+      "seconds": 1.549
+    },
+    {
+      "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+      "passed": true,
+      "seconds": 2.843
+    },
+    {
+      "name": "V9958 horizontal scroll / YJK and YAE / RGB independent reference",
+      "passed": true,
+      "seconds": 1.281
+    },
+    {
+      "name": "V9958 non-bitmap commands / silent MSX-MUSIC ports / identification",
+      "passed": true,
+      "seconds": 0.144
+    },
+    {
+      "name": "V9958 RGB and scroll snapshots / palette history / Stage 4 migration",
+      "passed": true,
+      "seconds": 1.274
+    },
+    {
+      "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch",
+      "passed": true,
+      "seconds": 10.427
+    },
+    {
+      "name": "MSX2 CLI options",
+      "passed": true,
+      "seconds": 0.284
+    },
+    {
+      "name": "Japanese C-BIOS / guest IDs / state isolation / wrapper / keyboard",
+      "passed": true,
+      "seconds": 41.821
+    },
+    {
+      "name": "MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll",
+      "passed": true,
+      "seconds": 8.78
+    }
+  ],
+  "keyboard_checks": 45,
+  "keyboard_output": "Mapper auto: normal (heuristic; --mapper overrides)\nMapper auto: normal (heuristic; --mapper overrides)\nMapper auto: normal (heuristic; --mapper overrides)\nMapper auto: normal (heuristic; --mapper overrides)\nRegion input checks: 45 \nPASS\n<0> ",
+  "startup_checks": 36,
+  "startup_output": "Mapper auto: normal (heuristic; --mapper overrides)\nMapper auto: normal (heuristic; --mapper overrides)\nMapper auto: normal (heuristic; --mapper overrides)\nMapper auto: normal (heuristic; --mapper overrides)\nMapper auto: normal (heuristic; --mapper overrides)\nMapper auto: normal (heuristic; --mapper overrides)\nStartup checks: 36 \nPASS\n<0> \n",
+  "firmware": {
+    "version": "0.33",
+    "release": "https://github.com/cbios/cbios/releases/tag/v0.33",
+    "zip_sha256": "53eed5c10501c583ec583097f5450ae85b10da6c34dd0445b7730523dc28a503",
+    "files": {
+      "cbios_main_msx1.rom": {
+        "size": 32768,
+        "sha256": "2fcc2c2b19480d6b3efd9afff8c99a5c9e5a8d7696a30a764b03d87186eb298c",
+        "sha1": "467bb2521eb227f49524b5b4889abd22f38f861e"
+      },
+      "cbios_logo_msx1.rom": {
+        "size": 16384,
+        "sha256": "98786b6877c7e7d29f5c4c9ff8088eef8c0d1c3d75beee54818f6967ab25ee21",
+        "sha1": "2e46b95095c150e74606a55c841cfbaef26929dd"
+      },
+      "cbios_main_msx2.rom": {
+        "size": 32768,
+        "sha256": "32a9d0817a82afe33a7342782ebc81f4af2a8fec86fe3c97ae00019e66b3c8c0",
+        "sha1": "a81b6b3ab943b21be040ce237c3144cfcc6dd07c"
+      },
+      "cbios_logo_msx2.rom": {
+        "size": 16384,
+        "sha256": "7d4cab3347e8d11562b033ec49b5ce3860cbb3b9313182c4c186e9a4154bafff",
+        "sha1": "273151192734ca15b283a5496815b1433584a04b"
+      },
+      "cbios_main_msx2+.rom": {
+        "size": 32768,
+        "sha256": "1187fa3bb6cb694e3ebb9fbcb54e619fcab2533710b9358d5e62c589c560affc",
+        "sha1": "eee4ff5efa71a799d57b86a8db61785b2b86ef27"
+      },
+      "cbios_logo_msx2+.rom": {
+        "size": 16384,
+        "sha256": "ae66a2b075541eb1115d1b811952ff666acd6905f81642d36e515a29ae3ff3ee",
+        "sha1": "708da8d4d92aa7387db9068def353d57886ff9f7"
+      },
+      "cbios_sub.rom": {
+        "size": 16384,
+        "sha256": "beb563ec8a375bb0ae29aeabb065a9e06bddfbe834e00548c2af6149a002d93a",
+        "sha1": "92158390accc6706516f5156960d22f889455143"
+      },
+      "cbios_music.rom": {
+        "size": 16384,
+        "sha256": "8b4adaea1893d8176f32f64fbb87603663b070ee7c0c3f028d141a37d7ed4bc4",
+        "sha1": "5c5eb001e6a1fe29edb7abd428a3967bb388e5db"
+      },
+      "cbios_main_msx1_jp.rom": {
+        "size": 32768,
+        "sha256": "45e34638dba4e6c5c9e826b4666eb3377a6f74744fb18eee8fb8d81c435afc50",
+        "sha1": "7347f9380df22d7e6567f8f7aec429b3cfcdb7fc"
+      },
+      "cbios_main_msx2_jp.rom": {
+        "size": 32768,
+        "sha256": "987902895e435cbd2a04a6a7d8efd334b07372a9a313a478ec40ae9667f6ef57",
+        "sha1": "dadbf537c9a2dcca654bcf2dfa51fc65fbf56f27"
+      },
+      "cbios_main_msx2+_jp.rom": {
+        "size": 32768,
+        "sha256": "0c7680e7135965b05416e731c229797be3db79e168dc1a522dc899c6b9630988",
+        "sha1": "19ae73ae3a3753967d959b973a51a4b5586d0a61"
+      }
+    }
+  },
+  "original_bundled_firmware_unchanged": true,
+  "state_formats_unchanged": true,
+  "region_state_paths_separate": true,
+  "cross_region_state_rejected_without_mutation": true,
+  "wrapper_output": "Mapper auto: normal (heuristic; --mapper overrides)\nFrames: 1 CPU cycles: 35901338 Audio gaps/lost: 0 0 Late frames: 0 \nAudio queued min/max: 0 0 Paint wait failed: 0 \n",
+  "source_and_test_sha256": {
+    "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+    "run.ps1": "344c99691aa3282329078349e82b55494a81371dd51d678c0968997375b697f4",
+    "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+    "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+    "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+    "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+    "src\\msx.fs": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db",
+    "src\\player.fs": "518a3de157c45bf5ccb02628d17c1aba1f64a2c890d0f94e5f8d142a96d01e77",
+    "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+    "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+    "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+    "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+    "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+    "tests\\core.fs": "5b4fb074b03971756c1ff4b15f478fdb4816cce89dfd43d65ea8c2539a3fa074",
+    "tests\\input.fs": "a5d6fdd29889b4e6b32242d0c15fd53d0869c6837423b97a7be2a5795a07d3c5",
+    "tests\\native.fs": "041ce47382312ed765d8a984efd3b07e1b04f6835d5ba9fda7bdfab8cc49e151",
+    "tests\\region-input.fs": "da0dc2ad42ca88ac4ad5774e10ce256865f89bd818f13c8d91ab2aa14827f908",
+    "tests\\startup.fs": "ffe0bcd73ac9340f906f315e8ec3265e757c637c3e8408ec5cc3cc2d9f556ebe",
+    "tests\\v9958-native.fs": "4b535d08e3e3d52fbba20481324521371cb19f452e7ff08066ccb006e5ed871d",
+    "tests\\z80-regression.fs": "5fc6ffe10122fe0270e864698f04b49a17ab1d90c23945c392b552290cc24a15",
+    "tests\\generate_fixtures.py": "a7b40cae73df001e727328bd59d84bd767565b5555df223f0245e5ae36a8ffd2",
+    "tests\\large_roms.py": "663e3ec17c45a802226e99757070e8c53e40757b15347d06049602cd0126a703",
+    "tests\\regions.py": "69333b81943095139db38c9cd79cc2dc59ec5b04952eafb3a375cc449596e127",
+    "tests\\v9958.py": "9c5cd30a7562735b3e1c878fd97bf547c109b92fb9826d812acfa3f0a4d4c925",
+    "tests\\validate.py": "b9a87915ec3a6bad9228f6450ef791abd63056008dbfed5a1b28b5951fe5adc9",
+    "tests\\vdp_commands.py": "b318bea07576c3fc6a3e64a0643bcfa7a34d37630c8d243d31f0f67c2abef1db"
+  },
+  "metal_gear": {
+    "rom_sha1": "836ce9432d7625aa4af6c95d87c38a00910186b7",
+    "title_frame": 3000,
+    "game_frame": 3630,
+    "space_held_frames": 30,
+    "frames_after_release": 600,
+    "matches_official_japanese_bios_diagnostic_pixels": true,
+    "bios_id_patching": false,
+    "native": {
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "konami",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Metal Gear (1987) Konami [1.995 Remix + Nekura Hoka - RC-750] [Hack] [9703].zip",
+        "--load-state",
+        "build/metal-gear/product-jp-playing.mss",
+        "--frames",
+        "600"
+      ],
+      "returncode": 0,
+      "seconds": 10.478329699952155,
+      "sources_unchanged": true,
+      "source_sha256": {
+        "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+        "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+        "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+        "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+        "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+        "src\\msx.fs": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db",
+        "src\\player.fs": "518a3de157c45bf5ccb02628d17c1aba1f64a2c890d0f94e5f8d142a96d01e77",
+        "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+        "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+        "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+        "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+        "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+        "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+        "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+        "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+        "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+      },
+      "output": "Frames: 600 CPU cycles: 252683290 Audio gaps/lost: 0 0 Late frames: 0 \nAudio queued min/max: 480 1540 Paint wait failed: 0 \n"
+    }
+  },
+  "limitations": [
+    "Stock C-BIOS 0.33 keyboard routine uses only plain/SHIFT character tables; KANA/GRAPH translation unsupported. KANA matrix signal verified.",
+    "Host US physical key positions retained; Japanese dedicated underscore key has no host binding.",
+    "No physical input, listening, full playthrough or original firmware validation.",
+    "Ten-minute soaks not repeated for this change; earlier records remain historical."
+  ]
+}

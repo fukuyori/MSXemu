@@ -1,8 +1,8 @@
 # Sigma MSX1 0.1.0
 
 MSX1 emulator in Forth. Requires a separately installed FORTH Sigma, tested
-with 0.15.0 on Windows. NTSC, 64 KiB RAM, 16 KiB VRAM, international matrix
-mapped from a US PC keyboard. Sigma is not bundled.
+with 0.15.0 on Windows. NTSC, 64 KiB RAM, 16 KiB VRAM, US PC physical key
+positions. Sigma is not bundled.
 
 Run from the project root:
 
@@ -12,8 +12,19 @@ sigma play.fs --cart D:\games\game.zip --mapper ascii8
 sigma play.fs --help
 ```
 
-C-BIOS 0.33 international ROMs (MSX1/MSX2/MSX2+ main and logo, Sub, MSX-MUSIC)
-are bundled. Games are not.
+C-BIOS 0.33 international and Japanese Main ROMs for all three machines,
+and the shared Logo, Sub and MSX-MUSIC ROMs are bundled. Games are not.
+Select `--region international` (default) or `--region jp`:
+
+```powershell
+sigma play.fs --machine msx2 --region jp --cart D:\games\metal-gear.rom --mapper konami
+.\run.ps1 -Machine msx2 -Region jp -Cart D:\games\metal-gear.rom -Mapper konami
+```
+
+`--region jp` cannot be combined with external `--bios`. US PC key positions
+are retained; Japanese BIOS punctuation differs (`[` produces `@`, `=` produces
+`^`). Scroll Lock sends KANA, but stock C-BIOS 0.33 does not translate kana
+input. See [Japanese profiles](japanese-profile.md) for the mapping and limits.
 
 Experimental MSX2/MSX2+ profiles: `--machine msx2` or `--machine msx2+`. Working now:
 C-BIOS boot, SCREEN 0 to 8 (80 columns included), sprite modes 1 and 2, the
@@ -84,7 +95,7 @@ files are rejected before application. Format `SIGMSX01` does not promise
 compatibility with future versions. Saves use a temporary file and rename.
 
 `--bios FILE --basic` accepts an external 32 KiB Main ROM. Original BASIC
-and other regional/machine profiles are unverified. PAL, disks, tapes,
+and other firmware/machine profiles are unverified. PAL, disks, tapes,
 SCC, FM-PAC, cartridge SRAM and manufacturer-specific extensions are excluded.
 
 ## Validation and distribution

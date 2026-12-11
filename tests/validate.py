@@ -14,6 +14,7 @@ from generate_fixtures import generate
 from vdp_commands import command_tests, state_tests as command_state_tests
 from v9958 import video_tests as v9958_video_tests, port_tests as v9958_port_tests, state_tests as v9958_state_tests
 from large_roms import large_rom_tests
+from regions import region_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build' / 'validation'
@@ -695,6 +696,7 @@ try:
     check('V9958 RGB and scroll snapshots / palette history / Stage 4 migration', lambda: v9958_state_tests(ROOT, OUT, msx2_forth))
     check('MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch', msx2_boot_and_states)
     check('MSX2 CLI options', msx2_cli)
+    check('Japanese C-BIOS / guest IDs / state isolation / wrapper / keyboard', lambda: region_tests(ROOT, OUT, run, forth, args.sigma))
     check('MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll', msx2_diagnostics)
 finally:
     (OUT/'commands.json').write_text(json.dumps(log,ensure_ascii=False,indent=2),encoding='utf8')

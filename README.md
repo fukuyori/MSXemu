@@ -6,12 +6,13 @@ FORTH Sigma 0.15.0で確認しています。Sigmaは別途インストールし
 
 ## 起動
 
-プロジェクトのルートで実行します。C-BIOS 0.33の国際版ROM（MSX1・MSX2・MSX2+のMain／Logo、Sub、MSX-MUSIC）は同梱しています。ゲームROMは各自で用意してください。
+プロジェクトのルートで実行します。C-BIOS 0.33の国際版・日本語版Main ROM（MSX1・MSX2・MSX2+）と共通のLogo／Sub／MSX-MUSIC ROMを同梱しています。既定は国際版です。ゲームROMは各自で用意してください。
 
 ```powershell
 sigma play.fs --cart D:\games\game.rom
 sigma play.fs --cart D:\games\game.zip --mapper ascii8
 sigma play.fs --cart D:\games\game.rom --swap-buttons
+sigma play.fs --machine msx2 --region jp --cart D:\games\metal-gear.rom --mapper konami
 sigma play.fs --help
 ```
 
@@ -43,6 +44,10 @@ sigma play.fs --cart build/fixtures/demo.rom
 ```
 
 診断ROMは横縞を描き、PSGの音を鳴らします。キー行列の読み取りと割り込み処理も行います。市販ゲームの互換性確認とは区別しています。
+
+`--region international`（既定）／`--region jp`で同梱BIOSを選べます。起動スクリプトでは`-Machine msx2 -Region jp`のように指定します。`--region jp`と外部`--bios`は併用できません。
+
+PC側はUS配列のままです。日本語版では記号キーを日本語BIOSが解釈するため、たとえばPCの`[`は`@`、`=`は`^`になります。Scroll LockはKANA信号を送りますが、同梱C-BIOS 0.33のかな文字変換は未対応です。対応表と試験範囲は[日本語構成](docs/japanese-profile.md)を参照してください。
 
 ## 操作
 
@@ -84,7 +89,7 @@ sigma play.fs --bios D:\bios\MSX.ROM --basic
 sigma play.fs --bios D:\bios\MSX.ROM --cart D:\games\game.rom
 ```
 
-外部BIOSは32 KiBのMain ROMです。国際配列・NTSC以外の地域や機種は未確認です。BASICの確認はオリジナルROMが用意できてから行います。同梱C-BIOS構成でのROM起動を、オリジナルBASICの確認とは扱いません。
+外部BIOSは32 KiBのMain ROMです。外部の原BIOS・BASICやNTSC以外の機種は未確認です。BASICの確認はオリジナルROMが用意できてから行います。同梱C-BIOS構成でのROM起動を、オリジナルBASICの確認とは扱いません。
 
 MSX2／MSX2+にも試験的に対応しています（`--machine msx2`／`msx2+`）。現在はC-BIOSの起動、SCREEN 0〜8（80桁表示を含む）、スプライトモード1・2、VDPコマンド12種類と10種類の論理演算、512 KiBのメモリーマッパー、RTC、途中セーブ（形式`SIGMSX02`）まで動きます。MSX2+ではSCREEN 10〜12のYJK／YAE、グラフィック画面の横スクロール、文字画面でのVDPコマンド、RGB出力にも対応しています。MSX-MUSICはROMとポートを受け取り、音は出しません。インターレース、R#18の表示位置調整、TEXT1／TEXT2の横スクロールは対象に含めません。WTEは標準MSX2+の構成に合わせ、値を保持してもCPU待ちは発生させません。`--bios`はMSX1だけで使えます。進み具合は[計画](docs/PLAN.md)を参照してください。
 

@@ -10,6 +10,8 @@ VOCABULARY MSX ALSO Z80 ALSO MSX DEFINITIONS
 228 CONSTANT LINE-TICKS 262 CONSTANT FRAME-LINES
 \ Machine: 0 MSX1 (TMS9918A), 1 MSX2 (V9938), 2 MSX2+ (V9958). Chosen before reset.
 VARIABLE MACHINE
+\ Bundled firmware region: 0 international (default), 1 Japanese. Host uses US keys.
+VARIABLE REGION
 INCLUDE vendor/forth-sigma/ay.fs
 INCLUDE src/psg.fs
 INCLUDE src/vdp.fs

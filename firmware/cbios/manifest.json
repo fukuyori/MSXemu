@@ -42,6 +42,21 @@
       "size": 16384,
       "sha256": "8b4adaea1893d8176f32f64fbb87603663b070ee7c0c3f028d141a37d7ed4bc4",
       "sha1": "5c5eb001e6a1fe29edb7abd428a3967bb388e5db"
+    },
+    "cbios_main_msx1_jp.rom": {
+      "size": 32768,
+      "sha256": "45e34638dba4e6c5c9e826b4666eb3377a6f74744fb18eee8fb8d81c435afc50",
+      "sha1": "7347f9380df22d7e6567f8f7aec429b3cfcdb7fc"
+    },
+    "cbios_main_msx2_jp.rom": {
+      "size": 32768,
+      "sha256": "987902895e435cbd2a04a6a7d8efd334b07372a9a313a478ec40ae9667f6ef57",
+      "sha1": "dadbf537c9a2dcca654bcf2dfa51fc65fbf56f27"
+    },
+    "cbios_main_msx2+_jp.rom": {
+      "size": 32768,
+      "sha256": "0c7680e7135965b05416e731c229797be3db79e168dc1a522dc899c6b9630988",
+      "sha1": "19ae73ae3a3753967d959b973a51a4b5586d0a61"
     }
   }
 }

@@ -20,10 +20,11 @@ INCLUDE src/mapper.fs
  a n 16384 READ-BOUNDED
  FILE-BYTES @ 16384 <> IF FILE-BUFFER @ FREE DROP BAD-ROM THROW THEN
  FILE-BUFFER @ target 16384 MOVE FILE-BUFFER @ FREE THROW ;
-\ Bundled C-BIOS 0.33 international/60 Hz ROMs for the selected machine.
+\ Bundled C-BIOS 0.33, international or Japanese, 60 Hz.
 : CBIOS-MAIN ( -- a n ) MACHINE @ CASE
- 1 OF S" firmware/cbios/cbios_main_msx2.rom" ENDOF
- 2 OF S" firmware/cbios/cbios_main_msx2+.rom" ENDOF
+ 0 OF REGION @ IF S" firmware/cbios/cbios_main_msx1_jp.rom" ELSE S" firmware/cbios/cbios_main_msx1.rom" THEN ENDOF
+ 1 OF REGION @ IF S" firmware/cbios/cbios_main_msx2_jp.rom" ELSE S" firmware/cbios/cbios_main_msx2.rom" THEN ENDOF
+ 2 OF REGION @ IF S" firmware/cbios/cbios_main_msx2+_jp.rom" ELSE S" firmware/cbios/cbios_main_msx2+.rom" THEN ENDOF
  >R S" firmware/cbios/cbios_main_msx1.rom" R> ENDCASE ;
 : CBIOS-LOGO ( -- a n ) MACHINE @ CASE
  1 OF S" firmware/cbios/cbios_logo_msx2.rom" ENDOF

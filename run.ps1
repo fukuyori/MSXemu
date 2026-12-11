@@ -3,6 +3,8 @@ param(
     [string]$Sigma = 'sigma',
     [string]$Cart,
     [string]$Bios,
+    [ValidateSet('msx1','msx2','msx2+')][string]$Machine = 'msx1',
+    [ValidateSet('international','jp')][string]$Region = 'international',
     [ValidateSet('auto','normal','ascii8','ascii16','konami')][string]$Mapper = 'auto',
     [string]$State,
     [string]$LoadState,
@@ -24,6 +26,8 @@ foreach ($entry in @(@('--cart',$Cart), @('--bios',$Bios), @('--state',$State), 
     }
 }
 $options.Add('--mapper'); $options.Add($Mapper)
+$options.Add('--machine'); $options.Add($Machine.ToLowerInvariant())
+$options.Add('--region'); $options.Add($Region.ToLowerInvariant())
 if ($SwapButtons) { $options.Add('--swap-buttons') }
 if ($Basic) { $options.Add('--basic') }
 if ($Mute) { $options.Add('--mute') }
