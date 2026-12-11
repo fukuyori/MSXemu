@@ -96,13 +96,51 @@ CREATE SPR-COLOR 256 ALLOT CREATE SPR-OCCUPIED 256 ALLOT
  SPR-COLOR x + C@ ?DUP IF TO color THEN
  SPR-OCCUPIED x + C@ 2 = IF VSTATUS @ 32 OR VSTATUS ! THEN
  color PICTURE VLINE @ 256 * + x + C! ;
-: DRAW-TO-X { until | x bits foreground background -- }
+\ Eight-pixel rendering: registers are fixed during one DRAW-TO-X call, so the
+\ table addresses are computed once per call and a cell becomes one 64-bit store.
+$0101010101010101 CONSTANT ONES
+CREATE MASK8 256 CELLS ALLOT
+: MASK8-INIT ( -- )
+ 256 0 DO 0 8 0 DO J 128 I RSHIFT AND IF 255 I 8 * LSHIFT OR THEN LOOP MASK8 I CELLS + ! LOOP ;
+MASK8-INIT
+VARIABLE C-MODE VARIABLE C-ON VARIABLE C-BACK VARIABLE C-NAME VARIABLE C-PAT VARIABLE C-COL
+VARIABLE C-PMASK VARIABLE C-PHIGH VARIABLE C-CMASK VARIABLE C-CHIGH
+: CACHE-REGS ( -- )
+ V-MODE C-MODE ! 1 VR@ 64 AND C-ON ! BACKDROP C-BACK !
+ 2 VR@ 15 AND 1024 * C-NAME ! 4 VR@ 7 AND 2048 * C-PAT ! 3 VR@ 64 * C-COL !
+ 4 VR@ 3 AND 2048 * 2047 OR C-PMASK ! 4 VR@ 4 AND 2048 * C-PHIGH !
+ 3 VR@ 127 AND 64 * 63 OR C-CMASK ! 3 VR@ 128 AND 64 * C-CHIGH ! ;
+: OPQ ( color -- color ) ?DUP 0= IF C-BACK @ THEN ;
+: FAST-DATA { x y | cell offset bits pair -- bits foreground background }
+ C-ON @ 0= IF 0 C-BACK @ DUP EXIT THEN
+ C-NAME @ y 3 RSHIFT 5 LSHIFT + x 3 RSHIFT + V@ TO cell
+ C-MODE @ 3 = IF
+  C-PAT @ cell 3 LSHIFT + y 28 AND 2 RSHIFT + V@ TO pair
+  240 pair 4 RSHIFT OPQ pair 15 AND OPQ EXIT
+ THEN
+ C-MODE @ 2 = IF
+  y 6 RSHIFT 11 LSHIFT cell 3 LSHIFT + y 7 AND + TO offset
+  offset C-PMASK @ AND C-PHIGH @ OR V@ TO bits
+  offset C-CMASK @ AND C-CHIGH @ OR V@ TO pair
+ ELSE
+  C-PAT @ cell 3 LSHIFT + y 7 AND + V@ TO bits
+  C-COL @ cell 3 RSHIFT + V@ TO pair
+ THEN bits pair 4 RSHIFT OPQ pair 15 AND OPQ ;
+: OVERLAY8 { x row -- }
+ SPR-OCCUPIED x + @ 0= IF EXIT THEN
+ 8 0 DO SPR-OCCUPIED x I + + C@ ?DUP IF
+   2 = IF VSTATUS @ 32 OR VSTATUS ! THEN
+   SPR-COLOR x I + + C@ row x I + + C!
+ THEN LOOP ;
+: DRAW-TO-X { until | x row bits foreground background -- }
  VLINE @ 192 >= IF EXIT THEN
  until 0 MAX 256 MIN TO until VDRAW @ TO x
+ x until < IF CACHE-REGS THEN PICTURE VLINE @ 256 * + TO row
  BEGIN x until < WHILE
-  x 7 AND 0= until x - 8 >= AND V-MODE 0<> AND IF
-   x VLINE @ BG-DATA TO background TO foreground TO bits
-   8 0 DO bits 128 I RSHIFT AND IF foreground ELSE background THEN x I + PUT-PIXEL LOOP
+  x 7 AND 0= until x - 8 >= AND C-MODE @ 0<> AND IF
+   x VLINE @ FAST-DATA TO background TO foreground TO bits
+   background ONES * foreground background XOR ONES * MASK8 bits CELLS + @ AND XOR row x + !
+   x row OVERLAY8
    x 8 + TO x
   ELSE x VLINE @ BG-PIXEL x PUT-PIXEL x 1+ TO x THEN
  REPEAT until VDRAW ! ;
