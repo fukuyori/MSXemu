@@ -17,7 +17,8 @@ $firmwareSource = Join-Path $root 'firmware\cbios'
 $firmwareOutput = Join-Path $release 'firmware\cbios'
 New-Item -ItemType Directory -Force -Path $firmwareOutput | Out-Null
 $firmwareManifest = Get-Content -LiteralPath (Join-Path $firmwareSource 'manifest.json') -Raw | ConvertFrom-Json
-foreach ($name in @('cbios_main_msx1.rom','cbios_logo_msx1.rom')) {
+# Every ROM listed in the manifest (MSX1, MSX2, MSX2+, Sub and MSX-MUSIC) is verified and copied.
+foreach ($name in $firmwareManifest.files.PSObject.Properties.Name) {
     $file = Join-Path $firmwareSource $name
     $expected = $firmwareManifest.files.$name
     if (-not $expected -or (Get-Item -LiteralPath $file).Length -ne $expected.size -or

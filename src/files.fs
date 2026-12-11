@@ -16,11 +16,23 @@ INCLUDE src/mapper.fs
  a n 32768 READ-BOUNDED FILE-BYTES @ 32768 <> IF FILE-BUFFER @ FREE DROP BAD-ROM THROW THEN
  FILE-BUFFER @ BIOS 32768 MOVE FILE-BUFFER @ FREE THROW 32768 BIOS# !
  a BIOS-PATH n MOVE n BIOS-PATH# ! ;
-: LOAD-CBIOS ( -- )
- S" firmware/cbios/cbios_main_msx1.rom" LOAD-BIOS
- S" firmware/cbios/cbios_logo_msx1.rom" 16384 READ-BOUNDED
+: ROM16! { a n target -- }
+ a n 16384 READ-BOUNDED
  FILE-BYTES @ 16384 <> IF FILE-BUFFER @ FREE DROP BAD-ROM THROW THEN
- FILE-BUFFER @ BIOS 32768 + 16384 MOVE FILE-BUFFER @ FREE THROW 49152 BIOS# ! ;
+ FILE-BUFFER @ target 16384 MOVE FILE-BUFFER @ FREE THROW ;
+\ Bundled C-BIOS 0.33 international/60 Hz ROMs for the selected machine.
+: CBIOS-MAIN ( -- a n ) MACHINE @ CASE
+ 1 OF S" firmware/cbios/cbios_main_msx2.rom" ENDOF
+ 2 OF S" firmware/cbios/cbios_main_msx2+.rom" ENDOF
+ >R S" firmware/cbios/cbios_main_msx1.rom" R> ENDCASE ;
+: CBIOS-LOGO ( -- a n ) MACHINE @ CASE
+ 1 OF S" firmware/cbios/cbios_logo_msx2.rom" ENDOF
+ 2 OF S" firmware/cbios/cbios_logo_msx2+.rom" ENDOF
+ >R S" firmware/cbios/cbios_logo_msx1.rom" R> ENDCASE ;
+: LOAD-CBIOS ( -- )
+ CBIOS-MAIN LOAD-BIOS CBIOS-LOGO BIOS 32768 + ROM16! 49152 BIOS# !
+ MACHINE @ IF S" firmware/cbios/cbios_sub.rom" SUBROM ROM16! THEN
+ MACHINE @ 2 = IF S" firmware/cbios/cbios_music.rom" MUSICROM ROM16! THEN ;
 : CART! { bytes size | kind target -- }
  size 8192 < size 524288 > OR size 1- size AND 0<> OR IF BAD-ROM THROW THEN
  MAPPER-AUTO @ IF bytes size DETECT-MAPPER ELSE MAPPER @ THEN TO kind

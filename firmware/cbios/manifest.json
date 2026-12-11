@@ -12,6 +12,36 @@
       "size": 16384,
       "sha256": "98786b6877c7e7d29f5c4c9ff8088eef8c0d1c3d75beee54818f6967ab25ee21",
       "sha1": "2e46b95095c150e74606a55c841cfbaef26929dd"
+    },
+    "cbios_main_msx2.rom": {
+      "size": 32768,
+      "sha256": "32a9d0817a82afe33a7342782ebc81f4af2a8fec86fe3c97ae00019e66b3c8c0",
+      "sha1": "a81b6b3ab943b21be040ce237c3144cfcc6dd07c"
+    },
+    "cbios_logo_msx2.rom": {
+      "size": 16384,
+      "sha256": "7d4cab3347e8d11562b033ec49b5ce3860cbb3b9313182c4c186e9a4154bafff",
+      "sha1": "273151192734ca15b283a5496815b1433584a04b"
+    },
+    "cbios_main_msx2+.rom": {
+      "size": 32768,
+      "sha256": "1187fa3bb6cb694e3ebb9fbcb54e619fcab2533710b9358d5e62c589c560affc",
+      "sha1": "eee4ff5efa71a799d57b86a8db61785b2b86ef27"
+    },
+    "cbios_logo_msx2+.rom": {
+      "size": 16384,
+      "sha256": "ae66a2b075541eb1115d1b811952ff666acd6905f81642d36e515a29ae3ff3ee",
+      "sha1": "708da8d4d92aa7387db9068def353d57886ff9f7"
+    },
+    "cbios_sub.rom": {
+      "size": 16384,
+      "sha256": "beb563ec8a375bb0ae29aeabb065a9e06bddfbe834e00548c2af6149a002d93a",
+      "sha1": "92158390accc6706516f5156960d22f889455143"
+    },
+    "cbios_music.rom": {
+      "size": 16384,
+      "sha256": "8b4adaea1893d8176f32f64fbb87603663b070ee7c0c3f028d141a37d7ed4bc4",
+      "sha1": "5c5eb001e6a1fe29edb7abd428a3967bb388e5db"
     }
   }
 }

@@ -1,5 +1,6 @@
 C-BIOS 0.33 source copyright/license notices
-The application ships only the MSX1 international main and logo ROMs.
+The application ships the international MSX1, MSX2 and MSX2+ main and logo ROMs,
+the Sub ROM and the MSX-MUSIC ROM (see firmware/cbios/manifest.json).
 Archive: https://github.com/cbios/cbios/releases/download/v0.33/cbios-0.33.zip
 
 cbios-0.33/src/music.asm

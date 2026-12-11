@@ -322,6 +322,192 @@ S" {uncertain[0]}" ' LOAD-CART CATCH DUP -4703 = ASSERT DROP 2DROP
 CART @ OLD-CART @ = ASSERT MAPPER @ 0= ASSERT CART# @ 32768 = ASSERT
 ''')
 
+def msx2_forth(name, machine, body):
+    return forth(name, f'{machine} MACHINE ! LOAD-CBIOS MSX-RESET\nVARIABLE CHECK#\n: ASSERT 1 CHECK# +! 0= IF ." FAIL check " CHECK# @ . CR -1 THROW THEN ;\n' + body)
+
+def msx2_port_tests():
+    # Port protocols from the V9938 data book: R#14 high address, carry rules, palette,
+    # indirect registers, status S#1/S#2, mapper ports, RTC nibbles and MSX2+ F4h.
+    body = r''': VW! ( value reg -- ) SWAP V2-CONTROL! 128 OR V2-CONTROL! ;
+: WADDR ( address -- ) DUP 14 RSHIFT 14 VW! DUP 255 AND V2-CONTROL! 8 RSHIFT 63 AND 64 OR V2-CONTROL! ;
+: RADDR ( address -- ) DUP 14 RSHIFT 14 VW! DUP 255 AND V2-CONTROL! 8 RSHIFT 63 AND V2-CONTROL! ;
+: T1-ADDR
+ $15234 WADDR 171 V2-DATA! VRAM $15234 + C@ 171 = ASSERT
+ 6 0 VW! 96 1 VW! $7FFF WADDR 1 V2-DATA! 2 V2-DATA! VRAM $8000 + C@ 2 = ASSERT 14 VR@ 2 = ASSERT
+ 0 0 VW! 64 1 VW! $7FFF WADDR 1 V2-DATA! 3 V2-DATA! VRAM $4000 + C@ 3 = ASSERT 14 VR@ 1 = ASSERT
+ $15234 RADDR V2-DATA@ 171 = ASSERT ;
+T1-ADDR
+: T2-PALETTE
+ 3 16 VW! $52 V2-PALETTE! 6 V2-PALETTE! PALREG 6 + C@ $52 = ASSERT PALREG 7 + C@ 6 = ASSERT
+ V2-RGB 3 CELLS + @ 5 LEVEL 16 LSHIFT 6 LEVEL 8 LSHIFT OR 2 LEVEL OR = ASSERT 16 VR@ 4 = ASSERT
+ 15 16 VW! 0 V2-PALETTE! 0 V2-PALETTE! 16 VR@ 0= ASSERT ;
+T2-PALETTE
+: T3-INDIRECT
+ 32 17 VW! 1 V2-INDIRECT! 2 V2-INDIRECT! 32 VR@ 1 = ASSERT 33 VR@ 2 = ASSERT 17 VR@ 34 = ASSERT
+ 172 17 VW! 9 V2-INDIRECT! 9 V2-INDIRECT! 17 VR@ 172 = ASSERT 44 VR@ 9 = ASSERT ;
+T3-INDIRECT
+: T4-STATUS
+ 1 15 VW! V2-STATUS@ 254 AND 0= ASSERT
+ 2 15 VW! V2-STATUS@ 12 AND 12 = ASSERT 0 15 VW!
+ 16 0 VW! 50 19 VW! 0 23 VW! 0 VLINE ! 0 VSTART ! 0 CYCLES ! NEVER NEVER INT-SET
+ 50 LINE-TICKS * V2-TO V2-FH @ 0= ASSERT 51 LINE-TICKS * V2-TO V2-FH @ 1 = ASSERT INT-FROM @ NEVER <> ASSERT
+ 1 15 VW! V2-STATUS@ 1 AND 1 = ASSERT V2-FH @ 0= ASSERT INT-FROM @ NEVER = ASSERT 0 15 VW!
+ 0 VLINE ! 0 VSTART ! 0 CYCLES ! 10 23 VW! 40 19 VW!
+ 30 LINE-TICKS * V2-TO V2-FH @ 0= ASSERT 31 LINE-TICKS * V2-TO V2-FH @ 1 = ASSERT 0 23 VW! 0 0 VW! ;
+T4-STATUS
+\ GRAPHIC4 commands: HMMV fill, HMMM copy, HMMC stream, CE in S#2.
+: CMDREGS ( dx dy nx ny -- ) 42 VW! 0 43 VW! 40 VW! 0 41 VW! 38 VW! 0 39 VW! 36 VW! 0 37 VW! ;
+: T5-COMMANDS
+ 6 0 VW! 96 1 VW! 0 45 VW!
+ 10 5 20 3 CMDREGS 119 44 VW! 192 46 VW!
+ 3 0 DO 10 0 DO VRAM 5 J + 128 * 5 + I + + C@ 119 = ASSERT LOOP LOOP
+ VRAM 5 128 * 4 + + C@ 0= ASSERT VRAM 5 128 * 15 + + C@ 0= ASSERT VRAM 8 128 * 5 + + C@ 0= ASSERT
+ 2 15 VW! V2-STATUS@ 1 AND 1 = ASSERT CMD-END @ CYCLES ! V2-STATUS@ 1 AND 0= ASSERT
+ 10 32 VW! 0 33 VW! 5 34 VW! 0 35 VW! 100 50 20 3 CMDREGS 208 46 VW!
+ 3 0 DO 10 0 DO VRAM 50 J + 128 * 50 + I + + C@ 119 = ASSERT LOOP LOOP
+ 0 0 4 2 CMDREGS 1 44 VW! 240 46 VW! CMD @ 15 = ASSERT
+ 2 44 VW! 3 44 VW! CMD @ 15 = ASSERT V2-STATUS@ 128 AND 128 = ASSERT 4 44 VW! CMD @ 0= ASSERT
+ VRAM C@ 1 = ASSERT VRAM 1+ C@ 2 = ASSERT VRAM 128 + C@ 3 = ASSERT VRAM 129 + C@ 4 = ASSERT 0 15 VW! ;
+T5-COMMANDS
+: T6-MAPPER
+ MAPREG C@ 3 = ASSERT 253 PORT-READ 2 224 OR = ASSERT
+ 5 253 PORT-WRITE 253 PORT-READ 5 224 OR = ASSERT
+ 12 SLOT-A ! 8 SUBSLOTS 3 + C! REMAP 90 16384 WRITE MAPRAM 5 16384 * + C@ 90 = ASSERT 16384 READ 90 = ASSERT
+ 15 SLOT-A ! 0 SUBSLOTS 3 + C! REMAP 0 READ SUBROM C@ = ASSERT 1 READ SUBROM 1+ C@ = ASSERT ;
+T6-MAPPER
+: T7-RTC
+ 13 180 PORT-WRITE 2 181 PORT-WRITE 0 180 PORT-WRITE 10 181 PORT-WRITE 181 PORT-READ 250 = ASSERT
+ RTC 32 + C@ 10 = ASSERT 14 180 PORT-WRITE 181 PORT-READ 255 = ASSERT
+ 244 PORT-READ 255 = ASSERT ;
+T7-RTC
+'''
+    msx2_forth('msx2-ports', 1, body)
+    msx2_forth('msx2plus-ports', 2, r''': T1 1 V2-CONTROL! 143 V2-CONTROL! V2-STATUS@ 254 AND 4 = ASSERT
+ 244 PORT-READ 255 = ASSERT 128 244 PORT-WRITE 244 PORT-READ 127 = ASSERT
+ DEVICES 13 + C@ 6 = ASSERT 0 MUSICROM 16384 CRC32 0<> ASSERT ; T1''')
+
+def msx2_reference(vram, regs, lines=192):
+    # Independent per-dot model of the V9938 table layouts (data book, Grauw edition).
+    def get(a): return vram[a & 0x1ffff]
+    back = regs[7] & 15; tp = regs[8] & 32
+    def opaque(c): return c if c or tp else back
+    mode = ((regs[1]>>4)&1) | ((regs[1]>>2)&2) | ((regs[0]<<1)&28)
+    off = 0 if regs[9] & 128 else 10
+    pic = bytearray(512*212)
+    for y in range(lines):
+        vy = (y + regs[23]) & 255
+        for x in range(256):
+            if not regs[1] & 64:
+                c = back
+            elif mode == 12:
+                b = get(((regs[2]>>5)&3)*32768 + vy*128 + x//2)
+                c = opaque(b >> 4 if x % 2 == 0 else b & 15)
+            elif mode == 1:
+                if not 8 <= x < 248: c = back
+                else:
+                    t = get(((regs[2]&127)<<10) + (vy//8)*40 + (x-8)//6)
+                    on = get(((regs[4]&63)<<11) + t*8 + vy % 8) & (128 >> ((x-8) % 6))
+                    c = opaque(regs[7] >> 4) if on else back
+            else:
+                t = get(((regs[2]&127)<<10) + (vy//8)*32 + x//8)
+                if mode == 2:
+                    p = get(((regs[4]&63)<<11) + t*8 + (vy % 32)//4)
+                    c = opaque(p >> 4 if x % 8 < 4 else p & 15)
+                else:
+                    if mode == 0:
+                        bits = get(((regs[4]&63)<<11) + t*8 + vy % 8)
+                        pair = get(((regs[10]&7)<<14) + regs[3]*64 + t//8)
+                    else:
+                        o = (vy//64)*2048 + t*8 + vy % 8
+                        bits = get(((regs[4]&60)<<11) | (o & (((regs[4]&3)<<11)|2047)))
+                        pair = get(((regs[10]&7)<<14) | ((regs[3]&128)<<6) | (o & (((regs[3]&127)<<6)|63)))
+                    c = opaque(pair >> 4 if bits & (128 >> (x % 8)) else pair & 15)
+            pic[(y+off)*512 + 2*x] = pic[(y+off)*512 + 2*x + 1] = c
+    return pic
+
+def msx2_video_tests():
+    rnd = random.Random(1987)
+    cases = {
+        'g4': [6, 0x60, 0x3f, 0, 0, 0, 0, 0x05, 0x08, 0x00],
+        'g4-page-scroll-tp': [6, 0x60, 0x7f, 0, 0, 0, 0, 0x03, 0x28, 0x80],
+        'g1-high': [0, 0x40, 0x46, 0x9b, 0x21, 0, 0, 0xf4, 0x08, 0],
+        'g2-high': [2, 0x40, 0x46, 0xff, 0x23, 0, 0, 0x04, 0x08, 0],
+        'mc': [0, 0x48, 0x06, 0, 0x01, 0, 0, 0x07, 0x08, 0],
+        't1': [0, 0x50, 0x0a, 0, 0x02, 0, 0, 0xf4, 0x08, 0],
+        'off': [6, 0x20, 0x1f, 0, 0, 0, 0, 0x09, 0x08, 0],
+    }
+    for name, base in cases.items():
+        vram = bytearray(rnd.randbytes(131072))
+        regs = base + [0]*54
+        regs[10] = 3 if 'high' in name else 0
+        regs[23] = 37 if 'scroll' in name else 0
+        regs[5] = 0xff; regs[11] = 3; regs[6] = 0x3f; regs[8] |= 2  # sprites off (SPD)
+        lines = 212 if regs[9] & 128 else 192
+        (OUT/'vram2.bin').write_bytes(vram)
+        body = 'S" build/validation/vram2.bin" R/O BIN OPEN-FILE THROW >R VRAM 131072 R@ READ-FILE THROW DROP R> CLOSE-FILE THROW\n'
+        body += '\n'.join(f'{v} VREG {i} + C!' for i, v in enumerate(regs))
+        body += f'\nPICTURE 108544 ERASE : DRAW {lines} 0 DO I V2-LINE LOOP ; DRAW\n' + write_file('PICTURE', 108544, f'msx2-{name}.bin')
+        msx2_forth('msx2-video', 1, body)
+        actual = (OUT/f'msx2-{name}.bin').read_bytes()
+        expected = msx2_reference(vram, regs, lines)
+        assert actual == expected, (name, next((i for i, (a, b) in enumerate(zip(actual, expected)) if a != b), None))
+    # Sprite mode 1 under the V9938: R#11 high attribute bits, doubled output and collision.
+    body = r''': VW! ( value reg -- ) VREG + C! ;
+0 0 VW! 66 1 VW! 6 2 VW! 0 4 VW! 128 3 VW! 0 10 VW! 0 8 VW! 7 7 VW!
+2 11 VW! 54 5 VW! 7 6 VW!
+VRAM 14336 + 2048 255 FILL
+: ATTRS 2 0 DO 9 VRAM 65536 6912 + + I 4 * + C! 40 I + VRAM 65536 6913 + + I 4 * + C!
+ 0 VRAM 65536 6914 + + I 4 * + C! I 3 + VRAM 65536 6915 + + I 4 * + C! LOOP 208 VRAM 65536 6920 + + C! ;
+ATTRS 31 VSTATUS ! 10 V2-LINE
+PICTURE 20 512 * + 80 + C@ 3 = ASSERT PICTURE 20 512 * + 81 + C@ 3 = ASSERT
+PICTURE 20 512 * + 78 + C@ 3 <> ASSERT VSTATUS @ 32 AND 32 = ASSERT
+'''
+    msx2_forth('msx2-sprites', 1, body)
+
+def msx2_boot_and_states():
+    # C-BIOS MSX2 shows its GRAPHIC4 logo (HMMC) and then the no-cartridge text screen.
+    for machine in [1, 2]:
+        msx2_forth(f'msx2-boot-{machine}', machine, r''': FRAMES 0 ?DO RUN-FRAME LOOP ;
+60 FRAMES V2-MODE 12 = ASSERT : NONBACK 0 108544 0 DO PICTURE I + C@ 7 VR@ 15 AND <> - LOOP ; NONBACK 1000 > ASSERT
+340 FRAMES V2-MODE 0= ASSERT CMD @ 0= ASSERT''')
+    run(['play.fs', '--machine', 'msx2', '--cart', 'build/fixtures/demo.rom', '--headless', '--frames', '300'], 'Frames: 300')
+    for machine in ['msx2', 'msx2+']:
+        b = ['play.fs', '--machine', machine, '--headless']
+        base, resume, direct = (f'build/validation/{machine}-{k}.mss' for k in ['base', 'resume', 'direct'])
+        run(b+['--frames', '50', '--save-on-exit', base], 'Frames: 50')
+        run(b+['--frames', '20', '--load-state', base, '--save-on-exit', resume], 'Frames: 20')
+        run(b+['--frames', '70', '--save-on-exit', direct], 'Frames: 70')
+        assert (ROOT/resume).read_bytes() == (ROOT/direct).read_bytes(), machine
+        assert (ROOT/base).read_bytes()[:8] == b'SIGMSX02'
+    msx2_forth('msx2-same-process', 1, r''': FRAMES 0 ?DO RUN-FRAME LOOP ;
+50 FRAMES S" build/validation/m2s-base.mss" MSX-SAVE 20 FRAMES S" build/validation/m2s-direct.mss" MSX-SAVE
+S" build/validation/m2s-base.mss" MSX-LOAD 20 FRAMES S" build/validation/m2s-restored.mss" MSX-SAVE''')
+    assert (OUT/'m2s-restored.mss').read_bytes() == (OUT/'m2s-direct.mss').read_bytes()
+    # Machine byte edited (CRCs fixed up) and the other machine's files are rejected; state unchanged.
+    edited = bytearray((OUT/'msx2-base.mss').read_bytes()); edited[40] = 2
+    struct.pack_into('<I', edited, 36, zlib.crc32(edited[:36]))
+    (OUT/'msx2-machine-edited.mss').write_bytes(edited)
+    msx2_forth('msx2-reject', 2, r'''RUN-FRAME S" build/validation/m2r-before.mss" MSX-SAVE
+S" build/validation/msx2-base.mss" ' MSX-LOAD CATCH DUP -4702 = ASSERT DROP 2DROP
+S" build/validation/base.mss" ' MSX-LOAD CATCH DUP -4702 = ASSERT DROP 2DROP
+S" build/validation/m2r-after.mss" MSX-SAVE''')
+    assert (OUT/'m2r-before.mss').read_bytes() == (OUT/'m2r-after.mss').read_bytes()
+    msx2_forth('msx2-machine-byte', 1, r'''S" build/validation/msx2-base.mss" MSX-LOAD
+S" build/validation/msx2-machine-edited.mss" ' MSX-LOAD CATCH DUP -4702 = ASSERT DROP 2DROP''')
+    forth('msx1-reject-msx2', r''': ASSERT 0= IF -1 THROW THEN ;
+LOAD-CBIOS S" build/fixtures/demo.rom" LOAD-CART MSX-RESET
+S" build/validation/msx2-base.mss" ' MSX-LOAD CATCH DUP -4702 = ASSERT DROP 2DROP''')
+
+def msx2_cli():
+    def reject(options):
+        r = subprocess.run([args.sigma, 'play.fs', *options], cwd=ROOT, capture_output=True, text=True, encoding='utf8', errors='replace')
+        text = r.stdout + r.stderr
+        log.append({'args': ['play.fs', *options], 'code': r.returncode, 'output': text})
+        assert r.returncode != 0 and 'Frames:' not in text, text
+    for options in [['--machine'], ['--machine', 'msx3'], ['--machine', 'msx2', '--bios', 'firmware/cbios/cbios_main_msx1.rom', '--headless', '--frames', '1']]:
+        reject(options)
+    assert '--machine' in run(['play.fs', '--help'])
+
 try:
     generate(ROOT/'build/fixtures')
     check('core 2075 assertions', lambda:run(['tests/core.fs'],'Core checks: 2075'))
@@ -334,6 +520,10 @@ try:
     check('snapshot restart / rejection / identity / ZIP / CLI', cli_states)
     check('invalid CLI / ambiguous ZIP / oversized input',rejected_cli)
     check('auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection',auto_mapper_tests)
+    check('MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h', msx2_port_tests)
+    check('MSX2 TEXT1 / GRAPHIC1-2 / MULTICOLOR / GRAPHIC4 / sprite mode 1 independent reference', msx2_video_tests)
+    check('MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch', msx2_boot_and_states)
+    check('MSX2 CLI options', msx2_cli)
 finally:
     (OUT/'commands.json').write_text(json.dumps(log,ensure_ascii=False,indent=2),encoding='utf8')
     (OUT/'results.json').write_text(json.dumps(results,indent=2),encoding='utf8')

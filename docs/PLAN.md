@@ -54,7 +54,7 @@ F11で保存、F12で復元、左Ctrl＋F11で再起動。`--swap-buttons`と左
 
 ## MSX2／MSX2+拡張計画
 
-2026-12-11作成。同日、未決定事項をクロの推奨案で決定した（レモンの指示「おすすめですすめて」）。段階1（計測）は実施済み。段階2以降は未着手。
+2026-12-11作成。同日、未決定事項をクロの推奨案で決定した（レモンの指示「おすすめですすめて」）。段階1（計測）と段階2（描画の高速化とMSX2の骨組み）は実施済み。段階3以降は未着手。
 
 ### 決定事項
 
@@ -121,12 +121,31 @@ C-BIOS 0.33の国際版MSX2・MSX2+用Main ROM、Sub ROM、Logo ROM、Music ROM�
 ### 段階と完了条件
 
 1. **計測と決定**：完了（2026-12-11）。
-2. **描画の高速化とMSX2の骨組み**：ライン単位の描画への置き換えを先に行う。MSX1の全画素比較試験が変わらず合格し、描画時間が短くなったことを計測で確かめる。続けてメモリーマッパー、Sub ROM、RTC、V9938の基本部分、`--machine`を実装する。C-BIOS MSX2のロゴが表示され、MSX1用ROMがMSX2構成で起動すること。
+2. **描画の高速化とMSX2の骨組み**（2026-12-11完了。結果はVALIDATION.md）：ライン単位の描画への置き換えを先に行う。MSX1の全画素比較試験が変わらず合格し、描画時間が短くなったことを計測で確かめる。続けてメモリーマッパー、Sub ROM、RTC、V9938の基本部分、`--machine`を実装する。C-BIOS MSX2のロゴが表示され、MSX1用ROMがMSX2構成で起動すること。
 3. **MSX2の表示**：GRAPHIC3〜7、TEXT2、スプライトモード2、縦スクロール、ライン割り込み。各モードを独立した参照モデルと画素単位で比較する。
 4. **VDPコマンド**：全コマンドと論理演算を、コマンド単位の試験で検証する。
 5. **V9958とMSX2+**：横スクロール、YJK／YAE、音を出さないMSX-MUSICのスロット。C-BIOS MSX2+のロゴが表示され、起動すること。
 6. **MegaROMの上限拡大**：D10の範囲で読み込みとバンク切り替えを試験する。
 7. **性能と仕上げ**：MSX2／MSX2+構成で、実時間で動くことを10分の継続試験で確認する。あわせて状態保存の往復試験、別ROM・破損ファイルの拒否、D6のゲームの確認と記録、日英説明書・第三者表示・版変更チェックリストの更新を行う。
+
+### 段階2で資料に記載がなく決めた事項（要検証）
+
+以下は参照した資料に記載がないか、資料どうしで食い違うため、推測で実装した。ゲームでの確認や資料の追加で検証する。
+
+| 番号 | 事項 | 現在の実装 |
+|---|---|---|
+| A1 | ライン割り込みと縦スクロール | R#19は「表示ライン＋R#23」の下位8ビットと比較する。そのラインの描画を終えた時点でFHを立てる。※推測 |
+| A2 | スプライトと縦スクロール | スプライトもR#23でずらしたラインで判定する。※推測 |
+| A3 | VDPコマンドの所要時間 | HMMVは1バイト8クロック、HMMM／YMMMは16クロック、1行ごとに32クロックを加える見積もり（決定D8）。未測定 |
+| A4 | コマンドの範囲外 | X方向は画面端で打ち切り、Y方向は1024ラインで折り返す。終了後のSY／DY／NYレジスターは更新しない。※推測 |
+| A5 | パレットポートのラッチ | レジスター書き込み用とは別のラッチで扱う。Grauwの解説はラッチの共有を示唆しており、食い違いの可能性がある |
+| A6 | 未使用ビットの読み出し | RTCのデータポートとマッパーのポートの上位ビットは1として返す。資料に記載なし |
+| A7 | RTC | ブロック0の時刻は進めない。電池で保持する内容はファイルに保存しない |
+| A8 | GRAPHIC 6／7の番地 | 線形の番地として扱う（チップ内部のバンク配置は再現しない）。段階3で扱う |
+| A9 | S#2のVR／HR | VRは表示ライン外で1。HRは表示ドット範囲の外で1。MSX1と同じビーム位置の対応を使う |
+| A10 | HMMCのTR | コマンド実行中は常に1 |
+| A11 | 192ライン表示 | 212ライン分の画像の上下に10ラインずつ背景色を置き、中央に表示する |
+| A12 | 描画の単位 | 各ラインを走査の終わりにまとめて描く。ライン途中のレジスター変更は、そのライン全体に効く |
 
 ### 危険と対策
 
@@ -137,4 +156,10 @@ C-BIOS 0.33の国際版MSX2・MSX2+用Main ROM、Sub ROM、Logo ROM、Music ROM�
 ### 参照資料（拡張分）
 
 - C-BIOS 0.33同梱の構成ファイルと文書（`build/cbios-release.zip`）
-- V9938 MSX-VIDEO Technical Data Book、V9958 MSX-VIDEO Technical Data Book：URLと版は未確認。段階2の着手時に入手元を確かめて記録する。
+- V9938 Technical Data Book（Grauw版）：https://map.grauw.nl/resources/video/v9938/v9938.xhtml （2026-12-11参照。後半の一部は要約のみで、逐語では未確認）
+- Grauw VDP解説：https://map.grauw.nl/articles/vdp_tut.php
+- MSX Assembly Page I/Oポート一覧：https://map.grauw.nl/resources/msx_io_ports.php
+- YJK解説：https://map.grauw.nl/articles/yjk/
+- msx.org wiki：https://www.msx.org/wiki/VDP_Status_Registers 、 https://www.msx.org/wiki/VDP_Mode_Registers 、 https://www.msx.org/wiki/VDP_Display_Registers 、 https://www.msx.org/wiki/Memory_Mapper 、 https://www.msx.org/wiki/Real_Time_Clock_Programming
+- C-BIOS 0.33のソース：https://github.com/cbios/cbios/tree/v0.33/src （起動時に使うハードウェアの確認だけに使用）
+- V9958 Technical Data Book：未入手。https://map.grauw.nl/resources/video/v9958.pdf は2026-12-11に404。段階5の着手前に入手元を探す
