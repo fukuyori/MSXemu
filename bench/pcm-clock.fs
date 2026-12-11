@@ -1,0 +1,32 @@
+\ Independent, all-zero PCM producer and engine clock. No MSX or graphics.
+\ MIT copyright 2026 fukuyori. 1800 steps at 800 frames/step: 30 seconds.
+REQUIRE-AUDIO
+ALSO AUDIO
+1800 CONSTANT PROBE-STEPS
+CREATE QUIET 4800 ALLOT QUIET 4800 ERASE
+CREATE CLOCK-QUIET 48 ALLOT CLOCK-QUIET 48 ERASE
+CREATE RECORDS PROBE-STEPS 7 * CELLS ALLOT
+VARIABLE HANDLE VARIABLE BEGIN-US VARIABLE LOST VARIABLE DEVICE
+: PROBE { | queued written entry -- }
+ 48000 1 8192 PCM-OPEN THROW HANDLE !
+ QUIET 2400 HANDLE @ PCM-WRITE THROW 2400 <> IF -1 THROW THEN
+ \ Initialize the clock only after PCM opens, preserving a cold PCM start.
+ CLOCK-QUIET 48 48000 63 SAMPLE 0 48 63 LOOP-SAMPLE 63 SFX
+ AUDIO? DEVICE ! UTIME DROP BEGIN-US !
+ PROBE-STEPS 0 DO
+  RECORDS I 7 * CELLS + TO entry
+  HANDLE @ PCM-QUEUED THROW TO queued
+  QUIET 800 HANDLE @ PCM-WRITE THROW TO written
+  800 written - LOST +!
+  I entry ! UTIME DROP entry CELL+ ! queued entry 2 CELLS + !
+  written entry 3 CELLS + ! LOST @ entry 4 CELLS + !
+  9 VOICE-ENDS entry 5 CELLS + ! CPUTIME D+ DROP entry 6 CELLS + !
+  BEGIN UTIME DROP BEGIN-US @ - I 1+ 1000000 * 60 / - -1000 < WHILE 1 MS REPEAT
+ LOOP
+ ." Device=" DEVICE @ . ." elapsed-us=" UTIME DROP BEGIN-US @ - .
+ ." lost=" LOST @ . ." end-engine-ms=" 9 VOICE-ENDS . CR
+ 0 0 0 9 VOICE-HOLD HANDLE @ PCM-CLOSE THROW
+ ." step host-us queued written lost engine-ms cpu-us" CR
+ PROBE-STEPS 0 DO RECORDS I 7 * CELLS +
+  7 0 DO DUP I CELLS + @ . LOOP DROP CR LOOP ;
+PROBE .S BYE
