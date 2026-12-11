@@ -1,0 +1,1973 @@
+C-BIOS 0.33 source copyright/license notices
+The application ships only the MSX1 international main and logo ROMs.
+Archive: https://github.com/cbios/cbios/releases/download/v0.33/cbios-0.33.zip
+
+cbios-0.33/src/music.asm
+============================================================
+; C-BIOS MSX-MUSIC ROM
+;
+; Copyright (c) 2004 Albert Beevendorp.  All rights reserved.
+; Copyright (c) 2004 BouKiCHi.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/logo_msx2.asm
+============================================================
+; C-BIOS main ROM for MSX2 machines
+;
+; Copyright (c) 2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2005 Albert Beevendorp.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/main_msx2_eu.asm
+============================================================
+; C-BIOS main ROM for a European MSX2 machine
+;
+; Copyright (c) 2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2005 Joost Yervante Damad.  All rights reserved.
+; Copyright (C) 2005 BouKiCHi. All rights reserved.
+; Copyright (C) 2008 Eric Boon. All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/logo_msx1.asm
+============================================================
+; C-BIOS main ROM for MSX1 machines
+;
+; Copyright (c) 2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2005 Joost Yervante Damad.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/debug.asm
+============================================================
+; C-BIOS debug routines
+; These routines should not be used in release builds of C-BIOS, but they can
+; be useful for developers and testers.
+;
+; Copyright (c) 2004 Maarten ter Huurne.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+;--------------------------------
+; Print string to openMSX debug device as a separate line.
+; Input:   HL = address of zero-terminated string
+; Changes: HL, AF
+
+cbios-0.33/src/main_msx2+.asm
+============================================================
+; C-BIOS main ROM for an International MSX2+ machine
+;
+; Copyright (c) 2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2005 Joost Yervante Damad.  All rights reserved.
+; Copyright (C) 2005 BouKiCHi. All rights reserved.
+; Copyright (C) 2008 Eric Boon. All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/scancodes_de.asm
+============================================================
+; Scan code tables DIN (German) keyboard for C-BIOS
+;
+; Copyright (c) 2008 Eric Boon.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+; -------------------------------------
+; scan code tables
+
+cbios-0.33/src/main_msx2+_jp.asm
+============================================================
+; C-BIOS main ROM for a Japanese MSX2+ machine
+;
+; Copyright (c) 2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2005 Joost Yervante Damad.  All rights reserved.
+; Copyright (C) 2005 BouKiCHi. All rights reserved.
+; Copyright (C) 2008 Eric Boon. All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/font_jp.asm
+============================================================
+; JP version font designed by BouKiCHi.
+;
+; Copyright (c) 2002-2005 BouKiCHi.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+; Japanese Localized font
+
+cbios-0.33/src/tape.asm
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+;
+; The cassette routines: TAPION, TAPIN, TAPIOF, TAPOON, TAPOUT, TAPOOF, STMOTR.
+;
+; Taken over from zerobas (tape/tape.asm), where they were written as a
+; clean-room implementation against a Philips VG-8020 as a black box, with
+; every constant derived from the documented format and the Z80 clock and
+; tuned until recordings round-tripped; see zerobas's tape/PROVENANCE.md.
+;
+; MSX cassette signal (FSK): a '0' bit is one cycle of the low tone, a '1'
+; bit two cycles of the high tone (1200 / 2400 Hz at 1200 baud; at 2400 baud
+; both an octave higher). A byte is a start bit (0), 8 data bits LSB first and
+; stop bits (1). A block starts with a leader: a long run of the high tone.
+;
+; Writing: CAS-out is PPI port C bit 5, toggled through the PPI's bit set/reset
+; mode in timed loops. The rate is the one in the current speed (LOW_), which
+; the boot sets to 1200 baud from CS120; 2400 baud when it holds CS240's.
+;
+; Reading: CAS-in is PSG register 14 bit 7. The reader is not told the baud:
+; TAPION measures the leader's half-period and derives the threshold (LOWLIM)
+; between a short half (high tone) and a long one (low tone). That works at
+; 1200 and 2400 baud, and at the 3744 baud openMSX plays a .cas file at.
+
+cbios-0.33/src/main_msx2_br.asm
+============================================================
+; C-BIOS main ROM for a Brazillian MSX2 machine
+;
+; Copyright (c) 2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2005 Joost Yervante Damad.  All rights reserved.
+; Copyright (C) 2005 BouKiCHi. All rights reserved.
+; Copyright (C) 2008 Eric Boon. All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/scancodes_uk.asm
+============================================================
+; Scan code tables UK keyboard for C-BIOS
+;
+; Copyright (c) 2008 Eric Boon.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+; -------------------------------------
+; scan code tables
+
+cbios-0.33/src/hooks.asm
+============================================================
+; C-BIOS hook declarations
+;
+; Copyright (c) 2002-2003 BouKiCHi.  All rights reserved.
+; Copyright (c) 2003 Reikan.  All rights reserved.
+; Copyright (c) 2004 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2004 Manuel Bilderbeek.  All rights reserved.
+; Copyright (c) 2004-2006 Joost Yervante Damad.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+; called at start of interrupt subroutine, before it has been checked if
+; the interrupt was from VDP; used by e.g. RS232
+
+cbios-0.33/src/logo_msx2+.asm
+============================================================
+; C-BIOS main ROM for MSX2+ machines
+;
+; Copyright (c) 2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2005 Albert Beevendorp.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/font_us.asm
+============================================================
+; Font data for C-BIOS. Font designed by Eric Boon.
+;
+; Copyright (c) 2004 Eric Boon.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+; International version
+
+cbios-0.33/src/main.asm
+============================================================
+; C-BIOS main ROM
+;
+; Copyright (c) 2002-2005 BouKiCHi.  All rights reserved.
+; Copyright (c) 2003 Reikan.  All rights reserved.
+; Copyright (c) 2004-2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2004-2009 Albert Beevendorp.  All rights reserved.
+; Copyright (c) 2004 Manuel Bilderbeek.  All rights reserved.
+; Copyright (c) 2004-2005 Joost Yervante Damad.  All rights reserved.
+; Copyright (c) 2004-2005 Jussi Pitkänen.  All rights reserved.
+; Copyright (c) 2006-2007 Eric Boon.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/main_msx1_jp.asm
+============================================================
+; C-BIOS main ROM for a Japanese MSX1 machine
+;
+; Copyright (c) 2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2005 Joost Yervante Damad.  All rights reserved.
+; Copyright (C) 2005 BouKiCHi. All rights reserved.
+; Copyright (C) 2008 Eric Boon. All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/sub.asm
+============================================================
+; C-BIOS subrom file...
+;
+; Copyright (c) 2002-2005 BouKiCHi.  All rights reserved.
+; Copyright (c) 2004-2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2004-2005 Albert Beevendorp.  All rights reserved.
+; Copyright (c) 2004 Manuel Bilderbeek.  All rights reserved.
+; Copyright (c) 2004 Joost Yervante Damad.  All rights reserved.
+; Copyright (c) 2004-2005 Jussi Pitkänen.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/chput.asm
+============================================================
+; CHPUT routine for C-BIOS
+;
+; Copyright (c) 2006 Eric Boon.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+; -------------------------------------
+; $00A2 CHPUT
+; Function : Output character in A to screen
+; Input    : A = character code
+; Output   : -
+; Changes  : -
+
+cbios-0.33/src/main_msx1.asm
+============================================================
+; C-BIOS main ROM for an International MSX1 machine
+;
+; Copyright (c) 2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2005 Joost Yervante Damad.  All rights reserved.
+; Copyright (C) 2005 BouKiCHi. All rights reserved.
+; Copyright (C) 2008 Eric Boon. All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/systemvars.asm
+============================================================
+;
+; C-BIOS system variable declarations
+;
+; Copyright (c) 2002-2003 BouKiCHi.  All rights reserved.
+; Copyright (c) 2003 Reikan.  All rights reserved.
+; Copyright (c) 2004-2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2004 Manuel Bilderbeek.  All rights reserved.
+; Copyright (c) 2004-2006 Joost Yervante Damad.  All rights reserved.
+; Copyright (c) 2004-2005 Albert Beevendorp.  All rights reserved.
+; Copyright (c) 2005 Jussi Pitkänen.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+
+;-------------------
+; help function area
+;-------------------
+; Note: Functions defined in "main.asm" are disabled here.
+
+; F380-F384: interslot read
+;RDPRIM:         equ     $F380
+
+; F385-F38B: interslot read
+;WRPRIM:         equ     $F385
+
+; F38C-F399: interslot call
+;CLPRIM:         equ     $F38C
+
+; F39A-F3AD: workarea for the DEF USR statement
+; this area is initialized with the 10 times the value $475A, which gives
+; the error 'Syntax Error'
+
+cbios-0.33/src/hardware.asm
+============================================================
+; C-BIOS hardware related declarations
+;
+; Copyright (c) 2002-2005 BouKiCHi.  All rights reserved.
+; Copyright (c) 2003 Reikan.  All rights reserved.
+; Copyright (c) 2004-2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2004 Manuel Bilderbeek.  All rights reserved.
+; Copyright (c) 2004-2006 Albert Beevendorp.  All rights reserved.
+; Copyright (c) 2004-2005 Joost Yervante Damad.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+;---------------------------------------------------
+; I/O ports
+
+cbios-0.33/src/main_msx2.asm
+============================================================
+; C-BIOS main ROM for an International MSX2 machine
+;
+; Copyright (c) 2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2005 Joost Yervante Damad.  All rights reserved.
+; Copyright (C) 2005 BouKiCHi. All rights reserved.
+; Copyright (C) 2008 Eric Boon. All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/util.asm
+============================================================
+; C-BIOS utility routines
+;
+; Copyright (c) 2004 Maarten ter Huurne.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+;----------------------------------
+; Generic routine that implements a jump table.
+; Input:   HL = address of jump table
+;          A  = index in table
+; Changes: F, HL, BC (these are changed *before* jumping)
+
+cbios-0.33/src/statements.asm
+============================================================
+; C-BASIC statements
+;
+; Copyright (c) 2005 BouKiCHi.  All rights reserved.
+;
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+;
+
+; part of ROM Basic
+
+cbios-0.33/src/main_msx2+_br.asm
+============================================================
+; C-BIOS main ROM for a Brazillian MSX2+ machine
+;
+; Copyright (c) 2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2005 Joost Yervante Damad.  All rights reserved.
+; Copyright (C) 2005 BouKiCHi. All rights reserved.
+; Copyright (C) 2008 Eric Boon. All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/main_msx1_eu.asm
+============================================================
+; C-BIOS main ROM for a European MSX1 machine
+;
+; Copyright (c) 2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2005 Joost Yervante Damad.  All rights reserved.
+; Copyright (C) 2005 BouKiCHi. All rights reserved.
+; Copyright (C) 2008 Eric Boon. All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/player.asm
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+;
+; The background music player: plays the queues PLAY (or a program, through
+; PUTQ and STRTMS) fills, from the timer interrupt.
+;
+; Taken over from zerobas (basic/playsvc.asm, play_service), measured there
+; black-box against a Philips VG-8020 and NMS 8250 (twelve scenarios, every
+; PSG write per frame identical on both).
+;
+; A queue packet, as the player reads it:
+;   $FF                      the voice's end
+;   [n<<5 | dur 12..8] [dur 7..0] [vol] ([M hi] [M lo]) [tone hi] [tone lo]
+;   n = 1 is a rest (vol only); a note has vol, then the envelope period M
+;   when vol bit 6 is set, then the tone. vol bit 4: an envelope note.
+
+;--------------------------------
+; Function : Plays one interrupt's worth of music. For voices A, B and C, in
+;            that order, each only while its MUSICF bit is set: the voice
+;            block's first word goes down by one; at 0 the voice reads its
+;            next packet. An empty queue leaves the word at 0 (it wraps on
+;            the next interrupt). $FF silences the voice (R8+v := 0) and
+;            clears its MUSICF bit. A packet sets the word to its duration
+;            (0 counts as 65536) and R8+v to vol, the whole byte; a note
+;            also restarts the envelope (R13 := vol) when vol bit 4 is set,
+;            sets R11 and R12 to M when vol bit 6 is set, and sets the tone,
+;            low register first. When every voice has ended, the next round
+;            starts as STRTMS does.
+; Input    : MUSICF not 0
+; Registers: all but SP, alternates too (keyint has saved them)
+
+cbios-0.33/src/font_br.asm
+============================================================
+; Font data for C-BIOS. Font designed by Eric Boon.
+; Modified for BR by FRS
+;
+;
+; Copyright (c) 2004 Eric Boon.  All rights reserved.
+; Copyright (c) 2010 FRS.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+; Brazilian version
+; This NBR-9614:1986 (aka "BRASCII") charset is to the MSX-EN charset what the
+; DOS CP850 is to CP437. Nearly the same characters change when comparing the
+; two sets
+
+; The MSX-EN charset followed the DOS CP437 closely, changing only the
+; characters used to draw borders probably for copyright reasons.
+
+; The Brazilian charset applied the same formula to the DOS CP850, so it
+; changes the MSX-EN charset to try to get it as close as possible to the
+; DOS CP850
+
+cbios-0.33/src/inlin.asm
+============================================================
+; INLIN/PINLIN/QINLIN routines for C-BIOS
+;
+; Copyright (c) 2007 Eric Boon.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+;--------------------------------
+; $00AE PINLIN
+; Function : Reads a line typed with the screen editor, from column 1
+; Output   : BUF - the line, ended by a 0; HL - BUF - 1
+;            C-flag set when it ends with the STOP key
+; Registers: All
+
+cbios-0.33/src/basic.asm
+============================================================
+; C-BASIC(minibas) main ROM
+;
+; Copyright (c) 2005 BouKiCHi.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/scancodes_us.asm
+============================================================
+; Scan code tables US International keyboard for C-BIOS
+;
+; Copyright (c) 2008 Eric Boon.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+; -------------------------------------
+; scan code tables
+
+cbios-0.33/src/disk/driver.asm
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+; Part of zerobas-disk, included by disk.asm (build with `pasmo -I disk`).
+; the disk driver: DSKIO/DSKCHG/GETDPB/DSKFMT + WD2793 FDC primitives
+; CLEAN-ROOM: every constant, address and algorithm here traces to a public source
+; or a black-box oracle probe; nothing is derived from disassembly. See disk/PROVENANCE.md.
+
+; --- Disk entry-point handlers ---------------------------------------------
+
+; dskio — physical sector read/write (disk-ROM entry +$10; also the H.DSKIO
+; hook target). MSX2 TH disk ROM interface:
+;   in:  Cy = 0 read / 1 write; A = drive; B = sector count; C = media byte;
+;        DE = start logical sector; HL = transfer address
+;   out: Cy = 0 ok; Cy = 1 error with A = error code, B = sectors not done
+; Single-drive machine: the drive number is ignored (always drive A); the media
+; byte sets the seating (D-SIDES, below). Both directions are implemented: read via fdc_read_phys, write via
+; fdc_write_phys. See PROVENANCE.md §FDC / §DSKIO interface.
+
+cbios-0.33/src/disk/pageenv.asm
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+; Part of zerobas-disk, included by disk.asm (build with `pasmo -I disk`).
+; page-0 DOS environment: lay_page0_env + inter-slot vector handlers + int_h trampoline (Interface B)
+; CLEAN-ROOM: every constant, address and algorithm here traces to a public source
+; or a black-box oracle probe; nothing is derived from disassembly. See disk/PROVENANCE.md.
+
+; --- step 6: the page-0 MSX-DOS environment (provider-oracle-scope.md §8.4/§8.6)
+; With RAM switched into page 0 the page-0 BIOS ROM is gone, so the standard
+; inter-slot primitives the boot code + MSXDOS.SYS reach through ($000C RDSLT,
+; $0014 WRSLT, $001C CALSLT, $0024 ENASLT, $0030 CALLF) and the maskable-interrupt
+; vector ($0038) no longer exist. lay_page0_env writes a JP-vector table into
+; those page-0 cells pointing at OUR OWN handlers. The SYNCHRONOUS handlers (RDSLT/
+; WRSLT/CALSLT/ENASLT/CALLF) live here in page 1 and are only ever reached while page 1
+; is the disk ROM, so they survive every page-0 change. The MASKABLE-INTERRUPT handler
+; is the EXCEPTION (A-3): $0038 fires asynchronously, including AFTER COMMAND.COM
+; reclaims page 1 as the TPA (wa_seg_ram) — so it must NOT live in page 1. It is
+; installed into always-mapped high RAM (INT_H_HIRAM) and $0038 points there.
+;
+; CLEAN-ROOM: the vector SHAPE is the documented MSX inter-slot layout (MSX2 TH
+; ch.2; the §8.6 black-box trace confirmed live cells $000C/$001C/$0024/$0030/
+; $0038 in the working boot's page 0). The reference kernel's $DDxx targets are
+; opaque and never read/replicated — our targets are our own RAM-resident code.
+;
+; KEY ADVANTAGE (§8.4): our disk ROM stays in page 1 throughout boot, so the disk
+; path needs no real inter-slot switch — the $0030 CALLF handler routes H.PHYD's
+; CALLF straight to our DSKIO with a direct call. RDSLT/WRSLT/CALSLT operate on
+; the currently-mapped memory (sufficient while the boot's targets — our page-1
+; ROM and page-3 work area — stay mapped); ENASLT does a real primary-slot switch.
+; If the Tier-1 trap (a3) shows the boot reaches a genuinely-unmapped slot through
+; one of these, that handler is deepened then — never by reading the boot code.
+
+cbios-0.33/src/disk/init.asm
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+; Part of zerobas-disk, included by disk.asm (build with `pasmo -I disk`).
+; ROM header + signature, INIT, DOS-boot bridge, $4030/$50A9, DRVTBL, work-area builders + templates
+; CLEAN-ROOM: every constant, address and algorithm here traces to a public source
+; or a black-box oracle probe; nothing is derived from disassembly. See disk/PROVENANCE.md.
+
+; --- ROM skeleton -----------------------------------------------------------
+
+cbios-0.33/src/disk/runtime.asm
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+; Part of zerobas-disk, included by disk.asm (build with `pasmo -I disk`).
+; free-tail runtime: relocated templates + shared pg0_mainrom_* helpers + conout_body + int_h_body (Interface B)
+; CLEAN-ROOM: every constant, address and algorithm here traces to a public source
+; or a black-box oracle probe; nothing is derived from disassembly. See disk/PROVENANCE.md.
+
+; --- shared page-0 main-ROM inter-slot helpers (CONOUT M8 + int_h A-2) ----------
+; pg0_mainrom_in - save the current $A8 to PG_SV_A8 and page the main BIOS ROM into
+; page 0. PORTABLE (no machine-specific hardcode): the main-ROM slot is read at runtime
+; from EXPTBL[0] ($FCC1) - the standard cell holding the slot id (bit7=expanded,
+; [3:2]=subslot, [1:0]=primary). Sets page-0's $A8 primary to that primary and, if the
+; slot is expanded, programs its page-0 SECONDARY subslot too. Only the page-0 (and,
+; transiently, page-3) $A8 fields move: page 1 (our disk ROM) keeps running this code
+; and page 2 (the stack) survives, so call/ret is safe. Caller MUST be DI and MUST pair
+; with pg0_mainrom_out. Clobbers A,B,C,D,E,H,L (callers save what they need).
+; CLEAN-ROOM: EXPTBL/$FCC1, SLTTBL/$FCC5, the $A8 primary register and the $FFFF
+; secondary protocol are documented MSX BIOS ABI (MSX2 TH ch.2/2.4); no oracle bytes.
+; NOTE: on the CF-3300 EXPTBL[0]=$00 (unexpanded), so the primary path is exercised+
+; validated; the expanded sub-path is spec-derived and NOT reachable here (review queue).
+; 💰 D-RNDFCB (2026-11-08): pg0_mainrom_in WAS ONLY `jp br_mainin_tmpl` (D-DISKCARVE had
+; made it the bridge template's own page-0 switch, run in place); its callers now call
+; br_mainin_tmpl directly and the 3-byte veneer is gone. The contract above is
+; br_mainin_tmpl's.
+
+; (fac_cached_entry -- D-DISKCARVE3: fat_have_free_cluster's and getalloc_body's sector-cached FAT entry read,
+; FAT_WRTMP2 the cached sector -- is GONE, D-COPYSLOW step 3 S1 (2026-12-01): both scan the RAM image.)
+
+; (pg0_mainrom_out is in disk/kernel.asm in front of the $75A5 pin since D-WRRNDEXT,
+; whose wrapper needed this region's bytes.)
+
+; --- conout_body - the real $5454 CONOUT (M8/8.67; char-reg fix M10/§8.80) ------
+; Emit the char (in E) via the main-ROM CHPUT ($00A2). Reached from the $5454 veneer
+; (jp conout_body). Pages the main ROM into page 0 (pg0_mainrom_in), calls CHPUT,
+; restores (pg0_mainrom_out). DI spans the window; EI on exit.
+;   in:  E = char ; out: A = char, BC/DE/HL/IX/IY preserved
+; CHAR REGISTER = E (not A). The $5454 CONOUT contract passes the char in E: the
+; relocated MSX-DOS kernel's per-char console output (caller $D88A) loads E=char and
+; leaves A=0, so reading A emitted $00/garbage for ALL COMMAND.COM-phase + A>-prompt
+; output (banner/date/prompt rendered as constant tiles). The early MSXDOS.SYS sign-on
+; (caller $0320) happens to pass the char in BOTH A and E, so the old A-read worked
+; there and HID the bug -- the exact "early works, COMMAND fails" discriminator. E is
+; the register common to BOTH callers. Black-box proven: $7922-entry callseq shows E
+; spelling "MSX-DOS version 1.03" (early) and "Sun 84-01-01"/"A>" (kernel), A=0.
+; CLEAN-ROOM: E=char is the MSX-DOS BDOS CONOUT (func 2) ABI convention; no oracle bytes.
+;
+; M22a: $5454 is ALSO the canonical BDOS $06 DIRIO entry; the kernel routes both
+; funcs here (tier2-m22-cpmver-spec.md §4.7/§6.3). C holds the BDOS function code
+; ONLY on calls routed through the kernel's common BDOS dispatch (ret=$D88A, the
+; same discriminator §3 uses to confirm "called directly by the kernel
+; dispatcher" for every other M22a entry) — DIRECT callers that reach $5454
+; without going through that dispatch (COMMAND.COM's own column-padding print
+; loop, or the early $0320 MSXDOS.SYS sign-on documented above) can leave
+; ANYTHING in C, since it's just whatever register a caller-internal loop
+; happened to be using. Self-caught in verification: checking C alone made a
+; padding loop's counter passing through C=$06 misfire into the DIRIO branch on
+; a plain space character, corrupting DIR's screen output (no spec section —
+; a plain safety gap in the discriminator, not a contract question). So the
+; return address is peeked FIRST (without disturbing the stack) and C is only
+; trusted when ret==$D88A; the published DIRIO input-vs-output convention
+; (E=$FF is input) is checked only after that.
+; The caller's AF is pushed FIRST, before any of this touches flags: the
+; original code's first instruction (`ld a,e`) never affected flags, so every
+; existing caller relies on ITS OWN entry flags surviving the call untouched
+; (the M8 kernel path tests them, e.g. for line-wrap bookkeeping).
+
+cbios-0.33/src/disk/basic/fatiow-body.inc
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+
+; fatiow-body.inc -- fat_io_putbyte + fwr_bytes_inc + fat_io_close.
+; ===========================================================================
+; 🏗️ 2026-10-19 (D-ROMSIZE step 1): DISK.ROM IS THE ONLY BUILD THAT ASSEMBLES THIS
+; BODY. The sub-ROM save tenant stopped including it when BSAVE's disk engine --
+; its last writer -- moved to disk.rom (hk_dpbsave); main includes it at its
+; original position and assembles nothing (the gate below). The history that
+; follows describes the sub-ROM copy as it was.
+; Extracted VERBATIM from basic/fat.asm so the sub-ROM SAVE tenant
+; (sub/save.asm, SUBROM_IDX_SAVE) gets a byte-identical SUB-LOCAL copy instead
+; of a second hand-maintained one. This is the WRITE mirror of fatio-body.inc,
+; which did the same for the read cursor and sub/bload.asm (until 2026-10-19:
+; BLOAD's disk load is disk.rom's, and so is fatio-body.inc's one home).
+;
+; ~~fat_io_putbyte and fwr_bytes_inc STAY resident -- the per-byte hot path of
+; PRINT # and the ASCII SAVE.~~ 🏗️ S10 increment 3 (D-ASAVEDOUT, 2026-10-08):
+; NOTHING HERE IS RESIDENT ANY MORE. PRINT# went to disk.rom's record writer in
+; S10.B, and SAVE ,A to disk.rom's copy of THIS file; main assembles none of
+; it. In the tenant and in disk.rom fat_flush_data_sector binds to the REAL
+; implementation beside it -- a plain in-page call.
+; 🔴 SBH-3 (2026-10-03): fat_io_close's resident copy IS GONE. Its body
+; assembles only under SUB_BUILD / DISK_BUILD; in main it is a stub in
+; basic/fat.asm's shim block (DISKOP_SEL_FAT_IO_CLOSE, fatprim row 24, served
+; by sub/save.asm's t_fat_io_close). One crossing per close instead of two.
+;
+; fat.asm still includes this at its ORIGINAL POSITION, so the three homes
+; share one source text.
+;
+; CLEAN-ROOM: our own code, moved. FAT12 provenance unchanged
+; (basic/PROVENANCE.md §disk DSKIO host engine).
+; ===========================================================================
+
+; fat_io_putbyte — append the byte in A to the open-for-write file.
+;   in:  A = byte to write.
+;   out: Cy = 0 ok; Cy = 1 = disk full / write error.
+; Buffers the byte into FAT_DBUF at offset FWR_BUFLEN; when the buffer fills
+; (512 bytes) it is flushed to the file's current data sector (allocating/extending
+; the cluster chain as needed) and the buffer resets. FWR_BYTES accumulates the
+; true byte count for fat_io_close to stamp into the directory entry. The flush's
+; DSKIO clobbers all registers, so state is kept in RAM.
+; 🏗️ S10 increment 3 (D-ASAVEDOUT): MAIN NO LONGER ASSEMBLES THIS FILE'S
+; BODIES. Its last two callers -- pchar's SAVE ,A arm and sv-diskwr.inc's
+; disk_putbyte -- went to disk.rom (H_CHOUT with no channel live), so all
+; three are SUB_BUILD / DISK_BUILD only, like fat_io_close before them.
+
+cbios-0.33/src/disk/basic/fatiocreate-body.inc
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+
+; fatiocreate-body.inc -- fat_io_create (the sequential FAT12 WRITE open).
+; ===========================================================================
+; 🏗️ 2026-10-19 (D-ROMSIZE step 1): DISK.ROM IS THE ONLY BUILD THAT ASSEMBLES THIS
+; BODY. The sub-ROM save tenant stopped including it when BSAVE's disk engine --
+; its last writer -- moved to disk.rom (hk_dpbsave); main includes it at its
+; original position and assembles nothing (the gate below). The history that
+; follows describes the sub-ROM copy as it was.
+; Extracted VERBATIM from basic/fat.asm so the sub-ROM SAVE tenant
+; (sub/save.asm, SUBROM_IDX_SAVE) gets a byte-identical SUB-LOCAL copy instead
+; of a second hand-maintained one. This is the WRITE mirror of fatio-body.inc,
+; which did the same for the read cursor and sub/bload.asm (until 2026-10-19:
+; BLOAD's disk load is disk.rom's, and so is fatio-body.inc's one home).
+;
+; 🔴 SBH-3 (2026-10-03): THE RESIDENT COPY IS GONE. The body below assembles
+; only under SUB_BUILD / DISK_BUILD; in main, fat_io_create is a stub in
+; basic/fat.asm's shim block (DISKOP_SEL_FAT_IO_CREATE, fatprim row 23, served
+; by sub/save.asm's t_fat_io_create). It used to stay resident, with
+; fat_mount / fat_dir_create as marshalling STUBS over the fatprim tenant on
+; that side; inside the tenant (and in disk.rom) the same source text binds to
+; the REAL implementations sitting beside it in sub/fatprim.asm -- plain
+; in-page calls. One crossing per create now instead of two.
+;
+; fat.asm still includes this at its ORIGINAL POSITION, so the stub's callers
+; and the sub/disk bodies share one source text.
+;
+; CLEAN-ROOM: our own code, moved. FAT12 provenance unchanged
+; (basic/PROVENANCE.md §disk DSKIO host engine).
+; ===========================================================================
+
+; fat_io_create — create (truncate-or-make) the file named in DISK_FCB_NAME for
+; sequential WRITE from offset 0.
+;   out: Cy = 0 created (stream ready); Cy = 1 = mount / dir-full / I/O error.
+; Mounts, makes/reuses a root-dir slot (fat_dir_create), and resets the write
+; iterator: no cluster yet, empty buffer, zero bytes. The first cluster is
+; allocated lazily on the first flush.
+
+cbios-0.33/src/disk/basic/sv-bsvdisk.inc
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+
+; sv-bsvdisk.inc -- BSAVE's DISK write engine (bsv_open .. bsv_data, disk_putword).
+; ===========================================================================
+; 🏗️ D-ROMSIZE step 1 (2026-10-19): INCLUDED BY disk.rom ALONE (disk/kernel.asm,
+; in the hole after the pinned $50E0 CONIN entry), reached through H_FOPEN with
+; FOPEN_SEL_BSAVE -> hk_dpload -> hk_dpbsave, which shares hk_dpsave's prologue
+; and unwind. The CF-3300's BSAVE enters $FE5D exactly once, never $FE71, and no
+; claimed cell per byte (scratchpad/bsave_hook_run.out), so the whole write --
+; create, the fit verdict, the 7-byte header, the data, the close -- is one
+; crossing. Main keeps the parse (basic/save.asm do_bsave: the name, start, end,
+; exec / `,S`, and the end of the statement BEFORE the open) and the diskless /
+; device dispatch; every value crosses in its RAM home (DISK_FCB_NAME, CURPTR,
+; DSV_END, EXECPTR, VRAM_FLAG -- published to this ROM by tools/gen_resident_abi.py).
+;
+; HISTORY. One of the five SAVE-family WRITE ENGINES evicted from main page 1 into
+; the sub-ROM PAGE-1 tenant sub/save.asm (SUBROM_IDX_SAVE) to fund `TIME` and
+; interrupt-traps T5 (docs/decision-fund-time-and-t5.md, D-FUND-1), over the
+; sub-ROM's own copy of the FAT engine (sub/fatprim.asm). Tokenised SAVE left that
+; tenant for disk.rom in step 12 (D-SAVEPORT); this body followed on 2026-10-19,
+; VERBATIM, over disk.rom's own fat_io_create / fat_io_putbyte / fat_io_close and
+; fat_fits -- the same four bodies hk_dpsave already uses -- so the file on the
+; disk is byte-for-byte what the tenant wrote.
+;
+; `sv_load_error` is disk.rom's: DISKOP_STATUS := 3 and an unwind to hk_dpsave's
+; frame from any depth (D-DISKFULL / D-DISKFULLRETRY), so the FIRST failure ends
+; the write and main's disk_error raises the mapped code once. The tenant's copy
+; also called TAPIOF and set ERRMARK; a disk write never armed the tape.
+;
+; CLEAN-ROOM: our own code, moved. Cassette/disk format provenance unchanged
+; (basic/PROVENANCE.md).
+; ===========================================================================
+
+; disk_putword -- write the 16-bit little-endian word stored at RAM address HL out
+; through disk_putbyte (low byte then high byte). disk_putbyte clobbers HL (and
+; everything else), so the source address is kept in a RAM slot (DSV_PTR, which is
+; otherwise only used by tokenised SAVE's own loop and is free during the BSAVE
+; header) and reloaded for the high byte rather than trusted in a register.
+;   in:  HL = address of a 2-byte LE word in page-3 RAM.
+;   out: both bytes appended to the write stream. Clobbers all (via disk_putbyte).
+; (It lived in basic/sv-diskwr.inc under `IF SUB_BUILD` until 2026-10-19 -- see
+; the note there; this file is its only caller and disk.rom its only home.)
+
+cbios-0.33/src/disk/basic/fatfits-body.inc
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+
+; fatfits-body.inc -- fat_fits, the free-space verdict of the writers the CF-3300
+; refuses whole (D-SAVEFULLSTAMP). Its own file, not a part of fat-prim-body.inc:
+; that body sits in a pinned disk.rom region with no room for it, so disk.rom
+; includes this one in the free region before $5FE5, and the sub-ROM next to its
+; fat-prim-body include. It calls fat_count_free, which both homes assemble.
+;
+; CLEAN-ROOM: our own code; the behaviour it serves is measured black-box
+; (scratchpad/bsvfull_stamp.out, scratchpad/savefull_probe.py).
+
+; fat_fits -- will a file of HL+1 bytes fit in the free clusters? (D-SAVEFULLSTAMP)
+;   in:  HL = bytes - 1, CF = its bit 16 (from the caller's `add hl,de`)
+;   out: A = 0 fits, $FF does not. Mounts (through fat_count_free).
+; For the writers the CF-3300 REFUSES WHOLE -- BSAVE and tokenised SAVE: when the
+; image cannot fit it writes only the head and closes (scratchpad/bsvfull_stamp.out,
+; savefull_probe.py), so the writer must know BEFORE the data. Call it right
+; after the create: the count borrowed FAT_DBUF (still empty there) and
+; FWR_CLUS/FWR_FIRST, which are re-zeroed here so the stream starts as created.
+; (D-COPYSLOW step 3 S1, 2026-12-01: the count walks the RAM FAT image in
+; registers now and borrows neither; the re-zeroing stays, harmless, as the
+; created stream's state.)
+
+cbios-0.33/src/disk/basic/sv-savdisk.inc
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+
+; sv-savdisk.inc -- SAVE's tokenised DISK write engine (sav_disk_write .. sav_data).
+; ===========================================================================
+; One of the five SAVE-family WRITE ENGINES evicted from main page 1 into the
+; sub-ROM PAGE-1 tenant sub/save.asm (SUBROM_IDX_SAVE) to fund `TIME` and
+; interrupt-traps T5 together -- docs/decision-fund-time-and-t5.md, D-FUND-1.
+; BLOAD's mirror, and the same mechanism: beside fatprim_tenant the FAT12 write
+; primitives are in-page calls instead of cross-slot round trips.
+;
+; The text is VERBATIM. basic/save.asm leaves a tenant-call stub under the SAME
+; entry label as the body it replaced, which is why the
+; `jr`/fall-through reaching it from the resident PARSE needs no edit.
+;
+; `sv_load_error` is the one rebound name: resident it is a zero-byte EQU onto
+; `load_error`; in the tenant it is the
+; sub-local reporter that sets SV_STAT and lets the resident stub report ONCE.
+; ~~Its `ret`-not-abort shape is preserved exactly~~ -- 🔴 NOT ANY MORE: in
+; disk.rom (the only home of this engine now) sv_load_error ABORTS to
+; hk_dpsave (D-DISKFULL, `hkds_run`), see [[load-error-is-not-abort]].
+;
+; CLEAN-ROOM: our own code, moved. Cassette/disk format provenance unchanged
+; (basic/PROVENANCE.md).
+; ===========================================================================
+
+                ; --- (no flag) tokenised save: create + $FF marker + image --
+
+cbios-0.33/src/disk/basic/fat-prim-body.inc
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+
+; fat-prim-body.inc — the FAT12 primitive/sector layer (shared body).
+;
+; docs/spec-evict-diskfile-cluster.md §11 (Phase 1). This is the CALSLT-pure,
+; coarse (per-sector/cluster/directory) FAT12 engine BELOW the byte-stream
+; cursor: physical sector I/O (dskio_calslt/read_sector/write_sector), mount,
+; directory search (fat_find/name_cmp), cluster-chain walk (fat_open/
+; fat_advance/fat_next_cluster/fat_read_file_sector), free-cluster allocation
+; and FAT12 write-back (fat_alloc_cluster/fat_write_fat_entry -- the image, written
+; back by disk/kernel.asm's img_flush since D-COPYSLOW step 3 S3 -- fat_total_clusters/fat_count_free/
+; fat_flush_data_sector), and directory create/update (fat_dir_create/
+; fat_dir_update). The BYTE-GRANULAR fat_io_* cursor (fat_io_open..
+; fat_io_close) is NOT part of this file — it stays main-ROM-resident in both
+; builds (spec §11's "why the cursor must not move now": the ARL_GETBYTE
+; polymorphic RAM vector points at it, and that vector is only valid while the
+; owning code is mapped in). `fat_delete` is ALSO primitive-layer (spec §11's
+; table), but it sits AFTER the cursor in the original file, so it lives in
+; the separate basic/fat-delete-body.inc (kept out of THIS file to preserve the
+; original byte order — primitives, then cursor, then fat_delete; see that file's
+; own header).
+;
+; Home (the format-body.inc / pu-render.inc pattern,
+; docs/spec-evict-call-format.md, docs/spec-evict-printusing.md):
+;   * (retired) lean 16 KB cart, inline at this
+;     file's original position (right after the file header, before the
+;     fat_io_* cursor) — byte-identical to the pre-eviction build (this file
+;     is a pure relocation of that exact code, nothing added/removed/
+;     reordered).
+;   * sub-ROM PAGE-1 tenant (sub/fatprim.asm, repack): fatprim_tenant reads
+;     a DISKOP_OP selector byte (RAM) and jumps to the requested primitive
+;     below, with HL/DE intact (the primitive's own real inputs). Every
+;     primitive's Cy/Z/register outputs are marshalled back through the
+;     DISKOP result block (RAM) by a small tenant-side wrapper in
+;     sub/fatprim.asm, because Cy cannot ride back through subrom_call/
+;     CALSLT (spec §4/§11, the `sub/format.asm` "Cy cannot ride back" rule).
+;     `write_sector`/`dskio_calslt` below ARE the tenant's sub-local CALSLT
+;     copy (this file is included there wholesale, so no separate
+;     duplication is needed the way `sub/format.asm` needed one for
+;     write_sector alone — here the primitive/sector layer BEING MOVED
+;     already starts at dskio_calslt).
+;
+; 🗑️ 2026-10-19 (D-ROMSIZE step 1): THE SUB-ROM HALF OF THAT STORY IS OVER. Every
+; fatprim row that reached a primitive is retired (sub/fatprim.asm); BSAVE's disk
+; write, then BLOAD's disk load -- the last two callers -- moved to disk.rom, and
+; sub/fatprim.asm no longer includes this file. Its ONE home is disk.rom
+; (disk/kernel.asm, D-FATENG Option 2), so the `IF DISK_BUILD` / `IF SUB_BUILD`
+; gates it carried are gone and every line below is disk.rom's.
+;
+; Clean-room: our own code, extracted verbatim from basic/fat.asm (see that
+; file's header for the full FAT12/DSKIO provenance / oracle citations).
+
+; ===========================================================================
+; Physical-sector primitives — the ONLY routines that differ from disk.asm.
+; They CALSLT the disk ROM's standard DSKIO entry ($4010) across slots, with the
+; MSX2-TH register convention (A=drive, B=#sectors, C=media, DE=first logical
+; sector, HL=buffer, CY=direction). DISKSLOT (the INIT-scan capture) is the slot;
+; the target address is the FIXED $4010 offset (NOT the SYSTEM-vector bdos_entry).
+; ===========================================================================
+
+; dskio_calslt — issue one DSKIO call across slots to the in-slot disk ROM.
+;   in:  A=drive, B=#sectors, C=media descriptor, DE=first logical sector,
+;        HL=transfer buffer, CY=direction (clear=read / set=write).
+;   out: CY=0 ok; CY=1 error (A=DSKIO error code, B=sectors not transferred).
+; CALSLT clobbers IX/IY and (per its contract) the register file, but it preserves
+; the direction CY into DSKIO and returns DSKIO's result CY (see file header).
+; The slot word is built in RAM (CALSLT reads the slot from IYh): we reuse the
+; INIT-scan CALSLT word SCAN_IY ($E0D9), dead once the REPL runs, exactly as
+; bdos_call did. DSKIO_ENTRY = $4010 is the disk-ROM interface table's DSKIO offset
+; (MSX2 TH §5; header is 16 bytes so the table starts at +$10).
+; 🏗️ D-FATENG Option 2: the CROSS-SLOT half is omitted from disk.rom, which
+; reaches the drive LOCALLY. Gating it out keeps DISKSLOT / SCAN_IY -- basic-core
+; cells the disk ROM does not define -- out of that assembly.
+; 🔴 BUT THE ERROR MAPPING BELOW IS **NOT** GATED OUT ANY MORE, AND THAT WAS A
+; REAL DEFECT, NOT A TIDY-UP (D-DPLMOVE, spec-diskcode-eviction.md §6.6o). It
+; used to sit inside the ELSE arm, so `disk.rom` mapped no DSKIO failure to an
+; MSX ERR code and wrote no DISKOP_ERR. It did not matter while every disk-ROM
+; verb reached the drive by calling BACK into main's engine -- `hk_dpload` is the
+; first that does not, and at an EMPTY DRIVE `LOAD"X"` printed `load error`
+; instead of raising ERR 70, because main's `disk_error` raises what is in
+; DISKOP_ERR and nothing had put anything there. One `l.load` row went red
+; against twelve green siblings.
+; 🗑️ 2026-10-19 (D-ROMSIZE step 1): disk.rom is this file's ONLY home now, so the
+; `IF DISK_BUILD` / `ELSE` around the next routine is gone with its ELSE arm --
+; the CROSS-SLOT dskio_calslt (CALSLT to DISKSLOT's $4010 through SCAN_IY, with
+; D-BLDI's "give a caller that ran with interrupts on its EI back after each
+; sector": scratchpad/verbclock_run.out). Its last callers were the sub-ROM BLOAD
+; tenant's disk reads, which disk.rom's hk_dpbload does now -- with `ei` at its
+; entry and the driver keeping the caller's state per sector (fdc_di_save), the
+; same TIME behaviour by another road (D-LOADDI).
+; read_sector / fatprim_write_sector and the two buffers' entries -- HERE, in front of
+; dskio_calslt, so the read path FALLS INTO it (the comments further down say what each
+; entry promises). 💰 D-DISKREREAD (2026-11-26): both directions share `ld bc,$0100`
+; (B = 1 sector, C = 0 = not a media ID, D-SIDES / D-SIDEWRITE) and fall into the DSKIO
+; call instead of each loading B/C/A and `jr dskio_calslt`, 8 B.
+
+cbios-0.33/src/disk/basic/fatio-body.inc
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+
+; fatio-body.inc — the sequential FAT12 READ layer (fat_io_open + fat_io_getbyte).
+; ===========================================================================
+; ONE home since 2026-10-19: disk.rom (disk/kernel.asm -- LOAD, MERGE and, since
+; that date, BLOAD's hk_dpbload), where fat_mount/fat_find/fat_open/
+; fat_read_file_sector bind to its own FAT engine. It was shared, byte-identically,
+; with the sub-ROM PAGE-1 BLOAD tenant (sub/bload.asm, docs/spec-traps-t3-key.md
+; §7.6), whose copy bound them to sub/fatprim.asm's; that disk path moved to
+; disk.rom (D-ROMSIZE step 1) and the sub-ROM include went with it.
+; 🗑️ S10.C (2026-10-15): THE RESIDENT MAIN COPY IS GONE. This header said "The
+; resident copy must stay — do_load, ex_merge and the file verbs all use it";
+; do_load and ex_merge moved to disk.rom with steps 9 / 11, and OPEN FOR INPUT,
+; the last file verb on it, with S10.C (hk_finp / hk_chin read the channel's FCB
+; row, not this cursor). basic/fat.asm no longer includes it.
+;
+; CLEAN-ROOM: extracted verbatim from our own basic/fat.asm. FAT12 provenance is
+; unchanged (basic/PROVENANCE.md §disk DSKIO host engine).
+; ===========================================================================
+
+; 🗑️ fat_io_open -- `call fat_mount / ret c` falling into fat_io_find, the
+; combined open -- IS GONE (S10.C, 2026-10-15). Main was its only caller (OPEN FOR
+; INPUT); both ROMs that then included this body mount SEPARATELY and enter
+; below, which is D-BLNF's whole point, so its 4 B were dead in each and
+; allowlisted as "load-bearing in main" (tools/deadcode-allow.txt). That reason
+; left with main's copy, and so did the two allowlist lines.
+; fat_io_find — open the file named in DISK_FCB_NAME for sequential READ, for a
+; caller that has already mounted and wants the find's carry BY ITSELF. Cy out
+; of here means precisely "the volume mounted and the 8.3 name is NOT in the
+; directory" — the tail below cannot set it (it ends `or a`). D-BLNF: that is how
+; disk.rom's hk_dpload / hk_aopen / hk_dpbload tell NOT FOUND from a mount/I-O
+; fault (disk/kernel.asm) -- hk_dpbload since 2026-10-19, when it took the BLOAD
+; tenant's disk path, which told them apart the same way. Primes the read iterator, seeds the
+; bytes-remaining counter from the true file size, and marks the sector buffer
+; empty so the first fat_io_getbyte refills it.
+
+cbios-0.33/src/disk/basic/sv-diskwr.inc
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+
+; sv-diskwr.inc -- the sequential DISK write helpers (disk_write_begin/putword/putbyte/write_end).
+; ===========================================================================
+; Clean-room: zerobas's own code, built on this project's own FAT12 engine over
+; the STANDARD $4010 DSKIO entry -- the public FAT12 format, no disk-ROM
+; internals. Nothing here is derived from a disassembly or byte-copy of any
+; reference ROM. Basis: basic/PROVENANCE.md.
+; ===========================================================================
+
+; Shared disk-write helper (the WRITE analogue of the read side's fat_io_open /
+; fat_io_getbyte). Built on the loader-side FAT12 engine over the STANDARD $4010
+; DSKIO entry (basic/fat.asm) — disk-ROM-independent, NOT the private bdos_entry.
+; disk_write_begin creates a fresh file; disk_putbyte appends one byte (the engine
+; buffers it into a 512-byte sector and flushes whole sectors as they fill);
+; disk_write_end flushes the partial final sector and stamps the directory size.
+; The engine tracks exact byte counts, so the on-disk file size is its true length
+; (no 128-byte record zero-padding) — SAVE/BSAVE produce byte-exact images.
+
+; disk_write_begin — require a recorded disk-ROM slot, then Create (truncate-or-
+; make) the file named in DISK_FCB_NAME and arm the sequential-write iterator.
+; On any failure jumps to sv_load_error (does not return).
+;
+; DOCUMENTED DIVERGENCE (no write rollback): fat_io_create stamps the directory
+; entry up front. If a later disk_putbyte/disk_write_end fails mid-stream (disk
+; full / write error), the error path jumps to sv_load_error WITHOUT fat_io_close, so
+; the entry is left with an un-stamped size/first-cluster (a zero-length or partial
+; file). Acceptable for a game loader — a failed SAVE simply needs re-issuing — and
+; no caller depends on atomic write; surfaced here so it is not mistaken for a bug.
+
+cbios-0.33/src/disk/basic/tokpay-body.inc
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+; --- tok_payload: how many constant bytes follow a program-text byte ----------
+; D-LOADBASE (2026-10-22). Shared by the three tokenised loaders -- CLOAD / LOAD
+; (sub2/tapeprog.asm ctp_scan, zerobas-sub2 page 0; main's basic/cload.asm until
+; D-P0CB's tape-loop slice, 2026-10-24), the tape file skip
+; (basic/casmatch-body.inc, zerobas-sub) and the disk LOAD (disk/kernel.asm
+; hdl_line) -- each ROM includes its own copy (none can call another's page 1,
+; and the tape reader's is on its per-byte path, where a crossing costs time).
+; A loader scans the FIRST line of a file for its $00 terminator, because the
+; first line's length cannot come from the link words without the SAVING
+; machine's text base: the CF-3300 LOADs a program SAVEd with TXTTAB at $C001
+; and lists it; zerobas assumed $8001 and loaded garbage
+; (scratchpad/txttab_saveload.out). A constant may hold $00 bytes (`256` is
+; $1C $00 $01, `&H100` $0C $00 $01; scratchpad/txttab_saveload2.out: the CF-3300
+; loads both), so its bytes are passed over by count:
+;   $0B octal, $0C hex, $0D line pointer, $0E line number, $1C integer: 2
+;   $0F a byte constant: 1      $1D single: 4      $1F double: 8
+; (MSX2 TH, the tokenised program format.) A byte after $FF (a function token)
+; is never $00, and quoted text cannot be typed with these control codes.
+;   in: A = the byte   out: A = its constant's length (0: none)   C clobbered
+; CLEAN-ROOM: our own code; the format is the published one (MSX2 TH) and the
+; loading behaviour is measured black-box on the CF-3300 (the two .out files
+; above). No reference ROM byte read.
+
+cbios-0.33/src/disk/basic/fat-delete-body.inc
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+
+; fat-delete-body.inc — fat_delete (shared body), the LAST primitive-layer
+; routine (docs/spec-evict-diskfile-cluster.md §11).
+;
+; SEPARATE from basic/fat-prim-body.inc only because fat_delete sits AFTER the
+; resident fat_io_* byte cursor in the original basic/fat.asm (mount/find/
+; next-cluster/alloc/dir-create/dir-update come BEFORE the cursor; fat_delete
+; comes AFTER it) — so the original byte order (primitives, then cursor,
+; then fat_delete) can only be preserved by including this
+; routine at its ORIGINAL position, separately from the earlier bulk. Same
+; two-home inclusion pattern as fat-prim-body.inc (see that file's header):
+; retired lean 16 KB cart inlined it verbatim at
+; its original position; the sub-ROM PAGE-1 tenant (sub/fatprim.asm) includes
+; it alongside fat-prim-body.inc (order doesn't matter there — no byte-
+; identity constraint on the tenant image).
+;
+; Clean-room: our own code, extracted verbatim from basic/fat.asm (see that
+; file's header for the full FAT12/DSKIO provenance / oracle citations).
+
+; fat_delete — delete the file named in DISK_FCB_NAME: free its FAT cluster chain
+; and mark its directory entry deleted ($E5). Mounts first. 🔨 D-COPYSLOW step 3 S3
+; (2026-12-01): the frees dirty the image; the FAT goes out after the entry (img_flush).
+;   out: Cy = 0 deleted; Cy = 1 not found / mount / I-O error.
+; Composed from fat_find (which now records the entry location in FWR_DIRSEC /
+; FWR_DIROFF), fat_next_cluster, and fat_write_fat_entry. Sources: Microsoft FAT
+; spec — a deleted directory entry's first byte is $E5; freeing a chain writes 0
+; to each of its FAT entries (in every FAT copy, done by fat_write_fat_entry).
+
+cbios-0.33/src/disk/disk.asm
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+
+; zerobas-disk — disk.asm
+; ===========================================================================
+; A clean-room MSX1 disk-interface ROM. Standalone 16 KB ROM that lives in an
+; internal expansion slot (slot 3-1, page 1, $4000-$7FFF) on a built-in-disk
+; MSX1. See README.md and disk/PROVENANCE.md.
+;
+; CLEAN-ROOM DISCIPLINE: every constant, address, and algorithm here traces to
+; an allowed source (MSX2 Technical Handbook, the FDC datasheet, Microsoft FAT
+; spec, ECMA-107, openMSX/C-BIOS sources, or this project's own black-box
+; oracle observations). Nothing is derived from any disk-ROM or MSX-BASIC
+; disassembly. See disk/PROVENANCE.md.
+;
+; FDC NOTE: the CF-3300's actual FDC is the Fujitsu MB8877A; it is WD179x-family
+; compatible, so the WD2793 datasheet is a faithful compatible-family reference
+; for the identical command/status register interface (oracle-validated
+; byte-identical to the real CF-3300). openMSX models this FDC as a WD2793.
+; "WD2793" below refers to that compatible interface, not a different chip.
+;
+; Runtime model: this is an "AB" disk-interface ROM. At boot the BIOS finds the
+; header at $4000 and calls INIT, which (1) installs the standard HPHYD ($FFA7)
+; -> DSKIO ($4010) inter-slot hook so a real MSX-BASIC / MSX-DOS host can drive
+; us via PHYDIO (the Phase-1.5 PROVIDER surface), and (2) publishes the BDOS
+; entry point via the SYSTEM ($F37D) sysvar (and seeds the default DTA), then
+; returns. (Since D-DISKROMHOST INIT only claims HIMEM and the hooks -- (1), and
+; H.RUNC; (2), the rest of the set-up and the DOS boot run from the host's first
+; H.RUNC call, as on a stock disk ROM -- disk/init.asm.) zerobas-BASIC itself reaches the file layer
+; through that SYSTEM-vector BDOS entry across slots with CALSLT (the internal
+; path) — NOT through the H.* / HPHYD chain; HPHYD exists for FOREIGN hosts. The
+; disk subsystem reaches the physical driver through the six fixed-offset entry
+; points at $4010..$401F.
+;
+; STATUS: INIT installs the HPHYD->DSKIO hook (provider direction) and publishes
+; the BDOS entry + DTA default (internal direction). The FDC driver is
+; implemented (WD2793, National memory-mapped register map, polled sector read
+; AND polled sector write — physical write primitive). The FAT12 read layer is
+; implemented (BPB parse, cluster-
+; chain walk, root-directory 8.3 search, sequential file-sector read) as
+; internal helpers. The BDOS/FCB layer is implemented (bdos_entry dispatches
+; Open $0F / Sequential Read $14 / Close $10 on top of the FAT12 helpers); it is
+; reached through the SYSTEM vector and is the bridge zerobas's BLOAD path
+; calls. GETDPB ($4016) is REAL: it builds a Drive Parameter Block from the
+; on-disk BPB for a foreign host (provider direction), field-for-field confirmed
+; against a black-box CF-3300 GETDPB trace (see getdpb / disk/PROVENANCE.md §DPB).
+; End-to-end disk I/O is implemented and the read + BDOS paths are differentially
+; oracle-confirmed (probes/disk/disk_probe_dskio.py / disk_probe_bdos.py).
+; ===========================================================================
+
+; ===========================================================================
+; Source split into logical parts (§8.71). Assembled with `pasmo -I disk`; each
+; part is included verbatim below IN LAYOUT ORDER -- the build is position-
+; dependent (ds-anchored canonical kernel addresses + the 16 KB page pad), so the
+; include order reproduces the exact byte sequence. Do not reorder.
+; ===========================================================================
+
+cbios-0.33/src/disk/equates.inc
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+; Part of zerobas-disk, included by disk.asm (build with `pasmo -I disk`).
+; shared equates: work-area / scratch / constant addresses
+; CLEAN-ROOM: every constant, address and algorithm here traces to a public source
+; or a black-box oracle probe; nothing is derived from disassembly. See disk/PROVENANCE.md.
+
+; --- System addresses (disk/PROVENANCE.md §INIT / §BDOS) -------------------
+; Sources: MSX2 Technical Handbook, work area.
+
+cbios-0.33/src/disk/fat.asm
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+; Part of zerobas-disk, included by disk.asm (build with `pasmo -I disk`).
+; FAT12 + BDOS/FCB file layer (read + write-back substrate)
+; CLEAN-ROOM: every constant, address and algorithm here traces to a public source
+; or a black-box oracle probe; nothing is derived from disassembly. See disk/PROVENANCE.md.
+
+; --- BDOS WRITE calls (disk/PROVENANCE.md §BDOS interface, §FAT12 write-back) -
+
+; bdos_create ($16) — create (or truncate-if-exists) the file named in the FCB,
+; ready for sequential writing from offset 0.
+;   in:  DE = FCB pointer (FCB+1 = 11-byte 8.3 name)
+;   out: A = $00 created / $FF error (disk full / write protect / I/O)
+; Mounts the volume, then finds or makes a root-directory slot for the name and
+; writes a fresh dir entry (name, attribute $00, first cluster = 0, size = 0,
+; date 0821h, time 0 -- as the CF-3300, Joost 2026-10-01). No data
+; cluster is allocated yet: the first cluster is allocated lazily on the first
+; Sequential Write, so a zero-byte file occupies no clusters (matching MSX-DOS).
+; (bdos_create -- a `jp bdos_create_body` veneer -- retired by D-DSKFMT carve 32: its callers jump there)
+; dsl_bcheck: drv_select's B: arm (D-BOOTKEYS CTRL, 2026-10-27; disk/kernel.asm):
+; A := 1 when there are two logical drives, else `Bad drive name` -- one drive
+; after a CTRL boot, as on the CF-3300 (scratchpad/bootctrl_run.out). Sited in
+; this fill for room.
+
+cbios-0.33/src/disk/kernel.asm
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+; Part of zerobas-disk, included by disk.asm (build with `pasmo -I disk`).
+; Tier-2 MSX-DOS-1 kernel veneers + relocated bodies (Interface A: the de-facto DOS ABI)
+; CLEAN-ROOM: every constant, address and algorithm here traces to a public source
+; or a black-box oracle probe; nothing is derived from disassembly. See disk/PROVENANCE.md.
+
+; --- MSX-DOS-1 kernel continuation entry: $50A9 ($4000 + $10A9; a3 §8.26/§8.27) -
+; The relocated kernel CALLs $50A9 right after publishing its BDOS vector; on the
+; genuine CF-3300 this disk-ROM routine (`CALL $472D` + work-area setup) reaches A>.
+; Our code ends far below $50A9, so the entry is positioned with a `ds` fill (like
+; $4030). We reproduce the BLACK-BOX contract (disk_probe_dosboot_50a9.py):
+;   side effect : W50A9_WRKB ($F242) := $00   (the only non-stack write observed)
+;   returns     : A=$00, F=$42 (Z+N) ; DE=IX=$F1AA ; HL=$F359 ; BC, IY preserved
+; `sub a` yields exactly A=$00 / F=$42 ($42 = Z|N: 0-0 sets Z+N, clears S/H/PV/C); the
+; following loads do not disturb the flags, so the exit AF is exact. Inputs ignored
+; (the kernel passes AF=C340 BC=0000 DE=DC80 HL=D606 IX=F195 IY=C0AB; none consumed).
+; 🐌 D-RECSLOW (2026-11-05): frnd_locate's chain EXTENSION. It was a read + two writes per mark
+; and per link, ~6 FDC commands a cluster: `PUT #1,32767` at LEN=1 issued 451
+; where the CF-3300 issues none before CLOSE (scratchpad/recslow_fdc.out); D-RECSLOW
+; held the FAT sector across the call (FAT_DEFER bit 0) and wrote it once at the end.
+; 🔨 D-COPYSLOW step 3 S3 (2026-12-01): every mark and link only dirties the RAM image
+; (fat_write_fat_entry), and the FAT goes out at the channel's CLOSE (hcc_entry ->
+; fat_dir_update -> img_flush) -- the CF-3300's "none before CLOSE". frl_defer /
+; frl_flush / frl_xdone / frl_xfail are gone with the hold. No chain read past the
+; first new cluster: a fresh cluster's successor is the chain's end.
+; in: GP_CLUS = the chain's last cluster, GP_CLIDX = clusters still to add - 1.
+; 🔨 D-FULLWRITE (3) (2026-12-02): first, do they all fit? The CF-3300's PUT on a disk that cannot hold the
+; record claims nothing (DSKF unchanged, the entry's cluster 0); zerobas claimed what fitted and kept it
+; (scratchpad/AE_putfull.out). frl_fits counts once; the loop is frl_xlp.
+
+cbios-0.33/src/disk/basic-resident-abi.inc
+============================================================
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+
+; GENERATED FILE -- do not hand-edit. Produced by
+; tools/gen_resident_abi.py from build/basic-reloc.sym (Makefile rule);
+; regenerated on every build so a page-0-low shift can never leave this
+; disk ROM calling stale addresses. docs/spec-basic-subrom-mathpack.md §4.
+;
+; Clean-room: every value below is an address inside THIS project's own
+; main ROM, read out of our own build's symbol file. Nothing here is derived
+; from a disassembly or byte-copy of any reference ROM.
+
+cbios-0.33/src/logo.asm
+============================================================
+; C-BIOS logo ROM
+;
+; Copyright (c) 2004-2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2004-2005 Albert Beevendorp.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/main_msx2_jp.asm
+============================================================
+; C-BIOS main ROM for a Japanese MSX2 machine
+;
+; Copyright (c) 2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2005 Joost Yervante Damad.  All rights reserved.
+; Copyright (C) 2005 BouKiCHi. All rights reserved.
+; Copyright (C) 2008 Eric Boon. All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/font.asm
+============================================================
+; Font data for C-BIOS.
+;
+; Copyright (c) 2010 Manuel Bilderbeek.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+cbios-0.33/src/scancodes_fr.asm
+============================================================
+; Scan code tables FR (french) keyboard for C-BIOS
+;
+; Copyright (c) 2008 Eric Boon.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+; -------------------------------------
+; scan code tables
+
+cbios-0.33/src/main_msx2+_eu.asm
+============================================================
+; C-BIOS main ROM for a European MSX2+ machine
+;
+; Copyright (c) 2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2005 Joost Yervante Damad.  All rights reserved.
+; Copyright (C) 2005 BouKiCHi. All rights reserved.
+; Copyright (C) 2008 Eric Boon. All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/main_msx1_br.asm
+============================================================
+; C-BIOS main ROM for a Brazillian MSX1 machine
+;
+; Copyright (c) 2005 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2005 Joost Yervante Damad.  All rights reserved.
+; Copyright (C) 2005 BouKiCHi. All rights reserved.
+; Copyright (C) 2008 Eric Boon. All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/basic_tables.asm
+============================================================
+; C-BASIC(minibas) gen_code.asm (a table for parsing)
+;
+; Copyright (c) 2005 BouKiCHi.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+cbios-0.33/src/scancodes_jp.asm
+============================================================
+; Scan code tables JIS (japanese) keybaord for C-BIOS
+;
+; Copyright (c) 2008 Eric Boon.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+; -------------------------------------
+; scan code tableS
+
+cbios-0.33/src/video.asm
+============================================================
+; C-BIOS video routines
+;
+; Copyright (c) 2002-2005 BouKiCHi.  All rights reserved.
+; Copyright (c) 2003 Reikan.  All rights reserved.
+; Copyright (c) 2004-2006 Maarten ter Huurne.  All rights reserved.
+; Copyright (c) 2004-2005 Albert Beevendorp.  All rights reserved.
+; Copyright (c) 2004 Manuel Bilderbeek.  All rights reserved.
+; Copyright (c) 2004 Joost Yervante Damad.  All rights reserved.
+; Copyright (c) 2004-2005 Jussi Pitkänen.  All rights reserved.
+;
+; Redistribution and use in source and binary forms, with or without
+; modification, are permitted provided that the following conditions
+; are met:
+; 1. Redistributions of source code must retain the above copyright
+;    notice, this list of conditions and the following disclaimer.
+; 2. Redistributions in binary form must reproduce the above copyright
+;    notice, this list of conditions and the following disclaimer in the
+;    documentation and/or other materials provided with the distribution.
+;
+; THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+; IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+; OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+; IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+; NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+; DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+; THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+; (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;
+
+;--------------------------------
+; $0041 DISSCR
+; Function : inhibits the screen display
+; Registers: AF, BC

@@ -88,3 +88,6 @@ installed `sigma.exe`. There is no separate application EXE or bundled Sigma.
 
 See [validation](VALIDATION.md), [plan](PLAN.md) and
 [third-party notices](../THIRD_PARTY_NOTICES.md).
+
+Own code is MIT. The C-BIOS ROMs in `firmware/cbios/` are BSD-2-Clause; their
+notices are in [licenses/C-BIOS.txt](../licenses/C-BIOS.txt).

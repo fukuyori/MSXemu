@@ -9,10 +9,3 @@ __pycache__/
 /states/
 *.mss
 *.mss.tmp
-
-# Non-MIT third-party files kept only locally.
-# C-BIOS 0.33 ROMs and their BSD-2-Clause license text are distributed by the
-# release scripts, but are not registered in this MIT repository.
-# manifest.json (own hash list) stays tracked.
-/firmware/cbios/*.rom
-/licenses/

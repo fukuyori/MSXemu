@@ -110,4 +110,4 @@ python bench/soak.py --seconds 600
 - [版変更のチェックリスト](docs/version-update-checklist.md)
 - [第三者のライセンス](THIRD_PARTY_NOTICES.md)
 
-自作コードはMITです。C-BIOSと流用コードは各ライセンスに従います。オリジナルBIOS・BASIC・ゲームROMは配布物に含めません。
+自作コードはMITです。`firmware/cbios/`のC-BIOS ROMはBSD-2-Clauseで、表示は[licenses/C-BIOS.txt](licenses/C-BIOS.txt)に収録しています。流用コードは各ライセンスに従います。オリジナルBIOS・BASIC・ゲームROMは配布物に含めません。
