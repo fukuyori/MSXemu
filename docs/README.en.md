@@ -91,8 +91,8 @@ not embedded. Host button-swap preferences are not saved.
 
 Quick save/restore pauses emulation and audio until synchronous state I/O
 finishes, then resumes them. Storage synchronization can still take time.
-On failure the original guest state resumes. Audio diagnostic counters are
-preserved across save/restore.
+On a state-file I/O or validation error, the original guest state resumes.
+Audio diagnostic counters are preserved across save/restore.
 
 Snapshots contain CPU, memory, VDP, PSG phases, PPI, slots, mapper, input pins
 and interrupt schedules without host pointers. Corrupt, mismatched and invalid
