@@ -41,11 +41,13 @@ CREATE SHOWRGB 995328 ALLOT
  FIT-ASPECT WINDOW-FIT FALSE WINDOW-SMOOTH TRUE WINDOW-KEEP-OPEN
  TRUE HOST-OPENED ! HOST-SHOW WINDOW-CLOSES CLOSE-COUNT ! ;
 : SOUND-CLOSE ( -- ) PCM-HANDLE @ ?DUP IF PCM-CLOSE DROP 0 PCM-HANDLE ! THEN ;
-: SOUND-OPEN ( -- )
- SOUND-CLOSE MUTED @ IF EXIT THEN
+: SOUND-RESUME ( -- )
+ SOUND-CLOSE MUTED @ HEADLESS @ OR IF EXIT THEN
  48000 1 8192 PCM-OPEN THROW PCM-HANDLE !
- SILENCE 2400 PCM-HANDLE @ PCM-WRITE THROW DROP
- 0 AUDIO-GAPS ! 0 AUDIO-LOST ! 8192 AUDIO-MIN ! 0 AUDIO-MAX ! ;
+ SILENCE 2400 PCM-HANDLE @ PCM-WRITE THROW DROP ;
+: SOUND-OPEN ( -- )
+ SOUND-RESUME PCM-HANDLE @ IF
+  0 AUDIO-GAPS ! 0 AUDIO-LOST ! 8192 AUDIO-MIN ! 0 AUDIO-MAX ! THEN ;
 : REBASE ( -- ) UTIME DROP START-US ! CYCLES @ START-CYCLE ! ;
 : SOUND-SEND ( -- )
  PCM-HANDLE @ 0= IF EXIT THEN
@@ -61,12 +63,21 @@ CREATE SHOWRGB 995328 ALLOT
   late -1000 < WHILE 1 MS REPEAT
  late 100000 > IF 1 LATE-FRAMES +!
   ." PACE-REBASE frame=" PLAYER-FRAMES @ . ." late-us=" late . CR REBASE THEN ;
+\ State I/O is synchronous: stop PCM intentionally instead of starving a live
+\ stream, then resume the emulation clock after success or a caught I/O error.
+DEFER PLAYER-SAVE ( a n -- ) ' MSX-SAVE IS PLAYER-SAVE
+DEFER PLAYER-LOAD ( a n -- ) ' MSX-LOAD IS PLAYER-LOAD
+: STATE-PAUSE { operation | code started -- code }
+ SOUND-CLOSE UTIME DROP TO started
+ STATE-PATH STATE-PATH# @ operation CATCH TO code code IF 2DROP THEN
+ SOUND-RESUME REBASE
+ ." STATE-PAUSE us=" UTIME DROP started - . ." error=" code . CR code ;
 : REQUESTS { | code -- }
- REQUEST-RESET @ IF MSX-RESET REBASE SOUND-OPEN THEN
- REQUEST-SAVE @ IF STATE-PATH STATE-PATH# @ ['] MSX-SAVE CATCH TO code code IF 2DROP THEN
+ REQUEST-RESET @ IF SOUND-CLOSE MSX-RESET SOUND-RESUME REBASE THEN
+ REQUEST-SAVE @ IF ['] PLAYER-SAVE STATE-PAUSE TO code
   code IF ." MSX: save failed, error " code . CR ELSE ." MSX: saved " STATE-PATH STATE-PATH# @ TYPE CR THEN THEN
- REQUEST-LOAD @ IF STATE-PATH STATE-PATH# @ ['] MSX-LOAD CATCH TO code code IF 2DROP THEN
-  code IF ." MSX: restore failed, error " code . CR ELSE SOUND-OPEN REBASE ." MSX: state restored" CR THEN THEN ;
+ REQUEST-LOAD @ IF ['] PLAYER-LOAD STATE-PAUSE TO code
+  code IF ." MSX: restore failed, error " code . CR ELSE ." MSX: state restored" CR THEN THEN ;
 : PLAY-LOOP ( -- )
  \ The first GAMEPAD-POLL can initialize the host backend for hundreds of ms.
  \ Finish it before opening PCM and starting the emulation's real-time clock.
@@ -104,6 +115,7 @@ CREATE SHOWRGB 995328 ALLOT
  ." --save-on-exit FILE save a snapshot after the final frame" CR
  ." --help            show this help" CR
  ." F11 save, F12 restore, Ctrl+F11 reset, Ctrl+F12 swap buttons." CR
+ ." Quick save/restore pauses emulation and audio until synchronous I/O finishes." CR
  ." Left Ctrl=CTRL, right Ctrl=GRAPH, Scroll Lock=CODE/KANA, Pause=STOP, End=SELECT." CR
  ." US PC key positions stay the same in jp; punctuation follows the Japanese BIOS." CR
  ." F1-F5 go to MSX; F6-F10 produce Shift+F1-F5. Close window to quit." CR

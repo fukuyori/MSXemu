@@ -1,0 +1,560 @@
+{
+  "date": "2026-12-11",
+  "status": "Repeated quick save/restore validation passed; no production changes in this validation step",
+  "runs": [
+    {
+      "name": "rtype",
+      "mode": "native",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2+",
+        "--region",
+        "international",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\R-Type - IREM (1988) [Smooth Scroll by Saeba Ryo].zip",
+        "--load-state",
+        "build/stage5/rtype-playing.mss",
+        "--frames",
+        "3600",
+        "--state",
+        "build/state-cycles/rtype-native-quick.mss",
+        "--save-on-exit",
+        "build/state-cycles/rtype-native-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 63.99761670012958,
+      "sources_unchanged": true,
+      "sources_sha256": {
+        "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+        "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+        "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+        "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+        "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+        "src\\msx.fs": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db",
+        "src\\player.fs": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481",
+        "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+        "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+        "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+        "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+        "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+        "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+        "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+        "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+        "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b",
+        "bench\\state-cycles.fs": "51c6b2c69dcdbedfaf4b6321cb6073a15be0faa1526023f8d08cad4d0e1b1f15"
+      },
+      "state_sha256": "26d8a383d76df9077dba0c395669c150ab86b7d02a2b753b64548a47149e27c9",
+      "log_sha256": "b49a60429f908b7bc52e9b9d99c9e0c31083408582705f746e4687c3f4176835"
+    },
+    {
+      "name": "rtype",
+      "mode": "headless",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2+",
+        "--region",
+        "international",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\R-Type - IREM (1988) [Smooth Scroll by Saeba Ryo].zip",
+        "--load-state",
+        "build/stage5/rtype-playing.mss",
+        "--frames",
+        "3600",
+        "--state",
+        "build/state-cycles/rtype-headless-quick.mss",
+        "--save-on-exit",
+        "build/state-cycles/rtype-headless-end.mss",
+        "--headless"
+      ],
+      "returncode": 0,
+      "seconds": 25.02766040014103,
+      "sources_unchanged": true,
+      "sources_sha256": {
+        "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+        "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+        "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+        "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+        "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+        "src\\msx.fs": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db",
+        "src\\player.fs": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481",
+        "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+        "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+        "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+        "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+        "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+        "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+        "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+        "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+        "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b",
+        "bench\\state-cycles.fs": "0fe6af4f6b2e283a504cb8a855b8add5d2dd4f811fe4b76f21d0c5de326088c0"
+      },
+      "state_sha256": "26d8a383d76df9077dba0c395669c150ab86b7d02a2b753b64548a47149e27c9",
+      "log_sha256": "d6c5ebf433a40eddb97e66d930c1931eb88aec8d918021c863814f9947392294"
+    },
+    {
+      "name": "relics",
+      "mode": "native",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "ascii8",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+        "--load-state",
+        "build/relics/playing.mss",
+        "--frames",
+        "3600",
+        "--state",
+        "build/state-cycles/relics-native-quick.mss",
+        "--save-on-exit",
+        "build/state-cycles/relics-native-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 63.84190150001086,
+      "sources_unchanged": true,
+      "sources_sha256": {
+        "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+        "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+        "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+        "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+        "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+        "src\\msx.fs": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db",
+        "src\\player.fs": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481",
+        "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+        "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+        "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+        "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+        "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+        "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+        "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+        "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+        "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b",
+        "bench\\state-cycles.fs": "0fe6af4f6b2e283a504cb8a855b8add5d2dd4f811fe4b76f21d0c5de326088c0"
+      },
+      "state_sha256": "0ec2dacdfa23e71e710a09058c306f12328a43375a8b629cf671850cc8c2c169",
+      "log_sha256": "738b1c19cc15657c9cefc473d9f66772c700893d2bec3e6b7db0e1a7ba000029"
+    },
+    {
+      "name": "relics",
+      "mode": "headless",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "ascii8",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+        "--load-state",
+        "build/relics/playing.mss",
+        "--frames",
+        "3600",
+        "--state",
+        "build/state-cycles/relics-headless-quick.mss",
+        "--save-on-exit",
+        "build/state-cycles/relics-headless-end.mss",
+        "--headless"
+      ],
+      "returncode": 0,
+      "seconds": 25.84020350011997,
+      "sources_unchanged": true,
+      "sources_sha256": {
+        "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+        "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+        "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+        "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+        "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+        "src\\msx.fs": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db",
+        "src\\player.fs": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481",
+        "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+        "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+        "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+        "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+        "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+        "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+        "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+        "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+        "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b",
+        "bench\\state-cycles.fs": "0fe6af4f6b2e283a504cb8a855b8add5d2dd4f811fe4b76f21d0c5de326088c0"
+      },
+      "state_sha256": "0ec2dacdfa23e71e710a09058c306f12328a43375a8b629cf671850cc8c2c169",
+      "log_sha256": "a34e18b7935946e11d7d6e67d08bdcd47ca43609813dbbb6f33b0c752c57bf6c"
+    }
+  ],
+  "summaries": [
+    {
+      "name": "rtype",
+      "mode": "native",
+      "frames": 3600,
+      "saves": 30,
+      "loads": 30,
+      "gaps_max": 0,
+      "lost_max": 0,
+      "late_max": 0,
+      "paint_failed": 0,
+      "trace_rows": 3601,
+      "guest_start_frame": 3960,
+      "guest_end_frame": 6660,
+      "every_guest_frame_delta_verified": true,
+      "counters_monotonic": true,
+      "pause_us_min": 4470,
+      "pause_us_max": 214497,
+      "state_bytes": 1265278,
+      "end_state_sha256": "0fbdc29464d6e467235936667e3b12a80fa0634641015388f1f3f0fe19d90f24",
+      "checkpoint_sha256": "ca108d4488c6fe7d82436eb52bfdfac8bfb3c24fbd9100bb4987b831956e9523"
+    },
+    {
+      "name": "rtype",
+      "mode": "headless",
+      "frames": 3600,
+      "saves": 30,
+      "loads": 30,
+      "gaps_max": 0,
+      "lost_max": 0,
+      "late_max": 0,
+      "paint_failed": 0,
+      "trace_rows": 3601,
+      "guest_start_frame": 3960,
+      "guest_end_frame": 6660,
+      "every_guest_frame_delta_verified": true,
+      "counters_monotonic": true,
+      "pause_us_min": 4116,
+      "pause_us_max": 206311,
+      "state_bytes": 1265278,
+      "end_state_sha256": "0fbdc29464d6e467235936667e3b12a80fa0634641015388f1f3f0fe19d90f24",
+      "checkpoint_sha256": "ca108d4488c6fe7d82436eb52bfdfac8bfb3c24fbd9100bb4987b831956e9523"
+    },
+    {
+      "name": "relics",
+      "mode": "native",
+      "frames": 3600,
+      "saves": 30,
+      "loads": 30,
+      "gaps_max": 0,
+      "lost_max": 0,
+      "late_max": 0,
+      "paint_failed": 0,
+      "trace_rows": 3601,
+      "guest_start_frame": 6990,
+      "guest_end_frame": 9690,
+      "every_guest_frame_delta_verified": true,
+      "counters_monotonic": true,
+      "pause_us_min": 3920,
+      "pause_us_max": 204747,
+      "state_bytes": 1265278,
+      "end_state_sha256": "931e8e2abffdf1eb97894cc9b175baf8c258b40c2d19de42df4cd4127a00a3a8",
+      "checkpoint_sha256": "a6635825cca45a77b2dc73dfba9c57fb4960d8da53e7c89c5faeafb00bc37235"
+    },
+    {
+      "name": "relics",
+      "mode": "headless",
+      "frames": 3600,
+      "saves": 30,
+      "loads": 30,
+      "gaps_max": 0,
+      "lost_max": 0,
+      "late_max": 0,
+      "paint_failed": 0,
+      "trace_rows": 3601,
+      "guest_start_frame": 6990,
+      "guest_end_frame": 9690,
+      "every_guest_frame_delta_verified": true,
+      "counters_monotonic": true,
+      "pause_us_min": 3795,
+      "pause_us_max": 171024,
+      "state_bytes": 1265278,
+      "end_state_sha256": "931e8e2abffdf1eb97894cc9b175baf8c258b40c2d19de42df4cd4127a00a3a8",
+      "checkpoint_sha256": "a6635825cca45a77b2dc73dfba9c57fb4960d8da53e7c89c5faeafb00bc37235"
+    }
+  ],
+  "native_and_headless_full_state_equal": {
+    "rtype": true,
+    "relics": true
+  },
+  "native_and_headless_latest_checkpoint_equal": {
+    "rtype": true,
+    "relics": true
+  },
+  "same_production_sources_as_state_pause_fix": true,
+  "cli_smoke_checks": [
+    {
+      "name": "missing-state",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2+",
+        "--cart",
+        "build/fixtures/msx2plus-demo.rom",
+        "--frames",
+        "120",
+        "--save-on-exit",
+        "build/state-cycles/smoke-native-end.mss"
+      ],
+      "expected_success": false,
+      "returncode": 1,
+      "seconds": 0.0641497999895364
+    },
+    {
+      "name": "missing-exit",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2+",
+        "--cart",
+        "build/fixtures/msx2plus-demo.rom",
+        "--frames",
+        "120",
+        "--state",
+        "build/state-cycles/smoke-native-quick.mss"
+      ],
+      "expected_success": false,
+      "returncode": 1,
+      "seconds": 0.06641960004344583
+    },
+    {
+      "name": "short",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2+",
+        "--cart",
+        "build/fixtures/msx2plus-demo.rom",
+        "--frames",
+        "1",
+        "--state",
+        "build/state-cycles/smoke-native-quick.mss",
+        "--save-on-exit",
+        "build/state-cycles/smoke-native-end.mss"
+      ],
+      "expected_success": false,
+      "returncode": 1,
+      "seconds": 0.06533259991556406
+    },
+    {
+      "name": "too-long",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2+",
+        "--cart",
+        "build/fixtures/msx2plus-demo.rom",
+        "--frames",
+        "36120",
+        "--state",
+        "build/state-cycles/smoke-native-quick.mss",
+        "--save-on-exit",
+        "build/state-cycles/smoke-native-end.mss"
+      ],
+      "expected_success": false,
+      "returncode": 1,
+      "seconds": 0.0658827000297606
+    },
+    {
+      "name": "zero",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2+",
+        "--cart",
+        "build/fixtures/msx2plus-demo.rom",
+        "--frames",
+        "0",
+        "--state",
+        "build/state-cycles/smoke-native-quick.mss",
+        "--save-on-exit",
+        "build/state-cycles/smoke-native-end.mss"
+      ],
+      "expected_success": false,
+      "returncode": 1,
+      "seconds": 0.0653887998778373
+    },
+    {
+      "name": "muted-native",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2+",
+        "--cart",
+        "build/fixtures/msx2plus-demo.rom",
+        "--frames",
+        "120",
+        "--state",
+        "build/state-cycles/smoke-native-quick.mss",
+        "--save-on-exit",
+        "build/state-cycles/smoke-native-end.mss",
+        "--mute"
+      ],
+      "expected_success": false,
+      "returncode": 1,
+      "seconds": 0.06446929997764528
+    },
+    {
+      "name": "help",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--help"
+      ],
+      "expected_success": true,
+      "returncode": 0,
+      "seconds": 0.06368799996562302
+    },
+    {
+      "name": "native",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2+",
+        "--cart",
+        "build/fixtures/msx2plus-demo.rom",
+        "--frames",
+        "120",
+        "--state",
+        "build/state-cycles/smoke-native-quick.mss",
+        "--save-on-exit",
+        "build/state-cycles/smoke-native-end.mss"
+      ],
+      "expected_success": true,
+      "returncode": 0,
+      "seconds": 2.334941000211984
+    },
+    {
+      "name": "headless",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2+",
+        "--cart",
+        "build/fixtures/msx2plus-demo.rom",
+        "--frames",
+        "120",
+        "--state",
+        "build/state-cycles/smoke-headless-quick.mss",
+        "--save-on-exit",
+        "build/state-cycles/smoke-headless-end.mss",
+        "--headless"
+      ],
+      "expected_success": true,
+      "returncode": 0,
+      "seconds": 0.9598198998719454
+    }
+  ],
+  "smoke_native_and_headless_full_state_equal": true,
+  "diagnostic_initial_rejection": {
+    "log": "build/state-cycles/rtype-headless-rejected.log",
+    "returncode": 1,
+    "reason": "headless sets MUTED; initial diagnostic incorrectly rejected it",
+    "corrected": true,
+    "first_native_diagnostic_source": "build/state-cycles/native-first-bench.fs"
+  },
+  "artifacts": {
+    "build\\state-cycles\\runs.json": {
+      "bytes": 10273,
+      "sha256": "bbd1b9c9a6d4e7d0a2d7d56518e7f771ae0dbaa486d88332a77a9bd5e950f68d"
+    },
+    "build\\state-cycles\\initial-runs.json": {
+      "bytes": 5160,
+      "sha256": "e27f995b669334bec21a3b53a922087bac2c22a87fa592dc22cad1e998a15753"
+    },
+    "build\\state-cycles\\rtype-headless-rejected.log": {
+      "bytes": 106,
+      "sha256": "e2c9e9f0beed3d93fa7373c1a12639554e1a8b8b0c470bb46907d722f314dac8"
+    },
+    "build\\state-cycles\\native-first-bench.fs": {
+      "bytes": 2789,
+      "sha256": "51c6b2c69dcdbedfaf4b6321cb6073a15be0faa1526023f8d08cad4d0e1b1f15"
+    },
+    "build\\state-cycles\\smoke.json": {
+      "bytes": 4213,
+      "sha256": "48b5139c162b372a466564f222faebd230fe87003a91236602c71b5e769f5069"
+    },
+    "build\\state-cycles\\smoke-help.log": {
+      "bytes": 1979,
+      "sha256": "7e5da9521dbf8ea9dd7eb2fb85def23eb74dbec45e1e948de4f99e7f67fd2ffd"
+    },
+    "bench\\state-cycles.fs": {
+      "bytes": 2883,
+      "sha256": "0fe6af4f6b2e283a504cb8a855b8add5d2dd4f811fe4b76f21d0c5de326088c0"
+    },
+    "build\\state-cycles\\rtype-native.log": {
+      "bytes": 201121,
+      "sha256": "b49a60429f908b7bc52e9b9d99c9e0c31083408582705f746e4687c3f4176835"
+    },
+    "build\\state-cycles\\rtype-native-end.mss": {
+      "bytes": 1265278,
+      "sha256": "0fbdc29464d6e467235936667e3b12a80fa0634641015388f1f3f0fe19d90f24"
+    },
+    "build\\state-cycles\\rtype-native-quick.mss": {
+      "bytes": 1265278,
+      "sha256": "ca108d4488c6fe7d82436eb52bfdfac8bfb3c24fbd9100bb4987b831956e9523"
+    },
+    "build\\state-cycles\\rtype-headless.log": {
+      "bytes": 183228,
+      "sha256": "d6c5ebf433a40eddb97e66d930c1931eb88aec8d918021c863814f9947392294"
+    },
+    "build\\state-cycles\\rtype-headless-end.mss": {
+      "bytes": 1265278,
+      "sha256": "0fbdc29464d6e467235936667e3b12a80fa0634641015388f1f3f0fe19d90f24"
+    },
+    "build\\state-cycles\\rtype-headless-quick.mss": {
+      "bytes": 1265278,
+      "sha256": "ca108d4488c6fe7d82436eb52bfdfac8bfb3c24fbd9100bb4987b831956e9523"
+    },
+    "build\\state-cycles\\relics-native.log": {
+      "bytes": 201105,
+      "sha256": "738b1c19cc15657c9cefc473d9f66772c700893d2bec3e6b7db0e1a7ba000029"
+    },
+    "build\\state-cycles\\relics-native-end.mss": {
+      "bytes": 1265278,
+      "sha256": "931e8e2abffdf1eb97894cc9b175baf8c258b40c2d19de42df4cd4127a00a3a8"
+    },
+    "build\\state-cycles\\relics-native-quick.mss": {
+      "bytes": 1265278,
+      "sha256": "a6635825cca45a77b2dc73dfba9c57fb4960d8da53e7c89c5faeafb00bc37235"
+    },
+    "build\\state-cycles\\relics-headless.log": {
+      "bytes": 183258,
+      "sha256": "a34e18b7935946e11d7d6e67d08bdcd47ca43609813dbbb6f33b0c752c57bf6c"
+    },
+    "build\\state-cycles\\relics-headless-end.mss": {
+      "bytes": 1265278,
+      "sha256": "931e8e2abffdf1eb97894cc9b175baf8c258b40c2d19de42df4cd4127a00a3a8"
+    },
+    "build\\state-cycles\\relics-headless-quick.mss": {
+      "bytes": 1265278,
+      "sha256": "a6635825cca45a77b2dc73dfba9c57fb4960d8da53e7c89c5faeafb00bc37235"
+    }
+  },
+  "limitations": [
+    "Synchronous state I/O intentionally pauses audio and gameplay",
+    "Final trace row is captured after exit snapshot writing; its queue value is not a running-audio sample",
+    "No listening or physical input tests",
+    "No full game completion or original hardware comparison",
+    "Relics original 90347-sample loss not reproduced and remains unexplained",
+    "No new 10-minute soak"
+  ]
+}

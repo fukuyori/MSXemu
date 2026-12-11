@@ -73,6 +73,8 @@ EscはMSXへ渡します。Altは使いません。フォーカスを失うと�
 
 既定は`%LOCALAPPDATA%\SigmaMSX1\states\`です。BIOS・ゲーム・マッパーで識別したファイルに1件保存し、次のF11で上書きします。ゲーム内のセーブ機能とは別です。
 
+F11保存・F12復元の間はゲームと音声を一時停止し、処理後に再開します。保存先の同期にかかる待ち時間は残ります。失敗した場合も、元のゲーム状態で再開します。音声の診断件数は保存・復元で消去しません。
+
 ```powershell
 sigma play.fs --cart D:\games\game.rom --state D:\saves\game.mss
 sigma play.fs --cart D:\games\game.rom --load-state D:\saves\game.mss
@@ -109,6 +111,7 @@ python tests/validate.py
 sigma tests/native.fs
 sigma tests/v9958-native.fs
 sigma tests/startup.fs
+sigma tests/state-pause.fs
 python bench/soak.py --seconds 600
 python bench/soak.py --machine msx2 --seconds 600
 python bench/soak.py --machine msx2+ --seconds 600
@@ -118,12 +121,15 @@ python bench/soak.py --machine msx2+ --seconds 600
 
 ウィンドウ試験と継続試験は画面・音声を使います。`--headless --frames N`は出力せず指定フレームで終了します。`--mute`は音声出力のみ停止、`--save-on-exit FILE`は診断用の終了時保存です。
 
+保存・復元を繰り返す診断は`sigma bench/state-cycles.fs --help`で引数を確認できます。[試験条件と結果](docs/state-pause-fix.md)を参照してください。論理入力による試験で、物理キー・実パッドの操作確認とは別です。
+
 継続試験は機種別の自作診断ROMを使い、MSX2では512×212のGRAPHIC6、MSX2+ではYJK／YAEと2ページ横スクロール、両方でAYの3音を動かします。`--output DIR`で記録先を変えられます。終了時のフレーム数、音声欠落・損失、100 msを超える遅延、描画待ちの失敗、実行ソースとROMのハッシュを記録し、基準に合わなければ失敗を返します。実際に音を聴く試験とは別です。
 
 配布物はForthソースと起動スクリプトの一式です。インストーラーでは既存の`sigma.exe`を選びます。`-Sign`は`CODESIGN_CERT`の証明書名を使ってインストーラーとアンインストーラーへ署名します。この構成には独自のアプリ実行ファイルはありません。
 
 - [English manual](docs/README.en.md)
 - [確定した計画](docs/PLAN.md)
+- [今後の作業計画（全30項目）](docs/ROADMAP.md)
 - [引き継ぎ](docs/HANDOFF.md)
 - [試験結果と未確認事項](docs/VALIDATION.md)
 - [自動判別の規則と限界](docs/MAPPER_DETECTION.md)

@@ -89,6 +89,11 @@ F11 overwrites one state per BIOS/cartridge/mapper combination under
 `--state` is also specified. Supply the same BIOS, game and mapper. ROM data is
 not embedded. Host button-swap preferences are not saved.
 
+Quick save/restore pauses emulation and audio until synchronous state I/O
+finishes, then resumes them. Storage synchronization can still take time.
+On failure the original guest state resumes. Audio diagnostic counters are
+preserved across save/restore.
+
 Snapshots contain CPU, memory, VDP, PSG phases, PPI, slots, mapper, input pins
 and interrupt schedules without host pointers. Corrupt, mismatched and invalid
 files are rejected before application. Format `SIGMSX01` does not promise
@@ -107,6 +112,7 @@ python tests/validate.py
 sigma tests/native.fs
 sigma tests/v9958-native.fs
 sigma tests/startup.fs
+sigma tests/state-pause.fs
 python bench/soak.py --seconds 600
 python bench/soak.py --machine msx2 --seconds 600
 python bench/soak.py --machine msx2+ --seconds 600
@@ -115,6 +121,10 @@ python bench/soak.py --machine msx2+ --seconds 600
 The self-authored demo shows stripes, generates a PSG tone and polls the
 keyboard matrix. This is diagnostic evidence, not commercial-game testing.
 Python is only needed for fixture generation and testing.
+
+Use `sigma bench/state-cycles.fs --help` for repeated quick-save/restore
+diagnostics. These inject logical scans rather than physical keyboard or
+gamepad input; see the [test conditions and results](state-pause-fix.md).
 
 The soak chooses a generated diagnostic ROM for the selected machine:
 512x212 GRAPHIC6 on MSX2, or YJK/YAE with two-page scrolling on MSX2+,

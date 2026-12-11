@@ -1,0 +1,515 @@
+{
+  "date": "2026-12-11",
+  "machine": "msx2+",
+  "region": "international",
+  "mapper": "ascii16",
+  "rom": {
+    "bytes": 524288,
+    "sha1": "7c3cdd0d2b70ee9edb663fc7f57d62eb823d5b68",
+    "sha256": "ed11ebf70efe32a6648fef748aa872da79b029671e9ff4d910866a7bd9846b4c"
+  },
+  "sigma_sha256": "db2e05b0526058e00ca244474991af4d70eda48104ceae3f7891b0e61ffb4a5f",
+  "production_sources_unchanged": true,
+  "source_sha256": {
+    "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+    "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+    "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+    "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+    "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+    "src\\msx.fs": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db",
+    "src\\player.fs": "518a3de157c45bf5ccb02628d17c1aba1f64a2c890d0f94e5f8d142a96d01e77",
+    "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+    "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+    "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+    "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+    "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+    "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+    "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+    "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+    "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+  },
+  "native_cli": {
+    "command": [
+      "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+      "play.fs",
+      "--machine",
+      "msx2+",
+      "--mapper",
+      "ascii16",
+      "--cart",
+      "D:\\home\\source\\forth\\msxroms\\R-Type - IREM (1988) [Smooth Scroll by Saeba Ryo].zip",
+      "--load-state",
+      "build/stage5/rtype-playing.mss",
+      "--frames",
+      "1800",
+      "--save-on-exit",
+      "build/rtype/native-end.mss"
+    ],
+    "seconds": 30.700064499862492,
+    "returncode": 0,
+    "state_sha256": "26d8a383d76df9077dba0c395669c150ab86b7d02a2b753b64548a47149e27c9",
+    "metrics": "Frames: 1800 CPU cycles: 344079362 Audio gaps/lost: 0 0 Late frames: 0 "
+  },
+  "native_vs_headless_1800_equal": true,
+  "scripted_runs": [
+    {
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build/rtype/scripted.fs",
+        "--machine",
+        "msx2+",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\R-Type - IREM (1988) [Smooth Scroll by Saeba Ryo].zip",
+        "--load-state",
+        "build/stage5/rtype-playing.mss",
+        "--frames",
+        "600",
+        "--save-on-exit",
+        "build/rtype/scripted-native.mss"
+      ],
+      "returncode": 0,
+      "seconds": 10.236262699821964
+    },
+    {
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build/rtype/scripted.fs",
+        "--machine",
+        "msx2+",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\R-Type - IREM (1988) [Smooth Scroll by Saeba Ryo].zip",
+        "--load-state",
+        "build/stage5/rtype-playing.mss",
+        "--frames",
+        "600",
+        "--save-on-exit",
+        "build/rtype/scripted-headless.mss",
+        "--headless"
+      ],
+      "returncode": 0,
+      "seconds": 4.025252399966121
+    }
+  ],
+  "scripted_native_vs_headless_600_equal": true,
+  "scripted_scroll": {
+    "samples": 601,
+    "r26_r27_changes": 160,
+    "r25_values": [
+      2
+    ],
+    "r26_values": [
+      0
+    ],
+    "r27_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "individual_inputs": [
+    {
+      "name": "up",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build\\rtype\\native-up.fs",
+        "--machine",
+        "msx2+",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\R-Type - IREM (1988) [Smooth Scroll by Saeba Ryo].zip",
+        "--load-state",
+        "build/stage5/rtype-playing.mss",
+        "--frames",
+        "30",
+        "--save-on-exit",
+        "build/rtype/native-up-30.mss"
+      ],
+      "seconds": 0.868533100001514,
+      "returncode": 0,
+      "matrix_branch_equal": true,
+      "final_sprite": {
+        "y": 61,
+        "x": 48
+      },
+      "final_r27": 5,
+      "gaps_max": 0,
+      "lost_max": 0,
+      "late_max": 0
+    },
+    {
+      "name": "down",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build\\rtype\\native-down.fs",
+        "--machine",
+        "msx2+",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\R-Type - IREM (1988) [Smooth Scroll by Saeba Ryo].zip",
+        "--load-state",
+        "build/stage5/rtype-playing.mss",
+        "--frames",
+        "30",
+        "--save-on-exit",
+        "build/rtype/native-down-30.mss"
+      ],
+      "seconds": 0.740911099826917,
+      "returncode": 0,
+      "matrix_branch_equal": true,
+      "final_sprite": {
+        "y": 113,
+        "x": 48
+      },
+      "final_r27": 5,
+      "gaps_max": 0,
+      "lost_max": 0,
+      "late_max": 0
+    },
+    {
+      "name": "right",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build\\rtype\\native-right.fs",
+        "--machine",
+        "msx2+",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\R-Type - IREM (1988) [Smooth Scroll by Saeba Ryo].zip",
+        "--load-state",
+        "build/stage5/rtype-playing.mss",
+        "--frames",
+        "30",
+        "--save-on-exit",
+        "build/rtype/native-right-30.mss"
+      ],
+      "seconds": 0.7214011999312788,
+      "returncode": 0,
+      "matrix_branch_equal": true,
+      "final_sprite": {
+        "y": 87,
+        "x": 74
+      },
+      "final_r27": 5,
+      "gaps_max": 0,
+      "lost_max": 0,
+      "late_max": 0
+    },
+    {
+      "name": "left",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build\\rtype\\native-left.fs",
+        "--machine",
+        "msx2+",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\R-Type - IREM (1988) [Smooth Scroll by Saeba Ryo].zip",
+        "--load-state",
+        "build/stage5/rtype-playing.mss",
+        "--frames",
+        "30",
+        "--save-on-exit",
+        "build/rtype/native-left-30.mss"
+      ],
+      "seconds": 0.7050626999698579,
+      "returncode": 0,
+      "matrix_branch_equal": true,
+      "final_sprite": {
+        "y": 87,
+        "x": 22
+      },
+      "final_r27": 5,
+      "gaps_max": 0,
+      "lost_max": 0,
+      "late_max": 0
+    },
+    {
+      "name": "space",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build\\rtype\\native-space.fs",
+        "--machine",
+        "msx2+",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\R-Type - IREM (1988) [Smooth Scroll by Saeba Ryo].zip",
+        "--load-state",
+        "build/stage5/rtype-playing.mss",
+        "--frames",
+        "30",
+        "--save-on-exit",
+        "build/rtype/native-space-30.mss"
+      ],
+      "seconds": 0.7044549998827279,
+      "returncode": 0,
+      "matrix_branch_equal": true,
+      "final_sprite": {
+        "y": 87,
+        "x": 48
+      },
+      "final_r27": 5,
+      "gaps_max": 0,
+      "lost_max": 0,
+      "late_max": 0
+    }
+  ],
+  "restore": {
+    "checkpoint_guest_frame": 4000,
+    "continuation_frames": 240,
+    "final_guest_frame": 4240,
+    "state_bytes": 1265278,
+    "all_three_states_equal": true,
+    "pcm_bytes": 384496,
+    "all_three_pcm_equal": true
+  },
+  "quick_save_load": {
+    "f11_player_frame": 30,
+    "saved_guest_frame": 3990,
+    "f12_player_frame": 60,
+    "final_guest_frame": 4530,
+    "restored_end_equal_expected": true,
+    "trials": [
+      {
+        "log": "build/rtype/quick-concurrent.log",
+        "frames": 600,
+        "gaps_max": 1,
+        "lost_max": 0,
+        "late_max": 1,
+        "frame_30_to_31_us": 199160,
+        "restored_guest_frame_at_player_61": 3991,
+        "events": [
+          "AUDIO-EMPTY frame=31 host-us=1796987499652892 ",
+          "PACE-REBASE frame=31 late-us=183629 "
+        ]
+      },
+      {
+        "log": "build/rtype/quick-isolated.log",
+        "frames": 600,
+        "gaps_max": 2,
+        "lost_max": 0,
+        "late_max": 1,
+        "frame_30_to_31_us": 244798,
+        "restored_guest_frame_at_player_61": 3991,
+        "events": [
+          "AUDIO-EMPTY frame=3 host-us=1796987558542604 ",
+          "AUDIO-EMPTY frame=31 host-us=1796987559248747 ",
+          "PACE-REBASE frame=31 late-us=233547 "
+        ]
+      },
+      {
+        "log": "build/rtype/quick-profile.log",
+        "frames": 120,
+        "gaps_max": 1,
+        "lost_max": 0,
+        "late_max": 1,
+        "frame_30_to_31_us": 212399,
+        "restored_guest_frame_at_player_61": 3991,
+        "events": [
+          "AUDIO-EMPTY frame=31 host-us=1796987658179940 ",
+          "PACE-REBASE frame=31 late-us=198704 ",
+          "Save-us=204337 sync-us=199913 "
+        ]
+      }
+    ],
+    "profile_save_us": 204337,
+    "profile_sync_us": 199913,
+    "status": "unresolved synchronous save stalls; no production fix"
+  },
+  "artifacts": {
+    "build\\rtype\\native.log": {
+      "bytes": 127,
+      "sha256": "04b6446d7a6079bceb91753ec6398605358905919ebb386ff790f58e9aafb091"
+    },
+    "build\\rtype\\native.py": {
+      "bytes": 914,
+      "sha256": "de92a11dce1cdf8d0f553e8cc9d63a0dacc75a5f9f36637346f48c9d445a6ea6"
+    },
+    "build\\rtype\\branches.fs": {
+      "bytes": 1483,
+      "sha256": "f5885532427449121c11c5b43f29506ccf2c5c062ee8d9f3b3116ca270d17d52"
+    },
+    "build\\rtype\\branches.log": {
+      "bytes": 808,
+      "sha256": "b3a0f92b78ea2919fa1e93dd8ecad37f5a1ecb4bde32412fad6f66094329db5a"
+    },
+    "build\\rtype\\scripted.fs": {
+      "bytes": 2308,
+      "sha256": "c6739ce01a2d29e16730ff765157e013236626a21fd432feafdb3f3879d6e18c"
+    },
+    "build\\rtype\\scripted-native.log": {
+      "bytes": 48122,
+      "sha256": "90245fcd2ef00346bc7277b3aaaffdf8b0e62b214a58a30ce960086f813723d3"
+    },
+    "build\\rtype\\scripted-headless.log": {
+      "bytes": 206,
+      "sha256": "d1d9da8960bb47a0751f95b8e5a554e4847b10943d40cebe9894eba259ea4560"
+    },
+    "build\\rtype\\states.fs": {
+      "bytes": 783,
+      "sha256": "6e46b89c904b52db5479395608b45d0230a603b3c63a96467bb147a11ad76903"
+    },
+    "build\\rtype\\states-process.fs": {
+      "bytes": 582,
+      "sha256": "0f028942c1d28232bc0fabe2fd48822320fcb36ffe938f01d5a0c71f8139553a"
+    },
+    "build\\rtype\\states.log": {
+      "bytes": 10,
+      "sha256": "7fa3c1be3a628d9606c4dd239f8a3ca447d8c5794bb4d447072450fd659428c0"
+    },
+    "build\\rtype\\states-process.log": {
+      "bytes": 10,
+      "sha256": "7fa3c1be3a628d9606c4dd239f8a3ca447d8c5794bb4d447072450fd659428c0"
+    },
+    "build\\rtype\\quick.fs": {
+      "bytes": 2248,
+      "sha256": "cf6a3baf975c4bdd524a27dca27f829e9716f46356d38b2281c080d7b28c6786"
+    },
+    "build\\rtype\\quick-isolated.log": {
+      "bytes": 48670,
+      "sha256": "ea9865145995728cae3d4670c2c0d53a6c63e74105a358c63a7628fb28cd383c"
+    },
+    "build\\rtype\\quick-concurrent.log": {
+      "bytes": 48604,
+      "sha256": "a4095a7a92d9c862b9af0de3f0266e00136d5ba72e25a9fada2cf3a21d44f865"
+    },
+    "build\\rtype\\quick-profile.fs": {
+      "bytes": 4540,
+      "sha256": "2887a5ba52f3b62d03dc723b41f79b9b75de77f35300e05d07314ea43b58569f"
+    },
+    "build\\rtype\\quick-profile.log": {
+      "bytes": 10173,
+      "sha256": "5901fa0aba295ec9db0a75f73a5cd2d9d60d31d235999d1ca23d8c0fe889afd1"
+    },
+    "build\\rtype\\quick-expected.fs": {
+      "bytes": 900,
+      "sha256": "44326772607402b181f262f8e1f6f4ed15dab4bf6ba5249693c5068a998019cd"
+    },
+    "build\\rtype\\quick-expected.log": {
+      "bytes": 250,
+      "sha256": "91c54fec42a31fb3ab5b087a02385fd2674399353d33cb9f33f563a9ba831210"
+    },
+    "build\\rtype\\save-profile.fs": {
+      "bytes": 880,
+      "sha256": "a92cc2671e9e171dee0cc318116e198c583f8c87a5ae175b337b1e5a7cc646ef"
+    },
+    "build\\rtype\\save-profile.log": {
+      "bytes": 852,
+      "sha256": "806fae47046242bfc6d356063011a29b314a6992cc786065d4fae427a08dc6cc"
+    },
+    "build\\rtype\\save-parts.fs": {
+      "bytes": 1433,
+      "sha256": "81de78952e2b41f86b22575b24afccc1b986769ca358611dea4503e86cf9c475"
+    },
+    "build\\rtype\\save-parts.log": {
+      "bytes": 782,
+      "sha256": "bfbbbe4402dc9f63c4a52fb96eec69da64bf8dc01bdab030ffaf199183e0c3f3"
+    },
+    "build\\rtype\\checkpoint.mss": {
+      "bytes": 1265278,
+      "sha256": "0ffa153ea5133088ccf559b5ae27140d54900b47c892a7d81682f4a48c0f33dc"
+    },
+    "build\\rtype\\continued.mss": {
+      "bytes": 1265278,
+      "sha256": "c8244a7b0abf23b2d3cf731cb16dad4ca070ac31b04bfffdc8a2d71aaa113278"
+    },
+    "build\\rtype\\restored.mss": {
+      "bytes": 1265278,
+      "sha256": "c8244a7b0abf23b2d3cf731cb16dad4ca070ac31b04bfffdc8a2d71aaa113278"
+    },
+    "build\\rtype\\process-restored.mss": {
+      "bytes": 1265278,
+      "sha256": "c8244a7b0abf23b2d3cf731cb16dad4ca070ac31b04bfffdc8a2d71aaa113278"
+    },
+    "build\\rtype\\continued.pcm": {
+      "bytes": 384496,
+      "sha256": "b075d753a7cb97ca180e5780caea7257844fb2f6b6347f4acae1598aa753b5a3"
+    },
+    "build\\rtype\\restored.pcm": {
+      "bytes": 384496,
+      "sha256": "b075d753a7cb97ca180e5780caea7257844fb2f6b6347f4acae1598aa753b5a3"
+    },
+    "build\\rtype\\process-restored.pcm": {
+      "bytes": 384496,
+      "sha256": "b075d753a7cb97ca180e5780caea7257844fb2f6b6347f4acae1598aa753b5a3"
+    },
+    "build\\rtype\\quick.mss": {
+      "bytes": 1265278,
+      "sha256": "1ac2768ad1d7f61f5c7794a003fe805ef41c76c5bc237d4a642aedfa5c1fbe9f"
+    },
+    "build\\rtype\\quick-end.mss": {
+      "bytes": 1265278,
+      "sha256": "ca85ea7d4767ddb1df7f97d7067dab15b4813f79adc5106041d4100e8ab025f5"
+    },
+    "build\\rtype\\quick-expected.mss": {
+      "bytes": 1265278,
+      "sha256": "ca85ea7d4767ddb1df7f97d7067dab15b4813f79adc5106041d4100e8ab025f5"
+    },
+    "build\\rtype\\native-end.mss": {
+      "bytes": 1265278,
+      "sha256": "fac292f39d77070aae296da8b019f34fc543a6f666a422017b4e828462c643cf"
+    },
+    "build\\rtype\\headless-end.mss": {
+      "bytes": 1265278,
+      "sha256": "fac292f39d77070aae296da8b019f34fc543a6f666a422017b4e828462c643cf"
+    },
+    "build\\rtype\\scripted-native.mss": {
+      "bytes": 1265278,
+      "sha256": "2affb96a889c5ed20d2a24a38dafc250c44fa6d135c78c3ff08b38a8d9eb3e45"
+    },
+    "build\\rtype\\scripted-headless.mss": {
+      "bytes": 1265278,
+      "sha256": "2affb96a889c5ed20d2a24a38dafc250c44fa6d135c78c3ff08b38a8d9eb3e45"
+    },
+    "build\\rtype\\neutral-30.png": {
+      "bytes": 3204,
+      "sha256": "d896d12667e5e243cefd4a9937d0f5fefd3b9f59e88d5630a9f1237855ced7b8"
+    },
+    "build\\rtype\\up-30.png": {
+      "bytes": 3148,
+      "sha256": "4aeed53c608e6798f4f2d3730e38d3667d1d16d3dd033484f618a5b1355a7279"
+    },
+    "build\\rtype\\down-30.png": {
+      "bytes": 3141,
+      "sha256": "d7a313d293d75dea6288f1d7c7706a40bbd3a7350ec49812fd21a71d130e557f"
+    },
+    "build\\rtype\\left-30.png": {
+      "bytes": 3159,
+      "sha256": "0c3d70df0c79b561a590b00e2f4797273bd76ec9095fa42bcc7f4c061d21128a"
+    },
+    "build\\rtype\\right-30.png": {
+      "bytes": 3165,
+      "sha256": "1b21afa4856e1a91175486e44a3d57f5ec56e17c10f1d75154b9c5ac28b58f08"
+    },
+    "build\\rtype\\space-30.png": {
+      "bytes": 3323,
+      "sha256": "f8d53db04510f0bed9daba521b74e60b6ab00f93bd6da23a2810f0f35ac304f4"
+    },
+    "build\\rtype\\native-end.png": {
+      "bytes": 3085,
+      "sha256": "be7142729eb47908cd688431bb10b0d226cfa2a76e4f5d6f77d9b63c21711912"
+    }
+  },
+  "limitations": [
+    "Logical scan injection; no physical keyboard or gamepad test",
+    "No listening test",
+    "No original hardware image comparison",
+    "No full stage completion",
+    "Native 1800 no-input run returned to title",
+    "Separate startup underrun at frame 3 in isolated quick-save trial",
+    "F12 reopens audio and resets AUDIO-GAPS/AUDIO-LOST; final summary omits earlier gaps"
+  ]
+}

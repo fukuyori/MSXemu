@@ -1,0 +1,1262 @@
+{
+  "date": "2026-12-11",
+  "production_sources_unchanged_since_state_pause_fix": true,
+  "cases": [
+    {
+      "name": "aleste",
+      "machine": "msx2",
+      "region": "international",
+      "mapper": 2,
+      "cart": "D:\\home\\source\\forth\\msxroms\\Aleste - Compile (1988) [Enhanced by JOM v1.00].zip",
+      "rom_bytes": 524288,
+      "rom_sha1": "273615f0bcfa47e7b04b3b35fd14bb8e7a637b1d",
+      "rom_sha256": "d24de7ced8f559be8e8d0e3874e2cea166555c3453754e6ed1bf3cb535833538"
+    },
+    {
+      "name": "jailbreak",
+      "machine": "msx2",
+      "region": "international",
+      "mapper": 3,
+      "cart": "D:\\home\\source\\forth\\msxroms\\Jailbreak - Infinite (2010) [Passion MSX2 Contest Entry] [original] [1126].zip",
+      "rom_bytes": 262144,
+      "rom_sha1": "3e18ead4dcbeef4985a43bb5d082969e2ea424ac",
+      "rom_sha256": "0ae6eec14b49ef5b10b141a174a073af7dbc76b2674f48d530199e5e6a02d8f6"
+    }
+  ],
+  "runs": [
+    {
+      "name": "aleste",
+      "kind": "cli",
+      "mode": "native",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Aleste - Compile (1988) [Enhanced by JOM v1.00].zip",
+        "--load-state",
+        "build/aleste-jailbreak/aleste-ready.mss",
+        "--frames",
+        "1800",
+        "--save-on-exit",
+        "build/aleste-jailbreak/aleste-cli-native-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 30.650130399968475,
+      "sources_unchanged": true,
+      "sources_sha256": {
+        "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+        "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+        "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+        "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+        "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+        "src\\msx.fs": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db",
+        "src\\player.fs": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481",
+        "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+        "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+        "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+        "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+        "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+        "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+        "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+        "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+        "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+      },
+      "input_state_sha256": "995efc77bb842d04abf768d1b77b1ffc98136d0fee840d6a324f34b8e92c621e",
+      "log_sha256": "e3370344da03a8f2fa4367c919e4862b2c27c30bc2fdf37ae01dac3c17809ee0"
+    },
+    {
+      "name": "aleste",
+      "kind": "cli",
+      "mode": "headless",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Aleste - Compile (1988) [Enhanced by JOM v1.00].zip",
+        "--load-state",
+        "build/aleste-jailbreak/aleste-ready.mss",
+        "--frames",
+        "1800",
+        "--save-on-exit",
+        "build/aleste-jailbreak/aleste-cli-headless-end.mss",
+        "--headless"
+      ],
+      "returncode": 0,
+      "seconds": 9.243924600072205,
+      "sources_unchanged": true,
+      "sources_sha256": {
+        "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+        "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+        "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+        "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+        "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+        "src\\msx.fs": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db",
+        "src\\player.fs": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481",
+        "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+        "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+        "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+        "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+        "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+        "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+        "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+        "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+        "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+      },
+      "input_state_sha256": "995efc77bb842d04abf768d1b77b1ffc98136d0fee840d6a324f34b8e92c621e",
+      "log_sha256": "53601c03bc32554087871ac2a3bf849480b5a277f8238fc12cbef9fc3a89592f"
+    },
+    {
+      "name": "aleste",
+      "kind": "cycles",
+      "mode": "native",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Aleste - Compile (1988) [Enhanced by JOM v1.00].zip",
+        "--load-state",
+        "build/aleste-jailbreak/aleste-ready.mss",
+        "--frames",
+        "600",
+        "--save-on-exit",
+        "build/aleste-jailbreak/aleste-cycles-native-end.mss",
+        "--state",
+        "build/aleste-jailbreak/aleste-cycles-native-quick.mss"
+      ],
+      "returncode": 0,
+      "seconds": 10.881146300118417,
+      "sources_unchanged": true,
+      "sources_sha256": {
+        "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+        "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+        "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+        "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+        "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+        "src\\msx.fs": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db",
+        "src\\player.fs": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481",
+        "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+        "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+        "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+        "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+        "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+        "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+        "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+        "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+        "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+      },
+      "input_state_sha256": "995efc77bb842d04abf768d1b77b1ffc98136d0fee840d6a324f34b8e92c621e",
+      "log_sha256": "a2115f0007860d4a3c8222e344b03651a3952d78603ea66b8eb90366427a9ccf"
+    },
+    {
+      "name": "aleste",
+      "kind": "cycles",
+      "mode": "headless",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Aleste - Compile (1988) [Enhanced by JOM v1.00].zip",
+        "--load-state",
+        "build/aleste-jailbreak/aleste-ready.mss",
+        "--frames",
+        "600",
+        "--save-on-exit",
+        "build/aleste-jailbreak/aleste-cycles-headless-end.mss",
+        "--state",
+        "build/aleste-jailbreak/aleste-cycles-headless-quick.mss",
+        "--headless"
+      ],
+      "returncode": 0,
+      "seconds": 3.560774999903515,
+      "sources_unchanged": true,
+      "sources_sha256": {
+        "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+        "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+        "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+        "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+        "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+        "src\\msx.fs": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db",
+        "src\\player.fs": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481",
+        "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+        "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+        "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+        "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+        "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+        "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+        "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+        "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+        "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+      },
+      "input_state_sha256": "995efc77bb842d04abf768d1b77b1ffc98136d0fee840d6a324f34b8e92c621e",
+      "log_sha256": "ea94f02f94fa274497442612f3019e82f04a44a172a94f7b7e756a9aedde7b08"
+    },
+    {
+      "name": "jailbreak",
+      "kind": "cli",
+      "mode": "native",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "konami",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Jailbreak - Infinite (2010) [Passion MSX2 Contest Entry] [original] [1126].zip",
+        "--load-state",
+        "build/aleste-jailbreak/jailbreak-playing.mss",
+        "--frames",
+        "1800",
+        "--save-on-exit",
+        "build/aleste-jailbreak/jailbreak-cli-native-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 30.68096120003611,
+      "sources_unchanged": true,
+      "sources_sha256": {
+        "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+        "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+        "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+        "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+        "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+        "src\\msx.fs": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db",
+        "src\\player.fs": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481",
+        "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+        "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+        "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+        "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+        "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+        "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+        "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+        "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+        "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+      },
+      "input_state_sha256": "e04385562cce45a12265479c6846c81196ea9ff4faaf7da9cfec645604898289",
+      "log_sha256": "be35457b566920835c81afba224f8892f35443c72c280b54f5a0f96c7c7a75a0"
+    },
+    {
+      "name": "jailbreak",
+      "kind": "cli",
+      "mode": "headless",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "konami",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Jailbreak - Infinite (2010) [Passion MSX2 Contest Entry] [original] [1126].zip",
+        "--load-state",
+        "build/aleste-jailbreak/jailbreak-playing.mss",
+        "--frames",
+        "1800",
+        "--save-on-exit",
+        "build/aleste-jailbreak/jailbreak-cli-headless-end.mss",
+        "--headless"
+      ],
+      "returncode": 0,
+      "seconds": 10.796431799884886,
+      "sources_unchanged": true,
+      "sources_sha256": {
+        "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+        "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+        "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+        "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+        "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+        "src\\msx.fs": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db",
+        "src\\player.fs": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481",
+        "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+        "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+        "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+        "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+        "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+        "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+        "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+        "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+        "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+      },
+      "input_state_sha256": "e04385562cce45a12265479c6846c81196ea9ff4faaf7da9cfec645604898289",
+      "log_sha256": "10f8f0c33ea1c1cc85aec0d43a0f175e384ee7023cf82456fad5b62778b5e99d"
+    },
+    {
+      "name": "jailbreak",
+      "kind": "cycles",
+      "mode": "native",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "konami",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Jailbreak - Infinite (2010) [Passion MSX2 Contest Entry] [original] [1126].zip",
+        "--load-state",
+        "build/aleste-jailbreak/jailbreak-playing.mss",
+        "--frames",
+        "600",
+        "--save-on-exit",
+        "build/aleste-jailbreak/jailbreak-cycles-native-end.mss",
+        "--state",
+        "build/aleste-jailbreak/jailbreak-cycles-native-quick.mss"
+      ],
+      "returncode": 0,
+      "seconds": 10.712323900079355,
+      "sources_unchanged": true,
+      "sources_sha256": {
+        "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+        "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+        "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+        "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+        "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+        "src\\msx.fs": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db",
+        "src\\player.fs": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481",
+        "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+        "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+        "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+        "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+        "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+        "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+        "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+        "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+        "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+      },
+      "input_state_sha256": "e04385562cce45a12265479c6846c81196ea9ff4faaf7da9cfec645604898289",
+      "log_sha256": "b0a59096e7811b85089da023437851f99c045420c0f46e1a6e871665a4270e70"
+    },
+    {
+      "name": "jailbreak",
+      "kind": "cycles",
+      "mode": "headless",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/state-cycles.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "konami",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Jailbreak - Infinite (2010) [Passion MSX2 Contest Entry] [original] [1126].zip",
+        "--load-state",
+        "build/aleste-jailbreak/jailbreak-playing.mss",
+        "--frames",
+        "600",
+        "--save-on-exit",
+        "build/aleste-jailbreak/jailbreak-cycles-headless-end.mss",
+        "--state",
+        "build/aleste-jailbreak/jailbreak-cycles-headless-quick.mss",
+        "--headless"
+      ],
+      "returncode": 0,
+      "seconds": 4.3050136000383645,
+      "sources_unchanged": true,
+      "sources_sha256": {
+        "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+        "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+        "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+        "src\\machine.fs": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6",
+        "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+        "src\\msx.fs": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db",
+        "src\\player.fs": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481",
+        "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+        "src\\state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+        "src\\v9938.fs": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9",
+        "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+        "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+        "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+        "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+        "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+        "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+      },
+      "input_state_sha256": "e04385562cce45a12265479c6846c81196ea9ff4faaf7da9cfec645604898289",
+      "log_sha256": "8231ca4506c272b1d8f782aa2491a8bf36f528c68fd82eed14aa13eac1234acd"
+    }
+  ],
+  "summaries": [
+    {
+      "frames": 1800,
+      "gaps": 0,
+      "lost": 0,
+      "late": 0,
+      "paint_failed": 0,
+      "queued_before_write_min": 240,
+      "queued_before_write_max": 2275,
+      "name": "aleste",
+      "kind": "cli",
+      "mode": "native"
+    },
+    {
+      "frames": 1800,
+      "gaps": 0,
+      "lost": 0,
+      "late": 0,
+      "paint_failed": 0,
+      "queued_before_write_min": 0,
+      "queued_before_write_max": 0,
+      "name": "aleste",
+      "kind": "cli",
+      "mode": "headless"
+    },
+    {
+      "frames": 600,
+      "saves": 5,
+      "loads": 5,
+      "gaps_max": 0,
+      "lost_max": 0,
+      "late_max": 0,
+      "paint_failed": 0,
+      "guest_start_frame": 7900,
+      "guest_end_frame": 8350,
+      "name": "aleste",
+      "kind": "cycles",
+      "mode": "native"
+    },
+    {
+      "frames": 600,
+      "saves": 5,
+      "loads": 5,
+      "gaps_max": 0,
+      "lost_max": 0,
+      "late_max": 0,
+      "paint_failed": 0,
+      "guest_start_frame": 7900,
+      "guest_end_frame": 8350,
+      "name": "aleste",
+      "kind": "cycles",
+      "mode": "headless"
+    },
+    {
+      "frames": 1800,
+      "gaps": 0,
+      "lost": 0,
+      "late": 0,
+      "paint_failed": 0,
+      "queued_before_write_min": 480,
+      "queued_before_write_max": 4896,
+      "name": "jailbreak",
+      "kind": "cli",
+      "mode": "native"
+    },
+    {
+      "frames": 1800,
+      "gaps": 0,
+      "lost": 0,
+      "late": 0,
+      "paint_failed": 0,
+      "queued_before_write_min": 0,
+      "queued_before_write_max": 0,
+      "name": "jailbreak",
+      "kind": "cli",
+      "mode": "headless"
+    },
+    {
+      "frames": 600,
+      "saves": 5,
+      "loads": 5,
+      "gaps_max": 0,
+      "lost_max": 0,
+      "late_max": 0,
+      "paint_failed": 0,
+      "guest_start_frame": 2130,
+      "guest_end_frame": 2580,
+      "name": "jailbreak",
+      "kind": "cycles",
+      "mode": "native"
+    },
+    {
+      "frames": 600,
+      "saves": 5,
+      "loads": 5,
+      "gaps_max": 0,
+      "lost_max": 0,
+      "late_max": 0,
+      "paint_failed": 0,
+      "guest_start_frame": 2130,
+      "guest_end_frame": 2580,
+      "name": "jailbreak",
+      "kind": "cycles",
+      "mode": "headless"
+    }
+  ],
+  "native_headless_full_state_equal": {
+    "aleste_cli": true,
+    "aleste_cycles": true,
+    "jailbreak_cli": true,
+    "jailbreak_cycles": true
+  },
+  "input_runs": [
+    {
+      "name": "aleste",
+      "key": "up",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build/aleste-jailbreak/input-up.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Aleste - Compile (1988) [Enhanced by JOM v1.00].zip",
+        "--load-state",
+        "build/aleste-jailbreak/aleste-ready.mss",
+        "--state",
+        "build/aleste-jailbreak/aleste-input-quick.mss",
+        "--frames",
+        "30",
+        "--save-on-exit",
+        "build/aleste-jailbreak/aleste-input-up-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 0.7611326000187546,
+      "matrix_branch_equal": true,
+      "expected_state": "build\\aleste-jailbreak\\aleste-ready-up-30.mss"
+    },
+    {
+      "name": "aleste",
+      "key": "down",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build/aleste-jailbreak/input-down.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Aleste - Compile (1988) [Enhanced by JOM v1.00].zip",
+        "--load-state",
+        "build/aleste-jailbreak/aleste-ready.mss",
+        "--state",
+        "build/aleste-jailbreak/aleste-input-quick.mss",
+        "--frames",
+        "30",
+        "--save-on-exit",
+        "build/aleste-jailbreak/aleste-input-down-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 0.7287437999621034,
+      "matrix_branch_equal": true,
+      "expected_state": "build\\aleste-jailbreak\\aleste-ready-down-30.mss"
+    },
+    {
+      "name": "aleste",
+      "key": "left",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build/aleste-jailbreak/input-left.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Aleste - Compile (1988) [Enhanced by JOM v1.00].zip",
+        "--load-state",
+        "build/aleste-jailbreak/aleste-ready.mss",
+        "--state",
+        "build/aleste-jailbreak/aleste-input-quick.mss",
+        "--frames",
+        "30",
+        "--save-on-exit",
+        "build/aleste-jailbreak/aleste-input-left-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 0.7055168999359012,
+      "matrix_branch_equal": true,
+      "expected_state": "build\\aleste-jailbreak\\aleste-ready-left-30.mss"
+    },
+    {
+      "name": "aleste",
+      "key": "right",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build/aleste-jailbreak/input-right.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Aleste - Compile (1988) [Enhanced by JOM v1.00].zip",
+        "--load-state",
+        "build/aleste-jailbreak/aleste-ready.mss",
+        "--state",
+        "build/aleste-jailbreak/aleste-input-quick.mss",
+        "--frames",
+        "30",
+        "--save-on-exit",
+        "build/aleste-jailbreak/aleste-input-right-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 0.7235350999981165,
+      "matrix_branch_equal": true,
+      "expected_state": "build\\aleste-jailbreak\\aleste-ready-right-30.mss"
+    },
+    {
+      "name": "aleste",
+      "key": "space",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build/aleste-jailbreak/input-space.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Aleste - Compile (1988) [Enhanced by JOM v1.00].zip",
+        "--load-state",
+        "build/aleste-jailbreak/aleste-ready.mss",
+        "--state",
+        "build/aleste-jailbreak/aleste-input-quick.mss",
+        "--frames",
+        "30",
+        "--save-on-exit",
+        "build/aleste-jailbreak/aleste-input-space-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 0.7272588999476284,
+      "matrix_branch_equal": true,
+      "expected_state": "build\\aleste-jailbreak\\aleste-ready-space-30.mss"
+    },
+    {
+      "name": "jailbreak",
+      "key": "up",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build/aleste-jailbreak/input-up.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "konami",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Jailbreak - Infinite (2010) [Passion MSX2 Contest Entry] [original] [1126].zip",
+        "--load-state",
+        "build/aleste-jailbreak/jailbreak-playing.mss",
+        "--state",
+        "build/aleste-jailbreak/jailbreak-input-quick.mss",
+        "--frames",
+        "30",
+        "--save-on-exit",
+        "build/aleste-jailbreak/jailbreak-input-up-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 0.7177200000733137,
+      "matrix_branch_equal": true,
+      "expected_state": "build\\aleste-jailbreak\\jailbreak-up-30.mss"
+    },
+    {
+      "name": "jailbreak",
+      "key": "down",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build/aleste-jailbreak/input-down.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "konami",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Jailbreak - Infinite (2010) [Passion MSX2 Contest Entry] [original] [1126].zip",
+        "--load-state",
+        "build/aleste-jailbreak/jailbreak-playing.mss",
+        "--state",
+        "build/aleste-jailbreak/jailbreak-input-quick.mss",
+        "--frames",
+        "30",
+        "--save-on-exit",
+        "build/aleste-jailbreak/jailbreak-input-down-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 0.7061813999898732,
+      "matrix_branch_equal": true,
+      "expected_state": "build\\aleste-jailbreak\\jailbreak-down-30.mss"
+    },
+    {
+      "name": "jailbreak",
+      "key": "left",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build/aleste-jailbreak/input-left.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "konami",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Jailbreak - Infinite (2010) [Passion MSX2 Contest Entry] [original] [1126].zip",
+        "--load-state",
+        "build/aleste-jailbreak/jailbreak-playing.mss",
+        "--state",
+        "build/aleste-jailbreak/jailbreak-input-quick.mss",
+        "--frames",
+        "30",
+        "--save-on-exit",
+        "build/aleste-jailbreak/jailbreak-input-left-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 0.7569555998779833,
+      "matrix_branch_equal": true,
+      "expected_state": "build\\aleste-jailbreak\\jailbreak-left-30.mss"
+    },
+    {
+      "name": "jailbreak",
+      "key": "right",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build/aleste-jailbreak/input-right.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "konami",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Jailbreak - Infinite (2010) [Passion MSX2 Contest Entry] [original] [1126].zip",
+        "--load-state",
+        "build/aleste-jailbreak/jailbreak-playing.mss",
+        "--state",
+        "build/aleste-jailbreak/jailbreak-input-quick.mss",
+        "--frames",
+        "30",
+        "--save-on-exit",
+        "build/aleste-jailbreak/jailbreak-input-right-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 0.7206375999376178,
+      "matrix_branch_equal": true,
+      "expected_state": "build\\aleste-jailbreak\\jailbreak-right-30.mss"
+    },
+    {
+      "name": "jailbreak",
+      "key": "space",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build/aleste-jailbreak/input-space.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "konami",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Jailbreak - Infinite (2010) [Passion MSX2 Contest Entry] [original] [1126].zip",
+        "--load-state",
+        "build/aleste-jailbreak/jailbreak-playing.mss",
+        "--state",
+        "build/aleste-jailbreak/jailbreak-input-quick.mss",
+        "--frames",
+        "30",
+        "--save-on-exit",
+        "build/aleste-jailbreak/jailbreak-input-space-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 0.7211333001032472,
+      "matrix_branch_equal": true,
+      "expected_state": "build\\aleste-jailbreak\\jailbreak-space-30.mss"
+    }
+  ],
+  "jailbreak_combo_runs": [
+    {
+      "key": "up-left",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build/aleste-jailbreak/input-up-left.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "konami",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Jailbreak - Infinite (2010) [Passion MSX2 Contest Entry] [original] [1126].zip",
+        "--load-state",
+        "build/aleste-jailbreak/jailbreak-playing.mss",
+        "--frames",
+        "180",
+        "--state",
+        "build/aleste-jailbreak/jailbreak-combo-quick.mss",
+        "--save-on-exit",
+        "build/aleste-jailbreak/jailbreak-input-up-left-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 3.210410399828106,
+      "matrix_branch_equal": true
+    },
+    {
+      "key": "up-right",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build/aleste-jailbreak/input-up-right.fs",
+        "--machine",
+        "msx2",
+        "--mapper",
+        "konami",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Jailbreak - Infinite (2010) [Passion MSX2 Contest Entry] [original] [1126].zip",
+        "--load-state",
+        "build/aleste-jailbreak/jailbreak-playing.mss",
+        "--frames",
+        "180",
+        "--state",
+        "build/aleste-jailbreak/jailbreak-combo-quick.mss",
+        "--save-on-exit",
+        "build/aleste-jailbreak/jailbreak-input-up-right-end.mss"
+      ],
+      "returncode": 0,
+      "seconds": 3.2286004999186844,
+      "matrix_branch_equal": true
+    }
+  ],
+  "aleste_input_diagnostic": {
+    "initial_start_frame": 7780,
+    "initial_30_frame_indexed_pixel_differences": {
+      "up": 0,
+      "down": 0,
+      "left": 0,
+      "right": 0,
+      "space": 0
+    },
+    "ready_start_frame": 7900,
+    "ready_30_frame_indexed_pixel_differences": {
+      "up": 504,
+      "down": 534,
+      "left": 544,
+      "right": 542,
+      "space": 1022
+    },
+    "port_trace": "build/aleste-jailbreak/aleste-probe.log",
+    "initial_absence_of_image_difference_reason_not_identified": true
+  },
+  "restore_tests": [
+    {
+      "name": "aleste",
+      "mss_bytes": 1265278,
+      "mss_equal": true,
+      "pcm_bytes": 384496,
+      "pcm_equal": true
+    },
+    {
+      "name": "jailbreak",
+      "mss_bytes": 1265278,
+      "mss_equal": true,
+      "pcm_bytes": 384496,
+      "pcm_equal": true
+    }
+  ],
+  "jailbreak_checkpoint_command": 9,
+  "jailbreak_checkpoint_cycles": 128432410,
+  "jailbreak_checkpoint_command_end": 128433468,
+  "jailbreak_checkpoint_command_remaining_cycles": 1058,
+  "artifacts": {
+    "build\\aleste-jailbreak\\aleste-checkpoint.mss": {
+      "bytes": 1265278,
+      "sha256": "8ba9af7a6fafa02dc61c3320c92ca688c6fce424013de1a9ebd5b4490bb5c80f"
+    },
+    "build\\aleste-jailbreak\\aleste-cli-headless-end.mss": {
+      "bytes": 1265278,
+      "sha256": "e6c24af7ba9f5a4da9ae2d153f050ecad740ee85cdb4cab055738c3c0ea47dbf"
+    },
+    "build\\aleste-jailbreak\\aleste-cli-headless.log": {
+      "bytes": 122,
+      "sha256": "53601c03bc32554087871ac2a3bf849480b5a277f8238fc12cbef9fc3a89592f"
+    },
+    "build\\aleste-jailbreak\\aleste-cli-native-end.mss": {
+      "bytes": 1265278,
+      "sha256": "e6c24af7ba9f5a4da9ae2d153f050ecad740ee85cdb4cab055738c3c0ea47dbf"
+    },
+    "build\\aleste-jailbreak\\aleste-cli-native-end.png": {
+      "bytes": 8745,
+      "sha256": "ffd73aca8002aaa8d72a0307b5783d716e2fb98411fa545f95e8a42064d47674"
+    },
+    "build\\aleste-jailbreak\\aleste-cli-native.log": {
+      "bytes": 127,
+      "sha256": "e3370344da03a8f2fa4367c919e4862b2c27c30bc2fdf37ae01dac3c17809ee0"
+    },
+    "build\\aleste-jailbreak\\aleste-continued.mss": {
+      "bytes": 1265278,
+      "sha256": "f4f04ce0e549f931023d7f1e7b928b364e85fa53ab6dc41424927a99640b715f"
+    },
+    "build\\aleste-jailbreak\\aleste-continued.pcm": {
+      "bytes": 384496,
+      "sha256": "77dceb85259b089ab7ea577df90f166a0bdaea53a8cef7731d42c479bcb08fe5"
+    },
+    "build\\aleste-jailbreak\\aleste-cycles-headless-end.mss": {
+      "bytes": 1265278,
+      "sha256": "799c9c0b07cc2df336d5eb62a7158b57718e171952957c3951b651bce87208a5"
+    },
+    "build\\aleste-jailbreak\\aleste-cycles-headless.log": {
+      "bytes": 30233,
+      "sha256": "ea94f02f94fa274497442612f3019e82f04a44a172a94f7b7e756a9aedde7b08"
+    },
+    "build\\aleste-jailbreak\\aleste-cycles-native-end.mss": {
+      "bytes": 1265278,
+      "sha256": "799c9c0b07cc2df336d5eb62a7158b57718e171952957c3951b651bce87208a5"
+    },
+    "build\\aleste-jailbreak\\aleste-cycles-native.log": {
+      "bytes": 33191,
+      "sha256": "a2115f0007860d4a3c8222e344b03651a3952d78603ea66b8eb90366427a9ccf"
+    },
+    "build\\aleste-jailbreak\\aleste-end-images.fs": {
+      "bytes": 784,
+      "sha256": "7d0bff3e94d7d76b341c0a649042cafc8508f7bc1ff8e9380504d0c77e65f083"
+    },
+    "build\\aleste-jailbreak\\aleste-end-images.log": {
+      "bytes": 104,
+      "sha256": "11f8c57598a6d8749235b9c04d4e775cb59ef8fde2ab34fdbd9a96bbe791d36d"
+    },
+    "build\\aleste-jailbreak\\aleste-input-down-end.mss": {
+      "bytes": 1265278,
+      "sha256": "269425cf030985254bc632ee89aa439b650fdff956a128c6cffe15a4019986e8"
+    },
+    "build\\aleste-jailbreak\\aleste-input-down.log": {
+      "bytes": 129,
+      "sha256": "1671c7a685fda5b9e9c46cb7ba3a7bf17515e9d561fb3a45b33ea44dd8cbaee4"
+    },
+    "build\\aleste-jailbreak\\aleste-input-left-end.mss": {
+      "bytes": 1265278,
+      "sha256": "ef2b13ba423183339c15021d987cabe65748bafcbabe75fa416489dccf93ffa7"
+    },
+    "build\\aleste-jailbreak\\aleste-input-left.log": {
+      "bytes": 129,
+      "sha256": "5179794e94dfbde9ce3ed41254a38006d90b1a21972650c368284a2d62f85fa2"
+    },
+    "build\\aleste-jailbreak\\aleste-input-right-end.mss": {
+      "bytes": 1265278,
+      "sha256": "bc223a67b00d607c8088ca356e46178cb3adb1ab2b24faba05151091a79c8065"
+    },
+    "build\\aleste-jailbreak\\aleste-input-right.log": {
+      "bytes": 129,
+      "sha256": "98b1b257bee92944fd7345a6c61c278208f708075a38513daf507ad92621e9b4"
+    },
+    "build\\aleste-jailbreak\\aleste-input-space-end.mss": {
+      "bytes": 1265278,
+      "sha256": "1af087afa42b5f34c3f398eb801b6619f38c6a50d12e6126a8f9b7275521b4c7"
+    },
+    "build\\aleste-jailbreak\\aleste-input-space.log": {
+      "bytes": 129,
+      "sha256": "7f0bb3d46726b2f06d9a9e2d712c1f8e141437db4b2d87c9f3cc35744a06f5b2"
+    },
+    "build\\aleste-jailbreak\\aleste-input-up-end.mss": {
+      "bytes": 1265278,
+      "sha256": "06b702eda055ec0fc384b853dc21b7b89d4a4e80122409f9edcec352b0200882"
+    },
+    "build\\aleste-jailbreak\\aleste-input-up.log": {
+      "bytes": 129,
+      "sha256": "88e10ae6784096632655ee7813dbfc40b407a831733df105806f9a90c483eadd"
+    },
+    "build\\aleste-jailbreak\\aleste-prepare.fs": {
+      "bytes": 1710,
+      "sha256": "a5c7983ea2bfc9fcb0c5b3cb4dde19038d32610544e2265421604b1f04d32b8c"
+    },
+    "build\\aleste-jailbreak\\aleste-prepare.log": {
+      "bytes": 339,
+      "sha256": "166177e07333831ee3599d808c594d4909e5c3336a455b5c57af955a3a15e661"
+    },
+    "build\\aleste-jailbreak\\aleste-probe.fs": {
+      "bytes": 2283,
+      "sha256": "32f9f8cfc303cfffe51f81b78f5e1d1268ce8cf17e1a5c22e29deee63fa3384e"
+    },
+    "build\\aleste-jailbreak\\aleste-probe.log": {
+      "bytes": 3596,
+      "sha256": "8368b87828d192171fe5f830e3e9a0df703a4add26480694081490b58da8fd2c"
+    },
+    "build\\aleste-jailbreak\\aleste-process-restored.mss": {
+      "bytes": 1265278,
+      "sha256": "f4f04ce0e549f931023d7f1e7b928b364e85fa53ab6dc41424927a99640b715f"
+    },
+    "build\\aleste-jailbreak\\aleste-process-restored.pcm": {
+      "bytes": 384496,
+      "sha256": "77dceb85259b089ab7ea577df90f166a0bdaea53a8cef7731d42c479bcb08fe5"
+    },
+    "build\\aleste-jailbreak\\aleste-ready-down-30.png": {
+      "bytes": 11434,
+      "sha256": "9d301583f2f2116446da76da0fad74bcc8196e8e8694d990f09c03b6cabdca73"
+    },
+    "build\\aleste-jailbreak\\aleste-ready-left-30.png": {
+      "bytes": 11471,
+      "sha256": "3bf7c845eba3c0e767bff6414fa5ebcb118964206359120ce765628ab0c5f804"
+    },
+    "build\\aleste-jailbreak\\aleste-ready-neutral-30.png": {
+      "bytes": 11460,
+      "sha256": "36a073bdf63042647ae992c5c0755f3bec1e330d7c3c00019d14acb8c13df84d"
+    },
+    "build\\aleste-jailbreak\\aleste-ready-right-30.png": {
+      "bytes": 11521,
+      "sha256": "6db654b145a9ec0027ad7d1ec55a9c8173525605d45e62a3da6dd85baadf52f4"
+    },
+    "build\\aleste-jailbreak\\aleste-ready-space-30.png": {
+      "bytes": 11757,
+      "sha256": "a23b26397aefa26f6f79c6d619b371e1eb6069d6951a4453f297b9f1407c8f50"
+    },
+    "build\\aleste-jailbreak\\aleste-ready-up-30.png": {
+      "bytes": 11484,
+      "sha256": "4e2fe731adbbc3dc816c2a87c0f9b6bb744f6849997f3cc17afd06864a0409fb"
+    },
+    "build\\aleste-jailbreak\\aleste-ready.fs": {
+      "bytes": 1746,
+      "sha256": "c83091effe658f875003b81397a5dd1eda66409c81d12c7b90da6e27d4f82634"
+    },
+    "build\\aleste-jailbreak\\aleste-ready.log": {
+      "bytes": 339,
+      "sha256": "ddf5b7e7703736634bef3eb2b602d92cdf7218dd15b0db1f07520638d43d41ad"
+    },
+    "build\\aleste-jailbreak\\aleste-ready.mss": {
+      "bytes": 1265278,
+      "sha256": "995efc77bb842d04abf768d1b77b1ffc98136d0fee840d6a324f34b8e92c621e"
+    },
+    "build\\aleste-jailbreak\\aleste-restored.mss": {
+      "bytes": 1265278,
+      "sha256": "f4f04ce0e549f931023d7f1e7b928b364e85fa53ab6dc41424927a99640b715f"
+    },
+    "build\\aleste-jailbreak\\aleste-restored.pcm": {
+      "bytes": 384496,
+      "sha256": "77dceb85259b089ab7ea577df90f166a0bdaea53a8cef7731d42c479bcb08fe5"
+    },
+    "build\\aleste-jailbreak\\aleste-states-process.fs": {
+      "bytes": 744,
+      "sha256": "c0a268ea930f6821d892af98fe6f77e9d8279b913df2c287d276d28c3da2881a"
+    },
+    "build\\aleste-jailbreak\\aleste-states-process.log": {
+      "bytes": 42,
+      "sha256": "a7eaf08ba023b446ddf1daad1a44de92bbd140a7df41f5c9cedead2c7e5b607b"
+    },
+    "build\\aleste-jailbreak\\aleste-states.fs": {
+      "bytes": 999,
+      "sha256": "8974e20e5fd70d4dd994a5173f3ca9d94e72440654a5d64b56bd784124ae4a12"
+    },
+    "build\\aleste-jailbreak\\aleste-states.log": {
+      "bytes": 106,
+      "sha256": "4007f5643d2b56dd12e3e1779f20bfbf549888195172bc069b6c445621ad0313"
+    },
+    "build\\aleste-jailbreak\\input-down.fs": {
+      "bytes": 259,
+      "sha256": "3ebb2765cedd2d639977c9be97fe6dcd9962e1f58aec15ec8ff8b2b700aa366f"
+    },
+    "build\\aleste-jailbreak\\input-left.fs": {
+      "bytes": 259,
+      "sha256": "90a55bbf1121066477e66f5af350fcab58b46e93b09da796bfb91db48b00b7fc"
+    },
+    "build\\aleste-jailbreak\\input-right.fs": {
+      "bytes": 259,
+      "sha256": "5e2654b7a448352dc826f994bb889fb46d639e37e4aa1df0c56b0bc5ca3c7f95"
+    },
+    "build\\aleste-jailbreak\\input-space.fs": {
+      "bytes": 259,
+      "sha256": "5127c27fabb2dbc1f118cde0ae4ebc91dc7a99a38e46b5ad3225720ff6330496"
+    },
+    "build\\aleste-jailbreak\\input-up-left.fs": {
+      "bytes": 272,
+      "sha256": "6162a797e3a1d1ba880f37380bae028c5645baf0bb270146da341d0186fd1862"
+    },
+    "build\\aleste-jailbreak\\input-up-right.fs": {
+      "bytes": 272,
+      "sha256": "f1ddecafceb451830e1d3e05ed55b24e8b9c461c8480ef43d408217402bbb267"
+    },
+    "build\\aleste-jailbreak\\input-up-space.fs": {
+      "bytes": 272,
+      "sha256": "f6c1ebe5866a449cb34e75f568b4fb54a7a0c0156e94d240471e0b00b65561d3"
+    },
+    "build\\aleste-jailbreak\\input-up.fs": {
+      "bytes": 259,
+      "sha256": "ce0865f9794813054ac48ac918a448b7c840504f40b0d3604fc8d018cff764d9"
+    },
+    "build\\aleste-jailbreak\\jailbreak-checkpoint.mss": {
+      "bytes": 1265278,
+      "sha256": "e0471cfd6128acd105961f0f32fb09763b6239c98e4f225181542fffdf4c9248"
+    },
+    "build\\aleste-jailbreak\\jailbreak-cli-headless-end.mss": {
+      "bytes": 1265278,
+      "sha256": "7a04c98ed879ab069d2b132a8dced149d502f12d18e41420a4f4092e22ca271f"
+    },
+    "build\\aleste-jailbreak\\jailbreak-cli-headless.log": {
+      "bytes": 122,
+      "sha256": "10f8f0c33ea1c1cc85aec0d43a0f175e384ee7023cf82456fad5b62778b5e99d"
+    },
+    "build\\aleste-jailbreak\\jailbreak-cli-native-end.mss": {
+      "bytes": 1265278,
+      "sha256": "7a04c98ed879ab069d2b132a8dced149d502f12d18e41420a4f4092e22ca271f"
+    },
+    "build\\aleste-jailbreak\\jailbreak-cli-native-end.png": {
+      "bytes": 11857,
+      "sha256": "abdac83a3013911f1c52258a15cdf95f666c2ee993e9dab310a943a10e465104"
+    },
+    "build\\aleste-jailbreak\\jailbreak-cli-native.log": {
+      "bytes": 127,
+      "sha256": "be35457b566920835c81afba224f8892f35443c72c280b54f5a0f96c7c7a75a0"
+    },
+    "build\\aleste-jailbreak\\jailbreak-combos.fs": {
+      "bytes": 1670,
+      "sha256": "986b3f44356a2b23588d1019a6df050237d3bce43ddf6d59ea9755cb480ef221"
+    },
+    "build\\aleste-jailbreak\\jailbreak-combos.log": {
+      "bytes": 292,
+      "sha256": "039dab7c3b5e50d2b8aaf9f22e535d3356fb81e2e7dcf9a29778b4dd640f2c0c"
+    },
+    "build\\aleste-jailbreak\\jailbreak-command-check.fs": {
+      "bytes": 413,
+      "sha256": "00e6199a5943aaf9ba36cd9d5e36b6b2a0fa1dec4bc9d3a38d7fd946581a2065"
+    },
+    "build\\aleste-jailbreak\\jailbreak-command-check.log": {
+      "bytes": 77,
+      "sha256": "3a5ad2d6420bf9340a30b893d852266db55fd1f2b10e85be9edc24dc7ce6eb06"
+    },
+    "build\\aleste-jailbreak\\jailbreak-continued.mss": {
+      "bytes": 1265278,
+      "sha256": "f2862127ce345d0edf7d2f7b79d5462f78234e5a2625603860c635c50e141594"
+    },
+    "build\\aleste-jailbreak\\jailbreak-continued.pcm": {
+      "bytes": 384496,
+      "sha256": "b3fda3e6c4ed7a61f9d01eed87c9a51887dcaa86fe920d63734e9a99ffb41f66"
+    },
+    "build\\aleste-jailbreak\\jailbreak-cycles-headless-end.mss": {
+      "bytes": 1265278,
+      "sha256": "dd6da8fefa4b7f9773cd3d7e643d796e9513723f9c2fabef6959062431589be9"
+    },
+    "build\\aleste-jailbreak\\jailbreak-cycles-headless.log": {
+      "bytes": 30249,
+      "sha256": "8231ca4506c272b1d8f782aa2491a8bf36f528c68fd82eed14aa13eac1234acd"
+    },
+    "build\\aleste-jailbreak\\jailbreak-cycles-native-end.mss": {
+      "bytes": 1265278,
+      "sha256": "dd6da8fefa4b7f9773cd3d7e643d796e9513723f9c2fabef6959062431589be9"
+    },
+    "build\\aleste-jailbreak\\jailbreak-cycles-native.log": {
+      "bytes": 33228,
+      "sha256": "b0a59096e7811b85089da023437851f99c045420c0f46e1a6e871665a4270e70"
+    },
+    "build\\aleste-jailbreak\\jailbreak-end-images.fs": {
+      "bytes": 823,
+      "sha256": "df9be94339a1a78f398212cd88ec742bb64f7fc0180d07ec52ceedc14bc3bc68"
+    },
+    "build\\aleste-jailbreak\\jailbreak-end-images.log": {
+      "bytes": 104,
+      "sha256": "c17941f0f19605ad264299d54411d4043ae86b3517eda5dc0855c4663fb300c7"
+    },
+    "build\\aleste-jailbreak\\jailbreak-input-down-end.mss": {
+      "bytes": 1265278,
+      "sha256": "d59457d9d94afc9723e9d7d5046bc626ddf8a9a5c8db1552701e6fe481d17481"
+    },
+    "build\\aleste-jailbreak\\jailbreak-input-down.log": {
+      "bytes": 129,
+      "sha256": "a08d427e292fad03d9a11a15dae16c834d71c08dcbfc2ae1dc4ed66f3b9517e6"
+    },
+    "build\\aleste-jailbreak\\jailbreak-input-left-end.mss": {
+      "bytes": 1265278,
+      "sha256": "308b33364fcacaee49bc93f797ac0f47b9782ae1f40b020f23166e533a050b0c"
+    },
+    "build\\aleste-jailbreak\\jailbreak-input-left.log": {
+      "bytes": 129,
+      "sha256": "cc9522d278d16344410d2271ceda0d915c3bf935c748e60475203009a8aaea80"
+    },
+    "build\\aleste-jailbreak\\jailbreak-input-right-end.mss": {
+      "bytes": 1265278,
+      "sha256": "e8999dae2fbbdc4cf8502133c37b777f92c8e84c242e3648145d47888a607889"
+    },
+    "build\\aleste-jailbreak\\jailbreak-input-right.log": {
+      "bytes": 129,
+      "sha256": "ec3cd686163379a7dc9b8f2af8eca42d46afc8ea96c04926cedca2fe74d12c46"
+    },
+    "build\\aleste-jailbreak\\jailbreak-input-space-end.mss": {
+      "bytes": 1265278,
+      "sha256": "c9ab7b657b4278eb47886c259d105d1ec279c68b92e40e6ca01754966a237883"
+    },
+    "build\\aleste-jailbreak\\jailbreak-input-space.log": {
+      "bytes": 129,
+      "sha256": "42bb319438b64f954c61000d35034989f9dab7f5316c225bfbfee495a6f2ba2e"
+    },
+    "build\\aleste-jailbreak\\jailbreak-input-up-end.mss": {
+      "bytes": 1265278,
+      "sha256": "15dfa6c6b1ca3b3314597a887a74fd20769e7acf886efe5140f00b5107d61dbe"
+    },
+    "build\\aleste-jailbreak\\jailbreak-input-up-left-end.mss": {
+      "bytes": 1265278,
+      "sha256": "963cf09dc33aab3728fe9a1c899ee49423b36d0d6884cd2da666e0417b5f3297"
+    },
+    "build\\aleste-jailbreak\\jailbreak-input-up-left.log": {
+      "bytes": 130,
+      "sha256": "811521b0b4c2d5306548019f81076b58678cec32a68f2f5fbde5ef7ad6aaad00"
+    },
+    "build\\aleste-jailbreak\\jailbreak-input-up-right-end.mss": {
+      "bytes": 1265278,
+      "sha256": "ca8362dc8f4dede6fd0f6fd9bf5aa3321b1544de39081def303f35a9d40e5eb0"
+    },
+    "build\\aleste-jailbreak\\jailbreak-input-up-right.log": {
+      "bytes": 130,
+      "sha256": "11e7456e7db81d6e97937e8038dc070f71dea273786acbb0678e1f87e06ec0db"
+    },
+    "build\\aleste-jailbreak\\jailbreak-input-up.log": {
+      "bytes": 129,
+      "sha256": "8f9c2c740152793b737f484fcbb4c262ba5f9841655a35370192896754f87168"
+    },
+    "build\\aleste-jailbreak\\jailbreak-playing.mss": {
+      "bytes": 1265278,
+      "sha256": "e04385562cce45a12265479c6846c81196ea9ff4faaf7da9cfec645604898289"
+    },
+    "build\\aleste-jailbreak\\jailbreak-prepare.fs": {
+      "bytes": 1808,
+      "sha256": "d18336d1e2e03006ab06e9a6617ca90c0b6d06986b9e0361ebba9f77a082ff2d"
+    },
+    "build\\aleste-jailbreak\\jailbreak-prepare.log": {
+      "bytes": 339,
+      "sha256": "afa1b887dd740d773be67567d4b892ef7756590a1a42fcd8b1584ad2a9acc8b4"
+    },
+    "build\\aleste-jailbreak\\jailbreak-process-restored.mss": {
+      "bytes": 1265278,
+      "sha256": "f2862127ce345d0edf7d2f7b79d5462f78234e5a2625603860c635c50e141594"
+    },
+    "build\\aleste-jailbreak\\jailbreak-process-restored.pcm": {
+      "bytes": 384496,
+      "sha256": "b3fda3e6c4ed7a61f9d01eed87c9a51887dcaa86fe920d63734e9a99ffb41f66"
+    },
+    "build\\aleste-jailbreak\\jailbreak-restored.mss": {
+      "bytes": 1265278,
+      "sha256": "f2862127ce345d0edf7d2f7b79d5462f78234e5a2625603860c635c50e141594"
+    },
+    "build\\aleste-jailbreak\\jailbreak-restored.pcm": {
+      "bytes": 384496,
+      "sha256": "b3fda3e6c4ed7a61f9d01eed87c9a51887dcaa86fe920d63734e9a99ffb41f66"
+    },
+    "build\\aleste-jailbreak\\jailbreak-states-process.fs": {
+      "bytes": 779,
+      "sha256": "5d8aa837687f2a7978e28bf5da5d6060df5d1436733c2da739be86c433186984"
+    },
+    "build\\aleste-jailbreak\\jailbreak-states-process.log": {
+      "bytes": 42,
+      "sha256": "714f2a860e8f3137af50a5605660d9f61b2ec5ed033051b4496791bda650c699"
+    },
+    "build\\aleste-jailbreak\\jailbreak-states.fs": {
+      "bytes": 1048,
+      "sha256": "680cfadb2cc9c0c1cfe4ef16649be43e5083bb5960c1e048a7726f72123e357d"
+    },
+    "build\\aleste-jailbreak\\jailbreak-states.log": {
+      "bytes": 106,
+      "sha256": "25fae4f3584a6f57c7107d21331a2cbf703cdf5996cf8d14a279d00e1f246488"
+    },
+    "build\\aleste-jailbreak\\jailbreak-up-180.png": {
+      "bytes": 4542,
+      "sha256": "ef8ef691b48a7cf592f1560108de6c5353286fcfd7c96eca234ab25db838cd02"
+    },
+    "build\\aleste-jailbreak\\jailbreak-up-left-180.png": {
+      "bytes": 12543,
+      "sha256": "d8a6da905666d0daa48ff331619b9390522158930d556d6952d19699379a8ccf"
+    },
+    "build\\aleste-jailbreak\\jailbreak-up-right-180.png": {
+      "bytes": 12084,
+      "sha256": "93e7ce59865486e4f35fdf36846821a9690e1212c211e993a5e8f98d483513b4"
+    }
+  },
+  "limitations": [
+    "Logical keyboard scans, no physical keyboard/gamepad test",
+    "No listening, FM synthesis, real-hardware image comparison or full-game completion test",
+    "Jailbreak left/right alone did not change the first 30-frame image; up+left/up+right at 180 frames changed route images",
+    "Jailbreak composite ending text not compared with an original machine",
+    "No new full automated suite or 10-minute soak",
+    "ROM/state/PCM/logs remain local"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-11",
+  "behavior": "Synchronous quick save/restore intentionally pauses PCM and guest pacing; storage wait remains. Audio diagnostic counters are retained across save/restore/reset.",
+  "production_sources_sha256": {
+    "src/player.fs": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481",
+    "src/state.fs": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8",
+    "tests/state-pause.fs": "f1d23076837f88b24420724dabfbf19c7a366b3b5cf3117be62ea2c875dd2ce6",
+    "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812"
+  },
+  "state_format_and_durable_write_implementation_changed": false,
+  "validation": {
+    "automated_groups": 22,
+    "all_groups_passed": true,
+    "slow_state_io_ms": 300,
+    "state_pause_checks": 420,
+    "profiles": 6,
+    "startup_checks": 36,
+    "help_verified": true
+  },
+  "rtype": {
+    "run": {
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "build/rtype-fixed/quick.fs",
+        "--machine",
+        "msx2+",
+        "--mapper",
+        "ascii16",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\R-Type - IREM (1988) [Smooth Scroll by Saeba Ryo].zip",
+        "--load-state",
+        "build/stage5/rtype-playing.mss",
+        "--state",
+        "build/rtype-fixed/quick.mss",
+        "--frames",
+        "600",
+        "--save-on-exit",
+        "build/rtype-fixed/quick-end.mss"
+      ],
+      "seconds": 10.483843400143087,
+      "returncode": 0
+    },
+    "frames": 600,
+    "gaps_max": 0,
+    "lost_max": 0,
+    "late_max": 0,
+    "paint_failed": 0,
+    "saved_guest_frame": 3990,
+    "restored_guest_frame_at_player_61": 3991,
+    "end_guest_frame": 4530,
+    "previous_expected_state_equal": true,
+    "state_bytes": 1265278,
+    "intentional_pause_events": [
+      "STATE-PAUSE us=49354 error=0 ",
+      "STATE-PAUSE us=4926 error=0 "
+    ]
+  },
+  "artifacts": {
+    "build/validation/results.json": {
+      "bytes": 2831,
+      "sha256": "6fed5179c627144565729419c91d38f0c7d58291f6744f4274db54f4fc1fd48a"
+    },
+    "build/validation/commands.json": {
+      "bytes": 50954,
+      "sha256": "10efd9429957280be4aa71fb3bfeff3ea5dff8199f6c9dcfa39628dd6f2beaa7"
+    },
+    "build/validation/state-pause.log": {
+      "bytes": 4254,
+      "sha256": "d3f7ff8c54f88ff1fdb50d13d445618352d043d0d33d984c8eedad22e2a7929c"
+    },
+    "build/validation/startup-after-pause.log": {
+      "bytes": 349,
+      "sha256": "fe75d8c3a5eaed8687b014bd1573b1d95a11ed7c773defab6a6d7c4bb820bda7"
+    },
+    "build/validation/help-after-pause.log": {
+      "bytes": 1599,
+      "sha256": "cddb34d26496a5b16315a7ac68ee99a1b5215387cb3ff018169d5db2b5f43d71"
+    },
+    "build/rtype-fixed/quick.fs": {
+      "bytes": 2254,
+      "sha256": "28e97dab5fcbf5f99ec30dc47897022b1ccddb19099e302172f43bfc4e3e86fa"
+    },
+    "build/rtype-fixed/quick.log": {
+      "bytes": 48608,
+      "sha256": "31c3fdba414abdf2768ce052d36835292624f3928dab2f39672fdbd04d058496"
+    },
+    "build/rtype-fixed/quick.json": {
+      "bytes": 543,
+      "sha256": "aebdc9afcdea48f9f0e3b6a4ae4829d6c5291bb05fb8637f1b24700a09143da6"
+    },
+    "build/rtype-fixed/quick-end.mss": {
+      "bytes": 1265278,
+      "sha256": "ca85ea7d4767ddb1df7f97d7067dab15b4813f79adc5106041d4100e8ab025f5"
+    },
+    "build/rtype/quick-expected.mss": {
+      "bytes": 1265278,
+      "sha256": "ca85ea7d4767ddb1df7f97d7067dab15b4813f79adc5106041d4100e8ab025f5"
+    }
+  },
+  "limitations": [
+    "Synchronous save still pauses gameplay and audio; no background save",
+    "No listening or physical input test",
+    "Earlier Relics sample loss remains unexplained",
+    "No installer/release created"
+  ]
+}
