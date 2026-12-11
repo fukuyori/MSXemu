@@ -1,0 +1,52 @@
+[
+  {
+    "name": "core 2075 assertions",
+    "passed": true,
+    "seconds": 0.044
+  },
+  {
+    "name": "upstream Z80 default wait regression 61 assertions",
+    "passed": true,
+    "seconds": 0.035
+  },
+  {
+    "name": "keyboard / controls / quick states / palette 29 assertions",
+    "passed": true,
+    "seconds": 0.527
+  },
+  {
+    "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+    "passed": true,
+    "seconds": 0.047
+  },
+  {
+    "name": "all primary/subslot combinations / AY period zero and retrigger",
+    "passed": true,
+    "seconds": 0.075
+  },
+  {
+    "name": "four video modes / sprites independent reference",
+    "passed": true,
+    "seconds": 0.285
+  },
+  {
+    "name": "16 AY envelopes / PCM independent reference",
+    "passed": true,
+    "seconds": 0.643
+  },
+  {
+    "name": "snapshot restart / rejection / identity / ZIP / CLI",
+    "passed": true,
+    "seconds": 6.874
+  },
+  {
+    "name": "invalid CLI / ambiguous ZIP / oversized input",
+    "passed": true,
+    "seconds": 0.475
+  },
+  {
+    "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+    "passed": true,
+    "seconds": 1.181
+  }
+]

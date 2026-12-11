@@ -1,0 +1,35 @@
+{
+  "command": [
+    "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+    "play.fs",
+    "--cart",
+    "build/fixtures/demo.rom",
+    "--frames",
+    "35954"
+  ],
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "seconds_requested": 600,
+  "seconds_elapsed": 600.4476985000074,
+  "frames": 35954,
+  "expected_seconds": 600.0059068959882,
+  "returncode": 0,
+  "sources_unchanged": true,
+  "sources_sha256": {
+    "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+    "src\\files.fs": "c170f3c899704a50e32133ac9f7b4f05cbad81aac3ba693970de6d76cfd8c41e",
+    "src\\input.fs": "7c1bf1b4aca945097fc348d1ace0eb12dff4627a3e9a222646c122d21d23ab6c",
+    "src\\machine.fs": "6e04e04bbecc1423bc17e01d25fe9d8797e92b883445caa94975873ce2e093e8",
+    "src\\msx.fs": "d23a4c50cd720e6dea1f1363333cfa06852f0bb7b39cb7e8e8f0511c4814f093",
+    "src\\player.fs": "27342dc705d0e2bd5c6d7afad54700e24720c8ba0b62575e3079739e17ff9551",
+    "src\\psg.fs": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc",
+    "src\\state.fs": "130bccd01b2959af9af896b3aad1ee5376a786354ecd88c0c295d9c8108e0f1a",
+    "src\\vdp.fs": "755dfdb7ce60b912117e39d9f0af292f1e99df15508416f59509f7790bac787c",
+    "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+    "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+    "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+    "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+  },
+  "fixture_sha256": "6867bc7e48841027b4df5413afec5e4e59968cb97081055069f697f14b520d85",
+  "output": "Frames: 35954 CPU cycles: 2147748148 Audio gaps/lost: 1 0 Late frames: 1 \nAudio queued min/max: 0 2565 Paint wait failed: 0 \n"
+}

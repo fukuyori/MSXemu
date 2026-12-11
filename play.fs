@@ -1,0 +1,2 @@
+INCLUDE src/player.fs
+ALSO MSX START BYE

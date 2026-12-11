@@ -1,0 +1,17 @@
+{
+  "version": "0.33",
+  "release": "https://github.com/cbios/cbios/releases/tag/v0.33",
+  "zip_sha256": "53eed5c10501c583ec583097f5450ae85b10da6c34dd0445b7730523dc28a503",
+  "files": {
+    "cbios_main_msx1.rom": {
+      "size": 32768,
+      "sha256": "2fcc2c2b19480d6b3efd9afff8c99a5c9e5a8d7696a30a764b03d87186eb298c",
+      "sha1": "467bb2521eb227f49524b5b4889abd22f38f861e"
+    },
+    "cbios_logo_msx1.rom": {
+      "size": 16384,
+      "sha256": "98786b6877c7e7d29f5c4c9ff8088eef8c0d1c3d75beee54818f6967ab25ee21",
+      "sha1": "2e46b95095c150e74606a55c841cfbaef26929dd"
+    }
+  }
+}

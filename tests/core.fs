@@ -1,0 +1,43 @@
+INCLUDE src/msx.fs
+ALSO Z80 ALSO MSX
+VARIABLE CHECKS
+: ASSERT ( flag -- ) 1 CHECKS +! 0= IF ." FAIL check " CHECKS @ . CR -1 THROW THEN ;
+: =OK ( actual expected -- ) = ASSERT ;
+: CORE-TESTS ( -- )
+ \ Default-zero M1 regression and actual opcode / prefix / HALT fetch timing.
+ 0 BIOS# ! 0 CART# ! MSX-RESET 255 SLOT-A ! REMAP
+ RAM 65536 ERASE 0 M1-WAIT ! 4 RUN CYCLES @ 4 =OK
+ MSX-RESET 255 SLOT-A ! REMAP RAM 65536 ERASE 5 RUN CYCLES @ 5 =OK
+ 203 RAM C! 0 RAM 1+ C! POWER-ON 1 M1-WAIT ! 10 RUN CYCLES @ 10 =OK
+ 118 RAM C! POWER-ON 20 RUN CYCLES @ 20 =OK R.R @ 4 =OK
+ \ All 256 primary page selections: page contents and write ownership.
+ 32768 BIOS# ! BIOS 32768 85 FILL
+ 256 0 DO I SLOT-A ! REMAP
+  4 0 DO I 16384 * { address -- }
+   102 RAM address + C! address READ
+   address PRIMARY 3 = IF 102 ELSE address PRIMARY 0= address 32768 < AND IF 85 ELSE 255 THEN THEN =OK
+   119 address WRITE RAM address + C@ address PRIMARY 3 = IF 119 ELSE 102 THEN =OK
+  LOOP
+ LOOP
+ \ Expanded slot 3, RAM only in subslot 2; FFFF is the inverted register.
+ MSX-RESET 1 EXPANDED 3 + C! 0 DEVICES 12 + C! 3 DEVICES 14 + C!
+ 255 SLOT-A ! 170 SUBSLOTS 3 + C! REMAP
+ 65535 READ 85 =OK 123 65024 WRITE RAM 65024 + C@ 123 =OK
+ 0 65535 WRITE SUBSLOTS 3 + C@ 0 =OK 65024 READ 255 =OK
+ \ PPI mode 0 / bit set-reset and active-low keyboard rows.
+ MSX-RESET 130 PPI-CMD PPI-MODE @ 130 =OK
+ 6 PPI-C! 253 KEYROWS 6 + C! PPI-KEY 253 =OK
+ 15 PPI-CMD PPI-C @ 128 AND 128 =OK 14 PPI-CMD PPI-C @ 128 AND 0 =OK
+ \ VDP latch, read-ahead, wrap, status acknowledge and IRQ.
+ V-RESET 254 V-CONTROL! 127 V-CONTROL! 11 V-DATA! 22 V-DATA! 33 V-DATA!
+ VRAM 16382 + C@ 11 =OK VRAM 16383 + C@ 22 =OK VRAM C@ 33 =OK
+ 254 V-CONTROL! 63 V-CONTROL! V-DATA@ 11 =OK V-DATA@ 22 =OK V-DATA@ 33 =OK
+ 96 1 V-REG! 128 VSTATUS ! V-IRQ INT-FROM @ NEVER <> ASSERT
+ V-STATUS@ 128 =OK INT-FROM @ NEVER =OK VLATCH @ 0 =OK
+ \ PSG masks, real GPIO direction, port selection and trigger output lines.
+ PSG-RESET 255 1 ZX-REG-STORE 1 ZX-R@ 15 =OK
+ 128 7 PSG-STORE 143 15 PSG-STORE 254 JOYS C! 253 JOYS 1+ C!
+ 14 AY-SELECT ! PSG-READ 254 =OK 207 15 PSG-STORE PSG-READ 253 =OK
+ 255 7 PSG-STORE 18 14 PSG-STORE PSG-READ 18 =OK
+ ." Core checks: " CHECKS @ . CR ;
+CORE-TESTS .S BYE

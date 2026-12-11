@@ -1,0 +1,113 @@
+# Sigma MSX1
+
+FORTH Sigmaで動かすMSX1エミュレーターです。Windows、NTSC、RAM 64 KiB、VRAM 16 KiB、US配列を対象とします。Sigma本体とは独立したリポジトリです。
+
+FORTH Sigma 0.15.0で確認しています。Sigmaは別途インストールしてください。実行環境は同梱しません。
+
+## 起動
+
+プロジェクトのルートで実行します。C-BIOS 0.33のMSX1国際版Main ROMとLogo ROMは同梱しています。ゲームROMは各自で用意してください。
+
+```powershell
+sigma play.fs --cart D:\games\game.rom
+sigma play.fs --cart D:\games\game.zip --mapper ascii8
+sigma play.fs --cart D:\games\game.rom --swap-buttons
+sigma play.fs --help
+```
+
+通常ROMは8／16／32 KiB、MegaROMは64／128／256／512 KiBを試験しています。ZIPには`.rom`または`.mx1`を1つだけ入れます。
+
+マッパーは既定で自動判別（`--mapper auto`）します。8／16／32 KiBは通常ROMとして扱い、それより大きいROMはバンク切り替え先への書き込み命令からASCII8／ASCII16／Konami（SCCなし）を推定します。ZIP内のROMにも同じ処理を行い、選んだ種類を起動時に表示します。
+
+```powershell
+sigma play.fs --cart '.\roms\MSXdev26_GleyFighter_v1.0(1).zip'
+# 自動判別を使わず、種類を指定する場合
+sigma play.fs --cart game.zip --mapper ascii8
+```
+
+※自動判別の結果は推測です。データ領域を命令と誤認する可能性もあり、全ROMの種類を確定できるものではありません。根拠が少ない、候補の差が小さい、SCCなど未対応の種類が疑われる場合は、根拠の点数と候補を表示して終了します。必要に応じて`--mapper normal`／`ascii8`／`ascii16`／`konami`を指定してください。明示指定は自動判別より優先します。32 KiB以下のバンク切り替えROMも明示指定が必要です。
+
+別のフォルダーからは起動スクリプトを使えます。ファイル引数は呼び出した場所を基準に解決します。
+
+```powershell
+& D:\home\source\forth\msx1\run.ps1 -Cart D:\games\game.rom
+# SigmaがPATHにない場合
+.\run.ps1 -Sigma 'C:\Program Files\FORTH Sigma\sigma.exe' -Cart D:\games\game.rom
+```
+
+自作の診断ROMも生成できます。Pythonが必要なのは生成・試験時だけです。
+
+```powershell
+python tests/generate_fixtures.py
+sigma play.fs --cart build/fixtures/demo.rom
+```
+
+診断ROMは横縞を描き、PSGの音を鳴らします。キー行列の読み取りと割り込み処理も行います。市販ゲームの互換性確認とは区別しています。
+
+## 操作
+
+| 操作 | PCのキー |
+|---|---|
+| 英数字・記号・カーソル | US配列の対応キー |
+| CTRL／GRAPH | 左Ctrl／右Ctrl |
+| CODE・KANA／STOP／SELECT | Scroll Lock／Pause／End |
+| HOME／INS／DEL | Home／Insert／Delete |
+| MSX F1〜F5 | F1〜F5 |
+| Shift＋F1〜F5 | 同じ組み合わせ。またはPCのF6〜F10 |
+| 途中セーブ／復元 | F11／F12 |
+| 本体の再起動 | 左Ctrl＋F11（RAMも初期化） |
+| ボタン1・2の入れ替え | 左Ctrl＋F12 |
+| 終了 | ウィンドウを閉じる |
+
+EscはMSXへ渡します。Altは使いません。フォーカスを失うと入力を解除します。
+ゲームパッド1・2は端子1・2に対応します。標準マッピングとraw入力、十字・POV・スティックに対応します。rawのボタン番号は機器によって異なるため実機確認が必要です。ボタン入れ替えは両パッドに適用し、切り替え時に画面へ2秒間表示します。
+
+初期画面は1024×768。サイズ変更後も4:3を保ち、余白は黒帯、拡大は補間しない方式です。
+
+## 途中セーブ
+
+既定は`%LOCALAPPDATA%\SigmaMSX1\states\`です。BIOS・ゲーム・マッパーで識別したファイルに1件保存し、次のF11で上書きします。ゲーム内のセーブ機能とは別です。
+
+```powershell
+sigma play.fs --cart D:\games\game.rom --state D:\saves\game.mss
+sigma play.fs --cart D:\games\game.rom --load-state D:\saves\game.mss
+```
+
+再開時にも同じBIOS・ゲーム・マッパーが必要です。状態ファイルにROMは含めません。`--load-state`を指定すると以後のF11／F12もそのファイルを使います。`--state`も指定した場合はそちらを保存先にします。パッドの入れ替え設定はホスト側の設定なので保存しません。
+
+CPU、RAM、VRAM、映像回路、音源の位相、PPI、スロット、マッパー、入力線、割り込み予定を保存します。別ROM・破損・形式違いは実行中の状態を変更する前に拒否します。一時ファイル経由で置き換えます。初版形式は`SIGMSX01`で、将来の形式との互換性は保証しません。
+
+## 外部BIOSと対応範囲
+
+```powershell
+sigma play.fs --bios D:\bios\MSX.ROM --basic
+sigma play.fs --bios D:\bios\MSX.ROM --cart D:\games\game.rom
+```
+
+外部BIOSは32 KiBのMain ROMです。国際配列・NTSC以外の地域や機種は未確認です。BASICの確認はオリジナルROMが用意できてから行います。同梱C-BIOS構成でのROM起動を、オリジナルBASICの確認とは扱いません。
+
+MSX2以降、PAL、ディスク、カセット、SCC、FM-PAC、SRAM付きカートリッジ、機種固有機能は対象外です。VDPは表示モードと走査位置を再現しますが、アナログ信号や全ての未定義動作までは再現しません。
+
+## 試験・配布
+
+```powershell
+python tests/validate.py
+sigma tests/native.fs
+python bench/soak.py --seconds 600
+.\scripts\build-release.ps1
+.\scripts\build-installer.ps1 -Sign
+```
+
+ウィンドウ試験と継続試験は画面・音声を使います。`--headless --frames N`は出力せず指定フレームで終了します。`--mute`は音声出力のみ停止、`--save-on-exit FILE`は診断用の終了時保存です。
+
+配布物はForthソースと起動スクリプトの一式です。インストーラーでは既存の`sigma.exe`を選びます。`-Sign`は`CODESIGN_CERT`の証明書名を使ってインストーラーとアンインストーラーへ署名します。この構成には独自のアプリ実行ファイルはありません。
+
+- [English manual](docs/README.en.md)
+- [確定した計画](docs/PLAN.md)
+- [引き継ぎ](docs/HANDOFF.md)
+- [試験結果と未確認事項](docs/VALIDATION.md)
+- [自動判別の規則と限界](docs/MAPPER_DETECTION.md)
+- [版変更のチェックリスト](docs/version-update-checklist.md)
+- [第三者のライセンス](THIRD_PARTY_NOTICES.md)
+
+自作コードはMITです。C-BIOSと流用コードは各ライセンスに従います。オリジナルBIOS・BASIC・ゲームROMは配布物に含めません。
