@@ -1,0 +1,102 @@
+{
+  "replay": [
+    {
+      "name": "metal-gear",
+      "returncode": 0,
+      "state_sha256": "992abd99fc5bb3e89b617d8821b749c181553cb6f589ea2d39ddd15a9dec2958",
+      "matches_old": true
+    },
+    {
+      "name": "aleste",
+      "returncode": 0,
+      "state_sha256": "995efc77bb842d04abf768d1b77b1ffc98136d0fee840d6a324f34b8e92c621e",
+      "matches_old": true
+    },
+    {
+      "name": "jailbreak",
+      "returncode": 0,
+      "state_sha256": "e04385562cce45a12265479c6846c81196ea9ff4faaf7da9cfec645604898289",
+      "matches_old": true
+    },
+    {
+      "name": "relics",
+      "returncode": 0,
+      "state_sha256": "0ec2dacdfa23e71e710a09058c306f12328a43375a8b629cf671850cc8c2c169",
+      "matches_old": true
+    },
+    {
+      "name": "rtype",
+      "returncode": 0,
+      "state_sha256": "26d8a383d76df9077dba0c395669c150ab86b7d02a2b753b64548a47149e27c9",
+      "matches_old": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "missing",
+      "log": "build\\r03\\checks-repeat\\missing.log",
+      "sha256": "8a28e9b22e56efe5dc5b4e20836e9dfe24340f4f16d4023dbea408ed085d60c1"
+    },
+    {
+      "name": "bad-sum",
+      "log": "build\\r03\\checks-repeat\\bad-sum.log",
+      "sha256": "8d792587873f1ec30b7bfabfc2624ed68bee0548a6c4e739977fd569b999ed12"
+    },
+    {
+      "name": "bad-cycle",
+      "log": "build\\r03\\checks-repeat\\bad-cycle.log",
+      "sha256": "0d8e317ef796bdeb2fbea21b9db43cdc175da4e75ba0b94cbe5b4edf84799324"
+    },
+    {
+      "name": "timeout",
+      "log": "build\\r03\\checks-repeat\\timeout.log",
+      "sha256": "16bc5ccb7b17c3636d24ef11576dcda634e5e270637480dfab52851160d2fa5c"
+    },
+    {
+      "name": "sigma-error",
+      "log": "build\\r03\\checks-repeat\\sigma-error.log",
+      "sha256": "463d684fd4fd38c5a9e4e53906a64639bbd1ecaecbb042b97a0f4b6e22a50dac"
+    },
+    {
+      "name": "player-native",
+      "log": "build\\r03\\checks-repeat\\player-native.log",
+      "sha256": "cd6e6a4a5ab6644d35adb8b01a1e1605d576f9710a3b060e90ac17a924c7a20a"
+    },
+    {
+      "name": "player-headless",
+      "log": "build\\r03\\checks-repeat\\player-headless.log",
+      "sha256": "d589fabe5ddf71854d0429b10b83fb69f27f4dce0e7554e11f08254a2120ab80"
+    },
+    {
+      "name": "cycles-native",
+      "log": "build\\r03\\checks-repeat\\cycles-native.log",
+      "sha256": "8ed62a343e50354e4a86c4c6fd0ba723d1d817ba9522149b8757c58bc92f5372"
+    },
+    {
+      "name": "cycles-headless",
+      "log": "build\\r03\\checks-repeat\\cycles-headless.log",
+      "sha256": "9060d2f44bd713d885c999e2ae9136e94385bad74eb7614b68413fe4916e8797"
+    },
+    {
+      "name": "audio-native",
+      "log": "build\\r03\\checks-repeat\\audio-native.log",
+      "sha256": "c99951d8eba2bf617d4018b7fd959a11ede529f7f744ac84ccbfad381515a21b"
+    },
+    {
+      "name": "overwrite",
+      "log": "build\\r03\\checks-repeat\\overwrite.log",
+      "sha256": "c837fdc186ab9d9436c9b98415d391ec29a448729cf19e8e1c9525235ee3acff"
+    }
+  ],
+  "first_native_cycles": {
+    "status": "failed",
+    "reason": "audio gap at frame 7",
+    "log": "build/r03/cycles-native/run.log"
+  },
+  "repeat_native_cycles": {
+    "status": "passed",
+    "log": "build\\r03\\checks-repeat\\cycles-native\\run.log"
+  },
+  "note": "First failure retained; repeat does not establish cause or fix. Product source unchanged.",
+  "resume_metal_gear_equal": true
+}
