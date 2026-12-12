@@ -3,13 +3,16 @@
 MIT copyright 2026 fukuyori. Python orchestrates tests; Sigma executes MSX.
 """
 import argparse
+from datetime import datetime, timezone
 import json
 from pathlib import Path
+import platform
 import re
 import subprocess
 import time
 
 from audio_trace import summarize
+from evidence import capture, git_state, identify, rom_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -147,8 +150,11 @@ def main():
         Path(script).write_text(source, encoding='utf-8')
         (out / 'sequence.json').write_text(json.dumps(steps, indent=2), encoding='utf-8')
     cmd = [a.sigma, script, '--machine', a.machine, '--region', a.region,
-           '--mapper', a.mapper, '--cart', str(a.cart.resolve()), '--frames', str(a.frames),
-           '--save-on-exit', str(out / 'end.mss')]
+           '--mapper', a.mapper, '--cart', str(a.cart.resolve()), '--frames', str(a.frames)]
+    # Audio captures its final clock/queue row after PLAY-LOOP returns. A
+    # synchronous exit save would insert unrelated disk time into that row.
+    if a.kind != 'audio':
+        cmd += ['--save-on-exit', str(out / 'end.mss')]
     if a.load_state:
         cmd += ['--load-state', str(a.load_state.resolve())]
     if a.headless or a.kind == 'replay':
@@ -158,10 +164,15 @@ def main():
     if a.engine_clock:
         cmd += ['--engine-clock']
     result = {'command': cmd, 'kind': a.kind, 'machine': a.machine, 'region': a.region,
-              'mapper': a.mapper, 'requested_frames': a.frames, 'status': 'failed'}
+              'mapper': a.mapper, 'requested_frames': a.frames, 'status': 'failed',
+              'evidence_version': 1, 'started_utc': datetime.now(timezone.utc).isoformat(),
+              'platform': platform.platform(), 'processor': platform.processor()}
     started = time.perf_counter()
     text = ''
     try:
+        result['git'] = git_state()
+        result['before'] = capture(a, script)
+        result['rom'] = rom_identity(a.cart)
         run = subprocess.run(cmd, cwd=ROOT, capture_output=True, encoding='utf-8', errors='replace',
                              timeout=a.timeout or a.frames / 30 + 60)
         text = run.stdout + run.stderr
@@ -169,7 +180,7 @@ def main():
         if run.returncode:
             raise ValueError('Sigma returned a nonzero exit code')
         result['metrics'] = check_output(a.kind, text, a.frames, a.headless)
-        if not (out / 'end.mss').is_file():
+        if a.kind != 'audio' and not (out / 'end.mss').is_file():
             raise ValueError('missing end state')
         result['status'] = 'passed'
     except subprocess.TimeoutExpired as e:
@@ -183,8 +194,16 @@ def main():
         result['error'] = str(e)
     result['seconds'] = time.perf_counter() - started
     (out / 'run.log').write_text(text, encoding='utf-8')
+    try:
+        result['after'] = capture(a, script)
+        result['inputs_unchanged'] = result.get('before') == result['after']
+        if not result['inputs_unchanged']:
+            result.update(status='failed', error='inputs/sources changed during execution')
+        result['artifacts'] = {p.name: identify(p) for p in sorted(out.iterdir()) if p.is_file()}
+    except (OSError, ValueError) as e:
+        result.update(status='failed', evidence_error=str(e))
     (out / 'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
-    print(json.dumps(result, ensure_ascii=False, indent=2), flush=True)
+    print(json.dumps({k: v for k, v in result.items() if k not in ('before', 'after', 'artifacts')}, ensure_ascii=True, indent=2), flush=True)
     return 0 if result['status'] == 'passed' else 1
 
 

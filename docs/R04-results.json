@@ -1,0 +1,1638 @@
+{
+  "date": "2026-12-12",
+  "legacy_artifacts_rechecked": [
+    {
+      "result": "docs\\rtype-results.json",
+      "entries": 43,
+      "record": {
+        "path": "D:\\home\\source\\forth\\msx1\\docs\\rtype-results.json",
+        "bytes": 17143,
+        "sha256": "c9bacdb05fa40692e15551303a3ce627401ab696a992fac8431db547759061eb"
+      }
+    },
+    {
+      "result": "docs\\state-pause-results.json",
+      "entries": 10,
+      "record": {
+        "path": "D:\\home\\source\\forth\\msx1\\docs\\state-pause-results.json",
+        "bytes": 3793,
+        "sha256": "6df799d58be65d0bd29a0fcec34072e1b9e8e03c05fd7eb156f29ec104b3e2d5"
+      }
+    },
+    {
+      "result": "docs\\state-cycles-results.json",
+      "entries": 19,
+      "record": {
+        "path": "D:\\home\\source\\forth\\msx1\\docs\\state-cycles-results.json",
+        "bytes": 22348,
+        "sha256": "e1a534dcae7271fb5628fa23cecba105d8915ae9c7ff88eeff173258a239d083"
+      }
+    },
+    {
+      "result": "docs\\aleste-jailbreak-results.json",
+      "entries": 99,
+      "record": {
+        "path": "D:\\home\\source\\forth\\msx1\\docs\\aleste-jailbreak-results.json",
+        "bytes": 52927,
+        "sha256": "4ef0a2f9b22da75d1ac52cf1ec512c97e4031cce9caf9b3dea438588316c3282"
+      }
+    }
+  ],
+  "legacy_is_not_new_execution": true,
+  "firmware_files_verified": 11,
+  "new_diagnostics": [
+    {
+      "result": "build\\r04\\replay-final\\result.json",
+      "entries": 48,
+      "record": {
+        "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\replay-final\\result.json",
+        "bytes": 22507,
+        "sha256": "2caa053f63548c3520920df068713c068d1b993478c7b946364e2d8eddbec616"
+      },
+      "evidence": {
+        "command": [
+          "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+          "D:\\home\\source\\forth\\msx1\\build\\r04\\replay-final\\replay.fs",
+          "--machine",
+          "msx1",
+          "--region",
+          "international",
+          "--mapper",
+          "normal",
+          "--cart",
+          "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+          "--frames",
+          "60",
+          "--save-on-exit",
+          "D:\\home\\source\\forth\\msx1\\build\\r04\\replay-final\\end.mss",
+          "--headless"
+        ],
+        "kind": "replay",
+        "machine": "msx1",
+        "region": "international",
+        "mapper": "normal",
+        "requested_frames": 60,
+        "status": "passed",
+        "evidence_version": 1,
+        "started_utc": "2026-12-12T00:36:23.641055+00:00",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+        "git": {
+          "head": "a69caf81282692e0ab8f348785c8916ccb255580",
+          "status": "M bench/run_diagnostic.py\n M docs/diagnostics.md\n?? bench/evidence.py\n?? bench/test_evidence.py"
+        },
+        "before": {
+          "files": {
+            "play.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\play.fs",
+              "bytes": 41,
+              "sha256": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812"
+            },
+            "src\\files.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\files.fs",
+              "bytes": 3608,
+              "sha256": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59"
+            },
+            "src\\input.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\input.fs",
+              "bytes": 3121,
+              "sha256": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95"
+            },
+            "src\\machine.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\machine.fs",
+              "bytes": 6867,
+              "sha256": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6"
+            },
+            "src\\mapper.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\mapper.fs",
+              "bytes": 2688,
+              "sha256": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb"
+            },
+            "src\\msx.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\msx.fs",
+              "bytes": 801,
+              "sha256": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db"
+            },
+            "src\\player.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\player.fs",
+              "bytes": 10952,
+              "sha256": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481"
+            },
+            "src\\psg.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\psg.fs",
+              "bytes": 1553,
+              "sha256": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc"
+            },
+            "src\\state.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\state.fs",
+              "bytes": 12330,
+              "sha256": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8"
+            },
+            "src\\v9938.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\v9938.fs",
+              "bytes": 22478,
+              "sha256": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9"
+            },
+            "src\\v9958.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\v9958.fs",
+              "bytes": 5378,
+              "sha256": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944"
+            },
+            "src\\vdp.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\vdp.fs",
+              "bytes": 7441,
+              "sha256": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc"
+            },
+            "vendor\\forth-sigma\\ay.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\ay.fs",
+              "bytes": 8240,
+              "sha256": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6"
+            },
+            "vendor\\forth-sigma\\bus.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\bus.fs",
+              "bytes": 3396,
+              "sha256": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3"
+            },
+            "vendor\\forth-sigma\\cpu.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\cpu.fs",
+              "bytes": 26974,
+              "sha256": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0"
+            },
+            "vendor\\forth-sigma\\zx-ay-levels.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\zx-ay-levels.fs",
+              "bytes": 191,
+              "sha256": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+            },
+            "bench\\audio-trace.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\audio-trace.fs",
+              "bytes": 2705,
+              "sha256": "8572cd33d9f65b44ff0951d2eb35c1a4c7131bd970c6ebc6e16b8b8675161f02"
+            },
+            "bench\\gamepad-latency.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\gamepad-latency.fs",
+              "bytes": 766,
+              "sha256": "863afb474e56823fe197806c6527d69af2370b62c04b54314b7ce05e23968986"
+            },
+            "bench\\pcm-clock.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\pcm-clock.fs",
+              "bytes": 1463,
+              "sha256": "4dca1eb10adca152535edc749ccc7c352d6683e74b119bea3c6376349e8fb2f3"
+            },
+            "bench\\state-cycles.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\state-cycles.fs",
+              "bytes": 2883,
+              "sha256": "0fe6af4f6b2e283a504cb8a855b8add5d2dd4f811fe4b76f21d0c5de326088c0"
+            },
+            "bench\\audio_trace.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\audio_trace.py",
+              "bytes": 4529,
+              "sha256": "3fc97938c6acd4365254cb589a11ea564ea23f890807dbcb1a7ba7f5e1140b2b"
+            },
+            "bench\\evidence.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\evidence.py",
+              "bytes": 3160,
+              "sha256": "3c2f49b0f3627cc6f913ab4ae7deee1c5360ca4336a0aa18ecade9eabc8f9b93"
+            },
+            "bench\\run_diagnostic.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\run_diagnostic.py",
+              "bytes": 11009,
+              "sha256": "eeef6bdd103ecbf0f73d390e6523cc266f1973c93aca9d9e78a8d52a73820f8a"
+            },
+            "bench\\soak.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\soak.py",
+              "bytes": 3082,
+              "sha256": "1008a09e9f9c46b58847bf292f85f57cde8d58ac241f8ed638f4cebd88a42cb3"
+            },
+            "bench\\test_audio_trace.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_audio_trace.py",
+              "bytes": 2058,
+              "sha256": "de693680a991364b35a559d2a41755ec03a78155b2e2b5f759298ea32c492937"
+            },
+            "bench\\test_diagnostic.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_diagnostic.py",
+              "bytes": 1895,
+              "sha256": "4ef8de6273863e056944237c8e061e3ae9a26331ef330cfedae1fdb0f5292872"
+            },
+            "bench\\test_evidence.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_evidence.py",
+              "bytes": 1016,
+              "sha256": "7036560006bcdd52ddcbe3b9fab489f8f5cd01ca9d366feabb974e9fad25c21f"
+            },
+            "firmware\\cbios\\manifest.json": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\manifest.json",
+              "bytes": 2433,
+              "sha256": "c7d9895be516dcd8d605e13df96b0e560f58fbe0db70dbd40e51e4540f40a2fc"
+            },
+            "firmware\\cbios\\cbios_logo_msx1.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx1.rom",
+              "bytes": 16384,
+              "sha256": "98786b6877c7e7d29f5c4c9ff8088eef8c0d1c3d75beee54818f6967ab25ee21"
+            },
+            "firmware\\cbios\\cbios_logo_msx2+.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx2+.rom",
+              "bytes": 16384,
+              "sha256": "ae66a2b075541eb1115d1b811952ff666acd6905f81642d36e515a29ae3ff3ee"
+            },
+            "firmware\\cbios\\cbios_logo_msx2.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx2.rom",
+              "bytes": 16384,
+              "sha256": "7d4cab3347e8d11562b033ec49b5ce3860cbb3b9313182c4c186e9a4154bafff"
+            },
+            "firmware\\cbios\\cbios_main_msx1.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx1.rom",
+              "bytes": 32768,
+              "sha256": "2fcc2c2b19480d6b3efd9afff8c99a5c9e5a8d7696a30a764b03d87186eb298c"
+            },
+            "firmware\\cbios\\cbios_main_msx1_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx1_jp.rom",
+              "bytes": 32768,
+              "sha256": "45e34638dba4e6c5c9e826b4666eb3377a6f74744fb18eee8fb8d81c435afc50"
+            },
+            "firmware\\cbios\\cbios_main_msx2+.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2+.rom",
+              "bytes": 32768,
+              "sha256": "1187fa3bb6cb694e3ebb9fbcb54e619fcab2533710b9358d5e62c589c560affc"
+            },
+            "firmware\\cbios\\cbios_main_msx2+_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2+_jp.rom",
+              "bytes": 32768,
+              "sha256": "0c7680e7135965b05416e731c229797be3db79e168dc1a522dc899c6b9630988"
+            },
+            "firmware\\cbios\\cbios_main_msx2.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2.rom",
+              "bytes": 32768,
+              "sha256": "32a9d0817a82afe33a7342782ebc81f4af2a8fec86fe3c97ae00019e66b3c8c0"
+            },
+            "firmware\\cbios\\cbios_main_msx2_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2_jp.rom",
+              "bytes": 32768,
+              "sha256": "987902895e435cbd2a04a6a7d8efd334b07372a9a313a478ec40ae9667f6ef57"
+            },
+            "firmware\\cbios\\cbios_music.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_music.rom",
+              "bytes": 16384,
+              "sha256": "8b4adaea1893d8176f32f64fbb87603663b070ee7c0c3f028d141a37d7ed4bc4"
+            },
+            "firmware\\cbios\\cbios_sub.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_sub.rom",
+              "bytes": 16384,
+              "sha256": "beb563ec8a375bb0ae29aeabb065a9e06bddfbe834e00548c2af6149a002d93a"
+            }
+          },
+          "inputs": {
+            "sigma": {
+              "path": "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+              "bytes": 2578680,
+              "sha256": "db2e05b0526058e00ca244474991af4d70eda48104ceae3f7891b0e61ffb4a5f"
+            },
+            "cart": {
+              "path": "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+              "bytes": 32768,
+              "sha256": "6867bc7e48841027b4df5413afec5e4e59968cb97081055069f697f14b520d85"
+            },
+            "sequence": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\sequences\\neutral-60.json",
+              "bytes": 52,
+              "sha256": "8a1925129ab81cb954dccbff694fe40de22f4a0d3784fc6a17fea38620a6e348"
+            },
+            "script": {
+              "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\replay-final\\replay.fs",
+              "bytes": 735,
+              "sha256": "ce53bdbfaa4f422b3c53a1f0cc4b8947438edd330a2e64aa0cf2ecc3d98325ab"
+            }
+          }
+        },
+        "rom": {
+          "path": "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+          "bytes": 32768,
+          "sha256": "6867bc7e48841027b4df5413afec5e4e59968cb97081055069f697f14b520d85"
+        },
+        "returncode": 0,
+        "metrics": {
+          "frames": 60,
+          "guest_frame": 60
+        },
+        "seconds": 0.502149699954316,
+        "after": {
+          "files": {
+            "play.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\play.fs",
+              "bytes": 41,
+              "sha256": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812"
+            },
+            "src\\files.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\files.fs",
+              "bytes": 3608,
+              "sha256": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59"
+            },
+            "src\\input.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\input.fs",
+              "bytes": 3121,
+              "sha256": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95"
+            },
+            "src\\machine.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\machine.fs",
+              "bytes": 6867,
+              "sha256": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6"
+            },
+            "src\\mapper.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\mapper.fs",
+              "bytes": 2688,
+              "sha256": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb"
+            },
+            "src\\msx.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\msx.fs",
+              "bytes": 801,
+              "sha256": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db"
+            },
+            "src\\player.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\player.fs",
+              "bytes": 10952,
+              "sha256": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481"
+            },
+            "src\\psg.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\psg.fs",
+              "bytes": 1553,
+              "sha256": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc"
+            },
+            "src\\state.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\state.fs",
+              "bytes": 12330,
+              "sha256": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8"
+            },
+            "src\\v9938.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\v9938.fs",
+              "bytes": 22478,
+              "sha256": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9"
+            },
+            "src\\v9958.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\v9958.fs",
+              "bytes": 5378,
+              "sha256": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944"
+            },
+            "src\\vdp.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\vdp.fs",
+              "bytes": 7441,
+              "sha256": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc"
+            },
+            "vendor\\forth-sigma\\ay.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\ay.fs",
+              "bytes": 8240,
+              "sha256": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6"
+            },
+            "vendor\\forth-sigma\\bus.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\bus.fs",
+              "bytes": 3396,
+              "sha256": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3"
+            },
+            "vendor\\forth-sigma\\cpu.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\cpu.fs",
+              "bytes": 26974,
+              "sha256": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0"
+            },
+            "vendor\\forth-sigma\\zx-ay-levels.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\zx-ay-levels.fs",
+              "bytes": 191,
+              "sha256": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+            },
+            "bench\\audio-trace.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\audio-trace.fs",
+              "bytes": 2705,
+              "sha256": "8572cd33d9f65b44ff0951d2eb35c1a4c7131bd970c6ebc6e16b8b8675161f02"
+            },
+            "bench\\gamepad-latency.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\gamepad-latency.fs",
+              "bytes": 766,
+              "sha256": "863afb474e56823fe197806c6527d69af2370b62c04b54314b7ce05e23968986"
+            },
+            "bench\\pcm-clock.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\pcm-clock.fs",
+              "bytes": 1463,
+              "sha256": "4dca1eb10adca152535edc749ccc7c352d6683e74b119bea3c6376349e8fb2f3"
+            },
+            "bench\\state-cycles.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\state-cycles.fs",
+              "bytes": 2883,
+              "sha256": "0fe6af4f6b2e283a504cb8a855b8add5d2dd4f811fe4b76f21d0c5de326088c0"
+            },
+            "bench\\audio_trace.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\audio_trace.py",
+              "bytes": 4529,
+              "sha256": "3fc97938c6acd4365254cb589a11ea564ea23f890807dbcb1a7ba7f5e1140b2b"
+            },
+            "bench\\evidence.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\evidence.py",
+              "bytes": 3160,
+              "sha256": "3c2f49b0f3627cc6f913ab4ae7deee1c5360ca4336a0aa18ecade9eabc8f9b93"
+            },
+            "bench\\run_diagnostic.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\run_diagnostic.py",
+              "bytes": 11009,
+              "sha256": "eeef6bdd103ecbf0f73d390e6523cc266f1973c93aca9d9e78a8d52a73820f8a"
+            },
+            "bench\\soak.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\soak.py",
+              "bytes": 3082,
+              "sha256": "1008a09e9f9c46b58847bf292f85f57cde8d58ac241f8ed638f4cebd88a42cb3"
+            },
+            "bench\\test_audio_trace.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_audio_trace.py",
+              "bytes": 2058,
+              "sha256": "de693680a991364b35a559d2a41755ec03a78155b2e2b5f759298ea32c492937"
+            },
+            "bench\\test_diagnostic.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_diagnostic.py",
+              "bytes": 1895,
+              "sha256": "4ef8de6273863e056944237c8e061e3ae9a26331ef330cfedae1fdb0f5292872"
+            },
+            "bench\\test_evidence.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_evidence.py",
+              "bytes": 1016,
+              "sha256": "7036560006bcdd52ddcbe3b9fab489f8f5cd01ca9d366feabb974e9fad25c21f"
+            },
+            "firmware\\cbios\\manifest.json": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\manifest.json",
+              "bytes": 2433,
+              "sha256": "c7d9895be516dcd8d605e13df96b0e560f58fbe0db70dbd40e51e4540f40a2fc"
+            },
+            "firmware\\cbios\\cbios_logo_msx1.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx1.rom",
+              "bytes": 16384,
+              "sha256": "98786b6877c7e7d29f5c4c9ff8088eef8c0d1c3d75beee54818f6967ab25ee21"
+            },
+            "firmware\\cbios\\cbios_logo_msx2+.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx2+.rom",
+              "bytes": 16384,
+              "sha256": "ae66a2b075541eb1115d1b811952ff666acd6905f81642d36e515a29ae3ff3ee"
+            },
+            "firmware\\cbios\\cbios_logo_msx2.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx2.rom",
+              "bytes": 16384,
+              "sha256": "7d4cab3347e8d11562b033ec49b5ce3860cbb3b9313182c4c186e9a4154bafff"
+            },
+            "firmware\\cbios\\cbios_main_msx1.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx1.rom",
+              "bytes": 32768,
+              "sha256": "2fcc2c2b19480d6b3efd9afff8c99a5c9e5a8d7696a30a764b03d87186eb298c"
+            },
+            "firmware\\cbios\\cbios_main_msx1_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx1_jp.rom",
+              "bytes": 32768,
+              "sha256": "45e34638dba4e6c5c9e826b4666eb3377a6f74744fb18eee8fb8d81c435afc50"
+            },
+            "firmware\\cbios\\cbios_main_msx2+.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2+.rom",
+              "bytes": 32768,
+              "sha256": "1187fa3bb6cb694e3ebb9fbcb54e619fcab2533710b9358d5e62c589c560affc"
+            },
+            "firmware\\cbios\\cbios_main_msx2+_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2+_jp.rom",
+              "bytes": 32768,
+              "sha256": "0c7680e7135965b05416e731c229797be3db79e168dc1a522dc899c6b9630988"
+            },
+            "firmware\\cbios\\cbios_main_msx2.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2.rom",
+              "bytes": 32768,
+              "sha256": "32a9d0817a82afe33a7342782ebc81f4af2a8fec86fe3c97ae00019e66b3c8c0"
+            },
+            "firmware\\cbios\\cbios_main_msx2_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2_jp.rom",
+              "bytes": 32768,
+              "sha256": "987902895e435cbd2a04a6a7d8efd334b07372a9a313a478ec40ae9667f6ef57"
+            },
+            "firmware\\cbios\\cbios_music.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_music.rom",
+              "bytes": 16384,
+              "sha256": "8b4adaea1893d8176f32f64fbb87603663b070ee7c0c3f028d141a37d7ed4bc4"
+            },
+            "firmware\\cbios\\cbios_sub.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_sub.rom",
+              "bytes": 16384,
+              "sha256": "beb563ec8a375bb0ae29aeabb065a9e06bddfbe834e00548c2af6149a002d93a"
+            }
+          },
+          "inputs": {
+            "sigma": {
+              "path": "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+              "bytes": 2578680,
+              "sha256": "db2e05b0526058e00ca244474991af4d70eda48104ceae3f7891b0e61ffb4a5f"
+            },
+            "cart": {
+              "path": "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+              "bytes": 32768,
+              "sha256": "6867bc7e48841027b4df5413afec5e4e59968cb97081055069f697f14b520d85"
+            },
+            "sequence": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\sequences\\neutral-60.json",
+              "bytes": 52,
+              "sha256": "8a1925129ab81cb954dccbff694fe40de22f4a0d3784fc6a17fea38620a6e348"
+            },
+            "script": {
+              "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\replay-final\\replay.fs",
+              "bytes": 735,
+              "sha256": "ce53bdbfaa4f422b3c53a1f0cc4b8947438edd330a2e64aa0cf2ecc3d98325ab"
+            }
+          }
+        },
+        "inputs_unchanged": true,
+        "artifacts": {
+          "end.mss": {
+            "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\replay-final\\end.mss",
+            "bytes": 132394,
+            "sha256": "503c5a08bd69fb2cb09ae303427fc58ebe68476bada9bb17d3d25dc5eec0d461"
+          },
+          "generated.pcm": {
+            "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\replay-final\\generated.pcm",
+            "bytes": 96124,
+            "sha256": "83ab0e699ee672c91aacac22dd81fc0659876d22edacf0d6b1e5c1dce5b1d628"
+          },
+          "replay.fs": {
+            "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\replay-final\\replay.fs",
+            "bytes": 735,
+            "sha256": "ce53bdbfaa4f422b3c53a1f0cc4b8947438edd330a2e64aa0cf2ecc3d98325ab"
+          },
+          "run.log": {
+            "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\replay-final\\run.log",
+            "bytes": 38,
+            "sha256": "5d486b0616a4b5a5c916bc8b0db682063de6915eb729a754e02eb13e586a7d9b"
+          },
+          "sequence.json": {
+            "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\replay-final\\sequence.json",
+            "bytes": 50,
+            "sha256": "16342a65fe2d7cdbd79800ab217b28267b0e14fa2754bd36105730ea88dfb37b"
+          }
+        }
+      }
+    },
+    {
+      "result": "build\\r04\\zip-state-final\\result.json",
+      "entries": 49,
+      "record": {
+        "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\zip-state-final\\result.json",
+        "bytes": 23386,
+        "sha256": "571711aa61733bcb6b0659178d94ca64f501b0209efa39c6267d94ac31b217f4"
+      },
+      "evidence": {
+        "command": [
+          "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+          "D:\\home\\source\\forth\\msx1\\build\\r04\\zip-state-final\\replay.fs",
+          "--machine",
+          "msx2",
+          "--region",
+          "jp",
+          "--mapper",
+          "konami",
+          "--cart",
+          "D:\\home\\source\\forth\\msxroms\\Metal Gear (1987) Konami [1.995 Remix + Nekura Hoka - RC-750] [Hack] [9703].zip",
+          "--frames",
+          "60",
+          "--save-on-exit",
+          "D:\\home\\source\\forth\\msx1\\build\\r04\\zip-state-final\\end.mss",
+          "--load-state",
+          "D:\\home\\source\\forth\\msx1\\build\\r03\\metal-gear\\end.mss",
+          "--headless"
+        ],
+        "kind": "replay",
+        "machine": "msx2",
+        "region": "jp",
+        "mapper": "konami",
+        "requested_frames": 60,
+        "status": "passed",
+        "evidence_version": 1,
+        "started_utc": "2026-12-12T00:36:24.371639+00:00",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+        "git": {
+          "head": "a69caf81282692e0ab8f348785c8916ccb255580",
+          "status": "M bench/run_diagnostic.py\n M docs/diagnostics.md\n?? bench/evidence.py\n?? bench/test_evidence.py"
+        },
+        "before": {
+          "files": {
+            "play.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\play.fs",
+              "bytes": 41,
+              "sha256": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812"
+            },
+            "src\\files.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\files.fs",
+              "bytes": 3608,
+              "sha256": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59"
+            },
+            "src\\input.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\input.fs",
+              "bytes": 3121,
+              "sha256": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95"
+            },
+            "src\\machine.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\machine.fs",
+              "bytes": 6867,
+              "sha256": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6"
+            },
+            "src\\mapper.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\mapper.fs",
+              "bytes": 2688,
+              "sha256": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb"
+            },
+            "src\\msx.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\msx.fs",
+              "bytes": 801,
+              "sha256": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db"
+            },
+            "src\\player.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\player.fs",
+              "bytes": 10952,
+              "sha256": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481"
+            },
+            "src\\psg.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\psg.fs",
+              "bytes": 1553,
+              "sha256": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc"
+            },
+            "src\\state.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\state.fs",
+              "bytes": 12330,
+              "sha256": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8"
+            },
+            "src\\v9938.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\v9938.fs",
+              "bytes": 22478,
+              "sha256": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9"
+            },
+            "src\\v9958.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\v9958.fs",
+              "bytes": 5378,
+              "sha256": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944"
+            },
+            "src\\vdp.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\vdp.fs",
+              "bytes": 7441,
+              "sha256": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc"
+            },
+            "vendor\\forth-sigma\\ay.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\ay.fs",
+              "bytes": 8240,
+              "sha256": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6"
+            },
+            "vendor\\forth-sigma\\bus.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\bus.fs",
+              "bytes": 3396,
+              "sha256": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3"
+            },
+            "vendor\\forth-sigma\\cpu.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\cpu.fs",
+              "bytes": 26974,
+              "sha256": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0"
+            },
+            "vendor\\forth-sigma\\zx-ay-levels.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\zx-ay-levels.fs",
+              "bytes": 191,
+              "sha256": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+            },
+            "bench\\audio-trace.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\audio-trace.fs",
+              "bytes": 2705,
+              "sha256": "8572cd33d9f65b44ff0951d2eb35c1a4c7131bd970c6ebc6e16b8b8675161f02"
+            },
+            "bench\\gamepad-latency.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\gamepad-latency.fs",
+              "bytes": 766,
+              "sha256": "863afb474e56823fe197806c6527d69af2370b62c04b54314b7ce05e23968986"
+            },
+            "bench\\pcm-clock.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\pcm-clock.fs",
+              "bytes": 1463,
+              "sha256": "4dca1eb10adca152535edc749ccc7c352d6683e74b119bea3c6376349e8fb2f3"
+            },
+            "bench\\state-cycles.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\state-cycles.fs",
+              "bytes": 2883,
+              "sha256": "0fe6af4f6b2e283a504cb8a855b8add5d2dd4f811fe4b76f21d0c5de326088c0"
+            },
+            "bench\\audio_trace.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\audio_trace.py",
+              "bytes": 4529,
+              "sha256": "3fc97938c6acd4365254cb589a11ea564ea23f890807dbcb1a7ba7f5e1140b2b"
+            },
+            "bench\\evidence.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\evidence.py",
+              "bytes": 3160,
+              "sha256": "3c2f49b0f3627cc6f913ab4ae7deee1c5360ca4336a0aa18ecade9eabc8f9b93"
+            },
+            "bench\\run_diagnostic.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\run_diagnostic.py",
+              "bytes": 11009,
+              "sha256": "eeef6bdd103ecbf0f73d390e6523cc266f1973c93aca9d9e78a8d52a73820f8a"
+            },
+            "bench\\soak.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\soak.py",
+              "bytes": 3082,
+              "sha256": "1008a09e9f9c46b58847bf292f85f57cde8d58ac241f8ed638f4cebd88a42cb3"
+            },
+            "bench\\test_audio_trace.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_audio_trace.py",
+              "bytes": 2058,
+              "sha256": "de693680a991364b35a559d2a41755ec03a78155b2e2b5f759298ea32c492937"
+            },
+            "bench\\test_diagnostic.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_diagnostic.py",
+              "bytes": 1895,
+              "sha256": "4ef8de6273863e056944237c8e061e3ae9a26331ef330cfedae1fdb0f5292872"
+            },
+            "bench\\test_evidence.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_evidence.py",
+              "bytes": 1016,
+              "sha256": "7036560006bcdd52ddcbe3b9fab489f8f5cd01ca9d366feabb974e9fad25c21f"
+            },
+            "firmware\\cbios\\manifest.json": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\manifest.json",
+              "bytes": 2433,
+              "sha256": "c7d9895be516dcd8d605e13df96b0e560f58fbe0db70dbd40e51e4540f40a2fc"
+            },
+            "firmware\\cbios\\cbios_logo_msx1.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx1.rom",
+              "bytes": 16384,
+              "sha256": "98786b6877c7e7d29f5c4c9ff8088eef8c0d1c3d75beee54818f6967ab25ee21"
+            },
+            "firmware\\cbios\\cbios_logo_msx2+.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx2+.rom",
+              "bytes": 16384,
+              "sha256": "ae66a2b075541eb1115d1b811952ff666acd6905f81642d36e515a29ae3ff3ee"
+            },
+            "firmware\\cbios\\cbios_logo_msx2.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx2.rom",
+              "bytes": 16384,
+              "sha256": "7d4cab3347e8d11562b033ec49b5ce3860cbb3b9313182c4c186e9a4154bafff"
+            },
+            "firmware\\cbios\\cbios_main_msx1.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx1.rom",
+              "bytes": 32768,
+              "sha256": "2fcc2c2b19480d6b3efd9afff8c99a5c9e5a8d7696a30a764b03d87186eb298c"
+            },
+            "firmware\\cbios\\cbios_main_msx1_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx1_jp.rom",
+              "bytes": 32768,
+              "sha256": "45e34638dba4e6c5c9e826b4666eb3377a6f74744fb18eee8fb8d81c435afc50"
+            },
+            "firmware\\cbios\\cbios_main_msx2+.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2+.rom",
+              "bytes": 32768,
+              "sha256": "1187fa3bb6cb694e3ebb9fbcb54e619fcab2533710b9358d5e62c589c560affc"
+            },
+            "firmware\\cbios\\cbios_main_msx2+_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2+_jp.rom",
+              "bytes": 32768,
+              "sha256": "0c7680e7135965b05416e731c229797be3db79e168dc1a522dc899c6b9630988"
+            },
+            "firmware\\cbios\\cbios_main_msx2.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2.rom",
+              "bytes": 32768,
+              "sha256": "32a9d0817a82afe33a7342782ebc81f4af2a8fec86fe3c97ae00019e66b3c8c0"
+            },
+            "firmware\\cbios\\cbios_main_msx2_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2_jp.rom",
+              "bytes": 32768,
+              "sha256": "987902895e435cbd2a04a6a7d8efd334b07372a9a313a478ec40ae9667f6ef57"
+            },
+            "firmware\\cbios\\cbios_music.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_music.rom",
+              "bytes": 16384,
+              "sha256": "8b4adaea1893d8176f32f64fbb87603663b070ee7c0c3f028d141a37d7ed4bc4"
+            },
+            "firmware\\cbios\\cbios_sub.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_sub.rom",
+              "bytes": 16384,
+              "sha256": "beb563ec8a375bb0ae29aeabb065a9e06bddfbe834e00548c2af6149a002d93a"
+            }
+          },
+          "inputs": {
+            "sigma": {
+              "path": "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+              "bytes": 2578680,
+              "sha256": "db2e05b0526058e00ca244474991af4d70eda48104ceae3f7891b0e61ffb4a5f"
+            },
+            "cart": {
+              "path": "D:\\home\\source\\forth\\msxroms\\Metal Gear (1987) Konami [1.995 Remix + Nekura Hoka - RC-750] [Hack] [9703].zip",
+              "bytes": 86602,
+              "sha256": "52cb8d3d7dbfdc47706e419bde0b268e578e5a0d18e4fc582eb864762d9f47a2"
+            },
+            "state": {
+              "path": "D:\\home\\source\\forth\\msx1\\build\\r03\\metal-gear\\end.mss",
+              "bytes": 1265278,
+              "sha256": "992abd99fc5bb3e89b617d8821b749c181553cb6f589ea2d39ddd15a9dec2958"
+            },
+            "sequence": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\sequences\\neutral-60.json",
+              "bytes": 52,
+              "sha256": "8a1925129ab81cb954dccbff694fe40de22f4a0d3784fc6a17fea38620a6e348"
+            },
+            "script": {
+              "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\zip-state-final\\replay.fs",
+              "bytes": 738,
+              "sha256": "05637ca8e69c1734097f3762a10f3f97e388544eb1b49e288bdab03747e0bc5f"
+            }
+          }
+        },
+        "rom": {
+          "archive": "D:\\home\\source\\forth\\msxroms\\Metal Gear (1987) Konami [1.995 Remix + Nekura Hoka - RC-750] [Hack] [9703].zip",
+          "member": "Metal Gear (1987) Konami [1.995 Remix + Nekura Hoka - RC-750] [Hack] [9703].rom",
+          "bytes": 131072,
+          "sha256": "58a41e4c7a067b788b7a1dc6f8f115178d61c332a3e6f7a7f9807b027e046451"
+        },
+        "returncode": 0,
+        "metrics": {
+          "frames": 60,
+          "guest_frame": 3690
+        },
+        "seconds": 0.6147012000437826,
+        "after": {
+          "files": {
+            "play.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\play.fs",
+              "bytes": 41,
+              "sha256": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812"
+            },
+            "src\\files.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\files.fs",
+              "bytes": 3608,
+              "sha256": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59"
+            },
+            "src\\input.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\input.fs",
+              "bytes": 3121,
+              "sha256": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95"
+            },
+            "src\\machine.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\machine.fs",
+              "bytes": 6867,
+              "sha256": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6"
+            },
+            "src\\mapper.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\mapper.fs",
+              "bytes": 2688,
+              "sha256": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb"
+            },
+            "src\\msx.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\msx.fs",
+              "bytes": 801,
+              "sha256": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db"
+            },
+            "src\\player.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\player.fs",
+              "bytes": 10952,
+              "sha256": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481"
+            },
+            "src\\psg.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\psg.fs",
+              "bytes": 1553,
+              "sha256": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc"
+            },
+            "src\\state.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\state.fs",
+              "bytes": 12330,
+              "sha256": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8"
+            },
+            "src\\v9938.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\v9938.fs",
+              "bytes": 22478,
+              "sha256": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9"
+            },
+            "src\\v9958.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\v9958.fs",
+              "bytes": 5378,
+              "sha256": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944"
+            },
+            "src\\vdp.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\vdp.fs",
+              "bytes": 7441,
+              "sha256": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc"
+            },
+            "vendor\\forth-sigma\\ay.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\ay.fs",
+              "bytes": 8240,
+              "sha256": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6"
+            },
+            "vendor\\forth-sigma\\bus.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\bus.fs",
+              "bytes": 3396,
+              "sha256": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3"
+            },
+            "vendor\\forth-sigma\\cpu.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\cpu.fs",
+              "bytes": 26974,
+              "sha256": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0"
+            },
+            "vendor\\forth-sigma\\zx-ay-levels.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\zx-ay-levels.fs",
+              "bytes": 191,
+              "sha256": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+            },
+            "bench\\audio-trace.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\audio-trace.fs",
+              "bytes": 2705,
+              "sha256": "8572cd33d9f65b44ff0951d2eb35c1a4c7131bd970c6ebc6e16b8b8675161f02"
+            },
+            "bench\\gamepad-latency.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\gamepad-latency.fs",
+              "bytes": 766,
+              "sha256": "863afb474e56823fe197806c6527d69af2370b62c04b54314b7ce05e23968986"
+            },
+            "bench\\pcm-clock.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\pcm-clock.fs",
+              "bytes": 1463,
+              "sha256": "4dca1eb10adca152535edc749ccc7c352d6683e74b119bea3c6376349e8fb2f3"
+            },
+            "bench\\state-cycles.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\state-cycles.fs",
+              "bytes": 2883,
+              "sha256": "0fe6af4f6b2e283a504cb8a855b8add5d2dd4f811fe4b76f21d0c5de326088c0"
+            },
+            "bench\\audio_trace.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\audio_trace.py",
+              "bytes": 4529,
+              "sha256": "3fc97938c6acd4365254cb589a11ea564ea23f890807dbcb1a7ba7f5e1140b2b"
+            },
+            "bench\\evidence.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\evidence.py",
+              "bytes": 3160,
+              "sha256": "3c2f49b0f3627cc6f913ab4ae7deee1c5360ca4336a0aa18ecade9eabc8f9b93"
+            },
+            "bench\\run_diagnostic.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\run_diagnostic.py",
+              "bytes": 11009,
+              "sha256": "eeef6bdd103ecbf0f73d390e6523cc266f1973c93aca9d9e78a8d52a73820f8a"
+            },
+            "bench\\soak.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\soak.py",
+              "bytes": 3082,
+              "sha256": "1008a09e9f9c46b58847bf292f85f57cde8d58ac241f8ed638f4cebd88a42cb3"
+            },
+            "bench\\test_audio_trace.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_audio_trace.py",
+              "bytes": 2058,
+              "sha256": "de693680a991364b35a559d2a41755ec03a78155b2e2b5f759298ea32c492937"
+            },
+            "bench\\test_diagnostic.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_diagnostic.py",
+              "bytes": 1895,
+              "sha256": "4ef8de6273863e056944237c8e061e3ae9a26331ef330cfedae1fdb0f5292872"
+            },
+            "bench\\test_evidence.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_evidence.py",
+              "bytes": 1016,
+              "sha256": "7036560006bcdd52ddcbe3b9fab489f8f5cd01ca9d366feabb974e9fad25c21f"
+            },
+            "firmware\\cbios\\manifest.json": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\manifest.json",
+              "bytes": 2433,
+              "sha256": "c7d9895be516dcd8d605e13df96b0e560f58fbe0db70dbd40e51e4540f40a2fc"
+            },
+            "firmware\\cbios\\cbios_logo_msx1.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx1.rom",
+              "bytes": 16384,
+              "sha256": "98786b6877c7e7d29f5c4c9ff8088eef8c0d1c3d75beee54818f6967ab25ee21"
+            },
+            "firmware\\cbios\\cbios_logo_msx2+.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx2+.rom",
+              "bytes": 16384,
+              "sha256": "ae66a2b075541eb1115d1b811952ff666acd6905f81642d36e515a29ae3ff3ee"
+            },
+            "firmware\\cbios\\cbios_logo_msx2.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx2.rom",
+              "bytes": 16384,
+              "sha256": "7d4cab3347e8d11562b033ec49b5ce3860cbb3b9313182c4c186e9a4154bafff"
+            },
+            "firmware\\cbios\\cbios_main_msx1.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx1.rom",
+              "bytes": 32768,
+              "sha256": "2fcc2c2b19480d6b3efd9afff8c99a5c9e5a8d7696a30a764b03d87186eb298c"
+            },
+            "firmware\\cbios\\cbios_main_msx1_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx1_jp.rom",
+              "bytes": 32768,
+              "sha256": "45e34638dba4e6c5c9e826b4666eb3377a6f74744fb18eee8fb8d81c435afc50"
+            },
+            "firmware\\cbios\\cbios_main_msx2+.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2+.rom",
+              "bytes": 32768,
+              "sha256": "1187fa3bb6cb694e3ebb9fbcb54e619fcab2533710b9358d5e62c589c560affc"
+            },
+            "firmware\\cbios\\cbios_main_msx2+_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2+_jp.rom",
+              "bytes": 32768,
+              "sha256": "0c7680e7135965b05416e731c229797be3db79e168dc1a522dc899c6b9630988"
+            },
+            "firmware\\cbios\\cbios_main_msx2.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2.rom",
+              "bytes": 32768,
+              "sha256": "32a9d0817a82afe33a7342782ebc81f4af2a8fec86fe3c97ae00019e66b3c8c0"
+            },
+            "firmware\\cbios\\cbios_main_msx2_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2_jp.rom",
+              "bytes": 32768,
+              "sha256": "987902895e435cbd2a04a6a7d8efd334b07372a9a313a478ec40ae9667f6ef57"
+            },
+            "firmware\\cbios\\cbios_music.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_music.rom",
+              "bytes": 16384,
+              "sha256": "8b4adaea1893d8176f32f64fbb87603663b070ee7c0c3f028d141a37d7ed4bc4"
+            },
+            "firmware\\cbios\\cbios_sub.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_sub.rom",
+              "bytes": 16384,
+              "sha256": "beb563ec8a375bb0ae29aeabb065a9e06bddfbe834e00548c2af6149a002d93a"
+            }
+          },
+          "inputs": {
+            "sigma": {
+              "path": "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+              "bytes": 2578680,
+              "sha256": "db2e05b0526058e00ca244474991af4d70eda48104ceae3f7891b0e61ffb4a5f"
+            },
+            "cart": {
+              "path": "D:\\home\\source\\forth\\msxroms\\Metal Gear (1987) Konami [1.995 Remix + Nekura Hoka - RC-750] [Hack] [9703].zip",
+              "bytes": 86602,
+              "sha256": "52cb8d3d7dbfdc47706e419bde0b268e578e5a0d18e4fc582eb864762d9f47a2"
+            },
+            "state": {
+              "path": "D:\\home\\source\\forth\\msx1\\build\\r03\\metal-gear\\end.mss",
+              "bytes": 1265278,
+              "sha256": "992abd99fc5bb3e89b617d8821b749c181553cb6f589ea2d39ddd15a9dec2958"
+            },
+            "sequence": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\sequences\\neutral-60.json",
+              "bytes": 52,
+              "sha256": "8a1925129ab81cb954dccbff694fe40de22f4a0d3784fc6a17fea38620a6e348"
+            },
+            "script": {
+              "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\zip-state-final\\replay.fs",
+              "bytes": 738,
+              "sha256": "05637ca8e69c1734097f3762a10f3f97e388544eb1b49e288bdab03747e0bc5f"
+            }
+          }
+        },
+        "inputs_unchanged": true,
+        "artifacts": {
+          "end.mss": {
+            "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\zip-state-final\\end.mss",
+            "bytes": 1265278,
+            "sha256": "63cfe868cc1aa04008d91ea87034047e5abf40bf4ab7b65e22f28bd0c80c347b"
+          },
+          "generated.pcm": {
+            "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\zip-state-final\\generated.pcm",
+            "bytes": 96124,
+            "sha256": "9d02fa3fcf873e7cd5a9deba39fbc3238d2959e7c973e9cd66ffd4bc6b87304f"
+          },
+          "replay.fs": {
+            "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\zip-state-final\\replay.fs",
+            "bytes": 738,
+            "sha256": "05637ca8e69c1734097f3762a10f3f97e388544eb1b49e288bdab03747e0bc5f"
+          },
+          "run.log": {
+            "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\zip-state-final\\run.log",
+            "bytes": 40,
+            "sha256": "b0adbf1ae678cb2eeee19bb9b79b9c04bdf3bc1914dc65e9b6e5cdfe712f282d"
+          },
+          "sequence.json": {
+            "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\zip-state-final\\sequence.json",
+            "bytes": 50,
+            "sha256": "16342a65fe2d7cdbd79800ab217b28267b0e14fa2754bd36105730ea88dfb37b"
+          }
+        }
+      }
+    },
+    {
+      "result": "build\\r04\\audio-no-exit-save\\result.json",
+      "entries": 43,
+      "record": {
+        "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\audio-no-exit-save\\result.json",
+        "bytes": 21554,
+        "sha256": "874c7252085f8adcfdc47ee852ded444d91c151ad376d342cbcdee6b132390b1"
+      },
+      "evidence": {
+        "command": [
+          "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+          "bench/audio-trace.fs",
+          "--machine",
+          "msx1",
+          "--region",
+          "international",
+          "--mapper",
+          "normal",
+          "--cart",
+          "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+          "--frames",
+          "120",
+          "--engine-clock"
+        ],
+        "kind": "audio",
+        "machine": "msx1",
+        "region": "international",
+        "mapper": "normal",
+        "requested_frames": 120,
+        "status": "passed",
+        "evidence_version": 1,
+        "started_utc": "2026-12-12T00:35:59.493998+00:00",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+        "git": {
+          "head": "a69caf81282692e0ab8f348785c8916ccb255580",
+          "status": "M bench/run_diagnostic.py\n M docs/diagnostics.md\n?? bench/evidence.py\n?? bench/test_evidence.py"
+        },
+        "before": {
+          "files": {
+            "play.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\play.fs",
+              "bytes": 41,
+              "sha256": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812"
+            },
+            "src\\files.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\files.fs",
+              "bytes": 3608,
+              "sha256": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59"
+            },
+            "src\\input.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\input.fs",
+              "bytes": 3121,
+              "sha256": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95"
+            },
+            "src\\machine.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\machine.fs",
+              "bytes": 6867,
+              "sha256": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6"
+            },
+            "src\\mapper.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\mapper.fs",
+              "bytes": 2688,
+              "sha256": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb"
+            },
+            "src\\msx.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\msx.fs",
+              "bytes": 801,
+              "sha256": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db"
+            },
+            "src\\player.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\player.fs",
+              "bytes": 10952,
+              "sha256": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481"
+            },
+            "src\\psg.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\psg.fs",
+              "bytes": 1553,
+              "sha256": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc"
+            },
+            "src\\state.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\state.fs",
+              "bytes": 12330,
+              "sha256": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8"
+            },
+            "src\\v9938.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\v9938.fs",
+              "bytes": 22478,
+              "sha256": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9"
+            },
+            "src\\v9958.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\v9958.fs",
+              "bytes": 5378,
+              "sha256": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944"
+            },
+            "src\\vdp.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\vdp.fs",
+              "bytes": 7441,
+              "sha256": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc"
+            },
+            "vendor\\forth-sigma\\ay.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\ay.fs",
+              "bytes": 8240,
+              "sha256": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6"
+            },
+            "vendor\\forth-sigma\\bus.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\bus.fs",
+              "bytes": 3396,
+              "sha256": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3"
+            },
+            "vendor\\forth-sigma\\cpu.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\cpu.fs",
+              "bytes": 26974,
+              "sha256": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0"
+            },
+            "vendor\\forth-sigma\\zx-ay-levels.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\zx-ay-levels.fs",
+              "bytes": 191,
+              "sha256": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+            },
+            "bench\\audio-trace.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\audio-trace.fs",
+              "bytes": 2705,
+              "sha256": "8572cd33d9f65b44ff0951d2eb35c1a4c7131bd970c6ebc6e16b8b8675161f02"
+            },
+            "bench\\gamepad-latency.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\gamepad-latency.fs",
+              "bytes": 766,
+              "sha256": "863afb474e56823fe197806c6527d69af2370b62c04b54314b7ce05e23968986"
+            },
+            "bench\\pcm-clock.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\pcm-clock.fs",
+              "bytes": 1463,
+              "sha256": "4dca1eb10adca152535edc749ccc7c352d6683e74b119bea3c6376349e8fb2f3"
+            },
+            "bench\\state-cycles.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\state-cycles.fs",
+              "bytes": 2883,
+              "sha256": "0fe6af4f6b2e283a504cb8a855b8add5d2dd4f811fe4b76f21d0c5de326088c0"
+            },
+            "bench\\audio_trace.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\audio_trace.py",
+              "bytes": 4529,
+              "sha256": "3fc97938c6acd4365254cb589a11ea564ea23f890807dbcb1a7ba7f5e1140b2b"
+            },
+            "bench\\evidence.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\evidence.py",
+              "bytes": 3160,
+              "sha256": "3c2f49b0f3627cc6f913ab4ae7deee1c5360ca4336a0aa18ecade9eabc8f9b93"
+            },
+            "bench\\run_diagnostic.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\run_diagnostic.py",
+              "bytes": 11009,
+              "sha256": "eeef6bdd103ecbf0f73d390e6523cc266f1973c93aca9d9e78a8d52a73820f8a"
+            },
+            "bench\\soak.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\soak.py",
+              "bytes": 3082,
+              "sha256": "1008a09e9f9c46b58847bf292f85f57cde8d58ac241f8ed638f4cebd88a42cb3"
+            },
+            "bench\\test_audio_trace.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_audio_trace.py",
+              "bytes": 2058,
+              "sha256": "de693680a991364b35a559d2a41755ec03a78155b2e2b5f759298ea32c492937"
+            },
+            "bench\\test_diagnostic.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_diagnostic.py",
+              "bytes": 1895,
+              "sha256": "4ef8de6273863e056944237c8e061e3ae9a26331ef330cfedae1fdb0f5292872"
+            },
+            "bench\\test_evidence.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_evidence.py",
+              "bytes": 1016,
+              "sha256": "7036560006bcdd52ddcbe3b9fab489f8f5cd01ca9d366feabb974e9fad25c21f"
+            },
+            "firmware\\cbios\\manifest.json": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\manifest.json",
+              "bytes": 2433,
+              "sha256": "c7d9895be516dcd8d605e13df96b0e560f58fbe0db70dbd40e51e4540f40a2fc"
+            },
+            "firmware\\cbios\\cbios_logo_msx1.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx1.rom",
+              "bytes": 16384,
+              "sha256": "98786b6877c7e7d29f5c4c9ff8088eef8c0d1c3d75beee54818f6967ab25ee21"
+            },
+            "firmware\\cbios\\cbios_logo_msx2+.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx2+.rom",
+              "bytes": 16384,
+              "sha256": "ae66a2b075541eb1115d1b811952ff666acd6905f81642d36e515a29ae3ff3ee"
+            },
+            "firmware\\cbios\\cbios_logo_msx2.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx2.rom",
+              "bytes": 16384,
+              "sha256": "7d4cab3347e8d11562b033ec49b5ce3860cbb3b9313182c4c186e9a4154bafff"
+            },
+            "firmware\\cbios\\cbios_main_msx1.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx1.rom",
+              "bytes": 32768,
+              "sha256": "2fcc2c2b19480d6b3efd9afff8c99a5c9e5a8d7696a30a764b03d87186eb298c"
+            },
+            "firmware\\cbios\\cbios_main_msx1_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx1_jp.rom",
+              "bytes": 32768,
+              "sha256": "45e34638dba4e6c5c9e826b4666eb3377a6f74744fb18eee8fb8d81c435afc50"
+            },
+            "firmware\\cbios\\cbios_main_msx2+.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2+.rom",
+              "bytes": 32768,
+              "sha256": "1187fa3bb6cb694e3ebb9fbcb54e619fcab2533710b9358d5e62c589c560affc"
+            },
+            "firmware\\cbios\\cbios_main_msx2+_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2+_jp.rom",
+              "bytes": 32768,
+              "sha256": "0c7680e7135965b05416e731c229797be3db79e168dc1a522dc899c6b9630988"
+            },
+            "firmware\\cbios\\cbios_main_msx2.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2.rom",
+              "bytes": 32768,
+              "sha256": "32a9d0817a82afe33a7342782ebc81f4af2a8fec86fe3c97ae00019e66b3c8c0"
+            },
+            "firmware\\cbios\\cbios_main_msx2_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2_jp.rom",
+              "bytes": 32768,
+              "sha256": "987902895e435cbd2a04a6a7d8efd334b07372a9a313a478ec40ae9667f6ef57"
+            },
+            "firmware\\cbios\\cbios_music.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_music.rom",
+              "bytes": 16384,
+              "sha256": "8b4adaea1893d8176f32f64fbb87603663b070ee7c0c3f028d141a37d7ed4bc4"
+            },
+            "firmware\\cbios\\cbios_sub.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_sub.rom",
+              "bytes": 16384,
+              "sha256": "beb563ec8a375bb0ae29aeabb065a9e06bddfbe834e00548c2af6149a002d93a"
+            }
+          },
+          "inputs": {
+            "sigma": {
+              "path": "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+              "bytes": 2578680,
+              "sha256": "db2e05b0526058e00ca244474991af4d70eda48104ceae3f7891b0e61ffb4a5f"
+            },
+            "cart": {
+              "path": "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+              "bytes": 32768,
+              "sha256": "6867bc7e48841027b4df5413afec5e4e59968cb97081055069f697f14b520d85"
+            },
+            "script": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\audio-trace.fs",
+              "bytes": 2705,
+              "sha256": "8572cd33d9f65b44ff0951d2eb35c1a4c7131bd970c6ebc6e16b8b8675161f02"
+            }
+          }
+        },
+        "rom": {
+          "path": "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+          "bytes": 32768,
+          "sha256": "6867bc7e48841027b4df5413afec5e4e59968cb97081055069f697f14b520d85"
+        },
+        "returncode": 0,
+        "metrics": {
+          "frames": 120,
+          "total_pcm": 96124,
+          "gaps": 0,
+          "lost": 0,
+          "late": 0,
+          "paint_failed": 0,
+          "queued_min": 724,
+          "queued_max": 2958,
+          "queued_before_write_max": 2668,
+          "pcm_per_frame_min": 801,
+          "pcm_per_frame_max": 802,
+          "host_step_max_us": 19158,
+          "device_reported_all_rows": true,
+          "steady_rates": {
+            "seconds": 1.001841,
+            "generated_frames_per_second": 47973.68045428366,
+            "consumed_frames_per_second": 47911.79438653439,
+            "engine_frames_per_second": 47911.79438653439
+          },
+          "events": []
+        },
+        "seconds": 2.495284000178799,
+        "after": {
+          "files": {
+            "play.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\play.fs",
+              "bytes": 41,
+              "sha256": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812"
+            },
+            "src\\files.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\files.fs",
+              "bytes": 3608,
+              "sha256": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59"
+            },
+            "src\\input.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\input.fs",
+              "bytes": 3121,
+              "sha256": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95"
+            },
+            "src\\machine.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\machine.fs",
+              "bytes": 6867,
+              "sha256": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6"
+            },
+            "src\\mapper.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\mapper.fs",
+              "bytes": 2688,
+              "sha256": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb"
+            },
+            "src\\msx.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\msx.fs",
+              "bytes": 801,
+              "sha256": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db"
+            },
+            "src\\player.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\player.fs",
+              "bytes": 10952,
+              "sha256": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481"
+            },
+            "src\\psg.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\psg.fs",
+              "bytes": 1553,
+              "sha256": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc"
+            },
+            "src\\state.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\state.fs",
+              "bytes": 12330,
+              "sha256": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8"
+            },
+            "src\\v9938.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\v9938.fs",
+              "bytes": 22478,
+              "sha256": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9"
+            },
+            "src\\v9958.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\v9958.fs",
+              "bytes": 5378,
+              "sha256": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944"
+            },
+            "src\\vdp.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\src\\vdp.fs",
+              "bytes": 7441,
+              "sha256": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc"
+            },
+            "vendor\\forth-sigma\\ay.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\ay.fs",
+              "bytes": 8240,
+              "sha256": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6"
+            },
+            "vendor\\forth-sigma\\bus.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\bus.fs",
+              "bytes": 3396,
+              "sha256": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3"
+            },
+            "vendor\\forth-sigma\\cpu.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\cpu.fs",
+              "bytes": 26974,
+              "sha256": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0"
+            },
+            "vendor\\forth-sigma\\zx-ay-levels.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\zx-ay-levels.fs",
+              "bytes": 191,
+              "sha256": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+            },
+            "bench\\audio-trace.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\audio-trace.fs",
+              "bytes": 2705,
+              "sha256": "8572cd33d9f65b44ff0951d2eb35c1a4c7131bd970c6ebc6e16b8b8675161f02"
+            },
+            "bench\\gamepad-latency.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\gamepad-latency.fs",
+              "bytes": 766,
+              "sha256": "863afb474e56823fe197806c6527d69af2370b62c04b54314b7ce05e23968986"
+            },
+            "bench\\pcm-clock.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\pcm-clock.fs",
+              "bytes": 1463,
+              "sha256": "4dca1eb10adca152535edc749ccc7c352d6683e74b119bea3c6376349e8fb2f3"
+            },
+            "bench\\state-cycles.fs": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\state-cycles.fs",
+              "bytes": 2883,
+              "sha256": "0fe6af4f6b2e283a504cb8a855b8add5d2dd4f811fe4b76f21d0c5de326088c0"
+            },
+            "bench\\audio_trace.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\audio_trace.py",
+              "bytes": 4529,
+              "sha256": "3fc97938c6acd4365254cb589a11ea564ea23f890807dbcb1a7ba7f5e1140b2b"
+            },
+            "bench\\evidence.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\evidence.py",
+              "bytes": 3160,
+              "sha256": "3c2f49b0f3627cc6f913ab4ae7deee1c5360ca4336a0aa18ecade9eabc8f9b93"
+            },
+            "bench\\run_diagnostic.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\run_diagnostic.py",
+              "bytes": 11009,
+              "sha256": "eeef6bdd103ecbf0f73d390e6523cc266f1973c93aca9d9e78a8d52a73820f8a"
+            },
+            "bench\\soak.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\soak.py",
+              "bytes": 3082,
+              "sha256": "1008a09e9f9c46b58847bf292f85f57cde8d58ac241f8ed638f4cebd88a42cb3"
+            },
+            "bench\\test_audio_trace.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_audio_trace.py",
+              "bytes": 2058,
+              "sha256": "de693680a991364b35a559d2a41755ec03a78155b2e2b5f759298ea32c492937"
+            },
+            "bench\\test_diagnostic.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_diagnostic.py",
+              "bytes": 1895,
+              "sha256": "4ef8de6273863e056944237c8e061e3ae9a26331ef330cfedae1fdb0f5292872"
+            },
+            "bench\\test_evidence.py": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\test_evidence.py",
+              "bytes": 1016,
+              "sha256": "7036560006bcdd52ddcbe3b9fab489f8f5cd01ca9d366feabb974e9fad25c21f"
+            },
+            "firmware\\cbios\\manifest.json": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\manifest.json",
+              "bytes": 2433,
+              "sha256": "c7d9895be516dcd8d605e13df96b0e560f58fbe0db70dbd40e51e4540f40a2fc"
+            },
+            "firmware\\cbios\\cbios_logo_msx1.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx1.rom",
+              "bytes": 16384,
+              "sha256": "98786b6877c7e7d29f5c4c9ff8088eef8c0d1c3d75beee54818f6967ab25ee21"
+            },
+            "firmware\\cbios\\cbios_logo_msx2+.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx2+.rom",
+              "bytes": 16384,
+              "sha256": "ae66a2b075541eb1115d1b811952ff666acd6905f81642d36e515a29ae3ff3ee"
+            },
+            "firmware\\cbios\\cbios_logo_msx2.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx2.rom",
+              "bytes": 16384,
+              "sha256": "7d4cab3347e8d11562b033ec49b5ce3860cbb3b9313182c4c186e9a4154bafff"
+            },
+            "firmware\\cbios\\cbios_main_msx1.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx1.rom",
+              "bytes": 32768,
+              "sha256": "2fcc2c2b19480d6b3efd9afff8c99a5c9e5a8d7696a30a764b03d87186eb298c"
+            },
+            "firmware\\cbios\\cbios_main_msx1_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx1_jp.rom",
+              "bytes": 32768,
+              "sha256": "45e34638dba4e6c5c9e826b4666eb3377a6f74744fb18eee8fb8d81c435afc50"
+            },
+            "firmware\\cbios\\cbios_main_msx2+.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2+.rom",
+              "bytes": 32768,
+              "sha256": "1187fa3bb6cb694e3ebb9fbcb54e619fcab2533710b9358d5e62c589c560affc"
+            },
+            "firmware\\cbios\\cbios_main_msx2+_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2+_jp.rom",
+              "bytes": 32768,
+              "sha256": "0c7680e7135965b05416e731c229797be3db79e168dc1a522dc899c6b9630988"
+            },
+            "firmware\\cbios\\cbios_main_msx2.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2.rom",
+              "bytes": 32768,
+              "sha256": "32a9d0817a82afe33a7342782ebc81f4af2a8fec86fe3c97ae00019e66b3c8c0"
+            },
+            "firmware\\cbios\\cbios_main_msx2_jp.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2_jp.rom",
+              "bytes": 32768,
+              "sha256": "987902895e435cbd2a04a6a7d8efd334b07372a9a313a478ec40ae9667f6ef57"
+            },
+            "firmware\\cbios\\cbios_music.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_music.rom",
+              "bytes": 16384,
+              "sha256": "8b4adaea1893d8176f32f64fbb87603663b070ee7c0c3f028d141a37d7ed4bc4"
+            },
+            "firmware\\cbios\\cbios_sub.rom": {
+              "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_sub.rom",
+              "bytes": 16384,
+              "sha256": "beb563ec8a375bb0ae29aeabb065a9e06bddfbe834e00548c2af6149a002d93a"
+            }
+          },
+          "inputs": {
+            "sigma": {
+              "path": "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+              "bytes": 2578680,
+              "sha256": "db2e05b0526058e00ca244474991af4d70eda48104ceae3f7891b0e61ffb4a5f"
+            },
+            "cart": {
+              "path": "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+              "bytes": 32768,
+              "sha256": "6867bc7e48841027b4df5413afec5e4e59968cb97081055069f697f14b520d85"
+            },
+            "script": {
+              "path": "D:\\home\\source\\forth\\msx1\\bench\\audio-trace.fs",
+              "bytes": 2705,
+              "sha256": "8572cd33d9f65b44ff0951d2eb35c1a4c7131bd970c6ebc6e16b8b8675161f02"
+            }
+          }
+        },
+        "inputs_unchanged": true,
+        "artifacts": {
+          "run.log": {
+            "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\audio-no-exit-save\\run.log",
+            "bytes": 9605,
+            "sha256": "673f0321bd0372c95fb03d68a79790a487d089c6d34eb78bf91476e3cef95d2a"
+          }
+        }
+      }
+    }
+  ],
+  "prior_R03_gap": {
+    "log": {
+      "path": "D:\\home\\source\\forth\\msx1\\build\\r03\\cycles-native\\run.log",
+      "bytes": 6239,
+      "sha256": "13e0912f67d0cfee1877d05205108f4944aa999ff4e7e09f2830ed3928c76e2a"
+    },
+    "status": "failed",
+    "gap_frame": 7
+  },
+  "prior_R03_repeat": {
+    "log": {
+      "path": "D:\\home\\source\\forth\\msx1\\build\\r03\\checks-repeat\\cycles-native\\run.log",
+      "bytes": 6210,
+      "sha256": "165fdf7b53360ffb9f62aa7dec3316525c814eb16346ae036c9cb1ef9a3eeb30"
+    },
+    "status": "passed"
+  },
+  "prior_audio_with_exit_save": {
+    "record": {
+      "path": "D:\\home\\source\\forth\\msx1\\build\\r04\\audio\\result.json",
+      "bytes": 21815,
+      "sha256": "5ca36880632ec6884521b4819563cfc76b4415fa8ad3dee225b0f0975f2bafb1"
+    },
+    "note": "Exit save extended the terminal queue/clock observation; retained, not used for steady-rate assessment."
+  }
+}
