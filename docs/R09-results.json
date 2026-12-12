@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-12",
+  "status": "complete-with-physical-device-failure-unverified",
+  "base_commit": "61f97405881f732a86edf8832780eddeb666c5bb",
+  "source_modified": true,
+  "checks": {
+    "resume_failure": 294,
+    "state_pause": 420,
+    "startup": 36
+  },
+  "state_cycles": {
+    "frames_each": 120,
+    "saves_each": 1,
+    "loads_each": 1,
+    "native_diagnostics_zero": true,
+    "headless_state_byte_equal": true
+  },
+  "unperformed": [
+    "physical audio-device removal/driver failure"
+  ],
+  "artifacts": [
+    {
+      "path": "src/player.fs",
+      "bytes": 11046,
+      "sha256": "884b6e7c7a3d5597f80fc59b8fea014f5eaada0f82c1f7108b462a67660ff82c"
+    },
+    {
+      "path": "tests/state-resume-failure.fs",
+      "bytes": 2651,
+      "sha256": "bff3d50320c6154d8f62dbc8b437c0475a81fc6d57c0a9bd89a812135111e0a2"
+    },
+    {
+      "path": "build/r09/resume-failure-v3.log",
+      "bytes": 3471,
+      "sha256": "e6e221d9edf73f105bd5c6bfc6a96be07acaec79b6965596a1512b141fecf18f"
+    },
+    {
+      "path": "build/r09/state-pause.fs",
+      "bytes": 2795,
+      "sha256": "a8001fb3cbc95683221e82d90b47f9f1346882f750041f2380567f7bb44d055e"
+    },
+    {
+      "path": "build/r09/state-pause.log",
+      "bytes": 4172,
+      "sha256": "720d065871b65259308646ef457ed8a399433131b7494c363e1bfb97488c13fc"
+    },
+    {
+      "path": "build/r09/startup.log",
+      "bytes": 351,
+      "sha256": "df944a4f66e82052ae9ff6fa09021c7f58b3ef72d200f057d7bbb103f035f663"
+    },
+    {
+      "path": "build/r09/rtype-native/result.json",
+      "bytes": 23391,
+      "sha256": "d54e1977324b7527418caa6b1040219723b145be9dd21c79e2f57982ced3d683"
+    },
+    {
+      "path": "build/r09/rtype-headless/result.json",
+      "bytes": 23420,
+      "sha256": "1d6f33880df101a23c47328f75a941a369e52bfdd94d4fdf138bfdb3bc1fc45f"
+    },
+    {
+      "path": "build/r09/rtype-native/end.mss",
+      "bytes": 1265278,
+      "sha256": "a49f4040e516994c4c5f9953298b92af64e17b42d87e099933fb51482798a575"
+    },
+    {
+      "path": "build/r09/rtype-headless/end.mss",
+      "bytes": 1265278,
+      "sha256": "a49f4040e516994c4c5f9953298b92af64e17b42d87e099933fb51482798a575"
+    },
+    {
+      "path": "build/r09/initial-sample-control.log",
+      "bytes": 383,
+      "sha256": "487a0ae9b5f89795ce334f0a68528fb4639b542eaea536008b5b046d6af88509"
+    },
+    {
+      "path": "build/r09/resume-failure-v2.log",
+      "bytes": 312,
+      "sha256": "6ab92524c76ab1e3b8acae7b8f757796381e82626c78c651819adf8e9b5221a3"
+    },
+    {
+      "path": "build/r09/resume-failure.log",
+      "bytes": 328,
+      "sha256": "3420430ed7209b495167b685ce024cfcc81f2cc1887b9eb988d124fb785af6a5"
+    },
+    {
+      "path": "build/r09/state-identity-check.log",
+      "bytes": 458,
+      "sha256": "08541f3547c703634184a5ab1c007f9a1a32e4d3dc62d0cdbbe183ab1ceee41e"
+    }
+  ],
+  "completed_date": "2026-12-13",
+  "human_listening": {
+    "date": "2026-12-13",
+    "reported_by": "レモン",
+    "result": "問題無し",
+    "frames": 905,
+    "cpu_cycles": 257641381,
+    "saves": 1,
+    "loads": 2,
+    "state_pause_us": [
+      48135,
+      4570,
+      4583
+    ],
+    "state_errors": [
+      0,
+      0,
+      0
+    ],
+    "audio_gaps": 0,
+    "audio_lost": 0,
+    "late_frames": 0,
+    "audio_queued_min": 480,
+    "audio_queued_max": 2876,
+    "paint_wait_failed": 0,
+    "source": "user report and supplied console log"
+  }
+}
