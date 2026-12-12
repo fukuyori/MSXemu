@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-13",
+  "status": "investigating-not-fixed",
+  "base_commit": "ee0147c5002de68dcd07148c35c1f16d2c1c4623",
+  "product_source_changed": false,
+  "probe_high_observations": {
+    "sigma": {
+      "0,23": 1,
+      "130,76": 1,
+      "0,255": 1,
+      "255,1": 2
+    },
+    "openmsx": {
+      "0,23": 2,
+      "130,76": 1,
+      "0,255": 0,
+      "255,1": 1
+    }
+  },
+  "probe_samples_are_instruction_boundaries": true,
+  "reference_position_units": "VDP cycles (6 per CPU T state)",
+  "sigma_position_units": "CPU T states",
+  "jailbreak_wait_override_fixed_display": false,
+  "reference_command_duration_cpu_tstates_approx": {
+    "HMMM_16x16_active": [
+      2989,
+      2967
+    ],
+    "HMMM_18x16_cross_blank": [
+      2588,
+      2585
+    ],
+    "HMMM_18x16_blank": [
+      2371,
+      2371
+    ],
+    "LMMM_16x16_blank": [
+      5706,
+      5669
+    ]
+  },
+  "discarded_trials": [
+    "fh-events.tcl: after frame not delivered with renderer none; timed out",
+    "wave.tcl: debug ioports reads do not execute CPU input; invalid FH data",
+    "early CPU probe at 3 seconds: BIOS logo, cartridge not started",
+    "repro/sigma.fs: local names shadowed report variables, labels invalid; replaced by repro-v2",
+    "measured.fs: read NY after command cleared it; no override applied; replaced by measured-v2"
+  ],
+  "unperformed": [
+    "physical V9938/V9958 comparison",
+    "sprite vertical-scroll boundary comparison",
+    "primary-document reread (external access permission required)"
+  ],
+  "artifacts": [
+    {
+      "path": "bench/line_irq_probe.py",
+      "bytes": 3211,
+      "sha256": "4ab8c83562c670d0232612115b80774816d1c58b7e23c27ce60beb665afc5dcc"
+    },
+    {
+      "path": "bench/fh_poll_probe.py",
+      "bytes": 1953,
+      "sha256": "e7378f90e5be45fd611a3323d72b53966bae76ebeb00fd0d7bd64e6103765dde"
+    },
+    {
+      "path": "src/v9938.fs",
+      "bytes": 22478,
+      "sha256": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9"
+    },
+    {
+      "path": "src/vdp.fs",
+      "bytes": 7441,
+      "sha256": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc"
+    },
+    {
+      "path": "src/machine.fs",
+      "bytes": 6867,
+      "sha256": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6"
+    },
+    {
+      "path": "vendor/forth-sigma/cpu.fs",
+      "bytes": 26974,
+      "sha256": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0"
+    },
+    {
+      "path": "build/tools/openmsx-22.0/openmsx.exe",
+      "bytes": 12580352,
+      "sha256": "6ce736c064b40d1c84ec384aceaafac02f5597018c71703caf0bc045932486eb"
+    },
+    {
+      "path": "build/tools/openmsx-22.0/share/machines/R07_MSX2.xml",
+      "bytes": 2720,
+      "sha256": "985f28e6f38f04d068504ffbf44b7aa5eec9d9240be5950d19eb7caa31219128"
+    },
+    {
+      "path": "build/r07/jailbreak.rom",
+      "bytes": 262144,
+      "sha256": "0ae6eec14b49ef5b10b141a174a073af7dbc76b2674f48d530199e5e6a02d8f6"
+    },
+    {
+      "path": "build/r13/repro-v2/poll.rom",
+      "bytes": 32768,
+      "sha256": "5518e470037be100484eb61e960ff2a88a33dd4d46d4b3e1b457c1c1f1d4e1b2"
+    },
+    {
+      "path": "build/r13/repro-v2/sigma.fs",
+      "bytes": 954,
+      "sha256": "d4f4ec6be81f0b9b73ab47145cb62b6091b7fa47c30ffebd46bcc9246fb8bd84"
+    },
+    {
+      "path": "build/r13/repro-v2/sigma.log",
+      "bytes": 230,
+      "sha256": "8ea16d5eb49cca68db973bdc77909d9004e3b3adda29388aa1826426cb339986"
+    },
+    {
+      "path": "build/r13/repro-v2/reference.tcl",
+      "bytes": 1228,
+      "sha256": "f0213f5a2a22c3e84bc9adabdd472b725045637dbc89a397f8341feec9da0015"
+    },
+    {
+      "path": "build/r13/repro-v2/reference.tsv",
+      "bytes": 192,
+      "sha256": "6b8886f1ea564ac9cedcfa7d4ac7c601d4b389436d98d12cff5d5dba7b6a77e4"
+    },
+    {
+      "path": "build/r13/game-trace-late.tcl",
+      "bytes": 1805,
+      "sha256": "95d79b48916d06aba9d0a6a25b84706d7114e8ff182ee7ff110bfaac67a31b57"
+    },
+    {
+      "path": "build/r13/game-trace-late.log",
+      "bytes": 1445,
+      "sha256": "5fcba3cfb60c0696428b1e64b283ee3326c0c50285c57868104f9f1fff2c8345"
+    },
+    {
+      "path": "build/r13/command-durations.tcl",
+      "bytes": 3160,
+      "sha256": "8e5163bdde1b1bfdbbb0b1693b639cb78a84f6a2ac56bc2ba383ee2297e724bd"
+    },
+    {
+      "path": "build/r13/command-durations.log",
+      "bytes": 1897,
+      "sha256": "2686f86097421914c57d42fae25afdac1862442135ae9d960c46c7628bb7499a"
+    },
+    {
+      "path": "build/r13/new-sigma.fs",
+      "bytes": 3744,
+      "sha256": "f52324e1a15883a9cc0a40098afb4784250e08e9c2f0e838209dff831d026815"
+    },
+    {
+      "path": "build/r13/new-sigma.log",
+      "bytes": 1233,
+      "sha256": "89d30b6d05e19d2183bf29ab0576d8f43e9c3b88d01b0c91cb09a85cf1051c12"
+    },
+    {
+      "path": "build/r13/measured-v2.fs",
+      "bytes": 4143,
+      "sha256": "2f7617a0d8e9406115cf8de3915258b4d047066c6bf00ee072b92af55e430fd2"
+    },
+    {
+      "path": "build/r13/measured-v2.log",
+      "bytes": 1413,
+      "sha256": "f47fce32e0a72da34e43d2871072a542f783829405e9c8903e67d65858027703"
+    },
+    {
+      "path": "build/r13/measured-fh.fs",
+      "bytes": 4615,
+      "sha256": "974c225cb22da2ff7dd130e29a8f1981d1bc84e0291e013d006a378870328aca"
+    },
+    {
+      "path": "build/r13/measured-fh.log",
+      "bytes": 1227,
+      "sha256": "8243a545d971cf63b4cc7d20e751383c2e235f1d399286574e7bbdb5505938b5"
+    }
+  ]
+}
