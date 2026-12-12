@@ -2,7 +2,7 @@
 \ MIT copyright 2026 fukuyori. Output is whitespace-separated, after playback.
 INCLUDE src/player.fs
 ALSO GRAPHICS ALSO AUDIO ALSO EXTENSION ALSO Z80 ALSO MSX DEFINITIONS
-18001 CONSTANT TRACE-ROWS
+36001 CONSTANT TRACE-ROWS
 14 CONSTANT TRACE-COLS
 CREATE TRACE-DATA TRACE-ROWS TRACE-COLS * CELLS ALLOT
 VARIABLE TRACE-COUNT VARIABLE TRACE-TOTAL VARIABLE TRACE-LAST -1 TRACE-LAST !
@@ -41,10 +41,10 @@ CREATE CLOCK-ZEROES 48 ALLOT CLOCK-ZEROES 48 ERASE
  REPEAT 2DROP
  HELP-ONLY @ IF
   ." Audio trace: normal player options; native audio required (no --headless/--mute)." CR
-  ." Default 600 frames; maximum 18000. Writes data to stdout after playback." CR
+  ." Default 600 frames; maximum 36000. Writes data to stdout after playback." CR
   ." --engine-clock adds an all-zero sample loop on host voice 9 to measure engine progress." CR
   USAGE EXIT THEN
- HEADLESS @ MUTED @ OR LIMIT-FRAMES @ 18000 > OR IF BAD-OPTION THROW THEN
+ HEADLESS @ MUTED @ OR LIMIT-FRAMES @ 36000 > OR IF BAD-OPTION THROW THEN
  CONFIGURE ['] TRACE-FOCUS IS HOST-FOCUS
  ['] PLAY-LOOP CATCH TO code TRACE-CAPTURE
  TRACE-CLOCK @ IF 0 0 0 9 VOICE-HOLD THEN

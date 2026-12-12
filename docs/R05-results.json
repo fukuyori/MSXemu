@@ -1,0 +1,1082 @@
+{
+  "date": "2026-12-12",
+  "task": "R05",
+  "trial_limit": {
+    "boot_600": 10,
+    "ten_minutes": 1
+  },
+  "common_files_inputs": {
+    "files": {
+      "play.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\play.fs",
+        "bytes": 41,
+        "sha256": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812"
+      },
+      "src\\files.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\src\\files.fs",
+        "bytes": 3608,
+        "sha256": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59"
+      },
+      "src\\input.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\src\\input.fs",
+        "bytes": 3121,
+        "sha256": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95"
+      },
+      "src\\machine.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\src\\machine.fs",
+        "bytes": 6867,
+        "sha256": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6"
+      },
+      "src\\mapper.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\src\\mapper.fs",
+        "bytes": 2688,
+        "sha256": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb"
+      },
+      "src\\msx.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\src\\msx.fs",
+        "bytes": 801,
+        "sha256": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db"
+      },
+      "src\\player.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\src\\player.fs",
+        "bytes": 10952,
+        "sha256": "9c46632b02465938f5630594dd8edb261973d2b503b5a7b4bdd47be90f00f481"
+      },
+      "src\\psg.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\src\\psg.fs",
+        "bytes": 1553,
+        "sha256": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc"
+      },
+      "src\\state.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\src\\state.fs",
+        "bytes": 12330,
+        "sha256": "0e8abb0a14f9a31136d067f70ab2414bd77e099efe7b28a676699e50764331c8"
+      },
+      "src\\v9938.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\src\\v9938.fs",
+        "bytes": 22478,
+        "sha256": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9"
+      },
+      "src\\v9958.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\src\\v9958.fs",
+        "bytes": 5378,
+        "sha256": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944"
+      },
+      "src\\vdp.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\src\\vdp.fs",
+        "bytes": 7441,
+        "sha256": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc"
+      },
+      "vendor\\forth-sigma\\ay.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\ay.fs",
+        "bytes": 8240,
+        "sha256": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6"
+      },
+      "vendor\\forth-sigma\\bus.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\bus.fs",
+        "bytes": 3396,
+        "sha256": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3"
+      },
+      "vendor\\forth-sigma\\cpu.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\cpu.fs",
+        "bytes": 26974,
+        "sha256": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0"
+      },
+      "vendor\\forth-sigma\\zx-ay-levels.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\vendor\\forth-sigma\\zx-ay-levels.fs",
+        "bytes": 191,
+        "sha256": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+      },
+      "bench\\audio-trace.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\bench\\audio-trace.fs",
+        "bytes": 2705,
+        "sha256": "cbce099d32b44e3673a8012b32d9a41e70548797dec9cbc589f1f72715264f7b"
+      },
+      "bench\\gamepad-latency.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\bench\\gamepad-latency.fs",
+        "bytes": 766,
+        "sha256": "863afb474e56823fe197806c6527d69af2370b62c04b54314b7ce05e23968986"
+      },
+      "bench\\pcm-clock.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\bench\\pcm-clock.fs",
+        "bytes": 1463,
+        "sha256": "4dca1eb10adca152535edc749ccc7c352d6683e74b119bea3c6376349e8fb2f3"
+      },
+      "bench\\state-cycles.fs": {
+        "path": "D:\\home\\source\\forth\\msx1\\bench\\state-cycles.fs",
+        "bytes": 2883,
+        "sha256": "0fe6af4f6b2e283a504cb8a855b8add5d2dd4f811fe4b76f21d0c5de326088c0"
+      },
+      "bench\\audio_trace.py": {
+        "path": "D:\\home\\source\\forth\\msx1\\bench\\audio_trace.py",
+        "bytes": 4986,
+        "sha256": "2482661b5610167abb7276e9fbe71d67ef743fca277822969cfdfe6bc46b5788"
+      },
+      "bench\\evidence.py": {
+        "path": "D:\\home\\source\\forth\\msx1\\bench\\evidence.py",
+        "bytes": 3160,
+        "sha256": "3c2f49b0f3627cc6f913ab4ae7deee1c5360ca4336a0aa18ecade9eabc8f9b93"
+      },
+      "bench\\run_diagnostic.py": {
+        "path": "D:\\home\\source\\forth\\msx1\\bench\\run_diagnostic.py",
+        "bytes": 10962,
+        "sha256": "6619b20b6d9db291900b26fb282429352ddd7b7bc0958b141f38f4213c8962b1"
+      },
+      "bench\\soak.py": {
+        "path": "D:\\home\\source\\forth\\msx1\\bench\\soak.py",
+        "bytes": 3082,
+        "sha256": "1008a09e9f9c46b58847bf292f85f57cde8d58ac241f8ed638f4cebd88a42cb3"
+      },
+      "bench\\test_audio_trace.py": {
+        "path": "D:\\home\\source\\forth\\msx1\\bench\\test_audio_trace.py",
+        "bytes": 2184,
+        "sha256": "419e05b9052a61bb38bfea60b7c8d10a747c3271ef6c27fb96ca7f71a465ad5f"
+      },
+      "bench\\test_diagnostic.py": {
+        "path": "D:\\home\\source\\forth\\msx1\\bench\\test_diagnostic.py",
+        "bytes": 1895,
+        "sha256": "4ef8de6273863e056944237c8e061e3ae9a26331ef330cfedae1fdb0f5292872"
+      },
+      "bench\\test_evidence.py": {
+        "path": "D:\\home\\source\\forth\\msx1\\bench\\test_evidence.py",
+        "bytes": 1016,
+        "sha256": "7036560006bcdd52ddcbe3b9fab489f8f5cd01ca9d366feabb974e9fad25c21f"
+      },
+      "firmware\\cbios\\manifest.json": {
+        "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\manifest.json",
+        "bytes": 2433,
+        "sha256": "c7d9895be516dcd8d605e13df96b0e560f58fbe0db70dbd40e51e4540f40a2fc"
+      },
+      "firmware\\cbios\\cbios_logo_msx1.rom": {
+        "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx1.rom",
+        "bytes": 16384,
+        "sha256": "98786b6877c7e7d29f5c4c9ff8088eef8c0d1c3d75beee54818f6967ab25ee21"
+      },
+      "firmware\\cbios\\cbios_logo_msx2+.rom": {
+        "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx2+.rom",
+        "bytes": 16384,
+        "sha256": "ae66a2b075541eb1115d1b811952ff666acd6905f81642d36e515a29ae3ff3ee"
+      },
+      "firmware\\cbios\\cbios_logo_msx2.rom": {
+        "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_logo_msx2.rom",
+        "bytes": 16384,
+        "sha256": "7d4cab3347e8d11562b033ec49b5ce3860cbb3b9313182c4c186e9a4154bafff"
+      },
+      "firmware\\cbios\\cbios_main_msx1.rom": {
+        "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx1.rom",
+        "bytes": 32768,
+        "sha256": "2fcc2c2b19480d6b3efd9afff8c99a5c9e5a8d7696a30a764b03d87186eb298c"
+      },
+      "firmware\\cbios\\cbios_main_msx1_jp.rom": {
+        "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx1_jp.rom",
+        "bytes": 32768,
+        "sha256": "45e34638dba4e6c5c9e826b4666eb3377a6f74744fb18eee8fb8d81c435afc50"
+      },
+      "firmware\\cbios\\cbios_main_msx2+.rom": {
+        "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2+.rom",
+        "bytes": 32768,
+        "sha256": "1187fa3bb6cb694e3ebb9fbcb54e619fcab2533710b9358d5e62c589c560affc"
+      },
+      "firmware\\cbios\\cbios_main_msx2+_jp.rom": {
+        "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2+_jp.rom",
+        "bytes": 32768,
+        "sha256": "0c7680e7135965b05416e731c229797be3db79e168dc1a522dc899c6b9630988"
+      },
+      "firmware\\cbios\\cbios_main_msx2.rom": {
+        "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2.rom",
+        "bytes": 32768,
+        "sha256": "32a9d0817a82afe33a7342782ebc81f4af2a8fec86fe3c97ae00019e66b3c8c0"
+      },
+      "firmware\\cbios\\cbios_main_msx2_jp.rom": {
+        "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_main_msx2_jp.rom",
+        "bytes": 32768,
+        "sha256": "987902895e435cbd2a04a6a7d8efd334b07372a9a313a478ec40ae9667f6ef57"
+      },
+      "firmware\\cbios\\cbios_music.rom": {
+        "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_music.rom",
+        "bytes": 16384,
+        "sha256": "8b4adaea1893d8176f32f64fbb87603663b070ee7c0c3f028d141a37d7ed4bc4"
+      },
+      "firmware\\cbios\\cbios_sub.rom": {
+        "path": "D:\\home\\source\\forth\\msx1\\firmware\\cbios\\cbios_sub.rom",
+        "bytes": 16384,
+        "sha256": "beb563ec8a375bb0ae29aeabb065a9e06bddfbe834e00548c2af6149a002d93a"
+      }
+    },
+    "inputs": {
+      "sigma": {
+        "path": "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bytes": 2578680,
+        "sha256": "db2e05b0526058e00ca244474991af4d70eda48104ceae3f7891b0e61ffb4a5f"
+      },
+      "cart": {
+        "path": "D:\\home\\source\\forth\\msxroms\\Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+        "bytes": 134661,
+        "sha256": "e9389f5c5047645dd70af6a237cea85c1f971814b94520ade05543b62695a8f3"
+      },
+      "state": {
+        "path": "D:\\home\\source\\forth\\msx1\\build\\r03\\relics\\end.mss",
+        "bytes": 1265278,
+        "sha256": "0ec2dacdfa23e71e710a09058c306f12328a43375a8b629cf671850cc8c2c169"
+      },
+      "script": {
+        "path": "D:\\home\\source\\forth\\msx1\\bench\\audio-trace.fs",
+        "bytes": 2705,
+        "sha256": "cbce099d32b44e3673a8012b32d9a41e70548797dec9cbc589f1f72715264f7b"
+      }
+    }
+  },
+  "trials": [
+    {
+      "name": "boot-01",
+      "frames": 600,
+      "returncode": 0,
+      "result": "build\\r05\\boot-01\\result.json",
+      "metrics": {
+        "frames": 600,
+        "total_pcm": 480619,
+        "accepted_pcm": 480619,
+        "accepted_pcm_per_frame_min": 800,
+        "accepted_pcm_per_frame_max": 802,
+        "accepted_pcm_source": "generated minus production AUDIO-LOST delta; silent refills excluded",
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "queued_min": 1077,
+        "queued_max": 2399,
+        "queued_before_write_max": 1419,
+        "pcm_per_frame_min": 800,
+        "pcm_per_frame_max": 802,
+        "host_step_max_us": 19108,
+        "device_reported_all_rows": true,
+        "steady_rates": {
+          "seconds": 9.01152,
+          "generated_frames_per_second": 48000.44831504563,
+          "consumed_frames_per_second": 47991.90369660168,
+          "engine_frames_per_second": 47991.90369660168
+        },
+        "events": []
+      },
+      "status": "passed",
+      "seconds": 10.554463800042868,
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/audio-trace.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "ascii8",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+        "--frames",
+        "600",
+        "--load-state",
+        "D:\\home\\source\\forth\\msx1\\build\\r03\\relics\\end.mss",
+        "--engine-clock"
+      ],
+      "git": {
+        "head": "8dd381db14b19c2b89454f982c76c9d97a5222d8",
+        "status": "M bench/audio-trace.fs\n M bench/audio_trace.py\n M bench/run_diagnostic.py\n M bench/test_audio_trace.py\n M docs/diagnostics.md\n?? bench/audio-endpoints.ps1"
+      },
+      "input_sources_same_as_common": true,
+      "unchanged_during_run": true,
+      "artifacts": {
+        "run.log": {
+          "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-01\\run.log",
+          "bytes": 51202,
+          "sha256": "301a0fa8fceb4cc948434e6cbe67472d71b957ee1f29a6483f6aca791a08926a"
+        }
+      },
+      "result_identity": {
+        "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-01\\result.json",
+        "bytes": 22504,
+        "sha256": "7f0f2d3c096a671db962cb266b64d83da2eb4cb68075e89106650aa249d9d9e5"
+      }
+    },
+    {
+      "name": "boot-02",
+      "frames": 600,
+      "returncode": 0,
+      "result": "build\\r05\\boot-02\\result.json",
+      "metrics": {
+        "frames": 600,
+        "total_pcm": 480619,
+        "accepted_pcm": 480619,
+        "accepted_pcm_per_frame_min": 800,
+        "accepted_pcm_per_frame_max": 802,
+        "accepted_pcm_source": "generated minus production AUDIO-LOST delta; silent refills excluded",
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "queued_min": 1024,
+        "queued_max": 2400,
+        "queued_before_write_max": 1560,
+        "pcm_per_frame_min": 800,
+        "pcm_per_frame_max": 802,
+        "host_step_max_us": 18364,
+        "device_reported_all_rows": true,
+        "steady_rates": {
+          "seconds": 9.012445,
+          "generated_frames_per_second": 47995.52174798293,
+          "consumed_frames_per_second": 48040.23769354487,
+          "engine_frames_per_second": 48040.23769354487
+        },
+        "events": []
+      },
+      "status": "passed",
+      "seconds": 10.547638300107792,
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/audio-trace.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "ascii8",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+        "--frames",
+        "600",
+        "--load-state",
+        "D:\\home\\source\\forth\\msx1\\build\\r03\\relics\\end.mss",
+        "--engine-clock"
+      ],
+      "git": {
+        "head": "8dd381db14b19c2b89454f982c76c9d97a5222d8",
+        "status": "M bench/audio-trace.fs\n M bench/audio_trace.py\n M bench/run_diagnostic.py\n M bench/test_audio_trace.py\n M docs/diagnostics.md\n?? bench/audio-endpoints.ps1"
+      },
+      "input_sources_same_as_common": true,
+      "unchanged_during_run": true,
+      "artifacts": {
+        "run.log": {
+          "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-02\\run.log",
+          "bytes": 51254,
+          "sha256": "4da6ce264dc34f2a0334ed31067d5db4d4848548b1ce5427f65a71379156d09f"
+        }
+      },
+      "result_identity": {
+        "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-02\\result.json",
+        "bytes": 22505,
+        "sha256": "b18b35adf2f5d914c90216cf0b82364dc7bd2947b22379f3e83746c56ad6ee98"
+      }
+    },
+    {
+      "name": "boot-03",
+      "frames": 600,
+      "returncode": 0,
+      "result": "build\\r05\\boot-03\\result.json",
+      "metrics": {
+        "frames": 600,
+        "total_pcm": 480619,
+        "accepted_pcm": 480619,
+        "accepted_pcm_per_frame_min": 800,
+        "accepted_pcm_per_frame_max": 802,
+        "accepted_pcm_source": "generated minus production AUDIO-LOST delta; silent refills excluded",
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "queued_min": 1041,
+        "queued_max": 2498,
+        "queued_before_write_max": 2280,
+        "pcm_per_frame_min": 800,
+        "pcm_per_frame_max": 802,
+        "host_step_max_us": 19157,
+        "device_reported_all_rows": true,
+        "steady_rates": {
+          "seconds": 9.010662,
+          "generated_frames_per_second": 48005.01894311428,
+          "consumed_frames_per_second": 47996.47351104725,
+          "engine_frames_per_second": 47996.47351104725
+        },
+        "events": []
+      },
+      "status": "passed",
+      "seconds": 10.52409110008739,
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/audio-trace.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "ascii8",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+        "--frames",
+        "600",
+        "--load-state",
+        "D:\\home\\source\\forth\\msx1\\build\\r03\\relics\\end.mss",
+        "--engine-clock"
+      ],
+      "git": {
+        "head": "8dd381db14b19c2b89454f982c76c9d97a5222d8",
+        "status": "M bench/audio-trace.fs\n M bench/audio_trace.py\n M bench/run_diagnostic.py\n M bench/test_audio_trace.py\n M docs/diagnostics.md\n?? bench/audio-endpoints.ps1"
+      },
+      "input_sources_same_as_common": true,
+      "unchanged_during_run": true,
+      "artifacts": {
+        "run.log": {
+          "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-03\\run.log",
+          "bytes": 51421,
+          "sha256": "22c01b25f1ee53228b23a6fa08b8321e3f046a397ac24a4f1d3b758ccb91a09e"
+        }
+      },
+      "result_identity": {
+        "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-03\\result.json",
+        "bytes": 22504,
+        "sha256": "4b1311346390744f64da2388a093f126ef08e773d0f6d750903b2a359372a98f"
+      }
+    },
+    {
+      "name": "boot-04",
+      "frames": 600,
+      "returncode": 0,
+      "result": "build\\r05\\boot-04\\result.json",
+      "metrics": {
+        "frames": 600,
+        "total_pcm": 480619,
+        "accepted_pcm": 480619,
+        "accepted_pcm_per_frame_min": 800,
+        "accepted_pcm_per_frame_max": 802,
+        "accepted_pcm_source": "generated minus production AUDIO-LOST delta; silent refills excluded",
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "queued_min": 1004,
+        "queued_max": 2400,
+        "queued_before_write_max": 1579,
+        "pcm_per_frame_min": 800,
+        "pcm_per_frame_max": 802,
+        "host_step_max_us": 19107,
+        "device_reported_all_rows": true,
+        "steady_rates": {
+          "seconds": 9.012154,
+          "generated_frames_per_second": 47997.07151031817,
+          "consumed_frames_per_second": 48068.41960312706,
+          "engine_frames_per_second": 48068.41960312706
+        },
+        "events": []
+      },
+      "status": "passed",
+      "seconds": 10.527519800001755,
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/audio-trace.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "ascii8",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+        "--frames",
+        "600",
+        "--load-state",
+        "D:\\home\\source\\forth\\msx1\\build\\r03\\relics\\end.mss",
+        "--engine-clock"
+      ],
+      "git": {
+        "head": "8dd381db14b19c2b89454f982c76c9d97a5222d8",
+        "status": "M bench/audio-trace.fs\n M bench/audio_trace.py\n M bench/run_diagnostic.py\n M bench/test_audio_trace.py\n M docs/diagnostics.md\n?? bench/audio-endpoints.ps1"
+      },
+      "input_sources_same_as_common": true,
+      "unchanged_during_run": true,
+      "artifacts": {
+        "run.log": {
+          "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-04\\run.log",
+          "bytes": 51238,
+          "sha256": "d040fe8952d5103aacf71750b34f8dc42f687072437c855b27d9501dbe27260d"
+        }
+      },
+      "result_identity": {
+        "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-04\\result.json",
+        "bytes": 22505,
+        "sha256": "8f56de30e90bd611c26c7fa92af507f5a3d2e3192fa84fc22f9d76e2f4cdc020"
+      }
+    },
+    {
+      "name": "boot-05",
+      "frames": 600,
+      "returncode": 0,
+      "result": "build\\r05\\boot-05\\result.json",
+      "metrics": {
+        "frames": 600,
+        "total_pcm": 480619,
+        "accepted_pcm": 480619,
+        "accepted_pcm_per_frame_min": 800,
+        "accepted_pcm_per_frame_max": 802,
+        "accepted_pcm_source": "generated minus production AUDIO-LOST delta; silent refills excluded",
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "queued_min": 1281,
+        "queued_max": 3476,
+        "queued_before_write_max": 3211,
+        "pcm_per_frame_min": 800,
+        "pcm_per_frame_max": 802,
+        "host_step_max_us": 18685,
+        "device_reported_all_rows": true,
+        "steady_rates": {
+          "seconds": 9.011077,
+          "generated_frames_per_second": 48002.8080994092,
+          "consumed_frames_per_second": 47967.62917462585,
+          "engine_frames_per_second": 47967.62917462585
+        },
+        "events": []
+      },
+      "status": "passed",
+      "seconds": 10.517371400026605,
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/audio-trace.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "ascii8",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+        "--frames",
+        "600",
+        "--load-state",
+        "D:\\home\\source\\forth\\msx1\\build\\r03\\relics\\end.mss",
+        "--engine-clock"
+      ],
+      "git": {
+        "head": "8dd381db14b19c2b89454f982c76c9d97a5222d8",
+        "status": "M bench/audio-trace.fs\n M bench/audio_trace.py\n M bench/run_diagnostic.py\n M bench/test_audio_trace.py\n M docs/diagnostics.md\n?? bench/audio-endpoints.ps1"
+      },
+      "input_sources_same_as_common": true,
+      "unchanged_during_run": true,
+      "artifacts": {
+        "run.log": {
+          "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-05\\run.log",
+          "bytes": 51424,
+          "sha256": "163889c0c79414a3dff238090e651676674827f186b96e1c09dfbd7e23d8455c"
+        }
+      },
+      "result_identity": {
+        "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-05\\result.json",
+        "bytes": 22504,
+        "sha256": "0fb13f24e50da95b7fcd4beac55109e30c6d7693c3d5c77578050ec652bf7f08"
+      }
+    },
+    {
+      "name": "boot-06",
+      "frames": 600,
+      "returncode": 0,
+      "result": "build\\r05\\boot-06\\result.json",
+      "metrics": {
+        "frames": 600,
+        "total_pcm": 480619,
+        "accepted_pcm": 480619,
+        "accepted_pcm_per_frame_min": 800,
+        "accepted_pcm_per_frame_max": 802,
+        "accepted_pcm_source": "generated minus production AUDIO-LOST delta; silent refills excluded",
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "queued_min": 796,
+        "queued_max": 2400,
+        "queued_before_write_max": 1554,
+        "pcm_per_frame_min": 800,
+        "pcm_per_frame_max": 802,
+        "host_step_max_us": 27769,
+        "device_reported_all_rows": true,
+        "steady_rates": {
+          "seconds": 9.011603,
+          "generated_frames_per_second": 48000.00621421073,
+          "consumed_frames_per_second": 48071.35866948422,
+          "engine_frames_per_second": 48071.35866948422
+        },
+        "events": []
+      },
+      "status": "passed",
+      "seconds": 10.533668200019747,
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/audio-trace.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "ascii8",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+        "--frames",
+        "600",
+        "--load-state",
+        "D:\\home\\source\\forth\\msx1\\build\\r03\\relics\\end.mss",
+        "--engine-clock"
+      ],
+      "git": {
+        "head": "8dd381db14b19c2b89454f982c76c9d97a5222d8",
+        "status": "M bench/audio-trace.fs\n M bench/audio_trace.py\n M bench/run_diagnostic.py\n M bench/test_audio_trace.py\n M docs/diagnostics.md\n?? bench/audio-endpoints.ps1"
+      },
+      "input_sources_same_as_common": true,
+      "unchanged_during_run": true,
+      "artifacts": {
+        "run.log": {
+          "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-06\\run.log",
+          "bytes": 51158,
+          "sha256": "4772b07fae69f5dc6cb3940baa1272979982cb2376a2844bf51c51d2dbd1658c"
+        }
+      },
+      "result_identity": {
+        "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-06\\result.json",
+        "bytes": 22504,
+        "sha256": "f9e10de4ac2e571dd5cb769aae43bdadbeed23083e6b29bf7fdfd4cf924d6082"
+      }
+    },
+    {
+      "name": "boot-07",
+      "frames": 600,
+      "returncode": 0,
+      "result": "build\\r05\\boot-07\\result.json",
+      "metrics": {
+        "frames": 600,
+        "total_pcm": 480619,
+        "accepted_pcm": 480619,
+        "accepted_pcm_per_frame_min": 800,
+        "accepted_pcm_per_frame_max": 802,
+        "accepted_pcm_source": "generated minus production AUDIO-LOST delta; silent refills excluded",
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "queued_min": 1281,
+        "queued_max": 3310,
+        "queued_before_write_max": 3089,
+        "pcm_per_frame_min": 800,
+        "pcm_per_frame_max": 802,
+        "host_step_max_us": 18934,
+        "device_reported_all_rows": true,
+        "steady_rates": {
+          "seconds": 9.011014,
+          "generated_frames_per_second": 48003.143708355135,
+          "consumed_frames_per_second": 48021.23268258156,
+          "engine_frames_per_second": 48021.23268258156
+        },
+        "events": []
+      },
+      "status": "passed",
+      "seconds": 10.511515300022438,
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/audio-trace.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "ascii8",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+        "--frames",
+        "600",
+        "--load-state",
+        "D:\\home\\source\\forth\\msx1\\build\\r03\\relics\\end.mss",
+        "--engine-clock"
+      ],
+      "git": {
+        "head": "8dd381db14b19c2b89454f982c76c9d97a5222d8",
+        "status": "M bench/audio-trace.fs\n M bench/audio_trace.py\n M bench/run_diagnostic.py\n M bench/test_audio_trace.py\n M docs/diagnostics.md\n?? bench/audio-endpoints.ps1"
+      },
+      "input_sources_same_as_common": true,
+      "unchanged_during_run": true,
+      "artifacts": {
+        "run.log": {
+          "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-07\\run.log",
+          "bytes": 51423,
+          "sha256": "d9a553779e6fa2ec390e7fd2908c438775ce50c184e1721b2234e5af83c84915"
+        }
+      },
+      "result_identity": {
+        "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-07\\result.json",
+        "bytes": 22506,
+        "sha256": "0023050f695e3206f2cd2690b087dc5dc4af0ec02a60cfc2cc670796d6261c78"
+      }
+    },
+    {
+      "name": "boot-08",
+      "frames": 600,
+      "returncode": 0,
+      "result": "build\\r05\\boot-08\\result.json",
+      "metrics": {
+        "frames": 600,
+        "total_pcm": 480619,
+        "accepted_pcm": 480619,
+        "accepted_pcm_per_frame_min": 800,
+        "accepted_pcm_per_frame_max": 802,
+        "accepted_pcm_source": "generated minus production AUDIO-LOST delta; silent refills excluded",
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "queued_min": 1024,
+        "queued_max": 2399,
+        "queued_before_write_max": 1562,
+        "pcm_per_frame_min": 800,
+        "pcm_per_frame_max": 802,
+        "host_step_max_us": 18950,
+        "device_reported_all_rows": true,
+        "steady_rates": {
+          "seconds": 9.011465,
+          "generated_frames_per_second": 48000.741277916524,
+          "consumed_frames_per_second": 48072.09482586905,
+          "engine_frames_per_second": 48072.09482586905
+        },
+        "events": []
+      },
+      "status": "passed",
+      "seconds": 10.515564700122923,
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/audio-trace.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "ascii8",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+        "--frames",
+        "600",
+        "--load-state",
+        "D:\\home\\source\\forth\\msx1\\build\\r03\\relics\\end.mss",
+        "--engine-clock"
+      ],
+      "git": {
+        "head": "8dd381db14b19c2b89454f982c76c9d97a5222d8",
+        "status": "M bench/audio-trace.fs\n M bench/audio_trace.py\n M bench/run_diagnostic.py\n M bench/test_audio_trace.py\n M docs/diagnostics.md\n?? bench/audio-endpoints.ps1"
+      },
+      "input_sources_same_as_common": true,
+      "unchanged_during_run": true,
+      "artifacts": {
+        "run.log": {
+          "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-08\\run.log",
+          "bytes": 51197,
+          "sha256": "5686829d9e23db8dfbc8fe1861dc5994f76f7fc7cb927dc669d6f54a8c1aa454"
+        }
+      },
+      "result_identity": {
+        "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-08\\result.json",
+        "bytes": 22506,
+        "sha256": "eaeefa31e4418a003fc652991b6030388c37fa492a6c058bb42f274a44e281d0"
+      }
+    },
+    {
+      "name": "boot-09",
+      "frames": 600,
+      "returncode": 0,
+      "result": "build\\r05\\boot-09\\result.json",
+      "metrics": {
+        "frames": 600,
+        "total_pcm": 480619,
+        "accepted_pcm": 480619,
+        "accepted_pcm_per_frame_min": 800,
+        "accepted_pcm_per_frame_max": 802,
+        "accepted_pcm_source": "generated minus production AUDIO-LOST delta; silent refills excluded",
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "queued_min": 1009,
+        "queued_max": 2400,
+        "queued_before_write_max": 1566,
+        "pcm_per_frame_min": 800,
+        "pcm_per_frame_max": 802,
+        "host_step_max_us": 18769,
+        "device_reported_all_rows": true,
+        "steady_rates": {
+          "seconds": 9.012358,
+          "generated_frames_per_second": 47995.9850685026,
+          "consumed_frames_per_second": 48040.701445725965,
+          "engine_frames_per_second": 48040.701445725965
+        },
+        "events": []
+      },
+      "status": "passed",
+      "seconds": 10.507024500053376,
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/audio-trace.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "ascii8",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+        "--frames",
+        "600",
+        "--load-state",
+        "D:\\home\\source\\forth\\msx1\\build\\r03\\relics\\end.mss",
+        "--engine-clock"
+      ],
+      "git": {
+        "head": "8dd381db14b19c2b89454f982c76c9d97a5222d8",
+        "status": "M bench/audio-trace.fs\n M bench/audio_trace.py\n M bench/run_diagnostic.py\n M bench/test_audio_trace.py\n M docs/diagnostics.md\n?? bench/audio-endpoints.ps1"
+      },
+      "input_sources_same_as_common": true,
+      "unchanged_during_run": true,
+      "artifacts": {
+        "run.log": {
+          "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-09\\run.log",
+          "bytes": 51223,
+          "sha256": "43dd59bfbd562f935c8bba0429c6461c7d4c48e03de1c23829c97e523e9a8a23"
+        }
+      },
+      "result_identity": {
+        "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-09\\result.json",
+        "bytes": 22506,
+        "sha256": "4a5922a70679e93b407e84dbd6fd838b97fd24fe618b3cd29d1f67b0b95cfabf"
+      }
+    },
+    {
+      "name": "boot-10",
+      "frames": 600,
+      "returncode": 0,
+      "result": "build\\r05\\boot-10\\result.json",
+      "metrics": {
+        "frames": 600,
+        "total_pcm": 480619,
+        "accepted_pcm": 480619,
+        "accepted_pcm_per_frame_min": 800,
+        "accepted_pcm_per_frame_max": 802,
+        "accepted_pcm_source": "generated minus production AUDIO-LOST delta; silent refills excluded",
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "queued_min": 1021,
+        "queued_max": 2400,
+        "queued_before_write_max": 1560,
+        "pcm_per_frame_min": 800,
+        "pcm_per_frame_max": 802,
+        "host_step_max_us": 19156,
+        "device_reported_all_rows": true,
+        "steady_rates": {
+          "seconds": 9.011555,
+          "generated_frames_per_second": 48000.26188598971,
+          "consumed_frames_per_second": 48018.349774262046,
+          "engine_frames_per_second": 48018.349774262046
+        },
+        "events": []
+      },
+      "status": "passed",
+      "seconds": 10.510733400005847,
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/audio-trace.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "ascii8",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+        "--frames",
+        "600",
+        "--load-state",
+        "D:\\home\\source\\forth\\msx1\\build\\r03\\relics\\end.mss",
+        "--engine-clock"
+      ],
+      "git": {
+        "head": "8dd381db14b19c2b89454f982c76c9d97a5222d8",
+        "status": "M bench/audio-trace.fs\n M bench/audio_trace.py\n M bench/run_diagnostic.py\n M bench/test_audio_trace.py\n M docs/diagnostics.md\n?? bench/audio-endpoints.ps1"
+      },
+      "input_sources_same_as_common": true,
+      "unchanged_during_run": true,
+      "artifacts": {
+        "run.log": {
+          "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-10\\run.log",
+          "bytes": 51204,
+          "sha256": "25aabcd44405917f5309fbfdf14de4c9e73052451dbcc6a4ad68ab5bc2cc3fe4"
+        }
+      },
+      "result_identity": {
+        "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\boot-10\\result.json",
+        "bytes": 22507,
+        "sha256": "fa3bba28ef1f9efd302abcc3f45d768aae16c80ea93f2f34a803b0de77d5bcbe"
+      }
+    },
+    {
+      "name": "ten-minutes",
+      "frames": 35954,
+      "returncode": 0,
+      "result": "build\\r05\\ten-minutes\\result.json",
+      "metrics": {
+        "frames": 35954,
+        "total_pcm": 28800284,
+        "accepted_pcm": 28800284,
+        "accepted_pcm_per_frame_min": 800,
+        "accepted_pcm_per_frame_max": 802,
+        "accepted_pcm_source": "generated minus production AUDIO-LOST delta; silent refills excluded",
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "queued_min": 764,
+        "queued_max": 2400,
+        "queued_before_write_max": 1554,
+        "pcm_per_frame_min": 800,
+        "pcm_per_frame_max": 802,
+        "host_step_max_us": 29022,
+        "device_reported_all_rows": true,
+        "steady_rates": {
+          "seconds": 599.003615,
+          "generated_frames_per_second": 48000.08093440304,
+          "consumed_frames_per_second": 47999.71031894357,
+          "engine_frames_per_second": 47999.71031894357
+        },
+        "events": []
+      },
+      "status": "passed",
+      "seconds": 600.6782899999525,
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "bench/audio-trace.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "ascii8",
+        "--cart",
+        "D:\\home\\source\\forth\\msxroms\\Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+        "--frames",
+        "35954",
+        "--load-state",
+        "D:\\home\\source\\forth\\msx1\\build\\r03\\relics\\end.mss",
+        "--engine-clock"
+      ],
+      "git": {
+        "head": "8dd381db14b19c2b89454f982c76c9d97a5222d8",
+        "status": "M bench/audio-trace.fs\n M bench/audio_trace.py\n M bench/run_diagnostic.py\n M bench/test_audio_trace.py\n M docs/diagnostics.md\n?? bench/audio-endpoints.ps1"
+      },
+      "input_sources_same_as_common": true,
+      "unchanged_during_run": true,
+      "artifacts": {
+        "run.log": {
+          "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\ten-minutes\\run.log",
+          "bytes": 3365662,
+          "sha256": "a18fdb162e7e88c4041d439dc0d7c72f0245f0bf2706900a1967cc70b73ef236"
+        }
+      },
+      "result_identity": {
+        "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\ten-minutes\\result.json",
+        "bytes": 22521,
+        "sha256": "6f93b6b948c67e53633bc188d797e0f316202c80a116cf884d816aa231e25c8a"
+      }
+    }
+  ],
+  "verified_evidence_entries": 484,
+  "endpoints": {
+    "before": [
+      {
+        "role": "console",
+        "id": "{0.0.0.00000000}.{e22c3611-39fb-4296-910e-2719bdaa90ed}",
+        "name": "CABLE Input (VB-Audio Virtual Cable)",
+        "observed_at": "2026-12-12T09:38:01.2429366+09:00"
+      },
+      {
+        "role": "multimedia",
+        "id": "{0.0.0.00000000}.{e22c3611-39fb-4296-910e-2719bdaa90ed}",
+        "name": "CABLE Input (VB-Audio Virtual Cable)",
+        "observed_at": "2026-12-12T09:38:01.2464576+09:00"
+      },
+      {
+        "role": "communications",
+        "id": "{0.0.0.00000000}.{8a203836-dd17-47ac-927b-3f8fa49ac758}",
+        "name": "\u30b9\u30d4\u30fc\u30ab\u30fc (USB2.0 Device)",
+        "observed_at": "2026-12-12T09:38:01.2486897+09:00"
+      }
+    ],
+    "after": [
+      {
+        "role": "console",
+        "id": "{0.0.0.00000000}.{e22c3611-39fb-4296-910e-2719bdaa90ed}",
+        "name": "CABLE Input (VB-Audio Virtual Cable)",
+        "observed_at": "2026-12-12T09:50:10.0152303+09:00"
+      },
+      {
+        "role": "multimedia",
+        "id": "{0.0.0.00000000}.{e22c3611-39fb-4296-910e-2719bdaa90ed}",
+        "name": "CABLE Input (VB-Audio Virtual Cable)",
+        "observed_at": "2026-12-12T09:50:10.0188052+09:00"
+      },
+      {
+        "role": "communications",
+        "id": "{0.0.0.00000000}.{8a203836-dd17-47ac-927b-3f8fa49ac758}",
+        "name": "\u30b9\u30d4\u30fc\u30ab\u30fc (USB2.0 Device)",
+        "observed_at": "2026-12-12T09:50:10.0205472+09:00"
+      }
+    ],
+    "snapshots_match": true,
+    "actually_opened_endpoint": null,
+    "note": "Default endpoint snapshots are not the opened Sigma stream identity."
+  },
+  "endpoint_probe": {
+    "path": "D:\\home\\source\\forth\\msx1\\bench\\audio-endpoints.ps1",
+    "bytes": 2066,
+    "sha256": "65132348f20048db97fd87a047c32969878592dcbd106a0b389db8eb0b8935d3"
+  },
+  "endpoint_records": [
+    {
+      "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\endpoints-before.json",
+      "bytes": 652,
+      "sha256": "ffbb061dcdb7dc2ad770483e21887eaadda300684c369b6ad267cc41cd5146c9"
+    },
+    {
+      "path": "D:\\home\\source\\forth\\msx1\\build\\r05\\endpoints-after.json",
+      "bytes": 652,
+      "sha256": "64754bfa03dca46442eaf0f146e66cbf6eab1251c7b530c841144c7c8395f92b"
+    }
+  ],
+  "sample_loss_reproduced": false,
+  "new_execution_not_legacy_recheck": true,
+  "production_code_changed": false,
+  "original_failure": {
+    "log": {
+      "path": "D:\\home\\source\\forth\\msx1\\build\\relics\\native.log",
+      "bytes": 130,
+      "sha256": "8b86cd2e0d5acabe25b8426f8fd308b6f02e7a5fee0a5550afa1e2299c962695"
+    },
+    "json": {
+      "path": "D:\\home\\source\\forth\\msx1\\build\\relics\\native.json",
+      "bytes": 2125,
+      "sha256": "83ae1eca8965881a19a49c2243f544f0cdfb2d9298d878741fb11ec3e9899c7a"
+    },
+    "lost": 90347
+  },
+  "R03_gap_separate_from_original_loss": {
+    "log": {
+      "path": "D:\\home\\source\\forth\\msx1\\build\\r03\\cycles-native\\run.log",
+      "bytes": 6239,
+      "sha256": "13e0912f67d0cfee1877d05205108f4944aa999ff4e7e09f2830ed3928c76e2a"
+    },
+    "lost": 0,
+    "gaps": 1
+  },
+  "changed_since_original_Relics_source": [
+    "src\\player.fs"
+  ],
+  "matches_recorded_pause_fixed_production_sources": true
+}

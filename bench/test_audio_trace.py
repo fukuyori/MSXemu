@@ -27,6 +27,8 @@ class Accounting(unittest.TestCase):
         self.assertEqual(result['steady_rates']['consumed_frames_per_second'], 36000)
         self.assertEqual(result['events'][0]['frame'], 1)
         self.assertEqual(result['events'][0]['lost_delta'], 12000)
+        self.assertEqual(result['accepted_pcm'], 108000)
+        self.assertEqual(result['events'][0]['accepted_pcm'], 36000)
 
     def test_queue_growth_is_not_consumption(self):
         self.assertEqual(summarize(trace(queued_step=200))['steady_rates']['consumed_frames_per_second'], 47800)

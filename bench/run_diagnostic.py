@@ -127,8 +127,8 @@ def main():
             raise ValueError('--frames must be in 1..36000')
         if a.kind == 'cycles' and (a.frames < 120 or a.frames % 120):
             raise ValueError('cycles requires 120..36000 frames, multiple of 120')
-        if a.kind == 'audio' and (a.frames > 18000 or a.headless):
-            raise ValueError('audio requires native output and at most 18000 frames')
+        if a.kind == 'audio' and a.headless:
+            raise ValueError('audio requires native output')
         if (a.sequence is not None) != (a.kind == 'replay'):
             raise ValueError('--sequence is required for replay and unavailable for other kinds')
         if a.engine_clock and a.kind != 'audio':

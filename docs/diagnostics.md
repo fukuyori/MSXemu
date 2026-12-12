@@ -13,7 +13,7 @@
 | `replay` | `--sequence FILE`必須。JSONの論理入力をヘッドレスで実行。入力列のフレーム合計と`--frames`が一致する必要がある。生成Forth、入力列のコピー、生成PCMを保存。画面・実音声出力は使わない |
 | `player` | 製品`play.fs`をそのまま起動。通常はウィンドウ・PCMあり。`--headless`で出力なし。通常のホスト入力・フォーカスを使う |
 | `cycles` | 既存の`bench/state-cycles.fs`を使用。論理Space保持、120実行ごとの30でF11、60でF12。120〜36,000、120の倍数。`quick.mss`は出力先内。`--headless`で同じ要求列を出力なしで比較できる |
-| `audio` | 既存の`bench/audio-trace.fs`を使用。実ウィンドウ・PCM必須。最大18,000フレーム。`--engine-clock`で無音のホストvoice 9からエンジン進行量も観測。通常のホスト入力を使う |
+| `audio` | 既存の`bench/audio-trace.fs`を使用。実ウィンドウ・PCM必須。最大36,000フレーム。`--engine-clock`で無音のホストvoice 9からエンジン進行量も観測。通常のホスト入力を使う |
 
 実時間計測は1本ずつ実行し、重い別試験を並行させない。ヘッドレス側の診断0は音声の正常動作や実聴の証拠にしない。元の診断の引数は`sigma bench/state-cycles.fs --help`、`sigma bench/audio-trace.fs --help`でも確認できる。
 

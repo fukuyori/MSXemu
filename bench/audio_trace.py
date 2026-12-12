@@ -53,14 +53,20 @@ def summarize(text):
         if first.get('engine-ms', -1) >= 0 and last.get('engine-ms', -1) >= first['engine-ms']:
             rates['engine_frames_per_second'] = (last['engine-ms'] - first['engine-ms']) * 48 / seconds
     events = []
+    accepted_pcm = [b['pcm'] - (b['lost'] - a['lost']) for a, b in zip(rows, rows[1:])]
     for previous, current in zip(rows, rows[1:]):
         if current['lost'] > previous['lost'] or current['gaps'] > previous['gaps']:
             events.append({'frame': current['frame'], 'elapsed_us': current['host-us'] - rows[0]['host-us'],
                            'lost_delta': current['lost'] - previous['lost'],
                            'gaps_delta': current['gaps'] - previous['gaps'],
                            'pcm': current['pcm'], 'queued_before_write': current['prior-queued'],
+                           'accepted_pcm': current['pcm'] - (current['lost'] - previous['lost']),
                            'queued_after_pacing': current['queued']})
-    return {'frames': frames, 'total_pcm': total, 'gaps': gaps, 'lost': lost, 'late': late,
+    return {'frames': frames, 'total_pcm': total, 'accepted_pcm': total - lost,
+            'accepted_pcm_per_frame_min': min(accepted_pcm),
+            'accepted_pcm_per_frame_max': max(accepted_pcm),
+            'accepted_pcm_source': 'generated minus production AUDIO-LOST delta; silent refills excluded',
+            'gaps': gaps, 'lost': lost, 'late': late,
             'paint_failed': paint, 'queued_min': min(r['queued'] for r in rows),
             'queued_max': max(r['queued'] for r in rows),
             'queued_before_write_max': max(r['prior-queued'] for r in rows[1:]),
