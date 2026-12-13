@@ -76,6 +76,10 @@ OPLL-STATE 32 CELLS + CONSTANT OPLL-OUT
 : OPLL-RESET
  OPLL-STATE OPLL-STATE# ERASE 1 OPLL-NOISE !
  18 0 DO 127 I OSLOT 2 OS! 3 I OSLOT 3 OS! LOOP OPLL-CONFIG ;
+: OPLL-EG-IDLE { s | state -- flag }
+ s 3 OS@ TO state
+ state 2 = state 3 = OR IF s 2 OS@ 127 >= s 4 OS@ 0= OR EXIT THEN
+ state 1 = IF s 4 OS@ 0= s 2 OS@ 3 RSHIFT s 11 OP@ <> AND ELSE FALSE THEN ;
 : OPLL-RATE { s | rate hi -- }
  s 11 OS@ 1 AND 0= s 9 OS@ 0= AND IF 0 ELSE
   s 3 OS@ CASE
@@ -89,7 +93,8 @@ OPLL-STATE 32 CELLS + CONSTANT OPLL-OUT
   hi s 4 OS! s 8 OS@ 3 AND s 5 OS!
   s 3 OS@ 0= IF hi 0> hi 12 < AND ELSE hi 13 < THEN
   IF 13 hi - ELSE 0 THEN s 6 OS!
- ELSE 0 s 4 OS! 0 s 5 OS! 0 s 6 OS! THEN 0 s 15 OS! ;
+ ELSE 0 s 4 OS! 0 s 5 OS! 0 s 6 OS! THEN
+ s OPLL-EG-IDLE s 33 OS! 0 s 15 OS! ;
 : OPLL-EG-STEP { s attack | hi count index -- step }
  s 4 OS@ TO hi OPLL-EG-COUNT @ TO count
  attack IF
@@ -106,8 +111,8 @@ OPLL-STATE 32 CELLS + CONSTANT OPLL-OUT
  THEN ;
 : OPLL-EG { s n | env state mask step -- }
  s 2 OS@ TO env s 3 OS@ TO state
- OPLL-TEST @ 1 AND 0= state 2 = state 3 = OR AND
- env 127 >= s 4 OS@ 0= OR AND IF EXIT THEN
+ \ Field 33 caches the unchanged-envelope condition until the next update.
+ OPLL-TEST @ 1 AND 0= s 33 OS@ AND IF EXIT THEN
  1 s 6 OS@ LSHIFT 1- TO mask
  state 0= IF
   env 0> s 4 OS@ 0> AND OPLL-EG-COUNT @ mask AND -4 AND 0= AND IF
@@ -131,7 +136,8 @@ OPLL-STATE 32 CELLS + CONSTANT OPLL-OUT
   0 OF env 0= IF 1 s 3 OS! 1 s 15 OS! THEN ENDOF
   1 OF env 3 RSHIFT s 11 OP@ = IF 2 s 3 OS! 1 s 15 OS! THEN ENDOF
  ENDCASE
- OPLL-TEST @ 1 AND IF 0 TO env THEN env s 2 OS! ;
+ OPLL-TEST @ 1 AND IF 0 TO env THEN env s 2 OS!
+ env 127 >= IF s 3 OS@ 2 = s 3 OS@ 3 = OR IF TRUE s 33 OS! THEN THEN ;
 : OPLL-PHASE { s | pm -- }
  s 1 OP@ IF s 16 OS@ 6 RSHIFT 7 AND 8 * OPLL-PM-PHASE @ 10 RSHIFT 7 AND +
  CELLS OPLL-PM-TABLE + @ ELSE 0 THEN TO pm

@@ -16,6 +16,7 @@ VARIABLE V2-PAL VARIABLE V2-TOP VARIABLE V2-TOTAL VARIABLE V2-EPOCH
 \ Bundled firmware region: 0 international (default), 1 Japanese. Host uses US keys.
 VARIABLE REGION
 INCLUDE vendor/forth-sigma/ay.fs
+INCLUDE src/music.fs
 INCLUDE src/psg.fs
 INCLUDE src/vdp.fs
 INCLUDE src/v9938.fs

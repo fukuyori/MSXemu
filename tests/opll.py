@@ -10,7 +10,6 @@ def opll_tests(root, out, run):
     capture = Path(tempfile.mkdtemp(prefix='r23-', dir=out))
     script = '''INCLUDE src/msx.fs
 ALSO EXTENSION ALSO Z80 ALSO MSX DEFINITIONS
-INCLUDE src/opll.fs
 CREATE R23-BUFFER 50000 ALLOT VARIABLE R23-FILE
 : GEN DUP 0 DO OPLL-TICK R23-BUFFER I 2* + ZX-LE! LOOP
  R23-BUFFER SWAP 2* R23-FILE @ WRITE-FILE THROW ;

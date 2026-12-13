@@ -1486,6 +1486,74 @@
       "comparison": "unmodified-reference-exact",
       "unmodified_reference_sha256": "b0a9000026d6ab056884f8e8dc75299221beb0736c13949e95185a28ee3e142f",
       "expected_sha256": "b0a9000026d6ab056884f8e8dc75299221beb0736c13949e95185a28ee3e142f"
+    },
+    {
+      "name": "test-flags",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          16
+        ],
+        [
+          0,
+          16,
+          128
+        ],
+        [
+          3000,
+          32,
+          24
+        ],
+        [
+          3000,
+          15,
+          1
+        ],
+        [
+          3000,
+          15,
+          0
+        ],
+        [
+          3000,
+          15,
+          2
+        ],
+        [
+          3000,
+          15,
+          0
+        ],
+        [
+          3000,
+          15,
+          4
+        ],
+        [
+          3000,
+          15,
+          0
+        ],
+        [
+          3000,
+          15,
+          8
+        ],
+        [
+          3000,
+          15,
+          0
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "8d704cfc765af05c3d459a361929bfb28d142b69ea194c39305eadbe2bc2ccab",
+      "expected_sha256": "8d704cfc765af05c3d459a361929bfb28d142b69ea194c39305eadbe2bc2ccab"
     }
   ]
 }

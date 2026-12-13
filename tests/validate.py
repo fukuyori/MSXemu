@@ -25,6 +25,7 @@ from sprite_mode2 import sprite_tests
 from v9958_reference import reference_tests as v9958_reference_tests
 from peripherals import peripheral_tests
 from opll import opll_tests
+from music import music_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build' / 'validation'
@@ -696,6 +697,8 @@ try:
     generate(ROOT/'build/fixtures')
     check('YM2413 standalone native-rate presets / user edits / rhythm / reset / deterministic replay',
           lambda: opll_tests(ROOT, OUT, run))
+    check('MSX2+ guest MSX-MUSIC I/O timing / 48kHz PCM / reset / mix saturation / MSX1-2 isolation',
+          lambda: music_tests(ROOT, OUT, run, forth))
     check('core 2075 assertions', lambda:run(['tests/core.fs'],'Core checks: 2075'))
     check('upstream Z80 default wait regression 61 assertions',lambda:run(['tests/z80-regression.fs'],'61 checks, 0 failures'))
     check('keyboard / controls / quick states / palette 29 assertions', lambda:run(['tests/input.fs'],'Input checks: 29'))
@@ -736,7 +739,7 @@ try:
           lambda: v9958_reference_tests(ROOT, OUT, run, msx2_forth))
     check('MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference', msx2_video_tests)
     check('V9958 horizontal scroll / YJK and YAE / RGB independent reference', lambda: v9958_video_tests(ROOT, OUT, msx2_forth, lambda v, r, s: msx2_reference(v, r, lines=212, st=s), msx2_sprites2))
-    check('V9958 non-bitmap commands / silent MSX-MUSIC ports / identification', lambda: v9958_port_tests(ROOT, OUT, msx2_forth))
+    check('V9958 non-bitmap commands / MSX-MUSIC slot and read ports / identification', lambda: v9958_port_tests(ROOT, OUT, msx2_forth))
     check('V9958 RGB and scroll snapshots / palette history / Stage 4 migration', lambda: v9958_state_tests(ROOT, OUT, msx2_forth))
     check('MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch', msx2_boot_and_states)
     check('MSX2 CLI options', msx2_cli)

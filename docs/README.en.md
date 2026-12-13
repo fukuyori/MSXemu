@@ -41,8 +41,9 @@ legacy states. See [CPU-visible VR/HR boundaries and scanline limits](vdp-r14.md
 Command pixel rounding, coordinate boundaries, CPU transfers and STOP are
 covered by [R15 checks](commands-r15.md); timing and eager non-CPU updates retain
 the documented approximations.
-MSX-MUSIC has its
-ROM and write ports, without sound. Interlace, R#18 display adjustment and horizontal text-mode scrolling
+MSX2+ MSX-MUSIC now synthesizes in Forth and mixes with PSG at 48 kHz.
+See [R24 scope and limits](music-r24.md). FM history is not yet included in
+SIGMSX02; loading it restarts FM silently until R25 adds the new format. Interlace, R#18 display adjustment and horizontal text-mode scrolling
 are excluded. The standard MSX2+ profile retains WTE without adding CPU waits
 (MSX-Datapack 8.2.2). `--bios` is MSX1 only. See the plan.
 

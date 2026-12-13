@@ -198,6 +198,7 @@ VARIABLE ST-BUF VARIABLE ST-LEN VARIABLE ST-POS
    VDRAW @ 8 OR VDRAW !
   THEN
  THEN
+ MUSIC-LEGACY
  0 PCM# ! 0 ZX-EVENT-COUNT ! 0 ZX-EVENT-INDEX ! REMAP CYCLES @ RUN-LIMIT! ;
 \ Pre-PAL SIGMSX02 lacks four timing cells. Stage 3/4 also lacks RGB,
 \ and Stage 3 lacks BD/BX. Preserve old actual NTSC timing, regardless of R#9.

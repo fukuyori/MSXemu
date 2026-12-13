@@ -1,0 +1,825 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "9fcecadfb035130aa368e012ecec0420e45122d2",
+  "status": "R24-completed-guest-connection",
+  "source_hashes": {
+    "src/music.fs": "d4bfda226954bdddb8f654d843339dee6b00ff29c15d1021daefa8a9e81333c8",
+    "src/opll.fs": "611f8d026bc3318711f1268da40d2c69ec562dc340e5cf9c627b26b27079d9e4",
+    "src/msx.fs": "d22bd870cf52807ce5b9016eb0566e8db7241ceece824444957936fb929ccdb9",
+    "src/machine.fs": "4876e2835a878380e70fe5c5e2ac45ea7dadeac28286352d67cde92075495af4",
+    "src/psg.fs": "6daa3356d43123989069aed69d1c21c7e665533866048626cae8181d447d77ed",
+    "src/state.fs": "0028b7115ed47cc675c309ca1f0d87f002f2ad99306fd20e7fe67799ddcdbdf4",
+    "src/player.fs": "bc975c964335c0c174b732584ed1073cc7f0835b82bce0a84c42f65cf5dd71f8",
+    "tests/opll.py": "9fff8b4f467bf55b7f9757a9c070eba2a1a8e0cf46b71c047f96ad4af91a0ef6",
+    "tests/opll-reference.json": "932895e1a15971761036c1fe9ab97f55ca2094e63944779abd0c19ec0222c803",
+    "tests/music.py": "9d2366929b0a88c40d642412c70a36effdc6f388a7d2b0b708822e3501560ed6",
+    "tests/music-reference.json": "45abb165e84e171fa964e3f882f9723db5847d5f57bad1094db88ebf058d8d36",
+    "tests/validate.py": "fc7ca9df40f69e00147a87b343f50fb197fef9503cdc7106b7c2d89df78ddbd3",
+    "bench/music_probe.py": "00af48a0f0aed68346b14fb191d461f0b9b505ea3b6d234ac513d58dfd7e10ee",
+    "bench/music_reference.py": "d1aa9c09896fdc479358d9e842341ec935efda3b2a91d06e30980965caa814b3",
+    "bench/music_modes.py": "6811b1608a038244650850cc2d574b36212ad5343e613ede2bdf0909171ef6a4"
+  },
+  "pcm_reference": {
+    "reference": "emu2413 cfcf0386 native chip-rate output plus independently calculated causal linear 48kHz conversion, DC filter and 1/2 gain",
+    "reference_transition_policy": "clear stale ch_out on rhythm-mode transition, as R23 explicit control",
+    "frames": 120,
+    "cycles": 7168320,
+    "samples": 96124,
+    "rom_sha256": "0638921b7ebff81c3e9bfee4812de7f948cfbd411d36f605da971c45054a88e6",
+    "events": [
+      [
+        32,
+        124,
+        0
+      ],
+      [
+        67,
+        125,
+        241
+      ],
+      [
+        192,
+        124,
+        1
+      ],
+      [
+        227,
+        125,
+        241
+      ],
+      [
+        352,
+        124,
+        2
+      ],
+      [
+        387,
+        125,
+        16
+      ],
+      [
+        512,
+        124,
+        3
+      ],
+      [
+        547,
+        125,
+        7
+      ],
+      [
+        672,
+        124,
+        4
+      ],
+      [
+        707,
+        125,
+        240
+      ],
+      [
+        832,
+        124,
+        5
+      ],
+      [
+        867,
+        125,
+        240
+      ],
+      [
+        992,
+        124,
+        6
+      ],
+      [
+        1027,
+        125,
+        85
+      ],
+      [
+        1152,
+        124,
+        7
+      ],
+      [
+        1187,
+        125,
+        85
+      ],
+      [
+        1312,
+        124,
+        48
+      ],
+      [
+        1347,
+        125,
+        0
+      ],
+      [
+        1472,
+        124,
+        16
+      ],
+      [
+        1507,
+        125,
+        128
+      ],
+      [
+        1632,
+        124,
+        32
+      ],
+      [
+        1667,
+        125,
+        24
+      ],
+      [
+        1792,
+        124,
+        49
+      ],
+      [
+        1827,
+        125,
+        0
+      ],
+      [
+        1952,
+        124,
+        17
+      ],
+      [
+        1987,
+        125,
+        135
+      ],
+      [
+        2112,
+        124,
+        33
+      ],
+      [
+        2147,
+        125,
+        25
+      ],
+      [
+        2272,
+        124,
+        50
+      ],
+      [
+        2307,
+        125,
+        0
+      ],
+      [
+        2432,
+        124,
+        18
+      ],
+      [
+        2467,
+        125,
+        142
+      ],
+      [
+        2592,
+        124,
+        34
+      ],
+      [
+        2627,
+        125,
+        24
+      ],
+      [
+        2752,
+        124,
+        51
+      ],
+      [
+        2787,
+        125,
+        0
+      ],
+      [
+        2912,
+        124,
+        19
+      ],
+      [
+        2947,
+        125,
+        149
+      ],
+      [
+        3072,
+        124,
+        35
+      ],
+      [
+        3107,
+        125,
+        25
+      ],
+      [
+        3232,
+        124,
+        52
+      ],
+      [
+        3267,
+        125,
+        0
+      ],
+      [
+        3392,
+        124,
+        20
+      ],
+      [
+        3427,
+        125,
+        156
+      ],
+      [
+        3552,
+        124,
+        36
+      ],
+      [
+        3587,
+        125,
+        24
+      ],
+      [
+        3712,
+        124,
+        53
+      ],
+      [
+        3747,
+        125,
+        0
+      ],
+      [
+        3872,
+        124,
+        21
+      ],
+      [
+        3907,
+        125,
+        163
+      ],
+      [
+        4032,
+        124,
+        37
+      ],
+      [
+        4067,
+        125,
+        25
+      ],
+      [
+        4192,
+        124,
+        54
+      ],
+      [
+        4227,
+        125,
+        0
+      ],
+      [
+        4352,
+        124,
+        22
+      ],
+      [
+        4387,
+        125,
+        170
+      ],
+      [
+        4512,
+        124,
+        38
+      ],
+      [
+        4547,
+        125,
+        24
+      ],
+      [
+        4672,
+        124,
+        55
+      ],
+      [
+        4707,
+        125,
+        0
+      ],
+      [
+        4832,
+        124,
+        23
+      ],
+      [
+        4867,
+        125,
+        177
+      ],
+      [
+        4992,
+        124,
+        39
+      ],
+      [
+        5027,
+        125,
+        25
+      ],
+      [
+        5152,
+        124,
+        56
+      ],
+      [
+        5187,
+        125,
+        0
+      ],
+      [
+        5312,
+        124,
+        24
+      ],
+      [
+        5347,
+        125,
+        184
+      ],
+      [
+        5472,
+        124,
+        40
+      ],
+      [
+        5507,
+        125,
+        24
+      ],
+      [
+        905638,
+        124,
+        3
+      ],
+      [
+        905673,
+        125,
+        0
+      ],
+      [
+        905798,
+        124,
+        4
+      ],
+      [
+        905833,
+        125,
+        86
+      ],
+      [
+        1805964,
+        124,
+        32
+      ],
+      [
+        1805999,
+        125,
+        8
+      ],
+      [
+        1806124,
+        124,
+        33
+      ],
+      [
+        1806159,
+        125,
+        9
+      ],
+      [
+        1806284,
+        124,
+        34
+      ],
+      [
+        1806319,
+        125,
+        8
+      ],
+      [
+        1806444,
+        124,
+        35
+      ],
+      [
+        1806479,
+        125,
+        9
+      ],
+      [
+        1806604,
+        124,
+        36
+      ],
+      [
+        1806639,
+        125,
+        8
+      ],
+      [
+        1806764,
+        124,
+        37
+      ],
+      [
+        1806799,
+        125,
+        9
+      ],
+      [
+        1806924,
+        124,
+        38
+      ],
+      [
+        1806959,
+        125,
+        8
+      ],
+      [
+        1807084,
+        124,
+        39
+      ],
+      [
+        1807119,
+        125,
+        9
+      ],
+      [
+        1807244,
+        124,
+        40
+      ],
+      [
+        1807279,
+        125,
+        8
+      ],
+      [
+        2707410,
+        124,
+        14
+      ],
+      [
+        2707445,
+        125,
+        63
+      ],
+      [
+        3607576,
+        124,
+        14
+      ],
+      [
+        3607611,
+        125,
+        32
+      ]
+    ],
+    "pcm_sha256": "8b97e60a116056b62b79a94991a832e3754a3b845682f74d612ea5997d1ed37f",
+    "native_reference_sha256": "fc67f1958e0c36aeefc735dfc0da891edcdb24fd041b0cb84ca7072ccff082e1",
+    "address_write_min_gap": 35,
+    "data_write_min_gap": 125
+  },
+  "standalone_native_cases": 30,
+  "full_validation": [
+    {
+      "name": "YM2413 standalone native-rate presets / user edits / rhythm / reset / deterministic replay",
+      "passed": true,
+      "seconds": 5.747
+    },
+    {
+      "name": "MSX2+ guest MSX-MUSIC I/O timing / 48kHz PCM / reset / mix saturation / MSX1-2 isolation",
+      "passed": true,
+      "seconds": 2.83
+    },
+    {
+      "name": "core 2075 assertions",
+      "passed": true,
+      "seconds": 0.075
+    },
+    {
+      "name": "upstream Z80 default wait regression 61 assertions",
+      "passed": true,
+      "seconds": 0.037
+    },
+    {
+      "name": "keyboard / controls / quick states / palette 29 assertions",
+      "passed": true,
+      "seconds": 0.533
+    },
+    {
+      "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+      "passed": true,
+      "seconds": 0.104
+    },
+    {
+      "name": "large MegaROM ceilings / highest banks / ZIP and auto / snapshots / rejection",
+      "passed": true,
+      "seconds": 5.56
+    },
+    {
+      "name": "all primary/subslot combinations / AY period zero and retrigger",
+      "passed": true,
+      "seconds": 0.105
+    },
+    {
+      "name": "four video modes / sprites independent reference",
+      "passed": true,
+      "seconds": 0.433
+    },
+    {
+      "name": "16 AY envelopes / PCM independent reference",
+      "passed": true,
+      "seconds": 1.145
+    },
+    {
+      "name": "snapshot restart / rejection / identity / ZIP / CLI",
+      "passed": true,
+      "seconds": 5.617
+    },
+    {
+      "name": "invalid CLI / ambiguous ZIP / oversized input",
+      "passed": true,
+      "seconds": 0.819
+    },
+    {
+      "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+      "passed": true,
+      "seconds": 1.872
+    },
+    {
+      "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+      "passed": true,
+      "seconds": 0.141
+    },
+    {
+      "name": "MSX2/MSX2+ CPU mapper readback / RTC masks and alarm reset / fixed clock and legacy snapshots",
+      "passed": true,
+      "seconds": 21.853
+    },
+    {
+      "name": "V9938/V9958 FH pulse / IRQ / mode and scroll boundaries / snapshots 270 assertions",
+      "passed": true,
+      "seconds": 2.252
+    },
+    {
+      "name": "PAL/NTSC transitions / FH / vertical blank / PCM / snapshots and pre-PAL migration",
+      "passed": true,
+      "seconds": 21.575
+    },
+    {
+      "name": "V9938/V9958 CPU palette/control latches / RGB history / legacy pending-write bridge",
+      "passed": true,
+      "seconds": 20.383
+    },
+    {
+      "name": "V9938/V9958 S#2 VR/HR / 192-line canvas / whole-line rendering boundaries",
+      "passed": true,
+      "seconds": 1.173
+    },
+    {
+      "name": "V9938/V9958 CPU cross-mode VRAM banks / full logical view / snapshots",
+      "passed": true,
+      "seconds": 10.714
+    },
+    {
+      "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+      "passed": true,
+      "seconds": 2.875
+    },
+    {
+      "name": "V9938/V9958 CPU commands / measured pixels and counters / CE and TR / documented eager STOP",
+      "passed": true,
+      "seconds": 28.602
+    },
+    {
+      "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+      "passed": true,
+      "seconds": 1.921
+    },
+    {
+      "name": "V9938/V9958 Y boundary transfer snapshots / full result counters / completed TR",
+      "passed": true,
+      "seconds": 5.797
+    },
+    {
+      "name": "V9938/V9958 blink restart and zero periods / EO field and pages / TEXT1-2 position / snapshots",
+      "passed": true,
+      "seconds": 81.787
+    },
+    {
+      "name": "V9938/V9958 sprite groups / hidden collisions / physical Y / CPU status clear / pixels and snapshots",
+      "passed": true,
+      "seconds": 85.607
+    },
+    {
+      "name": "V9958 measured YJK/YAE colours / scroll page boundaries and defined mask pixels",
+      "passed": true,
+      "seconds": 69.55
+    },
+    {
+      "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+      "passed": true,
+      "seconds": 3.027
+    },
+    {
+      "name": "V9958 horizontal scroll / YJK and YAE / RGB independent reference",
+      "passed": true,
+      "seconds": 1.264
+    },
+    {
+      "name": "V9958 non-bitmap commands / silent MSX-MUSIC ports / identification",
+      "passed": true,
+      "seconds": 0.153
+    },
+    {
+      "name": "V9958 RGB and scroll snapshots / palette history / Stage 4 migration",
+      "passed": true,
+      "seconds": 1.54
+    },
+    {
+      "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch",
+      "passed": true,
+      "seconds": 14.851
+    },
+    {
+      "name": "MSX2 CLI options",
+      "passed": true,
+      "seconds": 0.282
+    },
+    {
+      "name": "Japanese C-BIOS / guest IDs / state isolation / wrapper / keyboard",
+      "passed": true,
+      "seconds": 56.995
+    },
+    {
+      "name": "MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll",
+      "passed": true,
+      "seconds": 13.334
+    }
+  ],
+  "final_modes": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "sources": {
+      "src/files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+      "src/input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+      "src/machine.fs": "4876e2835a878380e70fe5c5e2ac45ea7dadeac28286352d67cde92075495af4",
+      "src/mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+      "src/msx.fs": "d22bd870cf52807ce5b9016eb0566e8db7241ceece824444957936fb929ccdb9",
+      "src/music.fs": "d4bfda226954bdddb8f654d843339dee6b00ff29c15d1021daefa8a9e81333c8",
+      "src/opll-tables.fs": "b435bb48e32757b6c598d6876db7229e238da67f7b22e3156573a0fdc9d3688f",
+      "src/opll.fs": "611f8d026bc3318711f1268da40d2c69ec562dc340e5cf9c627b26b27079d9e4",
+      "src/player.fs": "d5302fa3b66549dce2fc79e4c8843efa04b2c5bbd2ea25e901703b09763b1c0a",
+      "src/psg.fs": "6daa3356d43123989069aed69d1c21c7e665533866048626cae8181d447d77ed",
+      "src/state.fs": "0028b7115ed47cc675c309ca1f0d87f002f2ad99306fd20e7fe67799ddcdbdf4",
+      "src/v9938.fs": "2b8c96d79742f37ef491133e4788e5f191012dbbe599eb7e2247b19ec8844216",
+      "src/v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+      "src/vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+      "vendor/forth-sigma/ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+      "vendor/forth-sigma/bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+      "vendor/forth-sigma/cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+      "vendor/forth-sigma/zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b",
+      "bench/music_probe.py": "00af48a0f0aed68346b14fb191d461f0b9b505ea3b6d234ac513d58dfd7e10ee",
+      "bench/music_modes.py": "6811b1608a038244650850cc2d574b36212ad5343e613ede2bdf0909171ef6a4"
+    },
+    "probe_sha256": "51417e63e2a49f484f6a78e2c21f4de0ad5b610cdb7a563dd888d4d9fee7447d",
+    "frames_requested": 600,
+    "synthetic_audio_silenced_after_mixing": true,
+    "trials": [
+      {
+        "frames": 600,
+        "wall_us": 8525135,
+        "cpu_us": 8515625,
+        "work_us": 8525015,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "mode": 0,
+        "end_guest_sha256": "2f15e414e4da25a3ef0501f9d844ca2f9748b699ed8e8c0247904de0e9f5457c",
+        "end_fm_sha256": "0fd1ba2340d326779a83d36f8659a5105eedbdc7b424c8251ce267a80bb36aa6"
+      },
+      {
+        "frames": 600,
+        "wall_us": 10012772,
+        "cpu_us": 9828125,
+        "work_us": 8782139,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "mode": 1,
+        "end_guest_sha256": "2f15e414e4da25a3ef0501f9d844ca2f9748b699ed8e8c0247904de0e9f5457c",
+        "end_fm_sha256": "0fd1ba2340d326779a83d36f8659a5105eedbdc7b424c8251ce267a80bb36aa6"
+      },
+      {
+        "frames": 600,
+        "wall_us": 10021125,
+        "cpu_us": 9296875,
+        "work_us": 8193170,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "mode": 2,
+        "end_guest_sha256": "2f15e414e4da25a3ef0501f9d844ca2f9748b699ed8e8c0247904de0e9f5457c",
+        "end_fm_sha256": "0fd1ba2340d326779a83d36f8659a5105eedbdc7b424c8251ce267a80bb36aa6"
+      }
+    ],
+    "sources_unchanged": true,
+    "guest_and_fm_end_states_exact": true,
+    "diagnostics_zero": true
+  },
+  "initial_modes_with_muted_late_failure": [
+    {
+      "mode": 0,
+      "frames": 300,
+      "wall_us": 4837079,
+      "cpu_us": 4828125,
+      "work_us": 4837017,
+      "gaps": 0,
+      "lost": 0,
+      "late": 0,
+      "paint_failed": 0
+    },
+    {
+      "mode": 1,
+      "frames": 300,
+      "wall_us": 5361154,
+      "cpu_us": 5546875,
+      "work_us": 4908274,
+      "gaps": 0,
+      "lost": 0,
+      "late": 3,
+      "paint_failed": 0
+    },
+    {
+      "mode": 2,
+      "frames": 300,
+      "wall_us": 5011902,
+      "cpu_us": 5203125,
+      "work_us": 4566357,
+      "gaps": 0,
+      "lost": 0,
+      "late": 0,
+      "paint_failed": 0
+    }
+  ],
+  "simple_zero_rate_attempt": [
+    {
+      "mode": 0,
+      "log": "RESULT 300 4781717 4625000 4781642 0 0 0 0 \r\n<0> "
+    },
+    {
+      "mode": 1,
+      "log": "PACE-REBASE frame=69 late-us=101217 \r\nPACE-REBASE frame=138 late-us=100559 \r\nRESULT 300 5286044 5234375 4818344 0 0 2 0 \r\n<0> "
+    },
+    {
+      "mode": 2,
+      "log": "RESULT 300 5006958 5359375 4322461 0 0 0 0 \r\n<0> "
+    }
+  ],
+  "late_fix": "cache fixed envelope conditions in slot 33; register/rate transitions invalidate or update it",
+  "source_change_after_full_validation": "CLI help audio feature line and test label wording only; actual help inspected separately",
+  "limitations": [
+    "FM only in MSX2+; legacy SIGMSX02 does not preserve FM history until R25",
+    "Internal 72-clock update boundaries, not subslot bus or analog chip accuracy",
+    "C reference uses explicit rhythm-transition stale-output clearing control from R23",
+    "Output-mode device trials send silence after synthesis/mix; not listening approval",
+    "600-frame synthetic load is not all-game or long-run coverage"
+  ]
+}

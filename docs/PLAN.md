@@ -63,7 +63,7 @@ F11で保存、F12で復元、左Ctrl＋F11で再起動。`--swap-buttons`と左
 | 番号 | 事項 | 決定 |
 |---|---|---|
 | D1 | 対象 | MSX2とMSX2+を加える（レモン） |
-| D2 | MSX-MUSIC（YM2413） | ROMとI/Oを受け、音は出さないスロットとして先に完成させる。FM音源は別の版で扱う |
+| D2 | MSX-MUSIC（YM2413） | ROMとI/Oを受ける無音スロットを先に完成。R24でForthの発音を接続し、FMの保存はR25で扱う |
 | D3 | 地域とキーボード | 国際版C-BIOSとUS PC配列を既定とする。Metal Gearの地域ID検査の調査後、レモンの「すすめて」で日本語版C-BIOSの選択を対象へ追加（2026-12-11）。3機種で`--region jp`を選べる。PCの物理位置の割り当ては維持し、記号は日本語BIOSが解釈する。KANA信号は渡すが、C-BIOS 0.33のかな文字変換は未対応 |
 | D4 | 漢字ROM | 対応しない |
 | D5 | 完成条件 | C-BIOS MSX2／MSX2+のロゴ表示とROM起動、自作の診断ROMによる各機能の試験。市販・同人ゲームは確認対象として結果を記録し、完成の待ち条件にはしない |
@@ -86,7 +86,7 @@ C-BIOS 0.33同梱の構成ファイル（`configs/openMSX/C-BIOS_MSX2.xml`／`C-
 | 0 | Main ROM（0000h〜）、Logo ROM（8000h〜） |
 | 1、2 | カートリッジ |
 | 3-0 | Sub ROM |
-| 3-1 | MSX-MUSIC ROM、I/O 7Ch〜7Dh（MSX2+のみ。音は出さない） |
+| 3-1 | MSX-MUSIC ROM、I/O 7Ch〜7Dh（MSX2+のみ。R24でForth発音を接続） |
 | 3-2 | メモリーマッパー 512 KiB |
 
 ほかに、V9938（MSX2）またはV9958（MSX2+）とVRAM 128 KiB、RTC（B4h／B5h）、リセット状態レジスター（F4h）、PSGを置く。
@@ -98,7 +98,7 @@ C-BIOS 0.33の国際版MSX2・MSX2+用Main ROM、Sub ROM、Logo ROM、Music ROM�
 | 区分 | 内容 |
 |---|---|
 | メモリー | メモリーマッパー（FCh〜FFh）、Sub ROM、拡張スロット構成、MegaROMの上限拡大（D10） |
-| 周辺 | RTC（RP-5C01）、F4h、MSX-MUSICのスロット（音なし） |
+| 周辺 | RTC（RP-5C01）、F4h、MSX-MUSICのスロットと発音（R24） |
 | V9938 | VRAM 128 KiB、R#0〜R#46、S#0〜S#9、パレット（9Ah）、間接レジスター（9Bh）、TEXT2、GRAPHIC3〜7、212ライン、縦スクロール、表示位置調整、ライン割り込み、スプライトモード2 |
 | VDPコマンド | HMMC、YMMM、HMMM、HMMV、LMMC、LMCM、LMMM、LMMV、LINE、SRCH、PSET、POINTと論理演算 |
 | V9958 | 横スクロール（R#25〜R#27）、YJK／YAE（SCREEN 10〜12）、WTE値の保持（CPU待ちなし、D12）、ビットマップ以外の画面でのコマンド、VDP識別値 |
