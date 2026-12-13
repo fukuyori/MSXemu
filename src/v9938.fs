@@ -6,6 +6,13 @@
 \ Mode, sprite and colour details were checked against the Yamaha/ASCII V9938 MSX-VIDEO
 \ Technical Data Book (1985); items it does not state are listed as A-numbers in docs/PLAN.md.
 VARIABLE V2-ADDR VARIABLE V2-FH VARIABLE V2-PALFIRST VARIABLE V2-PALLATCH VARIABLE V2-S7
+\ VDRAW bit 4 temporarily preserves the two old first-byte latches on restore.
+\ Retire the bridge only after both pending writes have completed or cancelled.
+: V2-LEGACY-LATCH? ( -- flag ) VDRAW @ 16 AND 0<> ;
+: V2-LATCH-FINISH ( -- )
+ V2-LEGACY-LATCH? VLATCH @ V2-PALLATCH @ OR 0= AND IF
+  VDRAW @ 16 INVERT AND VDRAW !
+ THEN ;
 VARIABLE CMD VARIABLE CMD-END VARIABLE CMD-TR
 VARIABLE CMD-X VARIABLE CMD-Y VARIABLE CMD-LEFT VARIABLE CMD-ROWS VARIABLE CMD-NXB
 VARIABLE V2-BD VARIABLE V2-BX
@@ -60,7 +67,8 @@ CREATE G7-SPR 0 C, 1 C, 12 C, 13 C, 96 C, 97 C, 108 C, 109 C,
 : V2-FH-MATCH? ( line -- flag )
  V2-Y DUP 0 V2-FH-LINES WITHIN IF 23 VR@ + 255 AND 19 VR@ = ELSE DROP FALSE THEN ;
 \ VDRAW is the pixel cursor only on MSX1. MSX2 uses its existing snapshot cell:
-\ bit 2 = new FH model, bit 1 = raw pulse, bit 0 = this line's edge processed.
+\ bit 2 = FH model, bit 1 = raw pulse, bit 0 = this line's edge processed.
+\ bit 3 = shared latch and RGB history; bit 4 = temporary legacy latch bridge.
 : V2-FH-RESTORE { | pos flags -- }
  VDRAW @ 4 AND IF EXIT THEN
  CYCLES @ VSTART @ - TO pos 4 TO flags
@@ -103,8 +111,8 @@ CREATE G7-SPR 0 C, 1 C, 12 C, 13 C, 96 C, 97 C, 108 C, 109 C,
   DUP 1+ 16383 AND SWAP 114688 AND OR
  ELSE 1+ 131071 AND DUP 14 RSHIFT 14 VREG + C! THEN V2-ADDR ! ;
 : V2-DATA@ ( -- byte )
- 0 VLATCH ! VBUFFER @ V2-ADDR @ VRAM + C@ VBUFFER ! V2-INC ;
-: V2-DATA! ( byte -- ) 0 VLATCH ! V2-ADDR @ VRAM + C! V2-INC ;
+ 0 VLATCH ! VBUFFER @ V2-ADDR @ VRAM + C@ VBUFFER ! V2-INC V2-LATCH-FINISH ;
+: V2-DATA! ( byte -- ) 0 VLATCH ! V2-ADDR @ VRAM + C! V2-INC V2-LATCH-FINISH ;
 \ ---- Commands ----
 \ V9958 R#25 CMD makes non-bitmap command coordinates identical to GRAPHIC7.
 : CMD-MODE ( -- mode )
@@ -257,30 +265,33 @@ CREATE G7-SPR 0 C, 1 C, 12 C, 13 C, 96 C, 97 C, 108 C, 109 C,
 \ connection (MSX-Datapack 8.2.2); it adds no CPU wait states.
 : V2-REG! { value reg -- }
  CMD-UPDATE reg 47 >= IF EXIT THEN value reg VREG + C!
+ V2-LEGACY-LATCH? 0= IF value VFIRST ! THEN
  reg CASE
   0 OF value 16 AND 0= IF 0 V2-FH ! THEN ENDOF
   14 OF V2-ADDR @ 16383 AND value 7 AND 14 LSHIFT OR V2-ADDR ! ENDOF
-  16 OF 0 V2-PALLATCH ! ENDOF
+  16 OF V2-LEGACY-LATCH? IF 0 V2-PALLATCH ! THEN ENDOF
   44 OF CMD @ DUP 15 = SWAP 11 = OR IF value STREAM-PUT THEN ENDOF
   46 OF CMD-START ENDOF
- ENDCASE V2-IRQ ;
+ ENDCASE V2-LATCH-FINISH V2-IRQ ;
 : V2-CONTROL! { value -- }
  VLATCH @ 0= IF value VFIRST ! 1 VLATCH ! EXIT THEN
  0 VLATCH ! value 128 AND IF VFIRST @ value 63 AND V2-REG! EXIT THEN
  value 63 AND 8 LSHIFT VFIRST @ OR 14 VR@ 7 AND 14 LSHIFT OR V2-ADDR !
- value 64 AND 0= IF V2-ADDR @ VRAM + C@ VBUFFER ! V2-INC THEN ;
+ value 64 AND 0= IF V2-ADDR @ VRAM + C@ VBUFFER ! V2-INC THEN V2-LATCH-FINISH ;
 : V2-PALETTE! { value | i -- }
- V2-PALLATCH @ 0= IF value V2-PALFIRST ! 1 V2-PALLATCH ! EXIT THEN
+ V2-PALLATCH @ 0= IF value V2-PALFIRST !
+  V2-LEGACY-LATCH? 0= IF value VFIRST ! THEN 1 V2-PALLATCH ! EXIT THEN
  0 V2-PALLATCH ! 16 VR@ 15 AND TO i
- V2-PALFIRST @ PALREG i 2* + C! value PALREG i 2* + 1+ C! i PAL-RGB!
- i 1+ 15 AND 16 VREG + C! ;
+ V2-LEGACY-LATCH? IF V2-PALFIRST @ ELSE VFIRST @ THEN
+ PALREG i 2* + C! value PALREG i 2* + 1+ C! i PAL-RGB!
+ i 1+ 15 AND 16 VREG + C! V2-LATCH-FINISH ;
 : V2-INDIRECT! { value | r -- }
  17 VR@ 63 AND TO r r 17 <> IF value r V2-REG! THEN
  17 VR@ 128 AND 0= IF 17 VR@ 1+ 63 AND 17 VREG + C! THEN ;
 \ HR: outside the 256 display dots, using the same beam mapping as the MSX1 renderer.
 : V2-HR? ( -- flag ) CYCLES @ VSTART @ - DUP 29 < SWAP 199 >= OR ;
 : V2-STATUS@ ( -- byte )
- 0 VLATCH ! CMD-UPDATE
+ 0 VLATCH ! V2-LATCH-FINISH CMD-UPDATE
  15 VR@ 15 AND CASE
   0 OF VSTATUS @ 31 VSTATUS ! V2-IRQ ENDOF
   1 OF 0 VR@ 16 AND IF V2-FH @ 0<> 1 AND 0 V2-FH ! V2-IRQ
@@ -482,13 +493,17 @@ CREATE SPR2 256 ALLOT
  V2-OFFSET 0= IF EXIT THEN BACK-CELL
  10 0 DO PICTURE I 512 * + OVER FILL-CELL PICTURE I 202 + 512 * + OVER FILL-CELL LOOP DROP ;
 INCLUDE src/v9958.fs
+: V2-RGB-LINE { y -- }
+ y V2-LINE
+ PICTURE y V2-OFFSET + 512 * + RGB-PICTURE y V2-OFFSET + 2048 * +
+ V2-MODE 28 = IF G7-RGB ELSE V2-RGB THEN INDEX-RGB ;
 : V2-TO { tick | edge line -- }
  BEGIN VSTART @ LINE-TICKS + TO edge tick edge >= WHILE
   LINE-TICKS V2-FH-STEP
   VLINE @ TO line
-  line ACTIVE-LINES < IF line MACHINE @ 2 = IF V3-LINE ELSE V2-LINE THEN THEN
+  line ACTIVE-LINES < IF line MACHINE @ 2 = IF V3-LINE ELSE V2-RGB-LINE THEN THEN
   edge VSTART !
-  VDRAW @ 6 AND VDRAW !
+  VDRAW @ 30 AND VDRAW !
   line 1+ VLINE !
   VLINE @ V2-TOTAL @ V2-TOP @ - = IF V2-TIMING-LATCH THEN
   VLINE @ FRAME-LINES = IF
@@ -497,12 +512,12 @@ INCLUDE src/v9958.fs
   THEN
   VLINE @
   ACTIVE-LINES = IF
-   VSTATUS @ 128 OR VSTATUS ! V2-BORDERS MACHINE @ 2 = IF RGB-BORDERS THEN
+   VSTATUS @ 128 OR VSTATUS ! V2-BORDERS RGB-BORDERS
    V2-MODE 28 = 1 AND SHOW-G7 ! BLINK-STEP V2-IRQ
   THEN
  REPEAT tick VSTART @ - V2-FH-STEP CMD-UPDATE ;
 : V2-RESET ( -- )
- V-RESET V2-TIMING-RESET 4 VDRAW ! 0 V2-ADDR ! 0 V2-FH ! 0 V2-PALLATCH ! 0 V2-PALFIRST ! 0 V2-S7 !
+ V-RESET V2-TIMING-RESET 12 VDRAW ! 0 V2-ADDR ! 0 V2-FH ! 0 V2-PALLATCH ! 0 V2-PALFIRST ! 0 V2-S7 !
  0 CMD ! 0 CMD-TR ! 0 CMD-END ! -1 G4T-KEY ! -1 G5T-KEY ! -1 G7T-KEY ! PAL-RESET
  0 CMD-X ! 0 CMD-Y ! 0 CMD-LEFT ! 0 CMD-ROWS ! 0 CMD-NXB ! 0 V2-BD ! 0 V2-BX !
  RGB-PICTURE RGB-PICTURE# ERASE

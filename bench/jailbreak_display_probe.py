@@ -34,6 +34,7 @@ ALSO EXTENSION ALSO Z80 ALSO MSX
 : SAVE-BLOCK {{ a n b m -- }} b m W/O BIN CREATE-FILE THROW >R a n R@ WRITE-FILE THROW R> CLOSE-FILE THROW ;
 RASTER-PAGES 44520 S" {root}/native-pages.bin" SAVE-BLOCK
 PICTURE 108544 S" {root}/native-picture.bin" SAVE-BLOCK
+RGB-PICTURE RGB-PICTURE# S" {root}/native-rgb.bin" SAVE-BLOCK
 V2-RGB 2048 S" {root}/native-palette.bin" SAVE-BLOCK
 VRAM 131072 S" {root}/native-vram.bin" SAVE-BLOCK
 VREG 64 S" {root}/native-regs.bin" SAVE-BLOCK

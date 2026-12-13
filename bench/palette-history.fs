@@ -1,4 +1,4 @@
-\ Observe MSX2's current indexed-output limitation without changing the engine.
+\ Compare end-of-frame palette interpretation with captured per-line RGB.
 \ MIT copyright 2026 fukuyori. Run from the repository root.
 INCLUDE src/msx.fs
 ALSO EXTENSION ALSO Z80 ALSO MSX
@@ -12,4 +12,6 @@ ALSO EXTENSION ALSO Z80 ALSO MSX
 48336 DUP CYCLES ! DEVICES-TO
 ." First line using final palette (RGB): " PICTURE C@ CELLS V2-RGB + @ . CR
 ." Last line using final palette (RGB): " PICTURE 211 512 * + C@ CELLS V2-RGB + @ . CR
+." Captured first line RGB: " RGB-PICTURE L@ . CR
+." Captured last line RGB: " RGB-PICTURE 211 2048 * + L@ . CR
 .S BYE

@@ -16,6 +16,7 @@ from v9958 import video_tests as v9958_video_tests, port_tests as v9958_port_tes
 from large_roms import large_rom_tests
 from regions import region_tests
 from pal import pal_tests
+from palette import palette_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build' / 'validation'
@@ -698,6 +699,8 @@ try:
     check('PAL/NTSC transitions / FH / vertical blank / PCM / snapshots and pre-PAL migration',
           lambda: (pal_tests(ROOT, OUT, msx2_forth, forth),
                    run(['tests/pal-guest.fs'], 'PAL guest checks: 8 PASS')))
+    check('V9938/V9958 CPU palette/control latches / RGB history / legacy pending-write bridge',
+          lambda: palette_tests(ROOT, OUT, msx2_forth, run))
     check('V9938 twelve commands / ten logical operations / four bitmap modes', lambda: command_tests(ROOT, OUT, msx2_forth))
     check('V9938 in-flight CPU transfer snapshots / STOP / CE and TR', lambda: command_state_tests(ROOT, OUT, msx2_forth))
     check('MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference', msx2_video_tests)

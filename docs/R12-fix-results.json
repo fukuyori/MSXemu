@@ -1,0 +1,957 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "7dcec6cf0e1f533a6defbe4b381a9d307b94e000",
+  "status": "R12-implemented-awaiting-audio-prefill-policy",
+  "authorization": "User OK approved preserving separate legacy latches until pending writes clear; applied and verified. Audio prefill latency change is a new pending decision.",
+  "product_source_changed": true,
+  "source_hashes": {
+    "src/player.fs": {
+      "bytes": 10942,
+      "sha256": "3e84c1b0f786e10f7c9fc34752ab19f76c091cc7a968747086c977ef18df6157"
+    },
+    "src/state.fs": {
+      "bytes": 14202,
+      "sha256": "f04bc37d5ab7b0f2f9f45952992060492d08146d29d3a0b608ba645f9bd203eb"
+    },
+    "src/v9938.fs": {
+      "bytes": 25958,
+      "sha256": "ff05153bb39f97850b09871f60280ed2fe06cbd165a46bc351033a5b648ab390"
+    },
+    "tests/palette.py": {
+      "bytes": 6500,
+      "sha256": "5ed26bf6f5e317e5c9a90fc328abc2cb08d21f8abb19b4bb3f88b1d80f663ee6"
+    },
+    "tests/validate.py": {
+      "bytes": 41430,
+      "sha256": "83b966f0ffc5356c9ee8e352d450d46a52e8b8381802494db801bdab243a04cb"
+    },
+    "bench/palette_latch_probe.py": {
+      "bytes": 5403,
+      "sha256": "c2b9f7ebe76428527ac8301cf664ca5a01937e9ede875e40b88429f1c08d7726"
+    },
+    "bench/palette-history.fs": {
+      "bytes": 815,
+      "sha256": "7413559e719a66d0f22e73b7df98cb8217f8c0f92b252e7924c97d588aa4ebcb"
+    },
+    "bench/jailbreak_display_probe.py": {
+      "bytes": 5185,
+      "sha256": "cf1f950b40a8a8ee3f09cf69805fa7a3e8ad9bf6e638e6546035c72164da0821"
+    }
+  },
+  "validation_worktree": "build/r12-fix/validation",
+  "validation_groups": [
+    {
+      "name": "core 2075 assertions",
+      "passed": true,
+      "seconds": 0.07
+    },
+    {
+      "name": "upstream Z80 default wait regression 61 assertions",
+      "passed": true,
+      "seconds": 0.035
+    },
+    {
+      "name": "keyboard / controls / quick states / palette 29 assertions",
+      "passed": true,
+      "seconds": 0.41
+    },
+    {
+      "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+      "passed": true,
+      "seconds": 0.098
+    },
+    {
+      "name": "large MegaROM ceilings / highest banks / ZIP and auto / snapshots / rejection",
+      "passed": true,
+      "seconds": 5.409
+    },
+    {
+      "name": "all primary/subslot combinations / AY period zero and retrigger",
+      "passed": true,
+      "seconds": 0.099
+    },
+    {
+      "name": "four video modes / sprites independent reference",
+      "passed": true,
+      "seconds": 0.4
+    },
+    {
+      "name": "16 AY envelopes / PCM independent reference",
+      "passed": true,
+      "seconds": 1.057
+    },
+    {
+      "name": "snapshot restart / rejection / identity / ZIP / CLI",
+      "passed": true,
+      "seconds": 5.181
+    },
+    {
+      "name": "invalid CLI / ambiguous ZIP / oversized input",
+      "passed": true,
+      "seconds": 0.762
+    },
+    {
+      "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+      "passed": true,
+      "seconds": 1.748
+    },
+    {
+      "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+      "passed": true,
+      "seconds": 0.13
+    },
+    {
+      "name": "V9938/V9958 FH pulse / IRQ / mode and scroll boundaries / snapshots 270 assertions",
+      "passed": true,
+      "seconds": 2.031
+    },
+    {
+      "name": "PAL/NTSC transitions / FH / vertical blank / PCM / snapshots and pre-PAL migration",
+      "passed": true,
+      "seconds": 15.558
+    },
+    {
+      "name": "V9938/V9958 CPU palette/control latches / RGB history / legacy pending-write bridge",
+      "passed": true,
+      "seconds": 14.389
+    },
+    {
+      "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+      "passed": true,
+      "seconds": 1.779
+    },
+    {
+      "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+      "passed": true,
+      "seconds": 1.745
+    },
+    {
+      "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+      "passed": true,
+      "seconds": 2.605
+    },
+    {
+      "name": "V9958 horizontal scroll / YJK and YAE / RGB independent reference",
+      "passed": true,
+      "seconds": 1.164
+    },
+    {
+      "name": "V9958 non-bitmap commands / silent MSX-MUSIC ports / identification",
+      "passed": true,
+      "seconds": 0.132
+    },
+    {
+      "name": "V9958 RGB and scroll snapshots / palette history / Stage 4 migration",
+      "passed": true,
+      "seconds": 1.116
+    },
+    {
+      "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch",
+      "passed": true,
+      "seconds": 11.789
+    },
+    {
+      "name": "MSX2 CLI options",
+      "passed": true,
+      "seconds": 0.254
+    },
+    {
+      "name": "Japanese C-BIOS / guest IDs / state isolation / wrapper / keyboard",
+      "passed": true,
+      "seconds": 43.873
+    },
+    {
+      "name": "MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll",
+      "passed": true,
+      "seconds": 9.42
+    }
+  ],
+  "validation_note": "All 25 groups passed; subsequently reran the palette group including added 192-line and one-sided pending-state tests. Product source unchanged after full suite. Text matches isolated test sources (checkout line endings may differ).",
+  "protocol_comparison_before": [
+    {
+      "case": "base",
+      "equal": true,
+      "native": "00000000000052060000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000052060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "status",
+      "equal": true,
+      "native": "00000000000052060000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000052060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "control-write",
+      "equal": false,
+      "native": "00000000000052060000000000000000000000000000000000000000000000001104",
+      "reference": "00000000000011060000000000000000000000000000000000000000000000001104"
+    },
+    {
+      "case": "control-first",
+      "equal": false,
+      "native": "00000000000052060000000000000000000000000000000000000000000000001104",
+      "reference": "00000000000011060000000000000000000000000000000000000000000000001104"
+    },
+    {
+      "case": "vram-write",
+      "equal": true,
+      "native": "00000000000052060000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000052060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "vram-read",
+      "equal": true,
+      "native": "00000000000052060000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000052060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "indirect-write",
+      "equal": false,
+      "native": "00000000000052060000000000000000000000000000000000000000000000001104",
+      "reference": "00000000000011060000000000000000000000000000000000000000000000001104"
+    },
+    {
+      "case": "reg16-reset",
+      "equal": false,
+      "native": "00000000000006050000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000003060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "indirect16-reset",
+      "equal": false,
+      "native": "00000000000006050000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000003060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "palette-in-control",
+      "equal": false,
+      "native": "00000000000052060000000000000000000000000000000000000000000000001104",
+      "reference": "00000000000052060000000000000000000000000000000000000000000000005204"
+    }
+  ],
+  "protocol_comparison_after": [
+    {
+      "case": "base",
+      "equal": true,
+      "native": "00000000000052060000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000052060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "status",
+      "equal": true,
+      "native": "00000000000052060000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000052060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "control-write",
+      "equal": true,
+      "native": "00000000000011060000000000000000000000000000000000000000000000001104",
+      "reference": "00000000000011060000000000000000000000000000000000000000000000001104"
+    },
+    {
+      "case": "control-first",
+      "equal": true,
+      "native": "00000000000011060000000000000000000000000000000000000000000000001104",
+      "reference": "00000000000011060000000000000000000000000000000000000000000000001104"
+    },
+    {
+      "case": "vram-write",
+      "equal": true,
+      "native": "00000000000052060000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000052060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "vram-read",
+      "equal": true,
+      "native": "00000000000052060000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000052060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "indirect-write",
+      "equal": true,
+      "native": "00000000000011060000000000000000000000000000000000000000000000001104",
+      "reference": "00000000000011060000000000000000000000000000000000000000000000001104"
+    },
+    {
+      "case": "reg16-reset",
+      "equal": true,
+      "native": "00000000000003060000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000003060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "indirect16-reset",
+      "equal": true,
+      "native": "00000000000003060000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000003060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "palette-in-control",
+      "equal": true,
+      "native": "00000000000052060000000000000000000000000000000000000000000000005204",
+      "reference": "00000000000052060000000000000000000000000000000000000000000000005204"
+    }
+  ],
+  "legacy_state": {
+    "actual_old_file": "build/r12/ambiguous-old-v2.mss",
+    "migrated_flags": 28,
+    "continuation_R7_RB_G": [
+      17,
+      82,
+      6
+    ],
+    "restored_R7_RB_G": [
+      17,
+      82,
+      6
+    ],
+    "finished_flags": 12
+  },
+  "rgb_history": {
+    "first_rendered_red": 16711680,
+    "last_rendered_blue": 255,
+    "both_heights_and_models": "passed",
+    "GRAPHIC4_to_GRAPHIC7": "passed",
+    "legacy_missing_history": "expanded using saved indexed pixels and palette; historical colors unavailable"
+  },
+  "jailbreak": {
+    "native": {
+      "fields": 210,
+      "body_fields_with_asset_page": 0,
+      "body_line_pages": {
+        "63": 37800
+      }
+    },
+    "reference": {
+      "fields": 210,
+      "body_fields_with_asset_page": 0,
+      "body_line_pages": {
+        "63": 37800
+      }
+    }
+  },
+  "real_time_trials": {
+    "native": {
+      "recorded_status": "failed",
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 1,
+        "lost": 0,
+        "late": 0,
+        "paint": 0
+      },
+      "seconds": 13.02071160000014,
+      "inputs_unchanged": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+      },
+      "end_state_matches_headless": true
+    },
+    "headless": {
+      "recorded_status": "passed",
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint": 0
+      },
+      "seconds": 5.9531508999989455,
+      "inputs_unchanged": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+      },
+      "end_state_matches_headless": true
+    },
+    "native-plus": {
+      "recorded_status": "passed",
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint": 0
+      },
+      "seconds": 12.84215370000129,
+      "inputs_unchanged": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "c1958b6ac41097b0692274f059b48e1b7afe3b8c4b28615aed9281db8073d12c"
+      },
+      "end_state_matches_headless": true
+    },
+    "headless-plus": {
+      "recorded_status": "passed",
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint": 0
+      },
+      "seconds": 4.425957399998879,
+      "inputs_unchanged": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "c1958b6ac41097b0692274f059b48e1b7afe3b8c4b28615aed9281db8073d12c"
+      },
+      "end_state_matches_headless": true
+    },
+    "native-repeat1": {
+      "recorded_status": "passed",
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint": 0
+      },
+      "seconds": 12.777073400000518,
+      "inputs_unchanged": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+      },
+      "end_state_matches_headless": true
+    },
+    "native-before": {
+      "recorded_status": "passed",
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint": 0
+      },
+      "seconds": 12.930676699999822,
+      "inputs_unchanged": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "f58c9ab6d0bb698b0feb0ebf5db3eca693fe94f58a4a779fed8c095da77e3f8d"
+      }
+    },
+    "native-repeat2": {
+      "recorded_status": "failed",
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 1,
+        "lost": 0,
+        "late": 0,
+        "paint": 0
+      },
+      "seconds": 12.80424640000092,
+      "inputs_unchanged": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+      },
+      "end_state_matches_headless": true
+    }
+  },
+  "diagnostic_only_prototypes": {
+    "paint_barrier": {
+      "1": {
+        "status": "passed",
+        "metrics": {
+          "frames": 600,
+          "saves": 5,
+          "loads": 5,
+          "gaps": 0,
+          "lost": 0,
+          "late": 0,
+          "paint": 0
+        },
+        "end_state_matches_headless": true
+      },
+      "2": {
+        "status": "passed",
+        "metrics": {
+          "frames": 600,
+          "saves": 5,
+          "loads": 5,
+          "gaps": 0,
+          "lost": 0,
+          "late": 0,
+          "paint": 0
+        },
+        "end_state_matches_headless": true
+      },
+      "3": {
+        "status": "failed",
+        "metrics": {
+          "frames": 600,
+          "saves": 5,
+          "loads": 5,
+          "gaps": 1,
+          "lost": 1009,
+          "late": 0,
+          "paint": 0
+        },
+        "end_state_matches_headless": true
+      }
+    },
+    "prefill_3200": {
+      "1": {
+        "status": "passed",
+        "metrics": {
+          "frames": 600,
+          "saves": 5,
+          "loads": 5,
+          "gaps": 0,
+          "lost": 0,
+          "late": 0,
+          "paint": 0
+        },
+        "end_state_matches_headless": true
+      },
+      "2": {
+        "status": "passed",
+        "metrics": {
+          "frames": 600,
+          "saves": 5,
+          "loads": 5,
+          "gaps": 0,
+          "lost": 0,
+          "late": 0,
+          "paint": 0
+        },
+        "end_state_matches_headless": true
+      },
+      "3": {
+        "status": "passed",
+        "metrics": {
+          "frames": 600,
+          "saves": 5,
+          "loads": 5,
+          "gaps": 0,
+          "lost": 0,
+          "late": 0,
+          "paint": 0
+        },
+        "end_state_matches_headless": true
+      },
+      "plus": {
+        "status": "passed",
+        "metrics": {
+          "frames": 600,
+          "saves": 5,
+          "loads": 5,
+          "gaps": 0,
+          "lost": 0,
+          "late": 0,
+          "paint": 0
+        },
+        "end_state_matches_headless": true
+      }
+    }
+  },
+  "pending_proposal": {
+    "scope": "MSX2/MSX2+ only; MSX1 unchanged",
+    "current_prefill_samples": 2400,
+    "proposed_prefill_samples": 3200,
+    "rate_hz": 48000,
+    "additional_output_latency_ms": 16.666666666666668,
+    "production_prefill_changed": false,
+    "startup_paint_barrier_adopted": false
+  },
+  "runtime_source_audit": {
+    "runtime_version": "0.15.2",
+    "public_reference": "https://github.com/fukuyori/ForthSigma/blob/v0.15.2/src/host_audio.zig",
+    "observed_source_windows_blocks": 8,
+    "observed_source_windows_block_frames": 240,
+    "installed_binary_same_build_as_tag": "unverified; binary hashes are in trial records"
+  },
+  "limitations": [
+    "R12 remains todo awaiting new output-latency policy; prior legacy-state approval has been implemented",
+    "Current 50 ms startup underrun in 2/3 MSX2 trials; no claim of all audio trials passing",
+    "Paint-only diagnostic failed once with gap=1,lost=1009 and was not applied",
+    "3200-sample diagnostic passed three MSX2 and one MSX2+ trials, not a physical listening or future no-underrun guarantee",
+    "Original R06 loss of 90347 samples not identified by these observations",
+    "Physical-chip palette measurements not performed; scanline rendering and end-of-frame synthesized borders remain approximate"
+  ],
+  "artifacts": {
+    "build/r12/ambiguous-old-v2.mss": {
+      "bytes": 1265310,
+      "sha256": "6d04af111f12e31e7079ef00c43281df4f9fbdc390ccd3432c65062ceabc330c"
+    },
+    "build/r12/bridge-real.fs": {
+      "bytes": 472,
+      "sha256": "8c816e6273a9bde2d8547901db0f72f9e1b798bb58c07a37bf2568dd95d41558"
+    },
+    "build/r12/bridge-real.log": {
+      "bytes": 94,
+      "sha256": "52924c15dbb1f2caf722fdd831146f55ce28a0500b17d7d691026f7346c0e01a"
+    },
+    "build/r12/bridge-resaved.mss": {
+      "bytes": 1265310,
+      "sha256": "063f2d41f66d30bd1fd74ad89640abdaa2edd20fc7eebf4cc768a385fe45ca8a"
+    },
+    "build/r12/history-fixed.log": {
+      "bytes": 202,
+      "sha256": "0db44010757083857210ba0906796255e495b2ce592bec773d46c8b06f42198a"
+    },
+    "build/r12/sigma-host-audio-v0.15.2.zig": {
+      "bytes": 50234,
+      "sha256": "6c0ce8ce9bab492eb3460fc6745db01632afc474e873050a849550922446e555"
+    },
+    "build/r12-fix/validation/build/validation/commands.json": {
+      "bytes": 55968,
+      "sha256": "f938b7bca6ac13bb110d67417923a7c20c5afb35d7adf9103905b2b97cf9403d"
+    },
+    "build/r12-fix/validation/build/validation/palette-commands.json": {
+      "bytes": 2017,
+      "sha256": "0e0ceaceaf20bdf0cad36d4a8ab61dc6eda4696c0b733aa978b09d4fae261739"
+    },
+    "build/r12-fix/validation/build/validation/results.json": {
+      "bytes": 3290,
+      "sha256": "8fb5a4de4ba7dd0ef2a8d37a1849b8d614c5ba9da8841cf342b673dbe3751ee4"
+    },
+    "build/r12/fix-before/cases.json": {
+      "bytes": 189,
+      "sha256": "c3014a402139193d553ed94554bc9f3ec6a84c36bdbd7122ea57732dd75b3d7f"
+    },
+    "build/r12/fix-before/comparison.json": {
+      "bytes": 2365,
+      "sha256": "457d6a15bd6a6ff22320382aca4d8a5996feebc03e3d4e1d15b237df0ba23b94"
+    },
+    "build/r12/fix-before/native.bin": {
+      "bytes": 340,
+      "sha256": "77275d06e30dd1c989f0d350ba3a17c29cc14ef60dd7923ed41a9307dc19e84b"
+    },
+    "build/r12/fix-before/probe.rom": {
+      "bytes": 32768,
+      "sha256": "6329c898f92078d8ef3399cfaaa08e2225fdd3afd8420ce836874e5ab658aba3"
+    },
+    "build/r12/fix-before/reference-done.txt": {
+      "bytes": 8,
+      "sha256": "07b8b54d63b2eb7f392652bce50abda3172b5763b091d422e483e0c4a1ab7ead"
+    },
+    "build/r12/fix-before/reference.bin": {
+      "bytes": 340,
+      "sha256": "ff23a4f56b256c29c286c1f977ddf4b0bb7c8c7d6789bf05fe33e9952141f6a4"
+    },
+    "build/r12/fix-before/reference.tcl": {
+      "bytes": 855,
+      "sha256": "8bf3ee97fddd24516fa34008b38125e6e087f5de707ee26145a7caf2c4656912"
+    },
+    "build/r12/fix-before/sigma.fs": {
+      "bytes": 1330,
+      "sha256": "044e31f944a0ba57f40e07af4a700abbcd896f9b4709bdee815684a40f7ad53c"
+    },
+    "build/r12/fix-probe-v2/cases.json": {
+      "bytes": 189,
+      "sha256": "c3014a402139193d553ed94554bc9f3ec6a84c36bdbd7122ea57732dd75b3d7f"
+    },
+    "build/r12/fix-probe-v2/comparison.json": {
+      "bytes": 2359,
+      "sha256": "abb1d8fa2d0ff0d0e6ceb301dbb9e61bfc12e5b721bbf5bd87724069b43f6601"
+    },
+    "build/r12/fix-probe-v2/native.bin": {
+      "bytes": 340,
+      "sha256": "ff23a4f56b256c29c286c1f977ddf4b0bb7c8c7d6789bf05fe33e9952141f6a4"
+    },
+    "build/r12/fix-probe-v2/probe.rom": {
+      "bytes": 32768,
+      "sha256": "6329c898f92078d8ef3399cfaaa08e2225fdd3afd8420ce836874e5ab658aba3"
+    },
+    "build/r12/fix-probe-v2/reference-done.txt": {
+      "bytes": 8,
+      "sha256": "07b8b54d63b2eb7f392652bce50abda3172b5763b091d422e483e0c4a1ab7ead"
+    },
+    "build/r12/fix-probe-v2/reference.bin": {
+      "bytes": 340,
+      "sha256": "ff23a4f56b256c29c286c1f977ddf4b0bb7c8c7d6789bf05fe33e9952141f6a4"
+    },
+    "build/r12/fix-probe-v2/reference.tcl": {
+      "bytes": 859,
+      "sha256": "694060495450069ed98d9b6d19a485ff7cf02f1efe0be551c56f1f1c55fdb0bf"
+    },
+    "build/r12/fix-probe-v2/sigma.fs": {
+      "bytes": 1334,
+      "sha256": "4026c0a0b8c82a71f983585ac5406d820e06f64643e4b7abd59973b81fe373dc"
+    },
+    "build/r12/headless-plus/end.mss": {
+      "bytes": 1265310,
+      "sha256": "c1958b6ac41097b0692274f059b48e1b7afe3b8c4b28615aed9281db8073d12c"
+    },
+    "build/r12/headless-plus/quick.mss": {
+      "bytes": 1265310,
+      "sha256": "2869c8c4661497404d6e383503fd10957acd084018463eadbaf79a443fa08489"
+    },
+    "build/r12/headless-plus/result.json": {
+      "bytes": 27618,
+      "sha256": "36f42eab4b5ece7aad214df2b4901a2390dd9076441ee62390758b3f27e7f73e"
+    },
+    "build/r12/headless-plus/run.log": {
+      "bytes": 29123,
+      "sha256": "a87a02693083121b2cac0df9a4016a20f1c1d42c7239f64cadfdd2fb509589ce"
+    },
+    "build/r12/headless/end.mss": {
+      "bytes": 1265310,
+      "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+    },
+    "build/r12/headless/quick.mss": {
+      "bytes": 1265310,
+      "sha256": "0de146941333a302ae0e2bdff338c43cdd85445e4670830449a1dfcfdf5eef7b"
+    },
+    "build/r12/headless/result.json": {
+      "bytes": 27577,
+      "sha256": "f1ab54212b8aeb156c145bc944c05f48099833edd93f7ada6d58abf3acdccadc"
+    },
+    "build/r12/headless/run.log": {
+      "bytes": 30228,
+      "sha256": "6eb59027e2316918c841fa69172e4f05424e14be15e0ebfa5284804e0f948ef3"
+    },
+    "build/r12/jailbreak/native-pages.bin": {
+      "bytes": 44520,
+      "sha256": "d8d2013206d60c2cbdef92f8b35da78aac60d93945eba7ab9627f9ead138525a"
+    },
+    "build/r12/jailbreak/native-palette.bin": {
+      "bytes": 2048,
+      "sha256": "09313ac1fdd1edb6118f0ad39cb1b9c9371caa15f6ee929d666d4ef6c7119e70"
+    },
+    "build/r12/jailbreak/native-picture.bin": {
+      "bytes": 108544,
+      "sha256": "b545b3d8a003a6ff87707eaea2198984a8811fd9b42bd5d0dcd353b051a1535b"
+    },
+    "build/r12/jailbreak/native-regs.bin": {
+      "bytes": 64,
+      "sha256": "daf2f35178b1e5faa8878c9be6063be3b624bc8869840a369ef341834e2cce8b"
+    },
+    "build/r12/jailbreak/native-rgb.bin": {
+      "bytes": 434176,
+      "sha256": "f68fc8d3975ecb8991515d854a5cc36f78e6edd34592394d2a2e7e275d5c595c"
+    },
+    "build/r12/jailbreak/native-rgb.png": {
+      "bytes": 11296,
+      "sha256": "326c0f6c501ae8372223435db6f70f47193df6021f0514bc794d87aa6b21e778"
+    },
+    "build/r12/jailbreak/native-vram.bin": {
+      "bytes": 131072,
+      "sha256": "367e343e95dd6a2de802392d9776f103f189823c6912044978303deda24ceffc"
+    },
+    "build/r12/jailbreak/probe-msx.fs": {
+      "bytes": 1054,
+      "sha256": "e9c8e611dc79b1bce77e37d359533d277b8b680c9b073a4a465ef7db84c1c55e"
+    },
+    "build/r12/jailbreak/probe-v9938.fs": {
+      "bytes": 26626,
+      "sha256": "2bf7441a3226d10c34c0c68c6d9e300203a3f45a9b499b6ad16d14c394df31ba"
+    },
+    "build/r12/jailbreak/reference-pages.tsv": {
+      "bytes": 555673,
+      "sha256": "222e15e5e6f58a8d117c4446bc15eb7043dd2ccb78b2fb78f88f8025047e2f75"
+    },
+    "build/r12/jailbreak/reference.png": {
+      "bytes": 16038,
+      "sha256": "c060441617e2a4a7c5455ed91ab4e1b4403676a5f30fdce01a0f631edcbd25fb"
+    },
+    "build/r12/jailbreak/reference.tcl": {
+      "bytes": 1329,
+      "sha256": "17f58b60c95f91f56d5fad7d741d2b5c676fd685054110f165a70e5f6df948f4"
+    },
+    "build/r12/jailbreak/sigma.fs": {
+      "bytes": 1056,
+      "sha256": "cfff750200e14ec4b5b1da3b600bbe18af4fe88771e1f536c0948561d3dc6a42"
+    },
+    "build/r12/jailbreak/summary.json": {
+      "bytes": 16450,
+      "sha256": "5af6b15c697a5c74160a17642cd497bcb3cdf14c7e04a1d495d01a7d69f53792"
+    },
+    "build/r12/native-before/end.mss": {
+      "bytes": 1265310,
+      "sha256": "f58c9ab6d0bb698b0feb0ebf5db3eca693fe94f58a4a779fed8c095da77e3f8d"
+    },
+    "build/r12/native-before/quick.mss": {
+      "bytes": 1265310,
+      "sha256": "11928878810773904b8e78416b43e06c5041764c5d16e35848eb3e9a3d9d148a"
+    },
+    "build/r12/native-before/result.json": {
+      "bytes": 29842,
+      "sha256": "3f81a600751130665eaba35704be4f48de289e9e4121d69822be4417e7a7c1d0"
+    },
+    "build/r12/native-before/run.log": {
+      "bytes": 33244,
+      "sha256": "8b886f6e4cba404d9ee8b968d7c0a25fdf43b12952e2583057d71d6565cbe829"
+    },
+    "build/r12/native-plus/end.mss": {
+      "bytes": 1265310,
+      "sha256": "c1958b6ac41097b0692274f059b48e1b7afe3b8c4b28615aed9281db8073d12c"
+    },
+    "build/r12/native-plus/quick.mss": {
+      "bytes": 1265310,
+      "sha256": "2869c8c4661497404d6e383503fd10957acd084018463eadbaf79a443fa08489"
+    },
+    "build/r12/native-plus/result.json": {
+      "bytes": 27589,
+      "sha256": "64f7544efe82bce32c5b3dde46a8fbee389a04960261c560357225f1d6dadb58"
+    },
+    "build/r12/native-plus/run.log": {
+      "bytes": 32086,
+      "sha256": "0a2e620d7ebb5728407dc2f25ca6ae37490f586687c315b2975f83cd146d4634"
+    },
+    "build/r12/native-repeat1/end.mss": {
+      "bytes": 1265310,
+      "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+    },
+    "build/r12/native-repeat1/quick.mss": {
+      "bytes": 1265310,
+      "sha256": "0de146941333a302ae0e2bdff338c43cdd85445e4670830449a1dfcfdf5eef7b"
+    },
+    "build/r12/native-repeat1/result.json": {
+      "bytes": 27588,
+      "sha256": "105660cadd78d6f0a385371764298ca5a60e0c6f5264ebdeaa9fe2e8aed8bccc"
+    },
+    "build/r12/native-repeat1/run.log": {
+      "bytes": 33203,
+      "sha256": "59920a6982e8989c5ca8f468c31b6529f012fe0e4229742cb0ab7567a883b347"
+    },
+    "build/r12/native-repeat2/end.mss": {
+      "bytes": 1265310,
+      "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+    },
+    "build/r12/native-repeat2/quick.mss": {
+      "bytes": 1265310,
+      "sha256": "0de146941333a302ae0e2bdff338c43cdd85445e4670830449a1dfcfdf5eef7b"
+    },
+    "build/r12/native-repeat2/result.json": {
+      "bytes": 27496,
+      "sha256": "8df8f8b0f60aef1ff1ff2ee3c00c810121518fbc47187bdff970c54561c8bab6"
+    },
+    "build/r12/native-repeat2/run.log": {
+      "bytes": 33265,
+      "sha256": "3b6c6aa3c12f432442295ca85ea5c039d5368dc01f24d04d3e73cc36f1342ff5"
+    },
+    "build/r12/native/end.mss": {
+      "bytes": 1265310,
+      "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+    },
+    "build/r12/native/quick.mss": {
+      "bytes": 1265310,
+      "sha256": "0de146941333a302ae0e2bdff338c43cdd85445e4670830449a1dfcfdf5eef7b"
+    },
+    "build/r12/native/result.json": {
+      "bytes": 27456,
+      "sha256": "834ba494315898a7a91e2a6b30f45cd82613bc76ae27518ed957b1ad383987c9"
+    },
+    "build/r12/native/run.log": {
+      "bytes": 33240,
+      "sha256": "00ffd8c0ef2ccdc58e522499c58567fdeee1ba1e2d9a85a3de6f47244623d96b"
+    },
+    "build/r12/paint-probe/cycles.fs": {
+      "bytes": 2986,
+      "sha256": "2c9f90417fc002e07be3a79a40fcd4f6fc3fe180a11d1dd4624660224c25282e"
+    },
+    "build/r12/paint-probe/end-1.mss": {
+      "bytes": 1265310,
+      "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+    },
+    "build/r12/paint-probe/end-2.mss": {
+      "bytes": 1265310,
+      "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+    },
+    "build/r12/paint-probe/end-3.mss": {
+      "bytes": 1265310,
+      "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+    },
+    "build/r12/paint-probe/player.fs": {
+      "bytes": 11217,
+      "sha256": "67c4332568d59ab4ecec71813616e062d85ba4514ca6d990ecc3598b77a08fa2"
+    },
+    "build/r12/paint-probe/quick-1.mss": {
+      "bytes": 1265310,
+      "sha256": "0de146941333a302ae0e2bdff338c43cdd85445e4670830449a1dfcfdf5eef7b"
+    },
+    "build/r12/paint-probe/quick-2.mss": {
+      "bytes": 1265310,
+      "sha256": "0de146941333a302ae0e2bdff338c43cdd85445e4670830449a1dfcfdf5eef7b"
+    },
+    "build/r12/paint-probe/quick-3.mss": {
+      "bytes": 1265310,
+      "sha256": "0de146941333a302ae0e2bdff338c43cdd85445e4670830449a1dfcfdf5eef7b"
+    },
+    "build/r12/paint-probe/run-1.log": {
+      "bytes": 33085,
+      "sha256": "987e3a52076ed843f19e319409e8b35c09b63d3793bed468933182eb5b4c7429"
+    },
+    "build/r12/paint-probe/run-2.log": {
+      "bytes": 33147,
+      "sha256": "a555bfa48fb12ccdec91336cc3a507935f2767b94d237aaa4168285155db393d"
+    },
+    "build/r12/paint-probe/run-3.log": {
+      "bytes": 34902,
+      "sha256": "fca4944edfb165e022e7bb3cec65583b721a79cffb558ea0bc034593eae285de"
+    },
+    "build/r12/prefill-probe/cycles.fs": {
+      "bytes": 2988,
+      "sha256": "0a02084be83555270d64ea4a7c4fdb728aa5ced7847b14c35a2a80bcd192806b"
+    },
+    "build/r12/prefill-probe/end-1.mss": {
+      "bytes": 1265310,
+      "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+    },
+    "build/r12/prefill-probe/end-2.mss": {
+      "bytes": 1265310,
+      "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+    },
+    "build/r12/prefill-probe/end-3.mss": {
+      "bytes": 1265310,
+      "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+    },
+    "build/r12/prefill-probe/end-plus.mss": {
+      "bytes": 1265310,
+      "sha256": "c1958b6ac41097b0692274f059b48e1b7afe3b8c4b28615aed9281db8073d12c"
+    },
+    "build/r12/prefill-probe/player.fs": {
+      "bytes": 11127,
+      "sha256": "1a00ebf33d854ca1f59e88507967b3534e2cea78b5016d3ac65f727f51e9f3ce"
+    },
+    "build/r12/prefill-probe/quick-1.mss": {
+      "bytes": 1265310,
+      "sha256": "0de146941333a302ae0e2bdff338c43cdd85445e4670830449a1dfcfdf5eef7b"
+    },
+    "build/r12/prefill-probe/quick-2.mss": {
+      "bytes": 1265310,
+      "sha256": "0de146941333a302ae0e2bdff338c43cdd85445e4670830449a1dfcfdf5eef7b"
+    },
+    "build/r12/prefill-probe/quick-3.mss": {
+      "bytes": 1265310,
+      "sha256": "0de146941333a302ae0e2bdff338c43cdd85445e4670830449a1dfcfdf5eef7b"
+    },
+    "build/r12/prefill-probe/quick-plus.mss": {
+      "bytes": 1265310,
+      "sha256": "2869c8c4661497404d6e383503fd10957acd084018463eadbaf79a443fa08489"
+    },
+    "build/r12/prefill-probe/run-1.log": {
+      "bytes": 33137,
+      "sha256": "966cbe26d5aab938db04e651df8fa248cd8a5909b2f63961cf6fd065d0a8cb95"
+    },
+    "build/r12/prefill-probe/run-2.log": {
+      "bytes": 33135,
+      "sha256": "f5d6fe1a911d7402403b8e03c2837a797ebd1a356291c3ef42b7c31fe7d03fbd"
+    },
+    "build/r12/prefill-probe/run-3.log": {
+      "bytes": 33134,
+      "sha256": "f6bf3b342a68e8528ad3003b7801ca7a7cade9208b13ac03e77cf4e8193c8ed2"
+    },
+    "build/r12/prefill-probe/run-plus.log": {
+      "bytes": 32022,
+      "sha256": "23bcd7b83d354d438380ef5092b422d3b1931c34cdd7f5ee2b2f05b23bdd1bea"
+    }
+  }
+}

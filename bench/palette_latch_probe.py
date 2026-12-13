@@ -45,6 +45,10 @@ def generate(out):
         init = read(0x99)+register(16, 0)+output(0x9A, 0)*32+register(7, 0)+register(16, 3)
         rom += init+case+bytes([0x3E, i, 0x32, 0x00, 0xC1])
         ends.append(0x4000+len(rom))
+        # These cases deliberately leave a final first byte pending. Finish it
+        # after capture so the next case starts with a known palette phase.
+        if i in (7, 8):
+            rom += output(0x9A, 0)
     rom += bytes.fromhex('3ea53201c176')
     assert len(rom) < 32768
     rom += bytes(32768-len(rom))

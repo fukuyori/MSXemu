@@ -26,11 +26,15 @@ are retained; Japanese BIOS punctuation differs (`[` produces `@`, `=` produces
 `^`). Scroll Lock sends KANA, but stock C-BIOS 0.33 does not translate kana
 input. See [Japanese profiles](japanese-profile.md) for the mapping and limits.
 
+An intermittent startup audio queue underrun is under investigation on MSX2.
+See the [observed failures and prefill proposal](palette-r12.md).
+
 Experimental MSX2/MSX2+ profiles: `--machine msx2` or `--machine msx2+`. Working now:
 C-BIOS boot, SCREEN 0 to 8 (80 columns included), sprite modes 1 and 2, the
 12 VDP commands with ten logical operations, 512 KiB memory mapper, RTC and `SIGMSX02` quick
 states. MSX2+ also supports YJK/YAE (SCREEN 10-12), horizontal scrolling in
-graphics modes, commands in non-bitmap modes and RGB output. MSX-MUSIC has its
+graphics modes and commands in non-bitmap modes. Both MSX2 and MSX2+ retain
+per-line palette and mode colors in RGB output. MSX-MUSIC has its
 ROM and write ports, without sound. Interlace, R#18 display adjustment and horizontal text-mode scrolling
 are excluded. The standard MSX2+ profile retains WTE without adding CPU waits
 (MSX-Datapack 8.2.2). `--bios` is MSX1 only. See the plan.
@@ -45,7 +49,10 @@ at startup and hold CE for that estimate; partial VRAM writes are not rendered.
 CPU transfer positions, SRCH results and RGB pixels are saved. Stage 3 and 4
 `SIGMSX02` files are validated and upgraded with missing state; new files cannot
 be read by those older runtimes. Unverified boundary behavior and color rounding
-are listed in [the plan](PLAN.md).
+are listed in [the plan](PLAN.md). Pending palette/control writes restored from
+legacy states temporarily retain their old separate latches until both writes
+finish or are cancelled. The migration phase survives another save/load. See
+[palette behavior and migration](palette-r12.md).
 Plain ROMs: 8/16/32 KiB. MegaROMs: powers of two starting at 64 KiB, up to
 2 MiB for ASCII8/Konami without SCC and 4 MiB for ASCII16. ZIP: exactly one `.rom`/`.mx1`.
 `--mapper auto` is the default, for both raw ROMs and ZIP members. Small ROMs
