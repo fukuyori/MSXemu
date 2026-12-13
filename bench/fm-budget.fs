@@ -1,0 +1,42 @@
+\ R22 workload prototype, NOT a YM2413 implementation. MIT 2026 fukuyori.
+\ Caller supplies FM-SINE (1024 signed cells), FM-GAIN (256 Q15 cells).
+\ 18 phase generators, 9 feedback FM pairs, envelope/LFO work, linear SRC.
+VARIABLE FM-MODE VARIABLE FM-VOICES
+CREATE FM-PHASE 18 CELLS ALLOT CREATE FM-STEP 18 CELLS ALLOT
+CREATE FM-ENV 18 CELLS ALLOT CREATE FM-HISTORY 18 CELLS ALLOT
+VARIABLE FM-LFO VARIABLE FM-FRACTION VARIABLE FM-A VARIABLE FM-B
+VARIABLE FM-CHECKSUM VARIABLE FM-TICKS
+: FM-RESET
+ FM-PHASE 18 CELLS ERASE FM-ENV 18 CELLS ERASE FM-HISTORY 18 CELLS ERASE
+ 18 0 DO I 3200 * 70000 + FM-STEP I CELLS + ! LOOP
+ 0 FM-LFO ! 0 FM-FRACTION ! 0 FM-A ! 0 FM-B ! 0 FM-CHECKSUM ! 0 FM-TICKS ! ;
+: FM-OP { slot modulation | phase env gain -- sample }
+ FM-PHASE slot CELLS + @ FM-STEP slot CELLS + @ + 16777215 AND TO phase
+ phase FM-PHASE slot CELLS + !
+ FM-MODE @ 1 = IF 32767 TO gain ELSE
+  FM-ENV slot CELLS + @ 1+ 255 AND TO env env FM-ENV slot CELLS + !
+  env FM-LFO @ 8 RSHIFT 7 AND + 255 MIN CELLS FM-GAIN + @ TO gain
+ THEN
+ phase modulation 6 LSHIFT + 14 ARSHIFT 1023 AND CELLS FM-SINE + @
+ gain * 15 ARSHIFT ;
+: FM-NEXT { | total modulator -- sample }
+ 1 FM-TICKS +! FM-LFO @ 1+ 65535 AND FM-LFO ! 0 TO total
+ FM-VOICES @ 0 DO
+  I 2* DUP CELLS FM-HISTORY + @ 3 ARSHIFT FM-OP TO modulator
+  modulator FM-HISTORY I 2* CELLS + !
+  I 2* 1+ modulator FM-OP total + TO total
+ LOOP total 9 / ;
+: FM-SAMPLE ( -- sample )
+ FM-FRACTION @ 3579545 + FM-FRACTION !
+ BEGIN FM-FRACTION @ 3456000 >= WHILE
+  -3456000 FM-FRACTION +! FM-B @ FM-A ! FM-NEXT FM-B !
+ REPEAT
+ FM-B @ FM-A @ - FM-FRACTION @ 3456000 */ FM-A @ + ;
+: FM-BLOCK { count -- }
+ count 0 DO FM-SAMPLE FM-CHECKSUM +! LOOP ;
+: FM-MIX-BLOCK { count | sample -- }
+ count 0 DO
+  PCM I 2* + DUP C@ SWAP 1+ C@ 8 LSHIFT OR DUP 32767 > IF 65536 - THEN
+  FM-SAMPLE + -32768 MAX 32767 MIN TO sample
+  sample PCM I 2* + ZX-LE! sample FM-CHECKSUM +!
+ LOOP ;
