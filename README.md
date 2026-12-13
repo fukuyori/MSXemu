@@ -102,7 +102,7 @@ sigma play.fs --machine msx2 --cart D:\games\game.rom
 sigma play.fs --machine msx2+ --cart D:\games\game.rom --mapper ascii16
 ```
 
-PAL、ディスク、カセット、SCC、FM-PAC、SRAM付きカートリッジ、機種固有機能は対象外です。VDPは表示モードと走査位置を再現しますが、アナログ信号や全ての未定義動作までは再現しません。
+PALは未対応で、MSX2／MSX2+の対応を[作業計画R31](docs/ROADMAP.md)に追加しています。ディスク、カセット、SCC、FM-PAC、SRAM付きカートリッジ、機種固有機能は対象外です。VDPは表示モードと走査位置を再現しますが、アナログ信号や全ての未定義動作までは再現しません。
 
 ## 試験・配布
 
@@ -129,7 +129,7 @@ python bench/soak.py --machine msx2+ --seconds 600
 
 - [English manual](docs/README.en.md)
 - [確定した計画](docs/PLAN.md)
-- [今後の作業計画（全30項目）](docs/ROADMAP.md)
+- [今後の作業計画（全31項目）](docs/ROADMAP.md)
 - [引き継ぎ](docs/HANDOFF.md)
 - [試験結果と未確認事項](docs/VALIDATION.md)
 - [自動判別の規則と限界](docs/MAPPER_DETECTION.md)

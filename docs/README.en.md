@@ -100,7 +100,8 @@ files are rejected before application. Format `SIGMSX01` does not promise
 compatibility with future versions. Saves use a temporary file and rename.
 
 `--bios FILE --basic` accepts an external 32 KiB Main ROM. Original BASIC
-and other firmware/machine profiles are unverified. PAL, disks, tapes,
+and other firmware/machine profiles are unverified. PAL is not implemented;
+MSX2/MSX2+ support is planned as R31 in the [roadmap](ROADMAP.md). Disks, tapes,
 SCC, FM-PAC, cartridge SRAM and manufacturer-specific extensions are excluded.
 
 ## Validation and distribution
