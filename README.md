@@ -2,11 +2,20 @@
 
 FORTH Sigmaで動かすMSX1と、試験対応のMSX2／MSX2+のエミュレーターです。WindowsとUS配列の物理キーを対象とします。MSX1はNTSC・RAM 64 KiB・VRAM 16 KiB、MSX2／MSX2+はNTSC／PALに対応します。Sigma本体とは独立したリポジトリです。
 
-FORTH Sigma 0.15.2で最終検証しています。Sigmaは別途インストールしてください。実行環境は同梱しません。
+FORTH Sigma 0.15.2で最終検証しています。ソースからの起動にはSigmaを別途インストールしてください。`SAVESYS`で生成する実行形式はSigmaの実行環境を組み込み、Sigmaをインストールせずに起動できます。
 
 ## 起動
 
-プロジェクトのルートで実行します。C-BIOS 0.33の国際版・日本語版Main ROM（MSX1・MSX2・MSX2+）と共通のLogo／Sub／MSX-MUSIC ROMを同梱しています。既定は国際版です。ゲームROMは各自で用意してください。
+C-BIOS 0.33の国際版・日本語版Main ROM（MSX1・MSX2・MSX2+）と共通のLogo／Sub／MSX-MUSIC ROMを同梱しています。既定は国際版です。ゲームROMは各自で用意してください。
+
+生成済みの実行形式は`standalone`フォルダー内の`sigma-msx1.exe`で起動します。C-BIOSはEXEに組み込まれています。ゲームパッド用の`SDL3.dll`とライセンス・説明書を含め、フォルダー一式を保管してください。引数はソースからの起動と共通です。
+
+```powershell
+.\dist\standalone\sigma-msx1.exe --cart D:\games\game.rom
+.\dist\standalone\sigma-msx1.exe --help
+```
+
+ソースからはプロジェクトのルートで実行します。
 
 ```powershell
 sigma play.fs --cart D:\games\game.rom
@@ -138,7 +147,15 @@ python bench/soak.py --machine msx2+ --seconds 600
 
 継続試験は機種別の自作診断ROMを使い、MSX2では512×212のGRAPHIC6、MSX2+ではYJK／YAEと2ページ横スクロール、両方でAYの3音を動かします。`--output DIR`で記録先を変えられます。終了時のフレーム数、音声欠落・損失、100 msを超える遅延、描画待ちの失敗、実行ソースとROMのハッシュを記録し、基準に合わなければ失敗を返します。実際に音を聴く試験とは別です。
 
-配布物はForthソースと起動スクリプトの一式です。インストーラーでは既存の`sigma.exe`を選びます。`-Sign`は`CODESIGN_CERT`の証明書名を使ってインストーラーとアンインストーラーへ署名します。この構成には独自のアプリ実行ファイルはありません。
+ソース配布物はForthソースと起動スクリプトの一式です。既存のインストーラーではインストール済みの`sigma.exe`を選びます。`build-installer.ps1 -Sign`は`CODESIGN_CERT`の証明書名を使ってインストーラーとアンインストーラーへ署名します。このソース配布形式にはアプリ実行ファイルを含めません。
+
+`scripts/build-executable.ps1`は`SAVESYS`でアプリ実行ファイルを生成します。生成時にはフル版のSigmaと、その隣の`SDL3.dll`が必要です。`-Sigma`には使用する実行ファイルを指定します。`-Sign`を付けると`CODESIGN_CERT`の証明書名を使って生成したアプリEXEへ署名します。
+
+```powershell
+.\scripts\build-executable.ps1 -Sigma 'C:\Program Files\FORTH Sigma\sigma.exe' -Sign -OutputRoot .\build\executable-0.2.0-signed
+```
+
+出力は`-OutputRoot`の下の`standalone`です。既定の出力先は`dist\standalone`で、非空なら上書きせず失敗します。`sigma-msx1.exe`、`SDL3.dll`、ライセンス、日英説明書、組み込んだC-BIOSの`firmware-manifest.json`、`SHA256SUMS.txt`を出力します。外部のC-BIOSファイルやゲームROMは含めません。ソース配布用の`build-release.ps1`と`build-installer.ps1`は従来の形式を生成します。
 
 通常の署名付き生成は、未使用の出力先を指定して行います。次は生成手順の例であり、署名・公開の実施結果ではありません。
 
@@ -148,7 +165,7 @@ python bench/soak.py --machine msx2+ --seconds 600
 
 ソース配布一式だけを用意する場合は、`build-release.ps1 -Sign -OutputRoot .\build\release-0.2.0-sources`を使います。`-OutputRoot`の既定値は`dist`で、その下の`release`が非空なら上書きせず失敗します。インストーラー生成も内部で配布一式を作るため、既に生成した出力先を再利用せず、新しい出力先を指定してください。`-Compiler`にはPATH上の名前または実行ファイルのフルパスを指定できます。
 
-スクリプトの動作確認では、専用の未使用出力先で`-Sign`を付けずに生成します。これは通常の署名付き配布物と区別します。既存`dist`の0.1.0試験用成果物は今回変更していません。[R29の配布確認記録](docs/packaging-r29.md)を参照してください。
+スクリプトの動作確認では、専用の未使用出力先で`-Sign`を付けずに生成します。これは通常の署名付き配布物と区別します。ソース配布形式の過去の確認結果は[R29の配布確認記録](docs/packaging-r29.md)を参照してください。上の署名付き実行形式のコマンドは生成手順の例であり、署名・公開の実施結果ではありません。
 
 - [English manual](docs/README.en.md)
 - [確定した計画](docs/PLAN.md)

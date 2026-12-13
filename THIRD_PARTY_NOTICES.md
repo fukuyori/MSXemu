@@ -35,8 +35,33 @@ CODE/KANA handling were checked in the release's `src/scancodes_jp.asm` and
 `src/main.asm`; the firmware is distributed unmodified.
 No openMSX implementation code is included.
 
-Original MSX firmware and games are not included. FORTH Sigma and its runtime
-dependencies must be installed separately; they are not redistributed here.
+Original MSX firmware and games are not included. The source distribution and
+its installer require a separately installed FORTH Sigma runtime.
+
+## FORTH Sigma runtime in SAVESYS executables
+
+The standalone executable made by `scripts/build-executable.ps1` contains the
+FORTH Sigma runtime. Its MIT license is retained in
+[ForthSigma-runtime.txt](licenses/ForthSigma-runtime.txt); the runtime's own
+third-party notices and full license texts are retained in
+[ForthSigma-runtime-third-party-notices.md](licenses/ForthSigma-runtime-third-party-notices.md).
+These include CORE-MATH, musl, Misaki font data, Unicode data and the adapted
+SDL physical keyboard tables. The runtime notice also describes optional
+components and examples from the upstream distribution; the ZX Spectrum ROMs,
+z80test files and Linux-only stb_truetype implementation are not bundled in
+this Windows application.
+
+The two runtime license files and [SDL3.txt](licenses/SDL3.txt) were copied
+without modification from the installed FORTH Sigma 0.15.2 runtime in
+`C:\Program Files\FORTH Sigma`, alongside the runtime used for SAVESYS.
+The source runtime executable has SHA256
+`2b58c53298f2f2da060fff141864eae88bc8ab60e82701b1edbffc1059ec162c`.
+These license copies were not taken from an installer archive.
+
+The standalone directory also redistributes `SDL3.dll`, used by the runtime
+for gamepad input. Its zlib license is retained in [SDL3.txt](licenses/SDL3.txt).
+C-BIOS remains covered by the notices above even when its ROM bytes are
+embedded in the saved executable rather than shipped as separate ROM files.
 
 ## V9938 specification references
 

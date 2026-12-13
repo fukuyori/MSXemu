@@ -1,9 +1,20 @@
 # Sigma MSX1 0.2.0
 
-MSX1 and experimental MSX2/MSX2+ emulator in Forth. Tested with a separately
-installed FORTH Sigma 0.15.2 on Windows; Sigma is not bundled. MSX1 uses NTSC,
+MSX1 and experimental MSX2/MSX2+ emulator in Forth. Tested with FORTH Sigma
+0.15.2 on Windows. Running the sources requires a separately installed Sigma.
+The executable made with `SAVESYS` contains the runtime and does not require
+a Sigma installation. MSX1 uses NTSC,
 64 KiB RAM and 16 KiB VRAM. MSX2/MSX2+ support NTSC/PAL. Physical PC key
 positions use the US layout.
+
+For the standalone distribution, keep the whole `standalone` directory,
+including `SDL3.dll` for gamepads, licenses and manuals. C-BIOS is embedded
+in `sigma-msx1.exe`. The executable accepts the same application arguments:
+
+```powershell
+.\dist\standalone\sigma-msx1.exe --cart D:\games\game.rom
+.\dist\standalone\sigma-msx1.exe --help
+```
 
 Run from the project root:
 
@@ -163,10 +174,29 @@ the sound by listening.
 `--headless --frames N` runs without a window/audio. `--mute` disables audio.
 `--save-on-exit FILE` writes a diagnostic state at normal exit.
 
-`scripts/build-release.ps1` assembles sources, firmware and launch scripts.
+`scripts/build-release.ps1` assembles the source distribution: sources,
+firmware and launch scripts.
 `scripts/build-installer.ps1 -Sign` builds Inno Setup and signs installer and
 uninstaller using the subject in `CODESIGN_CERT`. The installer asks for an
-installed `sigma.exe`. There is no separate application EXE or bundled Sigma.
+installed `sigma.exe`. This source distribution contains no application EXE
+or Sigma runtime.
+
+`scripts/build-executable.ps1` uses `SAVESYS` to create the application EXE.
+Building requires the full Sigma runtime and `SDL3.dll` beside it. `-Sigma`
+selects the runtime executable. `-Sign` signs the generated application EXE
+using the certificate subject in `CODESIGN_CERT`:
+
+```powershell
+.\scripts\build-executable.ps1 -Sigma 'C:\Program Files\FORTH Sigma\sigma.exe' -Sign -OutputRoot .\build\executable-0.2.0-signed
+```
+
+The output is the `standalone` directory below `-OutputRoot`, which defaults
+to `dist`. A nonempty output directory is rejected. It contains
+`sigma-msx1.exe`, `SDL3.dll`, licenses, Japanese and English manuals,
+`firmware-manifest.json` for the embedded C-BIOS ROMs, and `SHA256SUMS.txt`.
+It contains no separate C-BIOS ROM files or games. The existing release and
+installer scripts continue to generate the source distribution. The command
+above is an example procedure, not a record of signing or publication.
 
 For a normal signed build, use a new output root. This is an example procedure,
 not a record of signing or publication:
@@ -184,8 +214,8 @@ accepts a command on PATH or a full executable path.
 
 Script verification uses a separate new output root without `-Sign`; those
 unsigned test artifacts are distinct from a normal signed distribution.
-The existing 0.1.0 test artifacts in `dist` were not changed in this work.
-See the [R29 packaging record](packaging-r29.md).
+See the [R29 packaging record](packaging-r29.md) for the earlier source
+distribution checks.
 
 See [validation](VALIDATION.md), [plan](PLAN.md) and
 [third-party notices](../THIRD_PARTY_NOTICES.md).
