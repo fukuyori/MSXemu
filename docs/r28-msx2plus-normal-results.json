@@ -1,0 +1,41 @@
+{
+  "task": 1957,
+  "date": "2026-12-13",
+  "trial": "msx2plus-normal",
+  "status": "passed",
+  "source_commit": "ee12f387b6546b24bd1833045ef08bf55d9550b9",
+  "product_sha256": {
+    "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+    "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+    "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+    "src\\machine.fs": "4876e2835a878380e70fe5c5e2ac45ea7dadeac28286352d67cde92075495af4",
+    "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+    "src\\msx.fs": "d22bd870cf52807ce5b9016eb0566e8db7241ceece824444957936fb929ccdb9",
+    "src\\music.fs": "f2104210eb7691b0ed281c9bcc52913d32305eabe91e611122d4f9776f9c73fe",
+    "src\\opll-tables.fs": "b435bb48e32757b6c598d6876db7229e238da67f7b22e3156573a0fdc9d3688f",
+    "src\\opll.fs": "56d328038c7a6095d3c8ee6105ed47db885f7ce70a09d24a455bc29df2fcfa34",
+    "src\\player.fs": "0b96a4693cc7b617f4c0ba52b6cdc47dfb5eded52b83fbd5d5ff01eafb3897f2",
+    "src\\psg.fs": "6daa3356d43123989069aed69d1c21c7e665533866048626cae8181d447d77ed",
+    "src\\state.fs": "d7f5fecdc83a91077288e8415901c801290dfddaff02f58070d51904547adbe5",
+    "src\\v9938.fs": "2b8c96d79742f37ef491133e4788e5f191012dbbe599eb7e2247b19ec8844216",
+    "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+    "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+    "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+    "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+    "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+    "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+  },
+  "elapsed_seconds_rounded_to_3_places": 600.756,
+  "metrics": [
+    35954,
+    2150433986,
+    0,
+    0,
+    0
+  ],
+  "log": "build\\r28-final\\msx2plus-normal.log",
+  "log_sha256": "ea5b6170033ec6fdfd980f2c827092c135e0876c0fc879eb99ab8473a7468dea",
+  "end_state_sha256": "cc709c06c68a3d0443f75b7e92a5d71569225e886df2c617cf10c840c0a7be74",
+  "end_format": "SIGMSX03",
+  "scope": "Controlled native NTSC SCREEN7, PSG and (MSX2+ only) nine FM keys held; no physical-input or new listening claim"
+}
