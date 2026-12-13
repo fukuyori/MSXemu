@@ -26,6 +26,7 @@ from v9958_reference import reference_tests as v9958_reference_tests
 from peripherals import peripheral_tests
 from opll import opll_tests
 from music import music_tests
+from music_state import music_state_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build' / 'validation'
@@ -653,7 +654,7 @@ def msx2_boot_and_states():
         run(b+['--frames', '20', '--load-state', base, '--save-on-exit', resume], 'Frames: 20')
         run(b+['--frames', '70', '--save-on-exit', direct], 'Frames: 70')
         assert (ROOT/resume).read_bytes() == (ROOT/direct).read_bytes(), machine
-        assert (ROOT/base).read_bytes()[:8] == b'SIGMSX02'
+        assert (ROOT/base).read_bytes()[:8] == (b'SIGMSX03' if machine=='msx2+' else b'SIGMSX02')
     msx2_forth('msx2-same-process', 1, r''': FRAMES 0 ?DO RUN-FRAME LOOP ;
 50 FRAMES S" build/validation/m2s-base.mss" MSX-SAVE 20 FRAMES S" build/validation/m2s-direct.mss" MSX-SAVE
 S" build/validation/m2s-base.mss" MSX-LOAD 20 FRAMES S" build/validation/m2s-restored.mss" MSX-SAVE''')
@@ -699,6 +700,8 @@ try:
           lambda: opll_tests(ROOT, OUT, run))
     check('MSX2+ guest MSX-MUSIC I/O timing / 48kHz PCM / reset / mix saturation / MSX1-2 isolation',
           lambda: music_tests(ROOT, OUT, run, forth))
+    check('SIGMSX03 active FM/PSG replay / pending latch and rates / legacy reset / transactional rejection',
+          lambda: music_state_tests(ROOT, OUT, run))
     check('core 2075 assertions', lambda:run(['tests/core.fs'],'Core checks: 2075'))
     check('upstream Z80 default wait regression 61 assertions',lambda:run(['tests/z80-regression.fs'],'61 checks, 0 failures'))
     check('keyboard / controls / quick states / palette 29 assertions', lambda:run(['tests/input.fs'],'Input checks: 29'))
@@ -741,7 +744,7 @@ try:
     check('V9958 horizontal scroll / YJK and YAE / RGB independent reference', lambda: v9958_video_tests(ROOT, OUT, msx2_forth, lambda v, r, s: msx2_reference(v, r, lines=212, st=s), msx2_sprites2))
     check('V9958 non-bitmap commands / MSX-MUSIC slot and read ports / identification', lambda: v9958_port_tests(ROOT, OUT, msx2_forth))
     check('V9958 RGB and scroll snapshots / palette history / Stage 4 migration', lambda: v9958_state_tests(ROOT, OUT, msx2_forth))
-    check('MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch', msx2_boot_and_states)
+    check('MSX2/MSX2+ C-BIOS boot / SIGMSX02-03 snapshots / machine mismatch', msx2_boot_and_states)
     check('MSX2 CLI options', msx2_cli)
     check('Japanese C-BIOS / guest IDs / state isolation / wrapper / keyboard', lambda: region_tests(ROOT, OUT, run, forth, args.sigma))
     check('MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll', msx2_diagnostics)

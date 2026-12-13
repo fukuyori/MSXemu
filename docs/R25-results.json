@@ -1,0 +1,528 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "b25e58ac0e470633edd1d6971bcc56022025eb10",
+  "status": "R25-completed-FM-state",
+  "source_hashes": {
+    "src/state.fs": "a968684dc559adc05701aeaac07d68b505f7a46718977839b8f423fd23be922f",
+    "src/player.fs": "c83c5198b52201d01d5cba1cb5ab8698362773d87db354631eddebf39eb305c8",
+    "bench/music_probe.py": "8f8191c87afe9173ce5744f4140849997c5df7e3e5e3f2423ad5dc5b07f4745c",
+    "tests/music_state.py": "c3f7dc861ba9d7fa97497641e5aff521fbd872b174f745f5cfa3b743d3176c3b",
+    "tests/state_formats.py": "d9de3993811d298ea57da22c0fcc452f17c65a57d5642935acc8999e8fa00a27",
+    "tests/pal.py": "fca760b04e5a763cffa90abf8ec1b2744800d5382fdd987c8b4242577d0210d3",
+    "tests/v9958.py": "696773473f3f4e1b8ae3c00d33ac1fdb7caaaadbef61116b8d8437b054266a2b",
+    "tests/vram_banks.py": "9a5bb0e6f7e4700b5cacb2a9613e1cc2ec0e6eb4ed34909fbd98f965bb9f721d",
+    "tests/validate.py": "6ba4928612fb4bfec4207be6f9c9fd3c29000141879da55ffbee72f72243cbaa"
+  },
+  "formats": {
+    "msx1": "SIGMSX01",
+    "msx2": "SIGMSX02",
+    "msx2+": "SIGMSX03"
+  },
+  "fm_block_bytes": 8192,
+  "current_msx2_bytes": 1265310,
+  "current_msx2plus_bytes": 1273502,
+  "roundtrip_cases": [
+    "nine-FM-plus-PSG with pending latch and dirty rates",
+    "five rhythm sounds with noise and phase",
+    "TEST-mode transition"
+  ],
+  "replay_modes": [
+    "direct",
+    "same process",
+    "new process"
+  ],
+  "transactional_rejections": 106,
+  "validation": [
+    {
+      "name": "YM2413 standalone native-rate presets / user edits / rhythm / reset / deterministic replay",
+      "passed": true,
+      "seconds": 5.515
+    },
+    {
+      "name": "MSX2+ guest MSX-MUSIC I/O timing / 48kHz PCM / reset / mix saturation / MSX1-2 isolation",
+      "passed": true,
+      "seconds": 2.809
+    },
+    {
+      "name": "SIGMSX03 active FM/PSG replay / pending latch and rates / legacy reset / transactional rejection",
+      "passed": true,
+      "seconds": 15.211
+    },
+    {
+      "name": "core 2075 assertions",
+      "passed": true,
+      "seconds": 0.076
+    },
+    {
+      "name": "upstream Z80 default wait regression 61 assertions",
+      "passed": true,
+      "seconds": 0.037
+    },
+    {
+      "name": "keyboard / controls / quick states / palette 29 assertions",
+      "passed": true,
+      "seconds": 0.525
+    },
+    {
+      "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+      "passed": true,
+      "seconds": 0.102
+    },
+    {
+      "name": "large MegaROM ceilings / highest banks / ZIP and auto / snapshots / rejection",
+      "passed": true,
+      "seconds": 5.561
+    },
+    {
+      "name": "all primary/subslot combinations / AY period zero and retrigger",
+      "passed": true,
+      "seconds": 0.107
+    },
+    {
+      "name": "four video modes / sprites independent reference",
+      "passed": true,
+      "seconds": 0.442
+    },
+    {
+      "name": "16 AY envelopes / PCM independent reference",
+      "passed": true,
+      "seconds": 1.124
+    },
+    {
+      "name": "snapshot restart / rejection / identity / ZIP / CLI",
+      "passed": true,
+      "seconds": 5.542
+    },
+    {
+      "name": "invalid CLI / ambiguous ZIP / oversized input",
+      "passed": true,
+      "seconds": 0.812
+    },
+    {
+      "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+      "passed": true,
+      "seconds": 1.835
+    },
+    {
+      "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+      "passed": true,
+      "seconds": 0.135
+    },
+    {
+      "name": "MSX2/MSX2+ CPU mapper readback / RTC masks and alarm reset / fixed clock and legacy snapshots",
+      "passed": true,
+      "seconds": 21.656
+    },
+    {
+      "name": "V9938/V9958 FH pulse / IRQ / mode and scroll boundaries / snapshots 270 assertions",
+      "passed": true,
+      "seconds": 2.413
+    },
+    {
+      "name": "PAL/NTSC transitions / FH / vertical blank / PCM / snapshots and pre-PAL migration",
+      "passed": true,
+      "seconds": 20.679
+    },
+    {
+      "name": "V9938/V9958 CPU palette/control latches / RGB history / legacy pending-write bridge",
+      "passed": true,
+      "seconds": 19.788
+    },
+    {
+      "name": "V9938/V9958 S#2 VR/HR / 192-line canvas / whole-line rendering boundaries",
+      "passed": true,
+      "seconds": 1.16
+    },
+    {
+      "name": "V9938/V9958 CPU cross-mode VRAM banks / full logical view / snapshots",
+      "passed": true,
+      "seconds": 10.518
+    },
+    {
+      "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+      "passed": true,
+      "seconds": 2.707
+    },
+    {
+      "name": "V9938/V9958 CPU commands / measured pixels and counters / CE and TR / documented eager STOP",
+      "passed": true,
+      "seconds": 29.646
+    },
+    {
+      "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+      "passed": true,
+      "seconds": 1.636
+    },
+    {
+      "name": "V9938/V9958 Y boundary transfer snapshots / full result counters / completed TR",
+      "passed": true,
+      "seconds": 5.745
+    },
+    {
+      "name": "V9938/V9958 blink restart and zero periods / EO field and pages / TEXT1-2 position / snapshots",
+      "passed": true,
+      "seconds": 81.437
+    },
+    {
+      "name": "V9938/V9958 sprite groups / hidden collisions / physical Y / CPU status clear / pixels and snapshots",
+      "passed": true,
+      "seconds": 84.332
+    },
+    {
+      "name": "V9958 measured YJK/YAE colours / scroll page boundaries and defined mask pixels",
+      "passed": true,
+      "seconds": 67.903
+    },
+    {
+      "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+      "passed": true,
+      "seconds": 2.758
+    },
+    {
+      "name": "V9958 horizontal scroll / YJK and YAE / RGB independent reference",
+      "passed": true,
+      "seconds": 1.2
+    },
+    {
+      "name": "V9958 non-bitmap commands / MSX-MUSIC slot and read ports / identification",
+      "passed": true,
+      "seconds": 0.153
+    },
+    {
+      "name": "V9958 RGB and scroll snapshots / palette history / Stage 4 migration",
+      "passed": true,
+      "seconds": 1.538
+    },
+    {
+      "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02-03 snapshots / machine mismatch",
+      "passed": true,
+      "seconds": 14.965
+    },
+    {
+      "name": "MSX2 CLI options",
+      "passed": true,
+      "seconds": 0.274
+    },
+    {
+      "name": "Japanese C-BIOS / guest IDs / state isolation / wrapper / keyboard",
+      "passed": true,
+      "seconds": 55.787
+    },
+    {
+      "name": "MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll",
+      "passed": true,
+      "seconds": 12.983
+    }
+  ],
+  "native_cycles": {
+    "trials": [
+      {
+        "mode": "native",
+        "command": [
+          "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+          "bench/state-cycles.fs",
+          "--machine",
+          "msx2+",
+          "--mapper",
+          "normal",
+          "--cart",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\r25-82rkrtvz\\probe\\probe.rom",
+          "--load-state",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\r25-82rkrtvz\\base.mss",
+          "--state",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\native-quick.mss",
+          "--frames",
+          "600",
+          "--save-on-exit",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\native-end.mss"
+        ],
+        "seconds": 10.86502240000118,
+        "metrics": [
+          600,
+          5,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pauses": [
+          {
+            "us": 197753,
+            "error": 0
+          },
+          {
+            "us": 3884,
+            "error": 0
+          },
+          {
+            "us": 61286,
+            "error": 0
+          },
+          {
+            "us": 4245,
+            "error": 0
+          },
+          {
+            "us": 45027,
+            "error": 0
+          },
+          {
+            "us": 3939,
+            "error": 0
+          },
+          {
+            "us": 42662,
+            "error": 0
+          },
+          {
+            "us": 4125,
+            "error": 0
+          },
+          {
+            "us": 47912,
+            "error": 0
+          },
+          {
+            "us": 3996,
+            "error": 0
+          }
+        ],
+        "end_sha256": "6802215a568b6fb8ac9e104a277a0303a1da7a19d2d71e70c2179a3428ccc77d"
+      },
+      {
+        "mode": "headless",
+        "command": [
+          "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+          "bench/state-cycles.fs",
+          "--machine",
+          "msx2+",
+          "--mapper",
+          "normal",
+          "--cart",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\r25-82rkrtvz\\probe\\probe.rom",
+          "--load-state",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\r25-82rkrtvz\\base.mss",
+          "--state",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\headless-quick.mss",
+          "--frames",
+          "600",
+          "--save-on-exit",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\headless-end.mss",
+          "--headless"
+        ],
+        "seconds": 9.083023300001514,
+        "metrics": [
+          600,
+          5,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pauses": [
+          {
+            "us": 47312,
+            "error": 0
+          },
+          {
+            "us": 3773,
+            "error": 0
+          },
+          {
+            "us": 197514,
+            "error": 0
+          },
+          {
+            "us": 3740,
+            "error": 0
+          },
+          {
+            "us": 51266,
+            "error": 0
+          },
+          {
+            "us": 3914,
+            "error": 0
+          },
+          {
+            "us": 59312,
+            "error": 0
+          },
+          {
+            "us": 3720,
+            "error": 0
+          },
+          {
+            "us": 59209,
+            "error": 0
+          },
+          {
+            "us": 3709,
+            "error": 0
+          }
+        ],
+        "end_sha256": "6802215a568b6fb8ac9e104a277a0303a1da7a19d2d71e70c2179a3428ccc77d"
+      }
+    ],
+    "cart_sha256": "6a50ae3044d67ec8533f566e7bbc2a4e1a114c06f25eca5deaa8807360482b08",
+    "start_sha256": "7d90aed89f885c42522279d4a1f7a546617431b0a0e33f7f9d18d865f7500dc9",
+    "end_states_exact": true,
+    "sources_unchanged": true,
+    "source_hashes": {
+      "src/files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+      "src/input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+      "src/machine.fs": "4876e2835a878380e70fe5c5e2ac45ea7dadeac28286352d67cde92075495af4",
+      "src/mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+      "src/msx.fs": "d22bd870cf52807ce5b9016eb0566e8db7241ceece824444957936fb929ccdb9",
+      "src/music.fs": "d4bfda226954bdddb8f654d843339dee6b00ff29c15d1021daefa8a9e81333c8",
+      "src/opll-tables.fs": "b435bb48e32757b6c598d6876db7229e238da67f7b22e3156573a0fdc9d3688f",
+      "src/opll.fs": "611f8d026bc3318711f1268da40d2c69ec562dc340e5cf9c627b26b27079d9e4",
+      "src/player.fs": "c83c5198b52201d01d5cba1cb5ab8698362773d87db354631eddebf39eb305c8",
+      "src/psg.fs": "6daa3356d43123989069aed69d1c21c7e665533866048626cae8181d447d77ed",
+      "src/state.fs": "a968684dc559adc05701aeaac07d68b505f7a46718977839b8f423fd23be922f",
+      "src/v9938.fs": "2b8c96d79742f37ef491133e4788e5f191012dbbe599eb7e2247b19ec8844216",
+      "src/v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+      "src/vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc"
+    }
+  },
+  "artifacts": {
+    "after.mss": {
+      "bytes": 1273502,
+      "sha256": "7d90aed89f885c42522279d4a1f7a546617431b0a0e33f7f9d18d865f7500dc9"
+    },
+    "base.mss": {
+      "bytes": 1273502,
+      "sha256": "7d90aed89f885c42522279d4a1f7a546617431b0a0e33f7f9d18d865f7500dc9"
+    },
+    "before.mss": {
+      "bytes": 1273502,
+      "sha256": "7d90aed89f885c42522279d4a1f7a546617431b0a0e33f7f9d18d865f7500dc9"
+    },
+    "direct.mss": {
+      "bytes": 1273502,
+      "sha256": "1b1bd0c34f92e865fbe424945dd7201aff30db9c54e1da96087a6b89c52a3af5"
+    },
+    "direct.pcm": {
+      "bytes": 144186,
+      "sha256": "266793444377de02f04179a7cc901dbd61833bd9f34923fba3e393779e656910"
+    },
+    "legacy.mss": {
+      "bytes": 1265310,
+      "sha256": "6957f175d70927a17eb7e36bcaaffa66f3adbefa5c6b32fbed5c623a2997b62e"
+    },
+    "process.mss": {
+      "bytes": 1273502,
+      "sha256": "1b1bd0c34f92e865fbe424945dd7201aff30db9c54e1da96087a6b89c52a3af5"
+    },
+    "process.pcm": {
+      "bytes": 144186,
+      "sha256": "266793444377de02f04179a7cc901dbd61833bd9f34923fba3e393779e656910"
+    },
+    "rhythm-base.mss": {
+      "bytes": 1273502,
+      "sha256": "ba5b4ec90b6bd8557d827d16d948a35306ff4678a8b3256147dd15cf9245d405"
+    },
+    "rhythm-direct.mss": {
+      "bytes": 1273502,
+      "sha256": "8af0e7fd0c8e3cd390916e374de78c774fdf4ccbb9a70b5c3a8af0ab1ce08de6"
+    },
+    "rhythm-direct.pcm": {
+      "bytes": 144186,
+      "sha256": "0f737649e85b8b6a0e545e76901ea79379578c40895d5e22158362066c9a44ac"
+    },
+    "rhythm-process.fs": {
+      "bytes": 1293,
+      "sha256": "88bc51f3a51ec7b295b1cb6e3167c097d43a67aae32c7cf3a774f59da869965b"
+    },
+    "rhythm-process.mss": {
+      "bytes": 1273502,
+      "sha256": "8af0e7fd0c8e3cd390916e374de78c774fdf4ccbb9a70b5c3a8af0ab1ce08de6"
+    },
+    "rhythm-process.pcm": {
+      "bytes": 144186,
+      "sha256": "0f737649e85b8b6a0e545e76901ea79379578c40895d5e22158362066c9a44ac"
+    },
+    "rhythm-same.fs": {
+      "bytes": 1830,
+      "sha256": "c272c465db9ae00ae2700842cc689e10d1b1cc97650966ab2febce6f62aea413"
+    },
+    "rhythm-same.mss": {
+      "bytes": 1273502,
+      "sha256": "8af0e7fd0c8e3cd390916e374de78c774fdf4ccbb9a70b5c3a8af0ab1ce08de6"
+    },
+    "rhythm-same.pcm": {
+      "bytes": 144186,
+      "sha256": "0f737649e85b8b6a0e545e76901ea79379578c40895d5e22158362066c9a44ac"
+    },
+    "same.mss": {
+      "bytes": 1273502,
+      "sha256": "1b1bd0c34f92e865fbe424945dd7201aff30db9c54e1da96087a6b89c52a3af5"
+    },
+    "same.pcm": {
+      "bytes": 144186,
+      "sha256": "266793444377de02f04179a7cc901dbd61833bd9f34923fba3e393779e656910"
+    },
+    "test-mode-base.mss": {
+      "bytes": 1273502,
+      "sha256": "97ceb2ca10f42cf517cb382f4bbf28221ca245ff8700edfff8da22ad5133b4c8"
+    },
+    "test-mode-direct.mss": {
+      "bytes": 1273502,
+      "sha256": "d2a4b9a9bfe4689214d212657316ba109662c84ac9b5de5ff38c6bce57c51963"
+    },
+    "test-mode-direct.pcm": {
+      "bytes": 144186,
+      "sha256": "319370e9b59c3eec6a5f40c080c25598008e3b541987d7ae55a11032a8b514f2"
+    },
+    "test-mode-process.fs": {
+      "bytes": 1301,
+      "sha256": "258ff8993d1c9183f082abae2d63f86744ab197a4af999475d0ce7cb1882b9f3"
+    },
+    "test-mode-process.mss": {
+      "bytes": 1273502,
+      "sha256": "d2a4b9a9bfe4689214d212657316ba109662c84ac9b5de5ff38c6bce57c51963"
+    },
+    "test-mode-process.pcm": {
+      "bytes": 144186,
+      "sha256": "319370e9b59c3eec6a5f40c080c25598008e3b541987d7ae55a11032a8b514f2"
+    },
+    "test-mode-same.fs": {
+      "bytes": 1694,
+      "sha256": "ca94d9f73f24ea8b3ded22634a45bd6a69b0bcc843a8e159ca509da8b4a05aa4"
+    },
+    "test-mode-same.mss": {
+      "bytes": 1273502,
+      "sha256": "d2a4b9a9bfe4689214d212657316ba109662c84ac9b5de5ff38c6bce57c51963"
+    },
+    "test-mode-same.pcm": {
+      "bytes": 144186,
+      "sha256": "319370e9b59c3eec6a5f40c080c25598008e3b541987d7ae55a11032a8b514f2"
+    },
+    "upgraded.mss": {
+      "bytes": 1273502,
+      "sha256": "86a69a3b06e7dc10776abc2dc42337e4ece9ec6b4fbb91d57f84af9cbf533e02"
+    }
+  },
+  "actual_legacy_file": {
+    "file": "build/r24/final-modes/mode-0.mss",
+    "sha256": "2f15e414e4da25a3ef0501f9d844ca2f9748b699ed8e8c0247904de0e9f5457c",
+    "upgraded_sha256": "234794b080da8a7df4bcb1b3cc274f5c724c28d53bedb7a999f303283f51ea3c",
+    "old_body_and_header_recovered_by_removing_FM_and_restoring_v2_header": true
+  },
+  "older_reader": {
+    "commit": "b25e58ac0e470633edd1d6971bcc56022025eb10",
+    "rejects_SIGMSX03": true,
+    "guest_state_unchanged": true,
+    "FM_state_unchanged": true
+  },
+  "first_validation_stop": "PAL rejection test compared converted v2 expected bytes to intact v3 result; actual before/after v3 files equal; comparison corrected and complete 36 groups rerun",
+  "limitations": [
+    "Legacy MSX2+ v2 files lack FM history and reset the chip on load",
+    "Older readers reject new v3 files",
+    "State I/O intentionally pauses sound and emulation; STATE-PAUSE maximum is not an ordinary-frame late count",
+    "Physical listening and final long-run evaluation remain R26/R28",
+    "Fixed v3 layout only; not an invented pre-PAL v3 upgrade"
+  ]
+}

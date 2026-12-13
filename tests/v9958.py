@@ -5,6 +5,7 @@ The existing independent character/sprite references supply unscrolled pixels.
 """
 import random
 import struct
+from state_formats import sigmsx02, rgb_start
 import zlib
 
 
@@ -211,7 +212,7 @@ S" build/validation/v9958-process.mss" MSX-SAVE
     # indexed screen can reconstruct it using the saved palette and SHOW-G7.
     msx2_forth('v9958-legacy-source', 2, r''': FRAMES 50 0 DO RUN-FRAME LOOP ; FRAMES
 RGB-RESTORE S" build/validation/v9958-legacy-source.mss" MSX-SAVE''')
-    current = bytearray((out/'v9958-legacy-source.mss').read_bytes())
+    current = sigmsx02((out/'v9958-legacy-source.mss').read_bytes())
     variables = struct.unpack_from('<I', current, 24)[0]
     end_variables = 64 + variables * 8
     old = current[:end_variables-32] + current[end_variables:-RGB_BYTES]
@@ -224,8 +225,8 @@ RGB-RESTORE S" build/validation/v9958-legacy-source.mss" MSX-SAVE''')
     msx2_forth('v9958-stage4-load', 2, r'''
 S" build/validation/v9958-stage4.mss" MSX-LOAD
 S" build/validation/v9958-upgraded.mss" MSX-SAVE''')
-    assert current == (out/'v9958-upgraded.mss').read_bytes()
-    invalid = bytearray(direct); invalid[-RGB_BYTES+3] = 1
+    assert current == sigmsx02((out/'v9958-upgraded.mss').read_bytes())
+    invalid = bytearray(direct); invalid[rgb_start(direct)+3] = 1
     struct.pack_into('<I', invalid, 32, zlib.crc32(invalid[64:]))
     struct.pack_into('<I', invalid, 36, zlib.crc32(invalid[:36]))
     (out/'v9958-invalid-rgb.mss').write_bytes(invalid)

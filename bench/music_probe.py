@@ -2,7 +2,7 @@
 from pathlib import Path
 
 
-def generate(output, machine=2, frames=120, sustain=False, video=False):
+def generate(output, machine=2, frames=120, sustain=False, video=False, psg=False):
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     code = bytearray.fromhex('f33100f3')
@@ -17,6 +17,9 @@ def generate(output, machine=2, frames=120, sustain=False, video=False):
     if video:
         for reg, value in [(0,10),(1,64),(9,128)]:
             code.extend(bytes([0x3e,value,0xd3,0x99,0x3e,128+reg,0xd3,0x99]))
+    if psg:
+        for reg, value in [(0,29),(1,0),(7,62),(8,15)]:
+            code.extend(bytes([0x3e,reg,0xd3,0xa0,0x3e,value,0xd3,0xa1]))
     for reg, value in enumerate([0xf1,0xf1,0x10,7,0xf0,0xf0,0x55,0x55]): write(reg, value)
     for ch in range(9):
         write(48+ch, 0)

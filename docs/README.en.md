@@ -32,8 +32,7 @@ See the [approved policy and validation](palette-r12.md).
 
 Experimental MSX2/MSX2+ profiles: `--machine msx2` or `--machine msx2+`. Working now:
 C-BIOS boot, SCREEN 0 to 8 (80 columns included), sprite modes 1 and 2, the
-12 VDP commands with ten logical operations, 512 KiB memory mapper, RTC and `SIGMSX02` quick
-states. MSX2+ also supports YJK/YAE (SCREEN 10-12), horizontal scrolling in
+12 VDP commands with ten logical operations, 512 KiB memory mapper, RTC and quick states (`SIGMSX02` for MSX2, `SIGMSX03` for MSX2+). MSX2+ also supports YJK/YAE (SCREEN 10-12), horizontal scrolling in
 graphics modes and commands in non-bitmap modes. Both MSX2 and MSX2+ retain
 per-line palette and mode colors in RGB output. G6/G7 transitions account for
 the alternating 64 KiB VRAM banks while preserving the logical address view in
@@ -42,8 +41,8 @@ Command pixel rounding, coordinate boundaries, CPU transfers and STOP are
 covered by [R15 checks](commands-r15.md); timing and eager non-CPU updates retain
 the documented approximations.
 MSX2+ MSX-MUSIC now synthesizes in Forth and mixes with PSG at 48 kHz.
-See [R24 scope and limits](music-r24.md). FM history is not yet included in
-SIGMSX02; loading it restarts FM silently until R25 adds the new format. Interlace, R#18 display adjustment and horizontal text-mode scrolling
+See [R24 scope and limits](music-r24.md). SIGMSX03 now preserves FM history;
+loading an old MSX2+ SIGMSX02 resets FM. See [migration](music-state-r25.md). Interlace, R#18 display adjustment and horizontal text-mode scrolling
 are excluded. The standard MSX2+ profile retains WTE without adding CPU waits
 (MSX-Datapack 8.2.2). `--bios` is MSX1 only. See the plan.
 
@@ -118,10 +117,10 @@ finishes, then resumes them. Storage synchronization can still take time.
 On a state-file I/O or validation error, the original guest state resumes.
 Audio diagnostic counters are preserved across save/restore.
 
-Snapshots contain CPU, memory, VDP, PSG phases, PPI, slots, mapper, input pins
+Snapshots contain CPU, memory, VDP, PSG and FM phases, PPI, slots, mapper, input pins
 and interrupt schedules without host pointers. Corrupt, mismatched and invalid
-files are rejected before application. Format `SIGMSX01` does not promise
-compatibility with future versions. Saves use a temporary file and rename.
+files are rejected before application. Current formats are SIGMSX01 (MSX1), SIGMSX02 (MSX2), and SIGMSX03 (MSX2+).
+Older runtimes cannot read SIGMSX03. Saves use a temporary file and rename.
 
 `--bios FILE --basic` accepts an external 32 KiB Main ROM. Original BASIC
 and other firmware/machine profiles are unverified. MSX2/MSX2+ follow R#9 for NTSC/PAL timing, independently of BIOS region.

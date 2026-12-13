@@ -48,7 +48,7 @@ S" build/validation/{name}-restored.bin" DUMP-VRAM
             assert (out/f'{name}-{suffix}.bin').read_bytes() == interleaved, (machine, suffix)
         for suffix in ('g4', 'restored-g4', 'text'):
             assert (out/f'{name}-{suffix}.bin').read_bytes() == seed, (machine, suffix)
-        assert (out/f'{name}-g7.mss').stat().st_size == 1265310
+        assert (out/f'{name}-g7.mss').stat().st_size == 1265310+(8192 if machine==2 else 0)
         msx2_forth(name+'-process', machine, setup + fr'''
 S" build/validation/{name}-g7.mss" MSX-LOAD
 S" build/validation/{name}-process.bin" DUMP-VRAM

@@ -1,5 +1,6 @@
 """PAL timing, audio continuity, and checksummed snapshot migration regressions."""
 import struct
+from state_formats import sigmsx02
 import zlib
 
 
@@ -93,7 +94,7 @@ S" build/validation/{name}-restore.mss" MSX-SAVE
 22800 DUP CYCLES ! DEVICES-TO RGB-RESTORE
 S" build/validation/{name}-source.mss" MSX-SAVE
 ''')
-        source = bytearray((out/f'{name}-source.mss').read_bytes())
+        source = sigmsx02((out/f'{name}-source.mss').read_bytes())
         variables = struct.unpack_from('<I', source, 24)[0]
         blocks = struct.unpack_from('<I', source, 28)[0]
         end = 64 + variables*8
@@ -111,7 +112,7 @@ S" build/validation/{name}-{stage}-upgraded.mss" MSX-SAVE
 230 LINE-TICKS * DUP CYCLES ! DEVICES-TO
 V2-PAL @ 1 = ASSERT FRAME-LINES 289 = ASSERT
 ''')
-            assert (out/f'{name}-{stage}-upgraded.mss').read_bytes() == source
+            assert sigmsx02((out/f'{name}-{stage}-upgraded.mss').read_bytes()) == source
         # Recompute CRCs so rejection checks semantics, not just damaged bytes.
         for cell, value in enumerate((2, 43, 312, 228)):
             invalid = bytearray(source)
@@ -124,7 +125,7 @@ S" build/validation/{name}-source.mss" MSX-LOAD
 S" build/validation/{path.name}" ' MSX-LOAD CATCH DUP -4702 = ASSERT DROP 2DROP
 S" build/validation/{name}-rejected.mss" MSX-SAVE
 ''')
-            assert source == (out/f'{name}-rejected.mss').read_bytes()
+            assert (out/f'{name}-source.mss').read_bytes() == (out/f'{name}-rejected.mss').read_bytes()
     forth('pal-msx1-ntsc', r''': ASSERT 0= IF -1 THROW THEN ;
 LOAD-CBIOS S" build/fixtures/demo.rom" LOAD-CART MSX-RESET
 130 9 VREG + C! FRAME-LINES 262 = ASSERT

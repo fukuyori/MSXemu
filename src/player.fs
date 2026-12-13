@@ -103,6 +103,8 @@ DEFER PLAYER-LOAD ( a n -- ) ' MSX-LOAD IS PLAYER-LOAD
  ." Usage: sigma play.fs [--machine TYPE] [--bios FILE] [--cart FILE] [options]" CR
  ." --machine TYPE    msx1 (default: 64 KiB RAM), msx2 or msx2+ (512 KiB mapper RAM)" CR
  ." MSX2+ audio: PSG + YM2413 MSX-MUSIC, mixed at 48 kHz mono." CR
+ ." Snapshots: MSX1=SIGMSX01, MSX2=SIGMSX02, MSX2+=SIGMSX03." CR
+ ." Old MSX2+ SIGMSX02 loads with FM reset; older emulators cannot read SIGMSX03." CR
  ." --region TYPE     international (default) or jp; selects bundled C-BIOS 0.33" CR
  ." --bios FILE       MSX1 only: external 32 KiB main ROM" CR
  ." --basic           start without a cartridge; original BASIC BIOS needed" CR
