@@ -20,6 +20,7 @@ from palette import palette_tests
 from vram_banks import bank_tests
 from command_cpu import cpu_tests as command_cpu_tests
 from command_boundaries import boundary_states as command_boundary_states
+from display_phase import display_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build' / 'validation'
@@ -482,19 +483,19 @@ def msx2_reference(vram, regs, lines=192, blink=False, st=None, frame=0):
                 b = get(page4*32768 + vy*128 + x//2)
                 c = opaque(b >> 4 if x % 2 == 0 else b & 15)
             elif mode == 9:
-                if not 16 <= X < 496: c = back
+                if not 18 <= X < 498: c = back
                 else:
-                    n = (vy//8)*80 + (X-16)//6
+                    n = (vy//8)*80 + (X-18)//6
                     f, b = opaque(regs[7] >> 4), back
                     if blink and get(((regs[10]&7)<<14) + ((regs[3]&0xf8)<<6) + n//8) & (128 >> (n % 8)):
                         f, b = opaque(regs[12] >> 4), opaque(regs[12] & 15)
                     bits = get(((regs[4]&63)<<11) + get(((regs[2]&0x7c)<<10) + n)*8 + vy % 8)
-                    c = f if bits & (128 >> ((X-16) % 6)) else b
+                    c = f if bits & (128 >> ((X-18) % 6)) else b
             elif mode == 1:
-                if not 8 <= x < 248: c = back
+                if not 9 <= x < 249: c = back
                 else:
-                    t = get(((regs[2]&127)<<10) + (vy//8)*40 + (x-8)//6)
-                    on = get(((regs[4]&63)<<11) + t*8 + vy % 8) & (128 >> ((x-8) % 6))
+                    t = get(((regs[2]&127)<<10) + (vy//8)*40 + (x-9)//6)
+                    on = get(((regs[4]&63)<<11) + t*8 + vy % 8) & (128 >> ((x-9) % 6))
                     c = opaque(regs[7] >> 4) if on else back
             else:
                 t = get(((regs[2]&127)<<10) + (vy//8)*32 + x//8)
@@ -619,11 +620,11 @@ T-HIT
 T-G7
 : T-G5 SETUP 8 0 VW! 9 40 13 0 SPR 10 V2-LINE 40 DOT 3 = ASSERT PICTURE 20 512 * + 81 + C@ 1 = ASSERT ;
 T-G5
-\ TEXT2 blink: R#13 on/off steps of 10 frames, starting in the off (R#7) phase.
-: T-BLINK 0 BLINK-ON ! 0 BLINK-COUNT ! $12 13 VW!
- 19 0 DO BLINK-STEP LOOP BLINK-ON @ 0= ASSERT BLINK-STEP BLINK-ON @ 1 = ASSERT
+\ R#13 writes restart in the on (R#12) phase, including identical writes.
+: T-BLINK 0 BLINK-ON ! 0 BLINK-COUNT ! $12 13 V2-REG!
  9 0 DO BLINK-STEP LOOP BLINK-ON @ 1 = ASSERT BLINK-STEP BLINK-ON @ 0= ASSERT
- $10 13 VW! BLINK-STEP BLINK-ON @ 1 = ASSERT $02 13 VW! BLINK-STEP BLINK-ON @ 0= ASSERT ;
+ 19 0 DO BLINK-STEP LOOP BLINK-ON @ 0= ASSERT BLINK-STEP BLINK-ON @ 1 = ASSERT
+ $10 13 V2-REG! BLINK-STEP BLINK-ON @ 1 = ASSERT $02 13 V2-REG! BLINK-STEP BLINK-ON @ 0= ASSERT ;
 T-BLINK
 '''
     msx2_forth('msx2-sprites2', 1, body)
@@ -714,6 +715,8 @@ try:
     check('V9938 in-flight CPU transfer snapshots / STOP / CE and TR', lambda: command_state_tests(ROOT, OUT, msx2_forth))
     check('V9938/V9958 Y boundary transfer snapshots / full result counters / completed TR',
           lambda: command_boundary_states(ROOT, OUT, msx2_forth))
+    check('V9938/V9958 blink restart and zero periods / EO field and pages / TEXT1-2 position / snapshots',
+          lambda: display_tests(ROOT, OUT, run, msx2_forth))
     check('MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference', msx2_video_tests)
     check('V9958 horizontal scroll / YJK and YAE / RGB independent reference', lambda: v9958_video_tests(ROOT, OUT, msx2_forth, lambda v, r, s: msx2_reference(v, r, lines=212, st=s), msx2_sprites2))
     check('V9958 non-bitmap commands / silent MSX-MUSIC ports / identification', lambda: v9958_port_tests(ROOT, OUT, msx2_forth))

@@ -143,3 +143,5 @@ python bench/soak.py --machine msx2+ --seconds 600
 - [第三者のライセンス](THIRD_PARTY_NOTICES.md)
 
 自作コードはMITです。`firmware/cbios/`のC-BIOS ROMはBSD-2-Clauseで、表示は[licenses/C-BIOS.txt](licenses/C-BIOS.txt)に収録しています。流用コードは各ライセンスに従います。オリジナルBIOS・BASIC・ゲームROMは配布物に含めません。
+
+MSX2系のTEXT1/TEXT2は512ドット出力のx=18〜497に表示します。点滅はR#13書込みで数え直し、物理フィールド境界で計時します。旧途中セーブは次のR#13書込みまで旧計時を維持します。新方式の途中セーブはR15以前の実行版では読めません。[検証と制限](docs/display-r16.md)を参照してください。
