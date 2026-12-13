@@ -1,0 +1,1154 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "12634cebe7bb88a846de5722283028c0ecf3abaf",
+  "status": "source-review-and-comparisons-complete-repair-pending",
+  "product_source_changed": false,
+  "web_access_authorized_by_user": true,
+  "sources": [
+    {
+      "url": "https://map.grauw.nl/resources/video/yamaha_v9938.pdf",
+      "printed_pages": [
+        5,
+        7,
+        9,
+        93
+      ],
+      "pdf_pages": [
+        16,
+        18,
+        20,
+        104
+      ]
+    },
+    {
+      "url": "https://www.msx.org/ja/node/65656",
+      "kind": "third-party FH discussion; not a direct chip measurement in this session"
+    },
+    {
+      "url": "https://www.msx.org/forum/msx-talk/development/understanding-v993858-r19-and-r23-behavior",
+      "kind": "third-party R19/R23 behavior report"
+    },
+    {
+      "url": "https://map.grauw.nl/articles/vdp-vram-timing/vdp-timing.html",
+      "kind": "published VRAM-bus measurements"
+    }
+  ],
+  "sprite_mode2_graphic4_8x8_comparison": {
+    "cases": 36,
+    "equal": 36,
+    "scrolls": [
+      0,
+      1,
+      130,
+      255
+    ],
+    "sprite_y": [
+      0,
+      1,
+      208,
+      215,
+      216,
+      217,
+      248,
+      254,
+      255
+    ],
+    "reference_settling": "throttled 0.12 emulated seconds per case",
+    "source_frames_native": 4,
+    "screenshot_size": [
+      320,
+      240
+    ],
+    "active_border_y": 14
+  },
+  "frame_body_page_comparison": {
+    "samples_each": 210,
+    "active_scanline": 100,
+    "counts": {
+      "ntsc": {
+        "native": {
+          "63": 182,
+          "31": 28
+        },
+        "reference": {
+          "63": 207,
+          "31": 3
+        }
+      },
+      "pal": {
+        "native": {
+          "63": 210
+        },
+        "reference": {
+          "63": 210
+        }
+      }
+    },
+    "pal_native_is_fixed_313_line_diagnostic": true,
+    "not_a_product_pal_implementation": true,
+    "ntsc_frequency_difference_remains": true
+  },
+  "boundary_reference_cases": 100,
+  "boundary_reference_reg9": [
+    0,
+    128,
+    2,
+    130
+  ],
+  "boundary_reference_results": [
+    [
+      0,
+      191,
+      1
+    ],
+    [
+      0,
+      192,
+      1
+    ],
+    [
+      0,
+      211,
+      1
+    ],
+    [
+      0,
+      212,
+      1
+    ],
+    [
+      0,
+      223,
+      1
+    ],
+    [
+      0,
+      224,
+      1
+    ],
+    [
+      0,
+      225,
+      1
+    ],
+    [
+      0,
+      230,
+      1
+    ],
+    [
+      0,
+      234,
+      1
+    ],
+    [
+      0,
+      235,
+      0
+    ],
+    [
+      0,
+      236,
+      0
+    ],
+    [
+      0,
+      237,
+      0
+    ],
+    [
+      0,
+      238,
+      0
+    ],
+    [
+      0,
+      239,
+      0
+    ],
+    [
+      0,
+      240,
+      0
+    ],
+    [
+      0,
+      241,
+      0
+    ],
+    [
+      0,
+      242,
+      0
+    ],
+    [
+      0,
+      243,
+      0
+    ],
+    [
+      0,
+      244,
+      0
+    ],
+    [
+      0,
+      245,
+      0
+    ],
+    [
+      0,
+      246,
+      0
+    ],
+    [
+      0,
+      247,
+      0
+    ],
+    [
+      0,
+      248,
+      0
+    ],
+    [
+      0,
+      254,
+      0
+    ],
+    [
+      0,
+      255,
+      0
+    ],
+    [
+      128,
+      191,
+      1
+    ],
+    [
+      128,
+      192,
+      1
+    ],
+    [
+      128,
+      211,
+      1
+    ],
+    [
+      128,
+      212,
+      1
+    ],
+    [
+      128,
+      223,
+      1
+    ],
+    [
+      128,
+      224,
+      1
+    ],
+    [
+      128,
+      225,
+      1
+    ],
+    [
+      128,
+      230,
+      1
+    ],
+    [
+      128,
+      234,
+      1
+    ],
+    [
+      128,
+      235,
+      1
+    ],
+    [
+      128,
+      236,
+      1
+    ],
+    [
+      128,
+      237,
+      1
+    ],
+    [
+      128,
+      238,
+      1
+    ],
+    [
+      128,
+      239,
+      1
+    ],
+    [
+      128,
+      240,
+      1
+    ],
+    [
+      128,
+      241,
+      1
+    ],
+    [
+      128,
+      242,
+      1
+    ],
+    [
+      128,
+      243,
+      1
+    ],
+    [
+      128,
+      244,
+      1
+    ],
+    [
+      128,
+      245,
+      0
+    ],
+    [
+      128,
+      246,
+      0
+    ],
+    [
+      128,
+      247,
+      0
+    ],
+    [
+      128,
+      248,
+      0
+    ],
+    [
+      128,
+      254,
+      0
+    ],
+    [
+      128,
+      255,
+      0
+    ],
+    [
+      2,
+      191,
+      1
+    ],
+    [
+      2,
+      192,
+      1
+    ],
+    [
+      2,
+      211,
+      1
+    ],
+    [
+      2,
+      212,
+      1
+    ],
+    [
+      2,
+      223,
+      1
+    ],
+    [
+      2,
+      224,
+      1
+    ],
+    [
+      2,
+      225,
+      1
+    ],
+    [
+      2,
+      230,
+      1
+    ],
+    [
+      2,
+      234,
+      1
+    ],
+    [
+      2,
+      235,
+      1
+    ],
+    [
+      2,
+      236,
+      1
+    ],
+    [
+      2,
+      237,
+      1
+    ],
+    [
+      2,
+      238,
+      1
+    ],
+    [
+      2,
+      239,
+      1
+    ],
+    [
+      2,
+      240,
+      1
+    ],
+    [
+      2,
+      241,
+      1
+    ],
+    [
+      2,
+      242,
+      1
+    ],
+    [
+      2,
+      243,
+      1
+    ],
+    [
+      2,
+      244,
+      1
+    ],
+    [
+      2,
+      245,
+      1
+    ],
+    [
+      2,
+      246,
+      1
+    ],
+    [
+      2,
+      247,
+      1
+    ],
+    [
+      2,
+      248,
+      1
+    ],
+    [
+      2,
+      254,
+      1
+    ],
+    [
+      2,
+      255,
+      1
+    ],
+    [
+      130,
+      191,
+      1
+    ],
+    [
+      130,
+      192,
+      1
+    ],
+    [
+      130,
+      211,
+      1
+    ],
+    [
+      130,
+      212,
+      1
+    ],
+    [
+      130,
+      223,
+      1
+    ],
+    [
+      130,
+      224,
+      1
+    ],
+    [
+      130,
+      225,
+      1
+    ],
+    [
+      130,
+      230,
+      1
+    ],
+    [
+      130,
+      234,
+      1
+    ],
+    [
+      130,
+      235,
+      1
+    ],
+    [
+      130,
+      236,
+      1
+    ],
+    [
+      130,
+      237,
+      1
+    ],
+    [
+      130,
+      238,
+      1
+    ],
+    [
+      130,
+      239,
+      1
+    ],
+    [
+      130,
+      240,
+      1
+    ],
+    [
+      130,
+      241,
+      1
+    ],
+    [
+      130,
+      242,
+      1
+    ],
+    [
+      130,
+      243,
+      1
+    ],
+    [
+      130,
+      244,
+      1
+    ],
+    [
+      130,
+      245,
+      1
+    ],
+    [
+      130,
+      246,
+      1
+    ],
+    [
+      130,
+      247,
+      1
+    ],
+    [
+      130,
+      248,
+      1
+    ],
+    [
+      130,
+      254,
+      1
+    ],
+    [
+      130,
+      255,
+      1
+    ]
+  ],
+  "diagnostic_preparation_failures": [
+    "initial sprite generator used an interpret-time IF; rejected before any comparison",
+    "direct VRAM and fast-turbo screenshots yielded black/stale frames; not a sprite mismatch",
+    "early CPU sprite initializer did not set R14 for table writes; replaced by v4+",
+    "v4 debug capture queried local renderer variable; errorInfo recorded scope error; excluded",
+    "v5 turbo captures lagged the guest configuration; v6 uses throttle and 0.12-second settling",
+    "page-selection-write counts are not equivalent to displayed page; replaced by scanline-100 samples",
+    "initial boundary Tcl used reserved mode setting variable; control API errorInfo identified conflict; fixed with probe-prefixed variables"
+  ],
+  "unperformed": [
+    "physical V9938/V9958 comparison",
+    "sprite mode1/16x16/magnified comparisons in this new probe",
+    "product FH correction and its regression checks",
+    "product PAL support"
+  ],
+  "artifacts": [
+    {
+      "path": "bench/line_irq_probe.py",
+      "bytes": 4636,
+      "sha256": "547e07811064443bf79ba8ca17a3c1d7d263a49fa30e9f28d35cdf2d3822afaf"
+    },
+    {
+      "path": "bench/sprite_scroll_probe.py",
+      "bytes": 5610,
+      "sha256": "a8c35b35e8dd81cb93d1a8d1be537cd9d441dcab0dcd03867d1c71169c3b5fb7"
+    },
+    {
+      "path": "bench/jailbreak_frame_probe.py",
+      "bytes": 6445,
+      "sha256": "3a4d5ccfeb4b743053ae20b2a5bb608dde59bac2f488aa6324c36d659e152485"
+    },
+    {
+      "path": "src/msx.fs",
+      "bytes": 801,
+      "sha256": "0ce613e97d6c74f1e9b0515152bd20b7efd88526e05dc556846e0055efe479db"
+    },
+    {
+      "path": "src/v9938.fs",
+      "bytes": 22478,
+      "sha256": "a975df50063ee6205fd07433634f93b376c33f137a9e5c6b30badfa1f2a156d9"
+    },
+    {
+      "path": "build/r13/sources/yamaha_v9938.pdf",
+      "bytes": 6957821,
+      "sha256": "9147597f2a8c630b93fff463a94550853d53268de97180c9d6c61d633d0318e2"
+    },
+    {
+      "path": "build/r13/sources/render-18.png",
+      "bytes": 208350,
+      "sha256": "069308a963908beef0b1315411f4ced4041caaa5fbc27cd1caeede3ae2bdeb5e"
+    },
+    {
+      "path": "build/r13/sources/render-20.png",
+      "bytes": 239255,
+      "sha256": "9811596b9305c3a1769f6dfe1d5e499f1c165dbfb9e0e795c52ce71ee42d5416"
+    },
+    {
+      "path": "build/r13/sources/render-104.png",
+      "bytes": 200029,
+      "sha256": "be714a2c0f01f219b3b238107f90bf4e6e97cec7d06c5365abbd83bc9e8bc8c8"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma.fs",
+      "bytes": 4362,
+      "sha256": "0d51ddda5ca5512de7799a20c277cd8b80d5f11e77bdbc5ece724c8a5a42c597"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference.tcl",
+      "bytes": 1143,
+      "sha256": "596679e4da5b5ec69fc6ec169d0b1e64b78856e0e09e9301176ca39399adfc75"
+    },
+    {
+      "path": "build/r13/sprites-v6/idle.rom",
+      "bytes": 32768,
+      "sha256": "0ce09721290ab6d242c16e292fe17750a96e96cc52238e58bf17f42905d48ada"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma.log",
+      "bytes": 27,
+      "sha256": "29df805123cb35727a37d0b8c1369c73df6975ffc3c796ad8768f27217b28e38"
+    },
+    {
+      "path": "build/r13/sprites-v6/comparison.json",
+      "bytes": 8201,
+      "sha256": "873f14d2cc72f10c5afbca5cb84c4b771c22be18f6ab9741e94ebc6c56b1d314"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/native-ntsc.fs",
+      "bytes": 1596,
+      "sha256": "a17044ee1faeba13041ae300df131e1e3fc579d4148aece5159653555c9cd2a7"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/native-pal.fs",
+      "bytes": 1590,
+      "sha256": "42762212d3917fddc8f1fe92949dcc64a6d6f8679a08ab846ac050a58d0e0911"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/ntsc-msx.fs",
+      "bytes": 876,
+      "sha256": "ceb5147fb3500afe995d48e9666b779307f899be305ac619b6990283716cb47a"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/pal-msx.fs",
+      "bytes": 876,
+      "sha256": "1f6185d3ab2496e0d40969e0232ec41870b05e5305d6c32897af0abed7de810c"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/probe-v9938.fs",
+      "bytes": 23131,
+      "sha256": "f4444b60908c648f56fad4f355202eaca6a03e48eb2581aef6dcd0a1d698fb55"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/reference-ntsc.tcl",
+      "bytes": 1823,
+      "sha256": "5adbf1ae3eaebd051d9fbb3e98e5b8f89eb0600bb00b6ca1210bb120d7cf422f"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/reference-pal.tcl",
+      "bytes": 1787,
+      "sha256": "afc0df72a75adff27f93eee5b59d4a31ce8dfaa28733e9ac7d71265b21f85b1c"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/comparison.json",
+      "bytes": 247,
+      "sha256": "606e44a8a197c34499102fd4daa5c0289600d212bc7c8a79fe05be94a0110fc6"
+    },
+    {
+      "path": "build/r13/game-live-frame-3806.png",
+      "bytes": 6863,
+      "sha256": "5bca89d8f103ab8c636df07e2343730506f081f5ee44d9999c92570ad16ce895"
+    },
+    {
+      "path": "build/r13/game-pal-frame-3806.png",
+      "bytes": 16072,
+      "sha256": "dc71ae07c697877dc08434bf09bf5b2d13365f5a9ef163e1493d39e43e182ebb"
+    },
+    {
+      "path": "build/r13/boundary-repro/boundary.tcl",
+      "bytes": 1359,
+      "sha256": "5b35f35be548367a8ce613033ada66c04e695c14e3e960730310586f6cf49815"
+    },
+    {
+      "path": "build/r13/boundary-repro/boundary.tsv",
+      "bytes": 1000,
+      "sha256": "63a62fd047a74750ca61a0d9e766c30f681c8c9f139f2ddd200f9b19c5c96b39"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-0-0.png",
+      "bytes": 420,
+      "sha256": "7b6d8b51489cad05b60fae560d34365f21e6d951b70796f035f767c7ef444884"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-0-1.png",
+      "bytes": 421,
+      "sha256": "83c13a42f4fd0eaea0d5a04bc40d3e53867dd7b1d76eb52e5a9cfcc9dc61860a"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-0-208.png",
+      "bytes": 408,
+      "sha256": "52dd4389ed8c92c1bbeef77cf9979f4292300c51eaecec539e4a4b868cea1222"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-0-215.png",
+      "bytes": 380,
+      "sha256": "0634a9b95694acd0e6f70bfea823cba5d8238ca46cf901c56b5c2549ebb65e16"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-0-216.png",
+      "bytes": 380,
+      "sha256": "0634a9b95694acd0e6f70bfea823cba5d8238ca46cf901c56b5c2549ebb65e16"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-0-217.png",
+      "bytes": 380,
+      "sha256": "a492cc6fd6ff017bfce997cf60523d4d38dd85af66b5498a963820f30c0158fb"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-0-248.png",
+      "bytes": 400,
+      "sha256": "6dfd03993572071db6966f3fa920eeb01bf8bf8060647d3bbbfa37f6558fee90"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-0-254.png",
+      "bytes": 418,
+      "sha256": "51bb8babdf8cd6b1f22406d8efedb4796b562fdcde4e7cf7d90911ca45119fbf"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-0-255.png",
+      "bytes": 421,
+      "sha256": "c3836c68f990d378c060e1d45c7449c1090a5a22b8ec1fc29f9d47dc60f8d006"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-1-0.png",
+      "bytes": 421,
+      "sha256": "c3836c68f990d378c060e1d45c7449c1090a5a22b8ec1fc29f9d47dc60f8d006"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-1-1.png",
+      "bytes": 420,
+      "sha256": "be0fd956cdadb1d846517d71695ed35fb05f1ae349e0e3df1e4a29bdefc35e59"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-1-208.png",
+      "bytes": 410,
+      "sha256": "4d866e41209efa671f4901d86ec8ef84a6de738b58cd1fa1a8b88f7ca1f31d7b"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-1-215.png",
+      "bytes": 380,
+      "sha256": "a492cc6fd6ff017bfce997cf60523d4d38dd85af66b5498a963820f30c0158fb"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-1-216.png",
+      "bytes": 380,
+      "sha256": "c732c3bee663b8ccf224b4625014fe73a7be558f6d417018d92182a1cf4d833c"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-1-217.png",
+      "bytes": 380,
+      "sha256": "c732c3bee663b8ccf224b4625014fe73a7be558f6d417018d92182a1cf4d833c"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-1-248.png",
+      "bytes": 380,
+      "sha256": "c732c3bee663b8ccf224b4625014fe73a7be558f6d417018d92182a1cf4d833c"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-1-254.png",
+      "bytes": 416,
+      "sha256": "19d9bfe4a9aa8c98996a733898a70f1508a74e5439d93e4645219cd5f99b419d"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-1-255.png",
+      "bytes": 418,
+      "sha256": "310fcdf4fb2bf7332936d9cdd7123e2a219d02717437665efd42e2289e987c36"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-130-0.png",
+      "bytes": 454,
+      "sha256": "a4ed3a1de2bec7a12855f9ec14e4ceba32ba97ec69e38ff4737faf39c580d5bf"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-130-1.png",
+      "bytes": 454,
+      "sha256": "c67b56776d4fa6c0ba6c98b5dc0ad7836bb07fb05ff5a25fec520d53f31a073d"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-130-208.png",
+      "bytes": 460,
+      "sha256": "eb73bf0bef37b0c40ae027fef816ab6ab9fdc4222355aae35e23ee52478eef93"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-130-215.png",
+      "bytes": 459,
+      "sha256": "7e2755ec18024e23cfd363a9702b2bacc4b91705af2ea6ffd1631dd4868632b8"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-130-216.png",
+      "bytes": 424,
+      "sha256": "e88b892ae6300f84dd1ce43768daac3520b4a2e6ffbd80880205a55c4ee80015"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-130-217.png",
+      "bytes": 462,
+      "sha256": "76e4410f76e3672df78ca28578cb0662659b9cae976e34714be3f11c5cde8f42"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-130-248.png",
+      "bytes": 456,
+      "sha256": "11d501fb772469a84b42710c38fe70a6a95ef532ee1d0d11246d425ecc7e7426"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-130-254.png",
+      "bytes": 458,
+      "sha256": "501ac4944bb0c1b5e611516394c2a0286db48ff422e68352e6a2fcf53214c168"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-130-255.png",
+      "bytes": 458,
+      "sha256": "27e3145054aa64e1cadde06217bb3b233adc7dad7b5ce09636ca17f7adae9d74"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-255-0.png",
+      "bytes": 421,
+      "sha256": "739630f92ca5411b34eb0c116c0e45cf0ec496b0a4ad1463bdfae4c363172548"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-255-1.png",
+      "bytes": 421,
+      "sha256": "da93ef2be37b936aa3b5585cdb9079690cfb3517fa7e5b5d17f6cf8fb84e9d5c"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-255-208.png",
+      "bytes": 403,
+      "sha256": "aed7dca537fe554f6679cd52d978e824e68894ddd49a61b93a5e1b4273e4f9e4"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-255-215.png",
+      "bytes": 380,
+      "sha256": "197d6d921bc663b80dcf4a0aa0d677b7b363256bb2055cc7f4a8c60b05b57045"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-255-216.png",
+      "bytes": 380,
+      "sha256": "197d6d921bc663b80dcf4a0aa0d677b7b363256bb2055cc7f4a8c60b05b57045"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-255-217.png",
+      "bytes": 380,
+      "sha256": "197d6d921bc663b80dcf4a0aa0d677b7b363256bb2055cc7f4a8c60b05b57045"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-255-248.png",
+      "bytes": 404,
+      "sha256": "e7ee45f197a96954a8ef971b4ac383c4ce5f4b9ccde7aa8d80d8f98b0d29ea8a"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-255-254.png",
+      "bytes": 421,
+      "sha256": "bf0f4ab73b7feccf91f56fcb44f53b8cd90ccd4872e5fd52411a93c91673c376"
+    },
+    {
+      "path": "build/r13/sprites-v6/reference-255-255.png",
+      "bytes": 420,
+      "sha256": "a21ec886625108748d5901eefc71fd4b3c86aa5c90662201e2445ebdb5e07c69"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-0-0.bin",
+      "bytes": 212,
+      "sha256": "f36611498295fc4b8c6af58b9a4f3717c5474c52b91d122a80c799c2f8271248"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-0-1.bin",
+      "bytes": 212,
+      "sha256": "419297286533881568566fdf529c2fd84ab6ee40bd287ef8a28c1202fa1cd58c"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-0-208.bin",
+      "bytes": 212,
+      "sha256": "08417ce34a8d6499307462e34bef66acac55f9d94d482ef0432b04e1f5611d97"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-0-215.bin",
+      "bytes": 212,
+      "sha256": "f59194106e93b4b8bfc8b4347ce1f7992e383eef8e1526fce5ee65ba3ed35096"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-0-216.bin",
+      "bytes": 212,
+      "sha256": "f59194106e93b4b8bfc8b4347ce1f7992e383eef8e1526fce5ee65ba3ed35096"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-0-217.bin",
+      "bytes": 212,
+      "sha256": "f59194106e93b4b8bfc8b4347ce1f7992e383eef8e1526fce5ee65ba3ed35096"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-0-248.bin",
+      "bytes": 212,
+      "sha256": "58c2d73a4d2a1c1eb10a606a6e0bf6a201fb8f288fce1cbe0ce5364f7271fb46"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-0-254.bin",
+      "bytes": 212,
+      "sha256": "9ad469657f223dbed8b8089f6a99ed1a914870cda1826740e8edb95b7f99912b"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-0-255.bin",
+      "bytes": 212,
+      "sha256": "076e60bc541e66787851dccf8cc22d7d1afaa64f06ff58b6e6469c63dfe697ef"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-1-0.bin",
+      "bytes": 212,
+      "sha256": "076e60bc541e66787851dccf8cc22d7d1afaa64f06ff58b6e6469c63dfe697ef"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-1-1.bin",
+      "bytes": 212,
+      "sha256": "f36611498295fc4b8c6af58b9a4f3717c5474c52b91d122a80c799c2f8271248"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-1-208.bin",
+      "bytes": 212,
+      "sha256": "bad5b88120910d03d92aaa23117148600f746ffc6babf5b40b6534f8ce8841b8"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-1-215.bin",
+      "bytes": 212,
+      "sha256": "f59194106e93b4b8bfc8b4347ce1f7992e383eef8e1526fce5ee65ba3ed35096"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-1-216.bin",
+      "bytes": 212,
+      "sha256": "f59194106e93b4b8bfc8b4347ce1f7992e383eef8e1526fce5ee65ba3ed35096"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-1-217.bin",
+      "bytes": 212,
+      "sha256": "f59194106e93b4b8bfc8b4347ce1f7992e383eef8e1526fce5ee65ba3ed35096"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-1-248.bin",
+      "bytes": 212,
+      "sha256": "f59194106e93b4b8bfc8b4347ce1f7992e383eef8e1526fce5ee65ba3ed35096"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-1-254.bin",
+      "bytes": 212,
+      "sha256": "15a508bd191f1b982aa090ed69a6d0fc979e7e087de6ddc9ec169dff3c6c2240"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-1-255.bin",
+      "bytes": 212,
+      "sha256": "9ad469657f223dbed8b8089f6a99ed1a914870cda1826740e8edb95b7f99912b"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-130-0.bin",
+      "bytes": 212,
+      "sha256": "e2d80aea5547c0da7657d77a6e088e5d0141e7d679b4760f3e06e515b7fee81f"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-130-1.bin",
+      "bytes": 212,
+      "sha256": "c979f0b032abe1bac005d50a206c8466d860322fd557cc02dc0319b133f7da9e"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-130-208.bin",
+      "bytes": 212,
+      "sha256": "3a599ddb551eafa7bcd8c8b00cb762ac70213764f20fbe2cdf2d6521485f79db"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-130-215.bin",
+      "bytes": 212,
+      "sha256": "2c213c798ff528a73f185e73de4ac39bb39d9d3b9d8fb57eb1e9136b96743e00"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-130-216.bin",
+      "bytes": 212,
+      "sha256": "f59194106e93b4b8bfc8b4347ce1f7992e383eef8e1526fce5ee65ba3ed35096"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-130-217.bin",
+      "bytes": 212,
+      "sha256": "ef6bc4ab408eada40f2645ed6293c3372ee06113278eb4651f454fd5d7afcbc9"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-130-248.bin",
+      "bytes": 212,
+      "sha256": "46aa6348b84df77640f169340fb5cb69ba5ab917d5b88c4d83507d1aefaa0c8a"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-130-254.bin",
+      "bytes": 212,
+      "sha256": "ff005c8f60f46d72e7fe8c9a6e8e3e3152590c90cc670e91a803091e81f076d9"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-130-255.bin",
+      "bytes": 212,
+      "sha256": "e5bee9f02ab8517c83509a69c6ae0f4e1352e73af0a43974b74ce8e9c9a9bbd5"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-255-0.bin",
+      "bytes": 212,
+      "sha256": "419297286533881568566fdf529c2fd84ab6ee40bd287ef8a28c1202fa1cd58c"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-255-1.bin",
+      "bytes": 212,
+      "sha256": "600c713df7bec41fba2888c1bb2dd8e0bfe37be2f6b82bc300a7b351eb81827d"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-255-208.bin",
+      "bytes": 212,
+      "sha256": "e337d7972a50f086895859e35ec6ccd949fc1bfc9c8ccaf7b1efa47a5494bed4"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-255-215.bin",
+      "bytes": 212,
+      "sha256": "f59194106e93b4b8bfc8b4347ce1f7992e383eef8e1526fce5ee65ba3ed35096"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-255-216.bin",
+      "bytes": 212,
+      "sha256": "f59194106e93b4b8bfc8b4347ce1f7992e383eef8e1526fce5ee65ba3ed35096"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-255-217.bin",
+      "bytes": 212,
+      "sha256": "f59194106e93b4b8bfc8b4347ce1f7992e383eef8e1526fce5ee65ba3ed35096"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-255-248.bin",
+      "bytes": 212,
+      "sha256": "97ad4cc6905adf1f7dbed0f4e2392bb3519272178b90aa15a587072a81df54a1"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-255-254.bin",
+      "bytes": 212,
+      "sha256": "076e60bc541e66787851dccf8cc22d7d1afaa64f06ff58b6e6469c63dfe697ef"
+    },
+    {
+      "path": "build/r13/sprites-v6/sigma-255-255.bin",
+      "bytes": 212,
+      "sha256": "f36611498295fc4b8c6af58b9a4f3717c5474c52b91d122a80c799c2f8271248"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/native-ntsc-body-pages.bin",
+      "bytes": 210,
+      "sha256": "dcff2eff62326381515e2f52e13d8f4c1a1fa261198aa0893eb2d1a163bb7fed"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/native-ntsc-body-scrolls.bin",
+      "bytes": 210,
+      "sha256": "c65e3d6eafab057a1d8b958cd9f56d5e128ef04f7fcac5d816d7bda1c5b6f655"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/native-pal-body-pages.bin",
+      "bytes": 210,
+      "sha256": "84b9518838f48fc29318189dc308752e89ae5ef754bca50d5ec321e8bdd5e6ce"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/native-pal-body-scrolls.bin",
+      "bytes": 210,
+      "sha256": "2477a382e8256dbae634567adc98a938ab92aefce4ea29e166c012d9e897e242"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/reference-ntsc-body.tsv",
+      "bytes": 2614,
+      "sha256": "7f8c02c147083ca2447833033741a347675f6dbc232cf270e63e0e6638b17b0d"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/reference-pal-body.tsv",
+      "bytes": 2620,
+      "sha256": "ffa05f4143009bc35b629f79e5603708c803b3965c4b8a023974d92fb4c5ec39"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/native-ntsc.log",
+      "bytes": 33,
+      "sha256": "d07cf3d41f170a603da9f34312caaa4a90bea2f023c53bab71348b69cb1f3750"
+    },
+    {
+      "path": "build/r13/frame-repro-v2/native-pal.log",
+      "bytes": 33,
+      "sha256": "d07cf3d41f170a603da9f34312caaa4a90bea2f023c53bab71348b69cb1f3750"
+    }
+  ],
+  "final_validation": {
+    "generated_files_match_executed_files": true,
+    "all_three_generators_refuse_overwrite": true,
+    "python_syntax_valid": true,
+    "artifact_hashes_verified": 106,
+    "full_product_regression_rerun": false
+  }
+}

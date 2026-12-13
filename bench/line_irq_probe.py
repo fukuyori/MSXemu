@@ -79,6 +79,46 @@ after time 10 nextcase
 set power on
 '''.replace('ROOT', root)
     (out / 'reference.tcl').write_text(tcl, encoding='utf-8')
+    boundary = '''set renderer none
+set throttle off
+set save_settings_on_exit off
+set save_setup_at_exit_depth none
+set f [open {ROOT/boundary.tsv} w]
+set probe_cases {}
+foreach probe_reg9 {0 128 2 130} {
+ foreach probe_target {191 192 211 212 223 224 225 230 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 254 255} {
+  lappend probe_cases [list $probe_reg9 $probe_target]
+ }
+}
+set probe_enabled 0
+proc probe_next {} {
+ global probe_cases probe_reg9 probe_target probe_enabled probe_seen f
+ if {$probe_enabled} {puts $f "$probe_reg9 $probe_target $probe_seen";flush $f}
+ if {[llength $probe_cases] == 0} {close $f;exit}
+ if {[reg PC] ni {16404 16406} || [binary encode hex [debug read_block memory 16400 9]] ne "f33100f0db99c31440"} {
+  puts $f "ERROR: probe ROM did not start";close $f;exit
+ }
+ lassign [lindex $probe_cases 0] probe_reg9 probe_target
+ set probe_cases [lrange $probe_cases 1 end]
+ set probe_seen 0
+ set probe_enabled 1
+ vdpreg 0 4
+ vdpreg 1 64
+ vdpreg 9 $probe_reg9
+ vdpreg 15 1
+ vdpreg 23 0
+ vdpreg 19 $probe_target
+ after time 0.022 probe_next
+}
+proc probe_sample {} {
+ global probe_enabled probe_seen
+ if {$probe_enabled && ([reg A] & 1)} {set probe_seen 1}
+}
+debug breakpoint create -address 16406 -command probe_sample
+after time 10 probe_next
+set power on
+'''.replace('ROOT', root)
+    (out / 'boundary.tcl').write_text(boundary, encoding='utf-8')
 
 
 if __name__ == '__main__':
