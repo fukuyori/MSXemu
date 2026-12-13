@@ -38,6 +38,9 @@ graphics modes and commands in non-bitmap modes. Both MSX2 and MSX2+ retain
 per-line palette and mode colors in RGB output. G6/G7 transitions account for
 the alternating 64 KiB VRAM banks while preserving the logical address view in
 legacy states. See [CPU-visible VR/HR boundaries and scanline limits](vdp-r14.md).
+Command pixel rounding, coordinate boundaries, CPU transfers and STOP are
+covered by [R15 checks](commands-r15.md); timing and eager non-CPU updates retain
+the documented approximations.
 MSX-MUSIC has its
 ROM and write ports, without sound. Interlace, R#18 display adjustment and horizontal text-mode scrolling
 are excluded. The standard MSX2+ profile retains WTE without adding CPU waits

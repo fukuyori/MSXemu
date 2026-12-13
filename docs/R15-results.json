@@ -1,0 +1,2696 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "a0d5b929c34bd4847b087e9223043dbe86cc8049",
+  "status": "R15-complete",
+  "cpu_probe_datasets": {
+    "main-before": {
+      "cases": 124,
+      "vram_different_cases": 36,
+      "raw_register_different_cases": 24,
+      "reserved_input_only_register_differences": 0,
+      "defined_reference_matches_excluding_eager_stop": 8,
+      "eager_stop_cases": 4,
+      "aggregate_sha256": {
+        "native": "969d33312f94a94ba276d897b55a334a5fec5a6e23203cba8af88bbde0631c77",
+        "reference": "91086c7d1213bf1b4841ce386a115dfb6548e9b2a29ac16af6334fb0eb177dcf",
+        "seed": "8d92089f9ea02919c7368d01f6e7ab04e0af83dba4c7c5d5064fd0827ccd0df6"
+      }
+    },
+    "vertical-before": {
+      "cases": 88,
+      "vram_different_cases": 48,
+      "raw_register_different_cases": 88,
+      "reserved_input_only_register_differences": 0,
+      "defined_reference_matches_excluding_eager_stop": 0,
+      "eager_stop_cases": 0,
+      "aggregate_sha256": {
+        "native": "18c3b0d7b1df1dc4f73b31973e6a0f6a6026c3275fea1b79f9bcc220cd6b5209",
+        "reference": "0b083a7cb5386c238dcb633eb1e3b21c3609e0c15c5fcca09181cd4a32096f18",
+        "seed": "c6b74101855da02d470b30cb4d8d9d793abe239e913482d293679bf0bf618a0e"
+      }
+    },
+    "line-before": {
+      "cases": 96,
+      "vram_different_cases": 32,
+      "raw_register_different_cases": 0,
+      "reserved_input_only_register_differences": 0,
+      "defined_reference_matches_excluding_eager_stop": 0,
+      "eager_stop_cases": 0,
+      "aggregate_sha256": {
+        "native": "ebc7a600f348bbeafb2977d78a36d7607c3b220333b905599f9f38debcda0286",
+        "reference": "abe65b58b766775674e23f26a267d95d4c83fe02f59287c290bda5826716af42",
+        "seed": "cfadd44a103cbd6d5726fa07b27d7aad2f67ed3930ff96901c486a5beaf7e723"
+      }
+    },
+    "line-clip-before": {
+      "cases": 104,
+      "vram_different_cases": 0,
+      "raw_register_different_cases": 4,
+      "reserved_input_only_register_differences": 0,
+      "defined_reference_matches_excluding_eager_stop": 100,
+      "eager_stop_cases": 0,
+      "aggregate_sha256": {
+        "native": "47ce7fcae75ac1acf58981ea1c58d30330a7a82227140e9859ea9178dd4c45a8",
+        "reference": "f21c220db11ed0124e92f899d6f771ddbe66280775f8b028ed2c467da3c3bd0c",
+        "seed": "38ad4ad4d56a9f8e0a9aeb8670fa7acfe84939b39d7af9917a777ab71c96df30"
+      }
+    },
+    "x-edge-before": {
+      "cases": 96,
+      "vram_different_cases": 36,
+      "raw_register_different_cases": 42,
+      "reserved_input_only_register_differences": 24,
+      "defined_reference_matches_excluding_eager_stop": 48,
+      "eager_stop_cases": 0,
+      "aggregate_sha256": {
+        "native": "0a39a3a68347affbf0b530c585f818b575632fd4b8dad23125efdc8bc97d47c3",
+        "reference": "2dedd1b00278a91f25699e5edeb429494d2d56e738aede6bebfeb8323e1358b5",
+        "seed": "923e7b6f57e85481ee88d7db38df61cf5ac87e960fb712b38b5e31799ee910f3"
+      }
+    },
+    "x-left-before": {
+      "cases": 96,
+      "vram_different_cases": 36,
+      "raw_register_different_cases": 42,
+      "reserved_input_only_register_differences": 24,
+      "defined_reference_matches_excluding_eager_stop": 48,
+      "eager_stop_cases": 0,
+      "aggregate_sha256": {
+        "native": "e64732cf54d8ae752755d9220c575c23489571734c3cbaec3a66e9b4be5968da",
+        "reference": "d670d4eb0061758c8a93f24d009ea018a2160dea2c0a9224a1aec3efcbbc90b8",
+        "seed": "923e7b6f57e85481ee88d7db38df61cf5ac87e960fb712b38b5e31799ee910f3"
+      }
+    },
+    "main-product": {
+      "cases": 124,
+      "vram_different_cases": 4,
+      "raw_register_different_cases": 4,
+      "reserved_input_only_register_differences": 0,
+      "defined_reference_matches_excluding_eager_stop": 120,
+      "eager_stop_cases": 4,
+      "aggregate_sha256": {
+        "native": "38eafccab75d7a27ca05f520e85842321a0d223c0d21dd58cbc503a74ac59620",
+        "reference": "bd539d4f59c5b0e2580eefb2f6c642a4651a9c4bdceaa8423578a442df5cf953",
+        "seed": "8d92089f9ea02919c7368d01f6e7ab04e0af83dba4c7c5d5064fd0827ccd0df6"
+      }
+    },
+    "vertical-product": {
+      "cases": 88,
+      "vram_different_cases": 0,
+      "raw_register_different_cases": 0,
+      "reserved_input_only_register_differences": 0,
+      "defined_reference_matches_excluding_eager_stop": 88,
+      "eager_stop_cases": 0,
+      "aggregate_sha256": {
+        "native": "0d89038dc846a194962f5c0477263a4b95872d7f10752556851903fbca61c107",
+        "reference": "79302edd65077ff5c0cf1ca841ea1148107b51cf3090b412614386cdc9f52ba9",
+        "seed": "c6b74101855da02d470b30cb4d8d9d793abe239e913482d293679bf0bf618a0e"
+      }
+    },
+    "line-product": {
+      "cases": 104,
+      "vram_different_cases": 0,
+      "raw_register_different_cases": 0,
+      "reserved_input_only_register_differences": 0,
+      "defined_reference_matches_excluding_eager_stop": 104,
+      "eager_stop_cases": 0,
+      "aggregate_sha256": {
+        "native": "02df6ba5564cfa03550e0e9f30b473dc1b51b82bc5dc0f7f0e9263e69c92a684",
+        "reference": "f21c220db11ed0124e92f899d6f771ddbe66280775f8b028ed2c467da3c3bd0c",
+        "seed": "38ad4ad4d56a9f8e0a9aeb8670fa7acfe84939b39d7af9917a777ab71c96df30"
+      }
+    },
+    "x-edge-product": {
+      "cases": 96,
+      "vram_different_cases": 0,
+      "raw_register_different_cases": 24,
+      "reserved_input_only_register_differences": 24,
+      "defined_reference_matches_excluding_eager_stop": 96,
+      "eager_stop_cases": 0,
+      "aggregate_sha256": {
+        "native": "88062f15d94ca142b18db17c35e240ba4bbd63c0f18f571cf9e124fcfd04c503",
+        "reference": "2dedd1b00278a91f25699e5edeb429494d2d56e738aede6bebfeb8323e1358b5",
+        "seed": "923e7b6f57e85481ee88d7db38df61cf5ac87e960fb712b38b5e31799ee910f3"
+      }
+    },
+    "x-left-product": {
+      "cases": 96,
+      "vram_different_cases": 0,
+      "raw_register_different_cases": 24,
+      "reserved_input_only_register_differences": 24,
+      "defined_reference_matches_excluding_eager_stop": 96,
+      "eager_stop_cases": 0,
+      "aggregate_sha256": {
+        "native": "224ad18cbccebe53185eb5d70679c131ff15c7a1c783c0a548848a4bf4c38d92",
+        "reference": "d670d4eb0061758c8a93f24d009ea018a2160dea2c0a9224a1aec3efcbbc90b8",
+        "seed": "923e7b6f57e85481ee88d7db38df61cf5ac87e960fb712b38b5e31799ee910f3"
+      }
+    },
+    "reuse-y-check": {
+      "cases": 48,
+      "defined_reference_matches": 40,
+      "pending_scope_cases": 4,
+      "vram_different_cases": 4,
+      "raw_register_different_cases": 8,
+      "aggregate_sha256": {
+        "native": "3ae2618db8b955e41fe4ca8fa55463c01da3d8c5fa265434346caed403011ba0",
+        "reference": "6826c903da0699bb1a2b2aa22babe0a89a2cfc574bacd79d401dfe1acf1b5452",
+        "seed": "b485b6779cc3f0abd573341fa88d866e49742275a7dd43ff629b389f99dd321b"
+      }
+    },
+    "reuse-y-counter-fixed": {
+      "cases": 48,
+      "defined_reference_matches": 44,
+      "pending_scope_cases": 4,
+      "vram_different_cases": 4,
+      "raw_register_different_cases": 4,
+      "aggregate_sha256": {
+        "native": "6c932df9b904c3a08caf59c065dfd6fa92dc3c71011ab64869385bfd0aad3216",
+        "reference": "6826c903da0699bb1a2b2aa22babe0a89a2cfc574bacd79d401dfe1acf1b5452",
+        "seed": "b485b6779cc3f0abd573341fa88d866e49742275a7dd43ff629b389f99dd321b"
+      }
+    },
+    "reuse-down-final": {
+      "cases": 24,
+      "defined_reference_matches": 24,
+      "pending_scope_cases": 0,
+      "vram_different_cases": 0,
+      "raw_register_different_cases": 0,
+      "aggregate_sha256": {
+        "native": "553370dc41e24360d61340156b42e7ada2d6aa54b11b993f0bcfaaa987ceed02",
+        "reference": "4a3dfb91ddf2484de172fbe4a2a023ca0af3692ab7c5002f81a200463b049c24",
+        "seed": "c476f23e5d74815321aeb0b4b378cc48ac5224d1fffef5193648f24cda2cd928"
+      }
+    }
+  },
+  "before_source_versions": {
+    "main-before, vertical-before, line-before": "R14 commit a0d5b92 product",
+    "line-clip-before, x-edge-before, x-left-before": "R15 first geometry checkpoint retained in build/r15/validation"
+  },
+  "probe_preconditions": "128 KiB VR=1; 32 KiB cart page 2 selected; settle mode before debugger fixtures. Pilot/cpu-v2/cpu-v3 before correcting these preconditions are not product-defect evidence.",
+  "regression": {
+    "full_suite_passed_groups": 29,
+    "groups": [
+      {
+        "name": "core 2075 assertions",
+        "passed": true,
+        "seconds": 0.075
+      },
+      {
+        "name": "upstream Z80 default wait regression 61 assertions",
+        "passed": true,
+        "seconds": 0.034
+      },
+      {
+        "name": "keyboard / controls / quick states / palette 29 assertions",
+        "passed": true,
+        "seconds": 0.547
+      },
+      {
+        "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+        "passed": true,
+        "seconds": 0.101
+      },
+      {
+        "name": "large MegaROM ceilings / highest banks / ZIP and auto / snapshots / rejection",
+        "passed": true,
+        "seconds": 5.489
+      },
+      {
+        "name": "all primary/subslot combinations / AY period zero and retrigger",
+        "passed": true,
+        "seconds": 0.102
+      },
+      {
+        "name": "four video modes / sprites independent reference",
+        "passed": true,
+        "seconds": 0.476
+      },
+      {
+        "name": "16 AY envelopes / PCM independent reference",
+        "passed": true,
+        "seconds": 1.083
+      },
+      {
+        "name": "snapshot restart / rejection / identity / ZIP / CLI",
+        "passed": true,
+        "seconds": 5.526
+      },
+      {
+        "name": "invalid CLI / ambiguous ZIP / oversized input",
+        "passed": true,
+        "seconds": 0.804
+      },
+      {
+        "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+        "passed": true,
+        "seconds": 1.861
+      },
+      {
+        "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+        "passed": true,
+        "seconds": 0.134
+      },
+      {
+        "name": "V9938/V9958 FH pulse / IRQ / mode and scroll boundaries / snapshots 270 assertions",
+        "passed": true,
+        "seconds": 2.261
+      },
+      {
+        "name": "PAL/NTSC transitions / FH / vertical blank / PCM / snapshots and pre-PAL migration",
+        "passed": true,
+        "seconds": 16.483
+      },
+      {
+        "name": "V9938/V9958 CPU palette/control latches / RGB history / legacy pending-write bridge",
+        "passed": true,
+        "seconds": 15.57
+      },
+      {
+        "name": "V9938/V9958 S#2 VR/HR / 192-line canvas / whole-line rendering boundaries",
+        "passed": true,
+        "seconds": 0.842
+      },
+      {
+        "name": "V9938/V9958 CPU cross-mode VRAM banks / full logical view / snapshots",
+        "passed": true,
+        "seconds": 7.526
+      },
+      {
+        "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+        "passed": true,
+        "seconds": 2.663
+      },
+      {
+        "name": "V9938/V9958 CPU commands / measured pixels and counters / CE and TR / documented eager STOP",
+        "passed": true,
+        "seconds": 21.157
+      },
+      {
+        "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+        "passed": true,
+        "seconds": 1.593
+      },
+      {
+        "name": "V9938/V9958 Y boundary transfer snapshots / full result counters / completed TR",
+        "passed": true,
+        "seconds": 5.651
+      },
+      {
+        "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+        "passed": true,
+        "seconds": 2.871
+      },
+      {
+        "name": "V9958 horizontal scroll / YJK and YAE / RGB independent reference",
+        "passed": true,
+        "seconds": 1.218
+      },
+      {
+        "name": "V9958 non-bitmap commands / silent MSX-MUSIC ports / identification",
+        "passed": true,
+        "seconds": 0.15
+      },
+      {
+        "name": "V9958 RGB and scroll snapshots / palette history / Stage 4 migration",
+        "passed": true,
+        "seconds": 1.147
+      },
+      {
+        "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch",
+        "passed": true,
+        "seconds": 12.923
+      },
+      {
+        "name": "MSX2 CLI options",
+        "passed": true,
+        "seconds": 0.28
+      },
+      {
+        "name": "Japanese C-BIOS / guest IDs / state isolation / wrapper / keyboard",
+        "passed": true,
+        "seconds": 46.032
+      },
+      {
+        "name": "MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll",
+        "passed": true,
+        "seconds": 10.027
+      }
+    ],
+    "cpu_reference_cases_both_models": 1056,
+    "documented_eager_stop_cases_both_models": 8,
+    "boundary_snapshot_cases": 12,
+    "boundary_snapshot_same_and_new_process_byte_exact": true,
+    "coverage_note": "All 29 groups executed together after the final RECT-END carry fix, including reused downward coordinates and integrated boundary snapshots."
+  },
+  "timing": {
+    "coefficients_changed": false,
+    "observation": "Actual CE loop poll count includes fixed setup/readback overhead; not VDP bus-cycle or per-byte timing. Estimates remain uncalibrated.",
+    "samples": [
+      {
+        "mode": 12,
+        "case": "point",
+        "native_ce_polls": 1,
+        "reference_ce_polls": 1
+      },
+      {
+        "mode": 12,
+        "case": "lmmm-overlap",
+        "native_ce_polls": 9,
+        "reference_ce_polls": 7
+      },
+      {
+        "mode": 12,
+        "case": "hmmv",
+        "native_ce_polls": 2,
+        "reference_ce_polls": 1
+      },
+      {
+        "mode": 12,
+        "case": "lmmv-display-on",
+        "native_ce_polls": 415,
+        "reference_ce_polls": 527
+      },
+      {
+        "mode": 16,
+        "case": "point",
+        "native_ce_polls": 1,
+        "reference_ce_polls": 1
+      },
+      {
+        "mode": 16,
+        "case": "lmmm-overlap",
+        "native_ce_polls": 9,
+        "reference_ce_polls": 7
+      },
+      {
+        "mode": 16,
+        "case": "hmmv",
+        "native_ce_polls": 1,
+        "reference_ce_polls": 1
+      },
+      {
+        "mode": 16,
+        "case": "lmmv-display-on",
+        "native_ce_polls": 415,
+        "reference_ce_polls": 470
+      },
+      {
+        "mode": 20,
+        "case": "point",
+        "native_ce_polls": 1,
+        "reference_ce_polls": 1
+      },
+      {
+        "mode": 20,
+        "case": "lmmm-overlap",
+        "native_ce_polls": 9,
+        "reference_ce_polls": 7
+      },
+      {
+        "mode": 20,
+        "case": "hmmv",
+        "native_ce_polls": 2,
+        "reference_ce_polls": 1
+      },
+      {
+        "mode": 20,
+        "case": "lmmv-display-on",
+        "native_ce_polls": 415,
+        "reference_ce_polls": 530
+      },
+      {
+        "mode": 28,
+        "case": "point",
+        "native_ce_polls": 1,
+        "reference_ce_polls": 1
+      },
+      {
+        "mode": 28,
+        "case": "lmmm-overlap",
+        "native_ce_polls": 9,
+        "reference_ce_polls": 7
+      },
+      {
+        "mode": 28,
+        "case": "hmmv",
+        "native_ce_polls": 4,
+        "reference_ce_polls": 3
+      },
+      {
+        "mode": 28,
+        "case": "lmmv-display-on",
+        "native_ce_polls": 415,
+        "reference_ce_polls": 530
+      }
+    ]
+  },
+  "native_trials": {
+    "command-msx2-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 3.9303757999987283,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "46d119e4ff2f120bf9cc757db82d74539aa2d00f08b75d1c9d4254c6c490a5cd"
+      },
+      "result": {
+        "bytes": 29969,
+        "sha256": "0ea17a0ebde4122f412526b5cc87d62392bab3f851edaa44f87958360035ccea"
+      }
+    },
+    "command-msx2-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 10.755833600000187,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "46d119e4ff2f120bf9cc757db82d74539aa2d00f08b75d1c9d4254c6c490a5cd"
+      },
+      "result": {
+        "bytes": 29940,
+        "sha256": "5d1f9f29e29d829eed1538d89260356094a5cc2356f2568ff744e6e4151afb6f"
+      }
+    },
+    "command-msx2plus-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 6.588315400000283,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "ec44c84db9e9123135edbe3c865dc536a62448bf7388189b52e560cd482dc355"
+      },
+      "result": {
+        "bytes": 30006,
+        "sha256": "6d06de8343f2d01a4b87f7af6901917f20e81041ea28f4a7828dfe0ee16f15d4"
+      }
+    },
+    "command-msx2plus-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 10.932723300000362,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "ec44c84db9e9123135edbe3c865dc536a62448bf7388189b52e560cd482dc355"
+      },
+      "result": {
+        "bytes": 29978,
+        "sha256": "c632b68195c07cd0d50912a4ecce2a4fd7242323d435c3c554d4c149007d4e23"
+      }
+    },
+    "jailbreak-msx2-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 6.344634599998244,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "dd3b0e67c3b1fd71fbb2276a44d50d9adcc90811b6d8af67add65951a5f0e122"
+      },
+      "result": {
+        "bytes": 29802,
+        "sha256": "34a3dd7fb23bf6c465f3522f072dc03de0755840867024614f08eaf1822aea1b"
+      }
+    },
+    "jailbreak-msx2-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 12.881303499998467,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "dd3b0e67c3b1fd71fbb2276a44d50d9adcc90811b6d8af67add65951a5f0e122"
+      },
+      "result": {
+        "bytes": 29774,
+        "sha256": "43c077e4d5c9b1f29359c6fb497926ea46d9d4d79703f5b1bc99a83dd3c8390b"
+      }
+    },
+    "jailbreak-msx2plus-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 4.701385799999116,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "ecc6ac33a6f1296670dcfb0c57045ca2c59cf5ef1d34c355d38e79c816291b1f"
+      },
+      "result": {
+        "bytes": 29839,
+        "sha256": "f0a2733d81bedb43f1114ebe3cfe4887e7ba62d31469acaebb4cef0f47240f5e"
+      }
+    },
+    "jailbreak-msx2plus-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 12.829593999998906,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "ecc6ac33a6f1296670dcfb0c57045ca2c59cf5ef1d34c355d38e79c816291b1f"
+      },
+      "result": {
+        "bytes": 29811,
+        "sha256": "22446f8cfb5f36c683ddf01e913abc0aa1feacc09b30f3a7ef8697c975585d1d"
+      }
+    }
+  },
+  "jailbreak_counterfactual": {
+    "ntsc": {
+      "native": {
+        "63": 180,
+        "31": 30
+      },
+      "reference": {
+        "63": 207,
+        "31": 3
+      }
+    },
+    "pal": {
+      "native": {
+        "63": 210
+      },
+      "reference": {
+        "63": 210
+      }
+    }
+  },
+  "snapshot": {
+    "format": "SIGMSX02",
+    "bytes": 1265310,
+    "layout_changed": false,
+    "counter_strategy": "Result SY/DY retain carry; existing wrapped CMD-Y remains in its prior range. No field or migration flag added."
+  },
+  "source_hashes": {
+    "bench/vdp_command_probe.py": {
+      "bytes": 12799,
+      "sha256": "4018716418d236121302e13b82190bef09102d6ef949b52bd0385d8bde92142f"
+    },
+    "src/v9938.fs": {
+      "bytes": 27791,
+      "sha256": "e0cdb6032f4f90b47007e24cec76d4ab74032c323abd496cac3b17e63623731f"
+    },
+    "tests/command_boundaries.py": {
+      "bytes": 3434,
+      "sha256": "dc6f9b65362cb2ef7ca8e4b44b49fe682b31f8ec6d4604fee4254edf2cfc2601"
+    },
+    "tests/command_cpu.py": {
+      "bytes": 2548,
+      "sha256": "a474a32e6a6cb36ce1295e7be1a8814a101e5fe94c34bd6f2adb93652177dd0d"
+    },
+    "tests/validate.py": {
+      "bytes": 42234,
+      "sha256": "235136c00f90e23ee5c79212dc101e02ca7491518a9053be6d0ee3c2c73b7130"
+    },
+    "tests/vdp-command-reference.json": {
+      "bytes": 41917,
+      "sha256": "231872c57209c0daf7394c49eb635a8d3a7fc992eb55f9f669ad97b724bf8688"
+    },
+    "tests/vdp_commands.py": {
+      "bytes": 15571,
+      "sha256": "62274b6cfdaedbdeccaae53c7194a564c3b449d085b4d91d36ce966af4919b50"
+    }
+  },
+  "artifacts": {
+    "build/r15/main-before/cases.json": {
+      "bytes": 31149,
+      "sha256": "c4e4c9c00bc492151b4d4d908736096af410bc8d4506636e1a5bf79877be2d44"
+    },
+    "build/r15/main-before/comparison.json": {
+      "bytes": 123579,
+      "sha256": "b156afdbf116bc4daa754c56ca67eb39a54fae0b8a398285a833529d9c4e36ad"
+    },
+    "build/r15/main-before/probe.rom": {
+      "bytes": 32768,
+      "sha256": "89a6690c65d5c4a51c3234ced29726011a826d793e8a1122256dac814b79f4c2"
+    },
+    "build/r15/main-before/sigma.fs": {
+      "bytes": 20483,
+      "sha256": "a6090749d12d320f98aab7b37e0dd04c08dda49755b732fcfa1bfa56a443a399"
+    },
+    "build/r15/main-before/reference.tcl": {
+      "bytes": 1083,
+      "sha256": "a8f4a93f4f86b53810db8a5cfd77ed8b7c1f87c3b147d6090dbdb83829e50b03"
+    },
+    "build/r15/main-before/native.log": {
+      "bytes": 19,
+      "sha256": "f12699a970f0886b15d9a8819dd6d883e004ab72da3e6e9cdece17eecd058df7"
+    },
+    "build/r15/main-before/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/main-before/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r15/vertical-before/cases.json": {
+      "bytes": 21161,
+      "sha256": "dc0cdb56d531103fb490b4b51e6badc90a33f34fe9300cca436dca7861caef9b"
+    },
+    "build/r15/vertical-before/comparison.json": {
+      "bytes": 86825,
+      "sha256": "4c3063d49163ca3ab4de1282e3ce3dd44b41045a8c0b13772e3362e219f95c72"
+    },
+    "build/r15/vertical-before/probe.rom": {
+      "bytes": 32768,
+      "sha256": "da5471906902f89c60eaf93be08c388b6b8c85609ca565c74a09e8cd74df8e1d"
+    },
+    "build/r15/vertical-before/sigma.fs": {
+      "bytes": 15479,
+      "sha256": "2de958ab782286d98ecd9d66df383403712d21f2302e594d398e51995e273565"
+    },
+    "build/r15/vertical-before/reference.tcl": {
+      "bytes": 1087,
+      "sha256": "01699b9b16cd3881dc3de2ed610ce28e12139d98db2ec5f4589d0d5ffbf93e0a"
+    },
+    "build/r15/vertical-before/native.log": {
+      "bytes": 18,
+      "sha256": "805f23279aa6782651dfda725ad38098a4c2fb06e95e8bb710f9f96b014db71a"
+    },
+    "build/r15/vertical-before/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/vertical-before/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r15/line-before/cases.json": {
+      "bytes": 24869,
+      "sha256": "2e4eb611ec5e9acb785e9e76fc8b36b67497009267f404db73951423ba675352"
+    },
+    "build/r15/line-before/comparison.json": {
+      "bytes": 96173,
+      "sha256": "15502c343d3ec3055ffbf32987dc14517839c03b56a68271b46a13230b33d9a3"
+    },
+    "build/r15/line-before/probe.rom": {
+      "bytes": 32768,
+      "sha256": "f411332ea2c3f88871f460fd49f23c5f6e4fd7cbb29e40017e5398150f10f621"
+    },
+    "build/r15/line-before/sigma.fs": {
+      "bytes": 16019,
+      "sha256": "3570c228e4a671fcf12834bd4c5a45dd37d5a2f45f5bed32adea8709c1a55263"
+    },
+    "build/r15/line-before/reference.tcl": {
+      "bytes": 1083,
+      "sha256": "25386c02e4193d02ac69350313a5e39e0bfaad88cca8e6616080eb61680fb786"
+    },
+    "build/r15/line-before/native.log": {
+      "bytes": 18,
+      "sha256": "bbb3fa28acaaf2a9aa826b4a2e31371779aff8ebe7c2743b34fa0b9a8894c51b"
+    },
+    "build/r15/line-before/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/line-before/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r15/line-clip-before/cases.json": {
+      "bytes": 26989,
+      "sha256": "51c1092db16499a4111bd717267a6c268528320d98a97bfb4f1ef4b049cbc9db"
+    },
+    "build/r15/line-clip-before/comparison.json": {
+      "bytes": 110380,
+      "sha256": "4be86e2699095bd10c720b3f42dc095c4f133aef406c96b88a95529a82d39de7"
+    },
+    "build/r15/line-clip-before/probe.rom": {
+      "bytes": 32768,
+      "sha256": "5c9d06abc132bc5e0b6f3e3c41286c2e5692fdbd9dae5cfc98db1a7333725d1e"
+    },
+    "build/r15/line-clip-before/sigma.fs": {
+      "bytes": 18327,
+      "sha256": "9c08eef77491f8cbb6b96fe0644c3cd0d62cecbab953ae3e1f3fa88f5566b80b"
+    },
+    "build/r15/line-clip-before/reference.tcl": {
+      "bytes": 1088,
+      "sha256": "c62ccc7cb035a44c20cf2a1c36c8c6af208e1cf176952ac9bc2098aacc420507"
+    },
+    "build/r15/line-clip-before/native.log": {
+      "bytes": 19,
+      "sha256": "c72067ae4f959c40d6406df1099a27b075bca3453f9e4a7d7372cf05d98b907d"
+    },
+    "build/r15/line-clip-before/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/line-clip-before/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r15/x-edge-before/cases.json": {
+      "bytes": 23181,
+      "sha256": "67425e9517a2788617d3a212990cb1d1fba567d7cb14d2a489b51e878027754d"
+    },
+    "build/r15/x-edge-before/comparison.json": {
+      "bytes": 100017,
+      "sha256": "6d680ea580d396fb4aae82debbb234b349af421876aec19fca30ab52994661ab"
+    },
+    "build/r15/x-edge-before/probe.rom": {
+      "bytes": 32768,
+      "sha256": "189d6b86bba83bc30d26abe413013c1770fc2b654f17f0e8e3709e4f24668548"
+    },
+    "build/r15/x-edge-before/sigma.fs": {
+      "bytes": 16404,
+      "sha256": "7fef9aadf83e9d880ff7374b9dcf5a1ffaeee0fd9be0fc8a7bc2add20c535154"
+    },
+    "build/r15/x-edge-before/reference.tcl": {
+      "bytes": 1085,
+      "sha256": "36c46c815dba0da27259fb1a37035569153f0e461da3504d42b3d4739964bb1a"
+    },
+    "build/r15/x-edge-before/native.log": {
+      "bytes": 18,
+      "sha256": "bbb3fa28acaaf2a9aa826b4a2e31371779aff8ebe7c2743b34fa0b9a8894c51b"
+    },
+    "build/r15/x-edge-before/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/x-edge-before/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r15/x-left-before/cases.json": {
+      "bytes": 23181,
+      "sha256": "5c8e1fca1471768bd19f5789c08fbb09da9aa67e3f3e38256b93c4dc22537119"
+    },
+    "build/r15/x-left-before/comparison.json": {
+      "bytes": 100128,
+      "sha256": "502a3b3f52b59534400958d6a191467732f07bc03b865f47afd947d7da8ece79"
+    },
+    "build/r15/x-left-before/probe.rom": {
+      "bytes": 32768,
+      "sha256": "a91be386d5f25359f5f667bb5c9af69717dd5f2b058f5c95b2d82193730aa435"
+    },
+    "build/r15/x-left-before/sigma.fs": {
+      "bytes": 16404,
+      "sha256": "af4645ba0bd03b5629f08603273ce779fe38da60348c06be6b79c2a2ea19a212"
+    },
+    "build/r15/x-left-before/reference.tcl": {
+      "bytes": 1085,
+      "sha256": "514eecf0d565ee6de254c59e7ea5d6df68da8c46b428a9880524624678f2c3cf"
+    },
+    "build/r15/x-left-before/native.log": {
+      "bytes": 18,
+      "sha256": "bbb3fa28acaaf2a9aa826b4a2e31371779aff8ebe7c2743b34fa0b9a8894c51b"
+    },
+    "build/r15/x-left-before/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/x-left-before/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r15/main-product/cases.json": {
+      "bytes": 31149,
+      "sha256": "c4e4c9c00bc492151b4d4d908736096af410bc8d4506636e1a5bf79877be2d44"
+    },
+    "build/r15/main-product/comparison.json": {
+      "bytes": 130862,
+      "sha256": "ea73b6e092e2fd6d22dc76a2042147b1ca03f56354bbe5d1ca6537f3cc050697"
+    },
+    "build/r15/main-product/probe.rom": {
+      "bytes": 32768,
+      "sha256": "c6b08e4a796ca681fdec15b8f5d13ad7692f98330a34e30b290c77851ccf2cd2"
+    },
+    "build/r15/main-product/sigma.fs": {
+      "bytes": 20731,
+      "sha256": "d846669512c4fbfd5537a7df9ca0503c6229f069119d7ab76d55ead994ef0486"
+    },
+    "build/r15/main-product/reference.tcl": {
+      "bytes": 1084,
+      "sha256": "58fab0bf8ebf06e12aa3ab598792bcc764708b124e9514fe8b2824fa076d0c69"
+    },
+    "build/r15/main-product/native.log": {
+      "bytes": 17,
+      "sha256": "0e79bbb2fae39099d920453caaa5ad8a240199debd6168a15fe1243e6795f688"
+    },
+    "build/r15/main-product/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/main-product/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r15/vertical-product/cases.json": {
+      "bytes": 21161,
+      "sha256": "dc0cdb56d531103fb490b4b51e6badc90a33f34fe9300cca436dca7861caef9b"
+    },
+    "build/r15/vertical-product/comparison.json": {
+      "bytes": 92101,
+      "sha256": "2580b969a87e9242d4bca6a39d52523b76be649a60f8b870708ddaf161f37fa6"
+    },
+    "build/r15/vertical-product/probe.rom": {
+      "bytes": 32768,
+      "sha256": "307a8c30161ba368bf100076a4be1c974f781e2286a7585c4df182a9bbc83327"
+    },
+    "build/r15/vertical-product/sigma.fs": {
+      "bytes": 15655,
+      "sha256": "897d890cadc87b69aebc3c2a38639ea2418a073dd1d9eb576d414de20b0c46fd"
+    },
+    "build/r15/vertical-product/reference.tcl": {
+      "bytes": 1088,
+      "sha256": "018945a98bab11cfbc392024cd993bfdd9a6a5a2530c55b84f55eaa6a9daa059"
+    },
+    "build/r15/vertical-product/native.log": {
+      "bytes": 16,
+      "sha256": "8700d6ced55ccddc9c14c017141f042a38be36dd5d6130ef168b0f2eaca2b37b"
+    },
+    "build/r15/vertical-product/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/vertical-product/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r15/line-product/cases.json": {
+      "bytes": 26989,
+      "sha256": "51c1092db16499a4111bd717267a6c268528320d98a97bfb4f1ef4b049cbc9db"
+    },
+    "build/r15/line-product/comparison.json": {
+      "bytes": 110380,
+      "sha256": "65b1b8b41392e02334443856242071ecd83863f12e4c1d1bc9e5bcd4c63eae72"
+    },
+    "build/r15/line-product/probe.rom": {
+      "bytes": 32768,
+      "sha256": "5c9d06abc132bc5e0b6f3e3c41286c2e5692fdbd9dae5cfc98db1a7333725d1e"
+    },
+    "build/r15/line-product/sigma.fs": {
+      "bytes": 17491,
+      "sha256": "ff41c809771df8cf96390acdb2450c2b8ab0a479c8a582c6890e1f6927ff2fe9"
+    },
+    "build/r15/line-product/reference.tcl": {
+      "bytes": 1084,
+      "sha256": "dcdc08dbb3c602b06b04f9ed4d73520f2426a52a84571bd1ecf9510f11cde1d7"
+    },
+    "build/r15/line-product/native.log": {
+      "bytes": 17,
+      "sha256": "b17701cc7dd7ea37b2f0c8f2ffb2ae638b3d8005328bb116bb32dafff865ccca"
+    },
+    "build/r15/line-product/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/line-product/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r15/x-edge-product/cases.json": {
+      "bytes": 23181,
+      "sha256": "67425e9517a2788617d3a212990cb1d1fba567d7cb14d2a489b51e878027754d"
+    },
+    "build/r15/x-edge-product/comparison.json": {
+      "bytes": 99923,
+      "sha256": "9ab607a3a55aafff2f2bb2549acfd5cf708fb059d13eab7666dbb1b96ece68ec"
+    },
+    "build/r15/x-edge-product/probe.rom": {
+      "bytes": 32768,
+      "sha256": "189d6b86bba83bc30d26abe413013c1770fc2b654f17f0e8e3709e4f24668548"
+    },
+    "build/r15/x-edge-product/sigma.fs": {
+      "bytes": 16597,
+      "sha256": "9fa5313222f714d177b3cf2e98f3bfb6809ae78378be8d74f9eb4f84e5456e1d"
+    },
+    "build/r15/x-edge-product/reference.tcl": {
+      "bytes": 1086,
+      "sha256": "b036fb49d706e0be86c0d08c84f43258081a9e1d29ddcdb779ee2d127681b5c7"
+    },
+    "build/r15/x-edge-product/native.log": {
+      "bytes": 16,
+      "sha256": "6b852e2745c2074cc3b4f5dcbd055a71e105e19bddafd57f915c97403b43f27d"
+    },
+    "build/r15/x-edge-product/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/x-edge-product/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r15/x-left-product/cases.json": {
+      "bytes": 23181,
+      "sha256": "5c8e1fca1471768bd19f5789c08fbb09da9aa67e3f3e38256b93c4dc22537119"
+    },
+    "build/r15/x-left-product/comparison.json": {
+      "bytes": 100123,
+      "sha256": "a170e3cc8378c03ef4a3051f8b02adb669bee7bf280d2eb3f1a63fb63907b52d"
+    },
+    "build/r15/x-left-product/probe.rom": {
+      "bytes": 32768,
+      "sha256": "a91be386d5f25359f5f667bb5c9af69717dd5f2b058f5c95b2d82193730aa435"
+    },
+    "build/r15/x-left-product/sigma.fs": {
+      "bytes": 16597,
+      "sha256": "ec8471c1f1810f430438f12b06198f9ae1074842401adf689ccaef2f27b21ef7"
+    },
+    "build/r15/x-left-product/reference.tcl": {
+      "bytes": 1086,
+      "sha256": "5674b75902729f8252e2a54c833e03768ea3b8437d5213ea8a995114f2ef3468"
+    },
+    "build/r15/x-left-product/native.log": {
+      "bytes": 16,
+      "sha256": "6b852e2745c2074cc3b4f5dcbd055a71e105e19bddafd57f915c97403b43f27d"
+    },
+    "build/r15/x-left-product/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/x-left-product/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r15/jailbreak-frames/comparison.json": {
+      "bytes": 247,
+      "sha256": "98ab5c610e7bc2ad9c025a7a95474eeba1f3000887bdb5e0a675c16b35536166"
+    },
+    "build/r15/jailbreak-frames/native-ntsc-body-pages.bin": {
+      "bytes": 210,
+      "sha256": "a946a5c03ba290a9446928b61f3b11a09ea14d2cd745aacb8fc8864622e17959"
+    },
+    "build/r15/jailbreak-frames/native-ntsc-body-scrolls.bin": {
+      "bytes": 210,
+      "sha256": "3b89dd13ffaf66dd138076f9485270d27f2bbc74ce5f955abc8de84271e36637"
+    },
+    "build/r15/jailbreak-frames/native-ntsc-palette.bin": {
+      "bytes": 2048,
+      "sha256": "09313ac1fdd1edb6118f0ad39cb1b9c9371caa15f6ee929d666d4ef6c7119e70"
+    },
+    "build/r15/jailbreak-frames/native-ntsc-picture.bin": {
+      "bytes": 108544,
+      "sha256": "7cbbde258a526ff0b01816704683a279289421c73e97412faa2b00dd80c4a555"
+    },
+    "build/r15/jailbreak-frames/native-ntsc-switches.bin": {
+      "bytes": 210,
+      "sha256": "c2be0a3e2440b1e62a95e38a2079f73a242e312ecf9421e992f92e82b3cdfd3d"
+    },
+    "build/r15/jailbreak-frames/native-ntsc.fs": {
+      "bytes": 1608,
+      "sha256": "4fc3e1ce34e9ffd808abae28ffb7305bfeed8a46eeae1da0989ba144f385398c"
+    },
+    "build/r15/jailbreak-frames/native-ntsc.log": {
+      "bytes": 33,
+      "sha256": "d07cf3d41f170a603da9f34312caaa4a90bea2f023c53bab71348b69cb1f3750"
+    },
+    "build/r15/jailbreak-frames/native-pal-body-pages.bin": {
+      "bytes": 210,
+      "sha256": "84b9518838f48fc29318189dc308752e89ae5ef754bca50d5ec321e8bdd5e6ce"
+    },
+    "build/r15/jailbreak-frames/native-pal-body-scrolls.bin": {
+      "bytes": 210,
+      "sha256": "2477a382e8256dbae634567adc98a938ab92aefce4ea29e166c012d9e897e242"
+    },
+    "build/r15/jailbreak-frames/native-pal-palette.bin": {
+      "bytes": 2048,
+      "sha256": "09313ac1fdd1edb6118f0ad39cb1b9c9371caa15f6ee929d666d4ef6c7119e70"
+    },
+    "build/r15/jailbreak-frames/native-pal-picture.bin": {
+      "bytes": 108544,
+      "sha256": "b545b3d8a003a6ff87707eaea2198984a8811fd9b42bd5d0dcd353b051a1535b"
+    },
+    "build/r15/jailbreak-frames/native-pal-switches.bin": {
+      "bytes": 210,
+      "sha256": "77b5238eb85220ea1c852d4080ea8d3163cb4b979192b00bd32dd0e870543070"
+    },
+    "build/r15/jailbreak-frames/native-pal.fs": {
+      "bytes": 1602,
+      "sha256": "c39c5f3cdbe692a07aee8138c26daab9fa628eb2421075d309cc3af77cb1e3a9"
+    },
+    "build/r15/jailbreak-frames/native-pal.log": {
+      "bytes": 33,
+      "sha256": "d07cf3d41f170a603da9f34312caaa4a90bea2f023c53bab71348b69cb1f3750"
+    },
+    "build/r15/jailbreak-frames/ntsc-msx.fs": {
+      "bytes": 1060,
+      "sha256": "f83f82b84c32a045ee2d23e6dea637337cfa5cff18dbd9d826b1bb8f34371621"
+    },
+    "build/r15/jailbreak-frames/ntsc-v9938.fs": {
+      "bytes": 28627,
+      "sha256": "84f7994f9aea49b203c5072888223d2a86ea9c6213f99246d932b2807ac3a464"
+    },
+    "build/r15/jailbreak-frames/pal-msx.fs": {
+      "bytes": 1061,
+      "sha256": "3618e8444ef92999d5cfab12495bc317015850b46aa7e395146ac9f35082c076"
+    },
+    "build/r15/jailbreak-frames/probe-v9938.fs": {
+      "bytes": 28578,
+      "sha256": "13ffd9b16d375b6175ab4d23aa3b48baff85245b6dd900ee4846b1ca66581e08"
+    },
+    "build/r15/jailbreak-frames/reference-ntsc-body.tsv": {
+      "bytes": 2614,
+      "sha256": "7f8c02c147083ca2447833033741a347675f6dbc232cf270e63e0e6638b17b0d"
+    },
+    "build/r15/jailbreak-frames/reference-ntsc-switches.tsv": {
+      "bytes": 6354,
+      "sha256": "31114f5b3161e57a626438e8f1a6dc31f11dac1af1eea9a702ccf8fd703bad86"
+    },
+    "build/r15/jailbreak-frames/reference-ntsc.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/jailbreak-frames/reference-ntsc.png": {
+      "bytes": 16041,
+      "sha256": "555b413af5c0d84b498976fdd010ac554bd7f2881b523ea35d78613687ae024c"
+    },
+    "build/r15/jailbreak-frames/reference-ntsc.tcl": {
+      "bytes": 1829,
+      "sha256": "cef47623b5646ebc10c5d9dcb8352007125183199419029c056831ed6c4b4e23"
+    },
+    "build/r15/jailbreak-frames/reference-pal-body.tsv": {
+      "bytes": 2620,
+      "sha256": "ffa05f4143009bc35b629f79e5603708c803b3965c4b8a023974d92fb4c5ec39"
+    },
+    "build/r15/jailbreak-frames/reference-pal-switches.tsv": {
+      "bytes": 6265,
+      "sha256": "74c7148fe2e742f40c1e3c9a01e074db38fc29121f42fb9835763c34c6b329ac"
+    },
+    "build/r15/jailbreak-frames/reference-pal.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/jailbreak-frames/reference-pal.png": {
+      "bytes": 16038,
+      "sha256": "103a02c444078a896ecb7f6fa306698e39448f4c66e8a7e9633211099066f64f"
+    },
+    "build/r15/jailbreak-frames/reference-pal.tcl": {
+      "bytes": 1793,
+      "sha256": "36290f9a8eaa6c9b3081968a506a1ce3c1af895a2e6be6e4c63d220699f6ad0c"
+    },
+    "build/r15/prepare-1.fs": {
+      "bytes": 287,
+      "sha256": "bf5875cc1b419cf97ca7097dd8218f4ee757602f286e15ae577206b6d1ad137a"
+    },
+    "build/r15/prepare-1.log": {
+      "bytes": 17,
+      "sha256": "780187fa5092aa4be9618d51dabe809604e9cebaef6cc3678caa456cebfdde7e"
+    },
+    "build/r15/prepare-2.fs": {
+      "bytes": 291,
+      "sha256": "2123497452204d60cfe693a047aa52b2b4a27576b7144a23694bdf85725bdcb4"
+    },
+    "build/r15/prepare-2.log": {
+      "bytes": 17,
+      "sha256": "a4ffa7601bed6b1ba86d53025a9c7614551a046e4c93a146b81718f565be3b9a"
+    },
+    "build/r15/prepared-command-1.mss": {
+      "bytes": 1265310,
+      "sha256": "3ffeb9166c40be86d5e646aee97687bc2b4be1b7811a91461d59f5cea4a83a33"
+    },
+    "build/r15/prepared-command-2.mss": {
+      "bytes": 1265310,
+      "sha256": "14453b053dc4ca89c80c5393ecd65284224ab33f33e9b4e3dd2007e421c2a38c"
+    },
+    "build/r15/boundary-snapshots.log": {
+      "bytes": 321,
+      "sha256": "c322eedee77f86ea9adc05c496e91d04bfaa6cf6a17573d2eb7bfa4bc0b6317e"
+    },
+    "build/r15/final-validation/validation-console.log": {
+      "bytes": 2134,
+      "sha256": "6f1cc76a84e17de04c54971c8cc6cc8dcd785fd77cbf81e3d929ca824a1cd62d"
+    },
+    "build/r15/final-validation/tests/validate.py": {
+      "bytes": 41998,
+      "sha256": "2a1064d91e612be4b76c3a07bf279d8ea9f55ee7a9e49f97d27a828e83bf244c"
+    },
+    "build/r15/final-validation/build/validation/results.json": {
+      "bytes": 3741,
+      "sha256": "41c8d185f81639514f865963d55737f8d793d7d1634070d7b7dc939626c34189"
+    },
+    "build/r15/final-validation/build/validation/commands.json": {
+      "bytes": 59341,
+      "sha256": "e0133607eacd79f24f1191a1794087b2858ab93e4f5a22ff99bffc00c7b9eddb"
+    },
+    "build/r15/validation/validation-console.log": {
+      "bytes": 2133,
+      "sha256": "7beb226182051348529456900952369fef4fec03abe0fb255893292b61147d28"
+    },
+    "build/r15/validation/build/validation/results.json": {
+      "bytes": 3741,
+      "sha256": "e7a7453da19d2b7c79977d0645750997e82d3ca7642dcf6bfb6800655bbd8c90"
+    },
+    "build/r15/layout/probe-g7-settled.tcl": {
+      "bytes": 379,
+      "sha256": "024583a0786157040b301c55e62ccc3a85b3cd8e02e2a1b0e215352dbe49aadc"
+    },
+    "build/r15/layout/probe-g7.tcl": {
+      "bytes": 351,
+      "sha256": "a9ef0a9d244cf1285e8e3a14d202bbb42269b1f517d1dee58ada5192db8a8a61"
+    },
+    "build/r15/layout/probe.tcl": {
+      "bytes": 352,
+      "sha256": "500df14830c3c35ff7f39e045d988969a6bb86f35bf9b42e22b35129b5cb52ac"
+    },
+    "build/r15/layout/run-g7-settled.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/layout/run-g7.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/layout/run.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/layout/vram-g7-settled.bin": {
+      "bytes": 131072,
+      "sha256": "bd7c03f31a574d0261bc08e00e998704466abdcae716969747faffc8ed4f86c9"
+    },
+    "build/r15/layout/vram-g7.bin": {
+      "bytes": 131072,
+      "sha256": "0a787f4021ee04bea62aa0bacd0cc93897f234d019c8dc9f4f5d59c58c0f4f28"
+    },
+    "build/r15/layout/vram.bin": {
+      "bytes": 131072,
+      "sha256": "0a787f4021ee04bea62aa0bacd0cc93897f234d019c8dc9f4f5d59c58c0f4f28"
+    },
+    "build/validation/command-boundary-1-12-10-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "6d9e2e3bcca2992c2ad85f6ec444c0038ccbe2b93137337db41d5a4c08302b54"
+    },
+    "build/validation/command-boundary-1-12-10-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "979f332d97e2e7781be2612cbd2923e59a9a2d90c44a67260d41bbb92795412e"
+    },
+    "build/validation/command-boundary-1-12-10-process.fs": {
+      "bytes": 853,
+      "sha256": "15198f0ca4d48f1924e47c2dc06742ae0512de214351dbe36a7aca8db3f47479"
+    },
+    "build/validation/command-boundary-1-12-10-process.mss": {
+      "bytes": 1265310,
+      "sha256": "6d9e2e3bcca2992c2ad85f6ec444c0038ccbe2b93137337db41d5a4c08302b54"
+    },
+    "build/validation/command-boundary-1-12-10-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "6d9e2e3bcca2992c2ad85f6ec444c0038ccbe2b93137337db41d5a4c08302b54"
+    },
+    "build/validation/command-boundary-1-12-10-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "453804ce475d30583050bfaa9793f69568199158acfeb3f976018567661bf104"
+    },
+    "build/validation/command-boundary-1-12-10-up.mss": {
+      "bytes": 1265310,
+      "sha256": "453804ce475d30583050bfaa9793f69568199158acfeb3f976018567661bf104"
+    },
+    "build/validation/command-boundary-1-12-10.fs": {
+      "bytes": 1450,
+      "sha256": "41092f47f13623255afb42f1217f766d0c234686a03349406e9d745abdd02305"
+    },
+    "build/validation/command-boundary-1-12-11-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "54f258b3cd2278a118d9c0114534322f89ab3001b50c6df00c70382674aeb82d"
+    },
+    "build/validation/command-boundary-1-12-11-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "6560caa309820c526f577064a089a5dcfd3a4311fe43027855676e61dd58c8a1"
+    },
+    "build/validation/command-boundary-1-12-11-process.fs": {
+      "bytes": 843,
+      "sha256": "710ba82a2a82338ac2e501acfcf22ff6878ebb854eb7bd0534744272f6d15619"
+    },
+    "build/validation/command-boundary-1-12-11-process.mss": {
+      "bytes": 1265310,
+      "sha256": "54f258b3cd2278a118d9c0114534322f89ab3001b50c6df00c70382674aeb82d"
+    },
+    "build/validation/command-boundary-1-12-11-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "54f258b3cd2278a118d9c0114534322f89ab3001b50c6df00c70382674aeb82d"
+    },
+    "build/validation/command-boundary-1-12-11-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "24faa19280f1a5e2f737261a8236ae343fc2df03941e35af00394fab33b925a1"
+    },
+    "build/validation/command-boundary-1-12-11-up.mss": {
+      "bytes": 1265310,
+      "sha256": "24faa19280f1a5e2f737261a8236ae343fc2df03941e35af00394fab33b925a1"
+    },
+    "build/validation/command-boundary-1-12-11.fs": {
+      "bytes": 1440,
+      "sha256": "3c04160c45231b4f91c1ebe349a1b806f7773bb80c4380a7fddec69eea3c188a"
+    },
+    "build/validation/command-boundary-1-12-15-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "d64bee3956f98b9920af8225dd6318d817a002af01cd6ddf79382cec23d7a6e6"
+    },
+    "build/validation/command-boundary-1-12-15-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "c91b704287245b06f77ca11978c8ad9967ac5b0ae2b2032b7beab8a3d59e37f5"
+    },
+    "build/validation/command-boundary-1-12-15-process.fs": {
+      "bytes": 843,
+      "sha256": "83609d25f21a987da8365f95d404ce3219d964805e05711cb3412d47d33ff56e"
+    },
+    "build/validation/command-boundary-1-12-15-process.mss": {
+      "bytes": 1265310,
+      "sha256": "d64bee3956f98b9920af8225dd6318d817a002af01cd6ddf79382cec23d7a6e6"
+    },
+    "build/validation/command-boundary-1-12-15-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "d64bee3956f98b9920af8225dd6318d817a002af01cd6ddf79382cec23d7a6e6"
+    },
+    "build/validation/command-boundary-1-12-15-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "4737b8856d5baa5c183a08fffdcd8572157a5447ad1bc39c053a6addfbcd0aff"
+    },
+    "build/validation/command-boundary-1-12-15-up.mss": {
+      "bytes": 1265310,
+      "sha256": "4737b8856d5baa5c183a08fffdcd8572157a5447ad1bc39c053a6addfbcd0aff"
+    },
+    "build/validation/command-boundary-1-12-15.fs": {
+      "bytes": 1440,
+      "sha256": "08c47fc6a341c45dcb789f35ae9fe8b9909ba11d28430060e9425530bbaee3b9"
+    },
+    "build/validation/command-boundary-1-28-10-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "15c912d59b05b600e51771f8fc4cb177a423d7114940c64767b0130aa9b0928a"
+    },
+    "build/validation/command-boundary-1-28-10-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "2f2e7fb59635e5ca6f6632d6d3bbb178a7ab02f93e8b9552d4483789212dfee4"
+    },
+    "build/validation/command-boundary-1-28-10-process.fs": {
+      "bytes": 854,
+      "sha256": "3f3fb86b3cc428e4d3d40f9c1861894cc9be1739153b3409375b96dbff4502f8"
+    },
+    "build/validation/command-boundary-1-28-10-process.mss": {
+      "bytes": 1265310,
+      "sha256": "15c912d59b05b600e51771f8fc4cb177a423d7114940c64767b0130aa9b0928a"
+    },
+    "build/validation/command-boundary-1-28-10-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "15c912d59b05b600e51771f8fc4cb177a423d7114940c64767b0130aa9b0928a"
+    },
+    "build/validation/command-boundary-1-28-10-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "43dc8093d27f6026c4099c33e06d126dab7c815c0d37e08cc4c4b7ab1e82432a"
+    },
+    "build/validation/command-boundary-1-28-10-up.mss": {
+      "bytes": 1265310,
+      "sha256": "43dc8093d27f6026c4099c33e06d126dab7c815c0d37e08cc4c4b7ab1e82432a"
+    },
+    "build/validation/command-boundary-1-28-10.fs": {
+      "bytes": 1451,
+      "sha256": "02ff856a2fae7712a5a1509390fd5b152ac59ad67e502e47d16e2502b693bbc8"
+    },
+    "build/validation/command-boundary-1-28-11-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "fdd985b54a76f32413f800cdc6d7556a66cff2cb4f1b7f8c01e65958a4851e97"
+    },
+    "build/validation/command-boundary-1-28-11-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "7a3cb83814d0d232ea7dd104058fb895176e9d15abb5cbfdf45f821e3fed48bf"
+    },
+    "build/validation/command-boundary-1-28-11-process.fs": {
+      "bytes": 844,
+      "sha256": "0bca6fafe5f3fc2d469047468933601ae80e34271f09a03bbd0bdc7aad831bb4"
+    },
+    "build/validation/command-boundary-1-28-11-process.mss": {
+      "bytes": 1265310,
+      "sha256": "fdd985b54a76f32413f800cdc6d7556a66cff2cb4f1b7f8c01e65958a4851e97"
+    },
+    "build/validation/command-boundary-1-28-11-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "fdd985b54a76f32413f800cdc6d7556a66cff2cb4f1b7f8c01e65958a4851e97"
+    },
+    "build/validation/command-boundary-1-28-11-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "ca3ac8763b289d80c4bc9f2d80ed5536c83a50268bb0c0bd664ea0f4c1dba976"
+    },
+    "build/validation/command-boundary-1-28-11-up.mss": {
+      "bytes": 1265310,
+      "sha256": "ca3ac8763b289d80c4bc9f2d80ed5536c83a50268bb0c0bd664ea0f4c1dba976"
+    },
+    "build/validation/command-boundary-1-28-11.fs": {
+      "bytes": 1441,
+      "sha256": "365bbd35ce28fa3ba05d8252d34e60b53989ebd680d772c60269d1eef829bf5a"
+    },
+    "build/validation/command-boundary-1-28-15-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "fdd985b54a76f32413f800cdc6d7556a66cff2cb4f1b7f8c01e65958a4851e97"
+    },
+    "build/validation/command-boundary-1-28-15-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "c6d5a76da6ef42dfd9156dbeeaf0693db30e5bf4d835cb3d5680dd44e6a53f75"
+    },
+    "build/validation/command-boundary-1-28-15-process.fs": {
+      "bytes": 844,
+      "sha256": "f92d1b0494b2090a0e75b7adb12383a2b0c67855ca3e60f59853604a00932197"
+    },
+    "build/validation/command-boundary-1-28-15-process.mss": {
+      "bytes": 1265310,
+      "sha256": "fdd985b54a76f32413f800cdc6d7556a66cff2cb4f1b7f8c01e65958a4851e97"
+    },
+    "build/validation/command-boundary-1-28-15-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "fdd985b54a76f32413f800cdc6d7556a66cff2cb4f1b7f8c01e65958a4851e97"
+    },
+    "build/validation/command-boundary-1-28-15-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "d0ec5e755ba2b4e24fc658b1854abeb481c68f95a86130dc1210e46ea10490b3"
+    },
+    "build/validation/command-boundary-1-28-15-up.mss": {
+      "bytes": 1265310,
+      "sha256": "d0ec5e755ba2b4e24fc658b1854abeb481c68f95a86130dc1210e46ea10490b3"
+    },
+    "build/validation/command-boundary-1-28-15.fs": {
+      "bytes": 1441,
+      "sha256": "643ad0ceb64f7326a1b963930fec9e9bd0ddfcdad1698e2ccd1a2de2e51b85ec"
+    },
+    "build/validation/command-boundary-2-12-10-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "a53d9c258bdddc5bd6d5104c3beec13c9e9e2f5f82010ca2cee9367c76e8368d"
+    },
+    "build/validation/command-boundary-2-12-10-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "eb3ed94103b00cb83efdb41bccc4702d218f3289c109744c7f0a2d372d07e1a0"
+    },
+    "build/validation/command-boundary-2-12-10-process.fs": {
+      "bytes": 853,
+      "sha256": "90b03b3cca6779b1f8635ad33d7881292a52f9fff0b7127923b577ea07c24c52"
+    },
+    "build/validation/command-boundary-2-12-10-process.mss": {
+      "bytes": 1265310,
+      "sha256": "a53d9c258bdddc5bd6d5104c3beec13c9e9e2f5f82010ca2cee9367c76e8368d"
+    },
+    "build/validation/command-boundary-2-12-10-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "a53d9c258bdddc5bd6d5104c3beec13c9e9e2f5f82010ca2cee9367c76e8368d"
+    },
+    "build/validation/command-boundary-2-12-10-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "e10a9913a4650d5d558df952668ca9525c83f86debebbbe44fee4ac73612b06a"
+    },
+    "build/validation/command-boundary-2-12-10-up.mss": {
+      "bytes": 1265310,
+      "sha256": "e10a9913a4650d5d558df952668ca9525c83f86debebbbe44fee4ac73612b06a"
+    },
+    "build/validation/command-boundary-2-12-10.fs": {
+      "bytes": 1450,
+      "sha256": "24d9fd9702587003692dbcda2815fef15af8bb75afe35e42e7bd835b44288913"
+    },
+    "build/validation/command-boundary-2-12-11-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "9c6f377bc1fe75502801292bd43a72ad1f080be3b2e0dcc5df63f514e1207561"
+    },
+    "build/validation/command-boundary-2-12-11-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "0ba2242ef98e62d834da57117e53dfea84706592c114e1ab9469c2016930fa91"
+    },
+    "build/validation/command-boundary-2-12-11-process.fs": {
+      "bytes": 843,
+      "sha256": "91bddc81df0e7348204153b47451cb2f7f16174ccd8d0ea0472438615868f331"
+    },
+    "build/validation/command-boundary-2-12-11-process.mss": {
+      "bytes": 1265310,
+      "sha256": "9c6f377bc1fe75502801292bd43a72ad1f080be3b2e0dcc5df63f514e1207561"
+    },
+    "build/validation/command-boundary-2-12-11-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "9c6f377bc1fe75502801292bd43a72ad1f080be3b2e0dcc5df63f514e1207561"
+    },
+    "build/validation/command-boundary-2-12-11-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "cd72c20f58e2e06c706072113b2fd29b40b70b325049258c69f5017f18904cb3"
+    },
+    "build/validation/command-boundary-2-12-11-up.mss": {
+      "bytes": 1265310,
+      "sha256": "cd72c20f58e2e06c706072113b2fd29b40b70b325049258c69f5017f18904cb3"
+    },
+    "build/validation/command-boundary-2-12-11.fs": {
+      "bytes": 1440,
+      "sha256": "fa1ef0a51b025adc6a3e164c6b6e54a259670484895c3189c391f3d1fc0ae27d"
+    },
+    "build/validation/command-boundary-2-12-15-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "4e06e79438ff36434ba8905d14651fecb23a7220051cb571e65016283b454405"
+    },
+    "build/validation/command-boundary-2-12-15-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "3f62e77a664442030f581b6cb9770bc3f547ba6df8cebdab65b6305f2ae31498"
+    },
+    "build/validation/command-boundary-2-12-15-process.fs": {
+      "bytes": 843,
+      "sha256": "85c3554513a71dd9322b1bf4c0bc72e3e2032ab97932f08676f18ced661555d3"
+    },
+    "build/validation/command-boundary-2-12-15-process.mss": {
+      "bytes": 1265310,
+      "sha256": "4e06e79438ff36434ba8905d14651fecb23a7220051cb571e65016283b454405"
+    },
+    "build/validation/command-boundary-2-12-15-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "4e06e79438ff36434ba8905d14651fecb23a7220051cb571e65016283b454405"
+    },
+    "build/validation/command-boundary-2-12-15-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "1a436b86c7adf95e116262462eb3231b5d00477ca07fb494e0de05c106c0f052"
+    },
+    "build/validation/command-boundary-2-12-15-up.mss": {
+      "bytes": 1265310,
+      "sha256": "1a436b86c7adf95e116262462eb3231b5d00477ca07fb494e0de05c106c0f052"
+    },
+    "build/validation/command-boundary-2-12-15.fs": {
+      "bytes": 1440,
+      "sha256": "790fd3b27ec3b49f41f57f239c4d5ae52fcac26b473f29b6b9041127e4f16a33"
+    },
+    "build/validation/command-boundary-2-28-10-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "5124ad4e751cae35493c13381606af24890c515fbb7683cbc4ffa0209ab66542"
+    },
+    "build/validation/command-boundary-2-28-10-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "5fe28778907dea879e3df83610420f7375c8c43f6e559df3d88f0bc5ce004dae"
+    },
+    "build/validation/command-boundary-2-28-10-process.fs": {
+      "bytes": 854,
+      "sha256": "81ec9d508e13ff16a37c8645c8243ceb6d7dcc88b125d20c1ffaa231e3c010d9"
+    },
+    "build/validation/command-boundary-2-28-10-process.mss": {
+      "bytes": 1265310,
+      "sha256": "5124ad4e751cae35493c13381606af24890c515fbb7683cbc4ffa0209ab66542"
+    },
+    "build/validation/command-boundary-2-28-10-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "5124ad4e751cae35493c13381606af24890c515fbb7683cbc4ffa0209ab66542"
+    },
+    "build/validation/command-boundary-2-28-10-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "3801af40c4907cc1d9b34ff50612e4ef791837398aa179265d44a50490a9c303"
+    },
+    "build/validation/command-boundary-2-28-10-up.mss": {
+      "bytes": 1265310,
+      "sha256": "3801af40c4907cc1d9b34ff50612e4ef791837398aa179265d44a50490a9c303"
+    },
+    "build/validation/command-boundary-2-28-10.fs": {
+      "bytes": 1451,
+      "sha256": "d124b842b189583f4190bf514744a920492e14294988bc26221bcc2f8d9f8e91"
+    },
+    "build/validation/command-boundary-2-28-11-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "5ee05d7ce2dff8205db5be67dc666d5a38aa139b2c22bed6c4a68f87bff0812f"
+    },
+    "build/validation/command-boundary-2-28-11-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "1be287d1d0ecec8747f4538119c388c3d96099b7e5637f64785d48ab4786aaad"
+    },
+    "build/validation/command-boundary-2-28-11-process.fs": {
+      "bytes": 844,
+      "sha256": "42a72cea054a410cec06e50f45c940935202afdb139ef88f93bb837427c7de1a"
+    },
+    "build/validation/command-boundary-2-28-11-process.mss": {
+      "bytes": 1265310,
+      "sha256": "5ee05d7ce2dff8205db5be67dc666d5a38aa139b2c22bed6c4a68f87bff0812f"
+    },
+    "build/validation/command-boundary-2-28-11-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "5ee05d7ce2dff8205db5be67dc666d5a38aa139b2c22bed6c4a68f87bff0812f"
+    },
+    "build/validation/command-boundary-2-28-11-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "45b9f1b6e04872a56fdbb28d26a3f409e143610d335676c2be48bd103c7940a5"
+    },
+    "build/validation/command-boundary-2-28-11-up.mss": {
+      "bytes": 1265310,
+      "sha256": "45b9f1b6e04872a56fdbb28d26a3f409e143610d335676c2be48bd103c7940a5"
+    },
+    "build/validation/command-boundary-2-28-11.fs": {
+      "bytes": 1441,
+      "sha256": "f091d53f7f4881ffc4f189366b1f1a16ff61c92e79d5dc4b2678aa718248ed3f"
+    },
+    "build/validation/command-boundary-2-28-15-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "5ee05d7ce2dff8205db5be67dc666d5a38aa139b2c22bed6c4a68f87bff0812f"
+    },
+    "build/validation/command-boundary-2-28-15-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "2a7a650c3710bf033fbc667a3590ce8861a09f220e8a9018564128b88d5610c2"
+    },
+    "build/validation/command-boundary-2-28-15-process.fs": {
+      "bytes": 844,
+      "sha256": "52c0293fd6cf20392e1d983ccbf6c85068880fd61b0408261e27a1dc298d3722"
+    },
+    "build/validation/command-boundary-2-28-15-process.mss": {
+      "bytes": 1265310,
+      "sha256": "5ee05d7ce2dff8205db5be67dc666d5a38aa139b2c22bed6c4a68f87bff0812f"
+    },
+    "build/validation/command-boundary-2-28-15-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "5ee05d7ce2dff8205db5be67dc666d5a38aa139b2c22bed6c4a68f87bff0812f"
+    },
+    "build/validation/command-boundary-2-28-15-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "b1347b7dd139e66c8d09e3c4810a827d10e7d43f3a7c3a8cdfe102bf555ec2a8"
+    },
+    "build/validation/command-boundary-2-28-15-up.mss": {
+      "bytes": 1265310,
+      "sha256": "b1347b7dd139e66c8d09e3c4810a827d10e7d43f3a7c3a8cdfe102bf555ec2a8"
+    },
+    "build/validation/command-boundary-2-28-15.fs": {
+      "bytes": 1441,
+      "sha256": "d011a7051fcac3f00a967e80ff3cf80eed76d5fb021f33c51012151a43d7b5e4"
+    },
+    "build/r13/sources/yamaha_v9938.pdf": {
+      "bytes": 6957821,
+      "sha256": "9147597f2a8c630b93fff463a94550853d53268de97180c9d6c61d633d0318e2"
+    },
+    "build/r07/jailbreak.rom": {
+      "bytes": 262144,
+      "sha256": "0ae6eec14b49ef5b10b141a174a073af7dbc76b2674f48d530199e5e6a02d8f6"
+    },
+    "build/r15/review-validation/validation-console.log": {
+      "bytes": 2267,
+      "sha256": "127c7e02a6628bfbe19efa07bd93d2fc6f0de4fd54fe225b3f341630a9076695"
+    },
+    "build/r15/review-validation/build/validation/results.json": {
+      "bytes": 3891,
+      "sha256": "cec89dd3fe26adefbcf9a42adb33f363b12924e976b92b0ba3a2a23e560a2175"
+    },
+    "build/r15/review-validation/build/validation/commands.json": {
+      "bytes": 62985,
+      "sha256": "23f01004931c89cac1a8581fe4c3bfca655f23b949773e53fbf3f74fd277adb7"
+    },
+    "build/r15/jailbreak-review-frames/comparison.json": {
+      "bytes": 247,
+      "sha256": "98ab5c610e7bc2ad9c025a7a95474eeba1f3000887bdb5e0a675c16b35536166"
+    },
+    "build/r15/jailbreak-review-frames/native-ntsc-body-pages.bin": {
+      "bytes": 210,
+      "sha256": "a946a5c03ba290a9446928b61f3b11a09ea14d2cd745aacb8fc8864622e17959"
+    },
+    "build/r15/jailbreak-review-frames/native-ntsc-body-scrolls.bin": {
+      "bytes": 210,
+      "sha256": "3b89dd13ffaf66dd138076f9485270d27f2bbc74ce5f955abc8de84271e36637"
+    },
+    "build/r15/jailbreak-review-frames/native-ntsc-palette.bin": {
+      "bytes": 2048,
+      "sha256": "09313ac1fdd1edb6118f0ad39cb1b9c9371caa15f6ee929d666d4ef6c7119e70"
+    },
+    "build/r15/jailbreak-review-frames/native-ntsc-picture.bin": {
+      "bytes": 108544,
+      "sha256": "7cbbde258a526ff0b01816704683a279289421c73e97412faa2b00dd80c4a555"
+    },
+    "build/r15/jailbreak-review-frames/native-ntsc-switches.bin": {
+      "bytes": 210,
+      "sha256": "c2be0a3e2440b1e62a95e38a2079f73a242e312ecf9421e992f92e82b3cdfd3d"
+    },
+    "build/r15/jailbreak-review-frames/native-ntsc.fs": {
+      "bytes": 1650,
+      "sha256": "5c880ba2129ba8a459f8e4060f2a227909a555e093c4d032d80a2da4c6dfa0ad"
+    },
+    "build/r15/jailbreak-review-frames/native-ntsc.log": {
+      "bytes": 33,
+      "sha256": "d07cf3d41f170a603da9f34312caaa4a90bea2f023c53bab71348b69cb1f3750"
+    },
+    "build/r15/jailbreak-review-frames/native-pal-body-pages.bin": {
+      "bytes": 210,
+      "sha256": "84b9518838f48fc29318189dc308752e89ae5ef754bca50d5ec321e8bdd5e6ce"
+    },
+    "build/r15/jailbreak-review-frames/native-pal-body-scrolls.bin": {
+      "bytes": 210,
+      "sha256": "2477a382e8256dbae634567adc98a938ab92aefce4ea29e166c012d9e897e242"
+    },
+    "build/r15/jailbreak-review-frames/native-pal-palette.bin": {
+      "bytes": 2048,
+      "sha256": "09313ac1fdd1edb6118f0ad39cb1b9c9371caa15f6ee929d666d4ef6c7119e70"
+    },
+    "build/r15/jailbreak-review-frames/native-pal-picture.bin": {
+      "bytes": 108544,
+      "sha256": "b545b3d8a003a6ff87707eaea2198984a8811fd9b42bd5d0dcd353b051a1535b"
+    },
+    "build/r15/jailbreak-review-frames/native-pal-switches.bin": {
+      "bytes": 210,
+      "sha256": "77b5238eb85220ea1c852d4080ea8d3163cb4b979192b00bd32dd0e870543070"
+    },
+    "build/r15/jailbreak-review-frames/native-pal.fs": {
+      "bytes": 1644,
+      "sha256": "ee92645fa54df4d0c025f5026998b7797cef42b592b71ba133142627730a3c46"
+    },
+    "build/r15/jailbreak-review-frames/native-pal.log": {
+      "bytes": 33,
+      "sha256": "d07cf3d41f170a603da9f34312caaa4a90bea2f023c53bab71348b69cb1f3750"
+    },
+    "build/r15/jailbreak-review-frames/ntsc-msx.fs": {
+      "bytes": 1067,
+      "sha256": "623dcbe86a7b34d67f4eda26ef1bb25a22b7ab4ce4ac0ecfe38d2fcf8d2b862c"
+    },
+    "build/r15/jailbreak-review-frames/ntsc-v9938.fs": {
+      "bytes": 28609,
+      "sha256": "c1e1b46c2e89464aebf4e6f8e08419932406c757195c368492453e462325a683"
+    },
+    "build/r15/jailbreak-review-frames/pal-msx.fs": {
+      "bytes": 1068,
+      "sha256": "de0cf134e802328205468e9189e20cc8f9123b4b99f2372209dbadc25d94c047"
+    },
+    "build/r15/jailbreak-review-frames/probe-v9938.fs": {
+      "bytes": 28560,
+      "sha256": "b0e05efb84886ba1df007d9a48080b0b7f6ca867a68e003a61a00b414ffc236e"
+    },
+    "build/r15/jailbreak-review-frames/reference-ntsc-body.tsv": {
+      "bytes": 2614,
+      "sha256": "7f8c02c147083ca2447833033741a347675f6dbc232cf270e63e0e6638b17b0d"
+    },
+    "build/r15/jailbreak-review-frames/reference-ntsc-switches.tsv": {
+      "bytes": 6354,
+      "sha256": "31114f5b3161e57a626438e8f1a6dc31f11dac1af1eea9a702ccf8fd703bad86"
+    },
+    "build/r15/jailbreak-review-frames/reference-ntsc.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/jailbreak-review-frames/reference-ntsc.png": {
+      "bytes": 16041,
+      "sha256": "26fee6d44cf1858a75e12ef381bd40ad7fe566d1a9a754036d857b7f83258b5d"
+    },
+    "build/r15/jailbreak-review-frames/reference-ntsc.tcl": {
+      "bytes": 1850,
+      "sha256": "ffa0a131dd81a968dfb2578367f4a20479c53cb730d3b2e70c3285d0ccb5e70e"
+    },
+    "build/r15/jailbreak-review-frames/reference-pal-body.tsv": {
+      "bytes": 2620,
+      "sha256": "ffa05f4143009bc35b629f79e5603708c803b3965c4b8a023974d92fb4c5ec39"
+    },
+    "build/r15/jailbreak-review-frames/reference-pal-switches.tsv": {
+      "bytes": 6265,
+      "sha256": "74c7148fe2e742f40c1e3c9a01e074db38fc29121f42fb9835763c34c6b329ac"
+    },
+    "build/r15/jailbreak-review-frames/reference-pal.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/jailbreak-review-frames/reference-pal.png": {
+      "bytes": 16038,
+      "sha256": "b614a1f8530af899fe59f1ca295613a4eb720b4ad43bccae0f904c09ecd15baa"
+    },
+    "build/r15/jailbreak-review-frames/reference-pal.tcl": {
+      "bytes": 1814,
+      "sha256": "d5b8a9f9584befe8ba83a2e0dc1182f0f87071a6346c0dceaf7a1381b4e0a935"
+    },
+    "build/r15/prepare-review-1.fs": {
+      "bytes": 294,
+      "sha256": "d74b95df5d3fe8cef7c04ef5af9dc6a2af0329b520763d37624ef9e8e02eb545"
+    },
+    "build/r15/prepare-review-1.log": {
+      "bytes": 17,
+      "sha256": "780187fa5092aa4be9618d51dabe809604e9cebaef6cc3678caa456cebfdde7e"
+    },
+    "build/r15/prepare-review-2.fs": {
+      "bytes": 298,
+      "sha256": "2299e2c3125d0babf42a0e2bd1587879ee85188539ca85354380961fb0d3e31c"
+    },
+    "build/r15/prepare-review-2.log": {
+      "bytes": 17,
+      "sha256": "a4ffa7601bed6b1ba86d53025a9c7614551a046e4c93a146b81718f565be3b9a"
+    },
+    "build/r15/prepared-review-command-1.mss": {
+      "bytes": 1265310,
+      "sha256": "3ffeb9166c40be86d5e646aee97687bc2b4be1b7811a91461d59f5cea4a83a33"
+    },
+    "build/r15/prepared-review-command-2.mss": {
+      "bytes": 1265310,
+      "sha256": "14453b053dc4ca89c80c5393ecd65284224ab33f33e9b4e3dd2007e421c2a38c"
+    },
+    "build/r15/pre-counter-results.json": {
+      "bytes": 61678,
+      "sha256": "9be57d2c2f6fad4247bc3ae960ccf7f11979ef02a8f342389e4481e860025870"
+    },
+    "build/r15/isolated-reuse/done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r15/isolated-reuse/native.bin": {
+      "bytes": 131087,
+      "sha256": "5a91bc17bc9a8419e39d2b84ba235d0dcddfee73fb61e9b3fc795160b86fd3d6"
+    },
+    "build/r15/isolated-reuse/native.log": {
+      "bytes": 22,
+      "sha256": "fe2263c590edd50c9cbd093a6e583cc41c432b05a5a193484323f95e9bc95576"
+    },
+    "build/r15/isolated-reuse/probe.rom": {
+      "bytes": 32768,
+      "sha256": "fa3e6079bed22d61853b5bca8ebd6110790a5ac01b327f90c019c3883ba640ad"
+    },
+    "build/r15/isolated-reuse/reference.bin": {
+      "bytes": 131087,
+      "sha256": "ff396de8ab89c7241212e704a3665a8fe6f10aa8a7b7874f16ed53cb77b4326b"
+    },
+    "build/r15/isolated-reuse/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/isolated-reuse/reference.tcl": {
+      "bytes": 522,
+      "sha256": "824b4d58563016e453fbdbcdb9e83de507dcbaa9d970a67448ad20f73f5cc517"
+    },
+    "build/r15/isolated-reuse/sigma.fs": {
+      "bytes": 521,
+      "sha256": "3e41423f913ac464ebcd2e6056b30cbfac475b80943f678b95585021845a241b"
+    },
+    "build/r15/make-isolated-reuse.py": {
+      "bytes": 1837,
+      "sha256": "c666c7c4433f47d07707b6eeedca81e7594dec6b4d55b6fb2e3919978203a965"
+    },
+    "build/r15/sources/page-75.txt": {
+      "bytes": 1379,
+      "sha256": "b0e0e498d5a506c9d05e17595be2ce2b91fe22fe552d386746549e200cedc26e"
+    },
+    "build/r15/sources/page-76.txt": {
+      "bytes": 981,
+      "sha256": "00fa25355b6e69f56eb62a479137800b10227cfb1c46b2e04fbea66ccd3cd3b2"
+    },
+    "build/r15/reuse-y-check/cases.json": {
+      "bytes": 12749,
+      "sha256": "2e24a648e75091b7075be948122c0396a2c73fdb00404d937359a5c4d4c6696c"
+    },
+    "build/r15/reuse-y-check/comparison.json": {
+      "bytes": 51409,
+      "sha256": "5c79e37d53fb021b0c5fee3942179ffe02c2ea153dc267dcf8654369fad205d4"
+    },
+    "build/r15/reuse-y-check/probe.rom": {
+      "bytes": 32768,
+      "sha256": "06c1db379b3fbe84091691c3e677c369262a3688fae8667bee72641675e22d5b"
+    },
+    "build/r15/reuse-y-check/sigma.fs": {
+      "bytes": 8724,
+      "sha256": "8d0731d740aa3b26e72054dafd019eeeca529d2932e33edccf31e3a4e4617cff"
+    },
+    "build/r15/reuse-y-check/reference.tcl": {
+      "bytes": 1085,
+      "sha256": "42c40238d914ccaa219bf94ffe7c4b10857b45dcd75b3abeb212afa8160e017a"
+    },
+    "build/r15/reuse-y-check/native.log": {
+      "bytes": 18,
+      "sha256": "48d6e5963759286f2119cd5ba8c572a5657cf61253c63b0de963ecf17a434bbd"
+    },
+    "build/r15/reuse-y-check/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/reuse-y-check/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r15/reuse-y-counter-fixed/cases.json": {
+      "bytes": 12749,
+      "sha256": "2e24a648e75091b7075be948122c0396a2c73fdb00404d937359a5c4d4c6696c"
+    },
+    "build/r15/reuse-y-counter-fixed/comparison.json": {
+      "bytes": 51417,
+      "sha256": "249cd9fea35cf09053dcc5d8e6ee9b033e267e8d811922b22bd7e71a0ceea3f4"
+    },
+    "build/r15/reuse-y-counter-fixed/probe.rom": {
+      "bytes": 32768,
+      "sha256": "06c1db379b3fbe84091691c3e677c369262a3688fae8667bee72641675e22d5b"
+    },
+    "build/r15/reuse-y-counter-fixed/sigma.fs": {
+      "bytes": 9500,
+      "sha256": "e70ef7760d060f263b850557057166ca02be1a7edb7a743d894ddac8999198ef"
+    },
+    "build/r15/reuse-y-counter-fixed/reference.tcl": {
+      "bytes": 1093,
+      "sha256": "c83b860a02e13ae6e5ccf47c740f82c925d39727ec31b7a93e6c1017011f9fcc"
+    },
+    "build/r15/reuse-y-counter-fixed/native.log": {
+      "bytes": 18,
+      "sha256": "48d6e5963759286f2119cd5ba8c572a5657cf61253c63b0de963ecf17a434bbd"
+    },
+    "build/r15/reuse-y-counter-fixed/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/reuse-y-counter-fixed/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r15/reuse-down-final/cases.json": {
+      "bytes": 6473,
+      "sha256": "93447fb983c496bc776e21b7b23cff55b8dcb6a72ae2ddda95f8bc2c9f2dbe84"
+    },
+    "build/r15/reuse-down-final/comparison.json": {
+      "bytes": 25744,
+      "sha256": "5882473bf8109051322d609495c3e20a2ccefa47aaf7ed1b0cd84f534f0d6a81"
+    },
+    "build/r15/reuse-down-final/probe.rom": {
+      "bytes": 32768,
+      "sha256": "d8e168e9207975f22e7c6eeec24a6c81409961da6b6ee433dd83d808f00d0fc2"
+    },
+    "build/r15/reuse-down-final/sigma.fs": {
+      "bytes": 5031,
+      "sha256": "83e2726742bfdb64619848707cc5e887f74826c614fe8424c87c520c5bc08ebd"
+    },
+    "build/r15/reuse-down-final/reference.tcl": {
+      "bytes": 1088,
+      "sha256": "447386cadfe51d6720dbc3fa51c25f259fd9e62c954189c6cbfdf5fbb2c43730"
+    },
+    "build/r15/reuse-down-final/native.log": {
+      "bytes": 18,
+      "sha256": "69da98073dfdb1c4099c06965a555faac9149f9f5453548cd92802462c7ecb61"
+    },
+    "build/r15/reuse-down-final/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r15/reuse-down-final/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-10-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "6d9e2e3bcca2992c2ad85f6ec444c0038ccbe2b93137337db41d5a4c08302b54"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-10-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "979f332d97e2e7781be2612cbd2923e59a9a2d90c44a67260d41bbb92795412e"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-10-process.fs": {
+      "bytes": 912,
+      "sha256": "4790ddef83670ac2dfdccdd965539def3af6f1df2dcb30ff847f05b85ba67d70"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-10-process.mss": {
+      "bytes": 1265310,
+      "sha256": "6d9e2e3bcca2992c2ad85f6ec444c0038ccbe2b93137337db41d5a4c08302b54"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-10-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "6d9e2e3bcca2992c2ad85f6ec444c0038ccbe2b93137337db41d5a4c08302b54"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-10-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "453804ce475d30583050bfaa9793f69568199158acfeb3f976018567661bf104"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-10-up.mss": {
+      "bytes": 1265310,
+      "sha256": "453804ce475d30583050bfaa9793f69568199158acfeb3f976018567661bf104"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-10.fs": {
+      "bytes": 1509,
+      "sha256": "cf2bdc66d2a8b1093cdc682f9ceb4302ee528a34c3b1bfb55f92ac17068e0d3f"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-11-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "54f258b3cd2278a118d9c0114534322f89ab3001b50c6df00c70382674aeb82d"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-11-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "6560caa309820c526f577064a089a5dcfd3a4311fe43027855676e61dd58c8a1"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-11-process.fs": {
+      "bytes": 902,
+      "sha256": "3ba5be77ff194eb34c7933ae16f28229b472b2a8c9decd1b4ab6641fb3f7afd1"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-11-process.mss": {
+      "bytes": 1265310,
+      "sha256": "54f258b3cd2278a118d9c0114534322f89ab3001b50c6df00c70382674aeb82d"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-11-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "54f258b3cd2278a118d9c0114534322f89ab3001b50c6df00c70382674aeb82d"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-11-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "24faa19280f1a5e2f737261a8236ae343fc2df03941e35af00394fab33b925a1"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-11-up.mss": {
+      "bytes": 1265310,
+      "sha256": "24faa19280f1a5e2f737261a8236ae343fc2df03941e35af00394fab33b925a1"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-11.fs": {
+      "bytes": 1499,
+      "sha256": "db52a7fd8c9cfc222967188676dd0764cd5d8df200ae959a63443ea0b4b63a5c"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-15-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "d64bee3956f98b9920af8225dd6318d817a002af01cd6ddf79382cec23d7a6e6"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-15-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "c91b704287245b06f77ca11978c8ad9967ac5b0ae2b2032b7beab8a3d59e37f5"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-15-process.fs": {
+      "bytes": 902,
+      "sha256": "4020b4835cf965953d5d0f5bc17b19f4059d22226ea14f3fbbc5704be213110f"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-15-process.mss": {
+      "bytes": 1265310,
+      "sha256": "d64bee3956f98b9920af8225dd6318d817a002af01cd6ddf79382cec23d7a6e6"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-15-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "d64bee3956f98b9920af8225dd6318d817a002af01cd6ddf79382cec23d7a6e6"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-15-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "4737b8856d5baa5c183a08fffdcd8572157a5447ad1bc39c053a6addfbcd0aff"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-15-up.mss": {
+      "bytes": 1265310,
+      "sha256": "4737b8856d5baa5c183a08fffdcd8572157a5447ad1bc39c053a6addfbcd0aff"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-12-15.fs": {
+      "bytes": 1499,
+      "sha256": "b3415e5c7ed2e11aefa4315fa34964fe5159fd72e219819e6be0e4ed51394232"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-10-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "15c912d59b05b600e51771f8fc4cb177a423d7114940c64767b0130aa9b0928a"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-10-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "2f2e7fb59635e5ca6f6632d6d3bbb178a7ab02f93e8b9552d4483789212dfee4"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-10-process.fs": {
+      "bytes": 913,
+      "sha256": "1383cb622116e51262961d0682165fb0cc991e68a9ad7d3ff3ad4f9cead4f696"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-10-process.mss": {
+      "bytes": 1265310,
+      "sha256": "15c912d59b05b600e51771f8fc4cb177a423d7114940c64767b0130aa9b0928a"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-10-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "15c912d59b05b600e51771f8fc4cb177a423d7114940c64767b0130aa9b0928a"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-10-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "43dc8093d27f6026c4099c33e06d126dab7c815c0d37e08cc4c4b7ab1e82432a"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-10-up.mss": {
+      "bytes": 1265310,
+      "sha256": "43dc8093d27f6026c4099c33e06d126dab7c815c0d37e08cc4c4b7ab1e82432a"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-10.fs": {
+      "bytes": 1510,
+      "sha256": "2a5e1b1997b66a20778de173e7422464ce16e13920c9ac612e465b791c6d48cd"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-11-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "fdd985b54a76f32413f800cdc6d7556a66cff2cb4f1b7f8c01e65958a4851e97"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-11-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "7a3cb83814d0d232ea7dd104058fb895176e9d15abb5cbfdf45f821e3fed48bf"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-11-process.fs": {
+      "bytes": 903,
+      "sha256": "134a63925ee856f7e652f5df5201b8cf914fa59191ed43ab319882d7ea685127"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-11-process.mss": {
+      "bytes": 1265310,
+      "sha256": "fdd985b54a76f32413f800cdc6d7556a66cff2cb4f1b7f8c01e65958a4851e97"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-11-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "fdd985b54a76f32413f800cdc6d7556a66cff2cb4f1b7f8c01e65958a4851e97"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-11-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "ca3ac8763b289d80c4bc9f2d80ed5536c83a50268bb0c0bd664ea0f4c1dba976"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-11-up.mss": {
+      "bytes": 1265310,
+      "sha256": "ca3ac8763b289d80c4bc9f2d80ed5536c83a50268bb0c0bd664ea0f4c1dba976"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-11.fs": {
+      "bytes": 1500,
+      "sha256": "e5f3239c3da5797cbb1d7e646d51b5ae74efd1401e16061c22fdd5280e8ada0c"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-15-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "fdd985b54a76f32413f800cdc6d7556a66cff2cb4f1b7f8c01e65958a4851e97"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-15-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "c6d5a76da6ef42dfd9156dbeeaf0693db30e5bf4d835cb3d5680dd44e6a53f75"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-15-process.fs": {
+      "bytes": 903,
+      "sha256": "8c002b767686552adf35be8d6985b74299eda521419b5e8ea3ac41b2cc07ffef"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-15-process.mss": {
+      "bytes": 1265310,
+      "sha256": "fdd985b54a76f32413f800cdc6d7556a66cff2cb4f1b7f8c01e65958a4851e97"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-15-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "fdd985b54a76f32413f800cdc6d7556a66cff2cb4f1b7f8c01e65958a4851e97"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-15-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "d0ec5e755ba2b4e24fc658b1854abeb481c68f95a86130dc1210e46ea10490b3"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-15-up.mss": {
+      "bytes": 1265310,
+      "sha256": "d0ec5e755ba2b4e24fc658b1854abeb481c68f95a86130dc1210e46ea10490b3"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-1-28-15.fs": {
+      "bytes": 1500,
+      "sha256": "195a49eadfc56d42a9e6256cc629412c2b3f1ab2586baf97381b3708a0d0b030"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-10-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "a53d9c258bdddc5bd6d5104c3beec13c9e9e2f5f82010ca2cee9367c76e8368d"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-10-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "eb3ed94103b00cb83efdb41bccc4702d218f3289c109744c7f0a2d372d07e1a0"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-10-process.fs": {
+      "bytes": 912,
+      "sha256": "138859066505491ae2cd7c744987d6d91c3276d4b5857346a88fa32df85e15b5"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-10-process.mss": {
+      "bytes": 1265310,
+      "sha256": "a53d9c258bdddc5bd6d5104c3beec13c9e9e2f5f82010ca2cee9367c76e8368d"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-10-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "a53d9c258bdddc5bd6d5104c3beec13c9e9e2f5f82010ca2cee9367c76e8368d"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-10-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "e10a9913a4650d5d558df952668ca9525c83f86debebbbe44fee4ac73612b06a"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-10-up.mss": {
+      "bytes": 1265310,
+      "sha256": "e10a9913a4650d5d558df952668ca9525c83f86debebbbe44fee4ac73612b06a"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-10.fs": {
+      "bytes": 1509,
+      "sha256": "3f4df46f89afb0d1065e43169f3767264dff9283a0ad680c405520a50c9e9050"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-11-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "9c6f377bc1fe75502801292bd43a72ad1f080be3b2e0dcc5df63f514e1207561"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-11-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "0ba2242ef98e62d834da57117e53dfea84706592c114e1ab9469c2016930fa91"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-11-process.fs": {
+      "bytes": 902,
+      "sha256": "8d6efb642f9ee10f57a387ec6069de82aa39beeb94c68c6472ef91a71e7db666"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-11-process.mss": {
+      "bytes": 1265310,
+      "sha256": "9c6f377bc1fe75502801292bd43a72ad1f080be3b2e0dcc5df63f514e1207561"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-11-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "9c6f377bc1fe75502801292bd43a72ad1f080be3b2e0dcc5df63f514e1207561"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-11-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "cd72c20f58e2e06c706072113b2fd29b40b70b325049258c69f5017f18904cb3"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-11-up.mss": {
+      "bytes": 1265310,
+      "sha256": "cd72c20f58e2e06c706072113b2fd29b40b70b325049258c69f5017f18904cb3"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-11.fs": {
+      "bytes": 1499,
+      "sha256": "ae7f13f2dd44df8cf0e5650ce0644844aee0962233a848f6ccd63e85b4a7a635"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-15-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "4e06e79438ff36434ba8905d14651fecb23a7220051cb571e65016283b454405"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-15-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "3f62e77a664442030f581b6cb9770bc3f547ba6df8cebdab65b6305f2ae31498"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-15-process.fs": {
+      "bytes": 902,
+      "sha256": "8ed7c73e88ff9cf04ee8a6caccc751c01cc5e8b9027c35544f7d328b3a3b3ad7"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-15-process.mss": {
+      "bytes": 1265310,
+      "sha256": "4e06e79438ff36434ba8905d14651fecb23a7220051cb571e65016283b454405"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-15-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "4e06e79438ff36434ba8905d14651fecb23a7220051cb571e65016283b454405"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-15-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "1a436b86c7adf95e116262462eb3231b5d00477ca07fb494e0de05c106c0f052"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-15-up.mss": {
+      "bytes": 1265310,
+      "sha256": "1a436b86c7adf95e116262462eb3231b5d00477ca07fb494e0de05c106c0f052"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-12-15.fs": {
+      "bytes": 1499,
+      "sha256": "9142dea11ecb3b1c379d0cfd0f06aa22e63caa5ad8555d879bb6932f2a311d9a"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-10-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "5124ad4e751cae35493c13381606af24890c515fbb7683cbc4ffa0209ab66542"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-10-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "5fe28778907dea879e3df83610420f7375c8c43f6e559df3d88f0bc5ce004dae"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-10-process.fs": {
+      "bytes": 913,
+      "sha256": "f3dd52a7a3947adb2576096402e41df7311848d6fb0c8b2f2bc0b002e74b0088"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-10-process.mss": {
+      "bytes": 1265310,
+      "sha256": "5124ad4e751cae35493c13381606af24890c515fbb7683cbc4ffa0209ab66542"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-10-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "5124ad4e751cae35493c13381606af24890c515fbb7683cbc4ffa0209ab66542"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-10-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "3801af40c4907cc1d9b34ff50612e4ef791837398aa179265d44a50490a9c303"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-10-up.mss": {
+      "bytes": 1265310,
+      "sha256": "3801af40c4907cc1d9b34ff50612e4ef791837398aa179265d44a50490a9c303"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-10.fs": {
+      "bytes": 1510,
+      "sha256": "b0c547318121375adc1e5066ba7cb959e114d5838e955f67e0a73cc7d905b8f4"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-11-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "5ee05d7ce2dff8205db5be67dc666d5a38aa139b2c22bed6c4a68f87bff0812f"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-11-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "1be287d1d0ecec8747f4538119c388c3d96099b7e5637f64785d48ab4786aaad"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-11-process.fs": {
+      "bytes": 903,
+      "sha256": "c930e3ba49685be9cf1c03dcf7c9c4c2e953c74a739acd752c6dfd33f8d94ccc"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-11-process.mss": {
+      "bytes": 1265310,
+      "sha256": "5ee05d7ce2dff8205db5be67dc666d5a38aa139b2c22bed6c4a68f87bff0812f"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-11-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "5ee05d7ce2dff8205db5be67dc666d5a38aa139b2c22bed6c4a68f87bff0812f"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-11-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "45b9f1b6e04872a56fdbb28d26a3f409e143610d335676c2be48bd103c7940a5"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-11-up.mss": {
+      "bytes": 1265310,
+      "sha256": "45b9f1b6e04872a56fdbb28d26a3f409e143610d335676c2be48bd103c7940a5"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-11.fs": {
+      "bytes": 1500,
+      "sha256": "437c18ec08783e44f8a5dad78f644ab7e2c7291976ced84dd9878c8747f2fa37"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-15-direct.mss": {
+      "bytes": 1265310,
+      "sha256": "5ee05d7ce2dff8205db5be67dc666d5a38aa139b2c22bed6c4a68f87bff0812f"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-15-pending.mss": {
+      "bytes": 1265310,
+      "sha256": "2a7a650c3710bf033fbc667a3590ce8861a09f220e8a9018564128b88d5610c2"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-15-process.fs": {
+      "bytes": 903,
+      "sha256": "7225180dd815c474e09e502436ab4fadc8bb8550b02984fd2d4f266b7f9085f1"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-15-process.mss": {
+      "bytes": 1265310,
+      "sha256": "5ee05d7ce2dff8205db5be67dc666d5a38aa139b2c22bed6c4a68f87bff0812f"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-15-restored.mss": {
+      "bytes": 1265310,
+      "sha256": "5ee05d7ce2dff8205db5be67dc666d5a38aa139b2c22bed6c4a68f87bff0812f"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-15-up-process.mss": {
+      "bytes": 1265310,
+      "sha256": "b1347b7dd139e66c8d09e3c4810a827d10e7d43f3a7c3a8cdfe102bf555ec2a8"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-15-up.mss": {
+      "bytes": 1265310,
+      "sha256": "b1347b7dd139e66c8d09e3c4810a827d10e7d43f3a7c3a8cdfe102bf555ec2a8"
+    },
+    "build/r15/review-validation/build/validation/command-boundary-2-28-15.fs": {
+      "bytes": 1500,
+      "sha256": "bd0212b1daa0eaae1b49c39528e4dc43ae7d03cfc4625aac37e84211a6768129"
+    }
+  },
+  "limitations": [
+    "Non-CPU commands still update VRAM/result registers eagerly; early STOP differs from reference in four measured cases",
+    "Command duration/VRAM contention and short TR busy intervals remain approximate under D8",
+    "Forced-NTSC Jailbreak remains 30/210 asset-page fields vs reference 3/210; cartridge-requested PAL is 0/210 in both. Command-only causation not established.",
+    "Write-only SX/DX reserved input bits excluded from defined-output comparisons; raw dumps retained",
+    "Physical V9938/V9958 and listening not performed; original R06 audio loss remains unidentified",
+    "Old saved counters already truncated before this fix cannot recover their historical high bits",
+    "Accepted limitation: upward HMMV reusing out-of-range DY=FFFFh differs from reference; direct CPU-only reproduction retained. Physical expected behavior not established."
+  ],
+  "prior_regression": {
+    "full_suite_passed_groups": 28,
+    "groups": [
+      {
+        "name": "core 2075 assertions",
+        "passed": true,
+        "seconds": 0.072
+      },
+      {
+        "name": "upstream Z80 default wait regression 61 assertions",
+        "passed": true,
+        "seconds": 0.035
+      },
+      {
+        "name": "keyboard / controls / quick states / palette 29 assertions",
+        "passed": true,
+        "seconds": 0.687
+      },
+      {
+        "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+        "passed": true,
+        "seconds": 0.249
+      },
+      {
+        "name": "large MegaROM ceilings / highest banks / ZIP and auto / snapshots / rejection",
+        "passed": true,
+        "seconds": 5.313
+      },
+      {
+        "name": "all primary/subslot combinations / AY period zero and retrigger",
+        "passed": true,
+        "seconds": 0.1
+      },
+      {
+        "name": "four video modes / sprites independent reference",
+        "passed": true,
+        "seconds": 0.411
+      },
+      {
+        "name": "16 AY envelopes / PCM independent reference",
+        "passed": true,
+        "seconds": 1.088
+      },
+      {
+        "name": "snapshot restart / rejection / identity / ZIP / CLI",
+        "passed": true,
+        "seconds": 5.614
+      },
+      {
+        "name": "invalid CLI / ambiguous ZIP / oversized input",
+        "passed": true,
+        "seconds": 0.796
+      },
+      {
+        "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+        "passed": true,
+        "seconds": 1.811
+      },
+      {
+        "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+        "passed": true,
+        "seconds": 0.134
+      },
+      {
+        "name": "V9938/V9958 FH pulse / IRQ / mode and scroll boundaries / snapshots 270 assertions",
+        "passed": true,
+        "seconds": 2.039
+      },
+      {
+        "name": "PAL/NTSC transitions / FH / vertical blank / PCM / snapshots and pre-PAL migration",
+        "passed": true,
+        "seconds": 16.245
+      },
+      {
+        "name": "V9938/V9958 CPU palette/control latches / RGB history / legacy pending-write bridge",
+        "passed": true,
+        "seconds": 15.814
+      },
+      {
+        "name": "V9938/V9958 S#2 VR/HR / 192-line canvas / whole-line rendering boundaries",
+        "passed": true,
+        "seconds": 0.842
+      },
+      {
+        "name": "V9938/V9958 CPU cross-mode VRAM banks / full logical view / snapshots",
+        "passed": true,
+        "seconds": 7.789
+      },
+      {
+        "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+        "passed": true,
+        "seconds": 2.704
+      },
+      {
+        "name": "V9938/V9958 CPU commands / measured pixels and counters / CE and TR / documented eager STOP",
+        "passed": true,
+        "seconds": 17.732
+      },
+      {
+        "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+        "passed": true,
+        "seconds": 1.975
+      },
+      {
+        "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+        "passed": true,
+        "seconds": 2.708
+      },
+      {
+        "name": "V9958 horizontal scroll / YJK and YAE / RGB independent reference",
+        "passed": true,
+        "seconds": 1.183
+      },
+      {
+        "name": "V9958 non-bitmap commands / silent MSX-MUSIC ports / identification",
+        "passed": true,
+        "seconds": 0.147
+      },
+      {
+        "name": "V9958 RGB and scroll snapshots / palette history / Stage 4 migration",
+        "passed": true,
+        "seconds": 1.285
+      },
+      {
+        "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch",
+        "passed": true,
+        "seconds": 12.006
+      },
+      {
+        "name": "MSX2 CLI options",
+        "passed": true,
+        "seconds": 0.264
+      },
+      {
+        "name": "Japanese C-BIOS / guest IDs / state isolation / wrapper / keyboard",
+        "passed": true,
+        "seconds": 45.255
+      },
+      {
+        "name": "MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll",
+        "passed": true,
+        "seconds": 9.926
+      }
+    ],
+    "cpu_reference_cases_both_models": 1008,
+    "documented_eager_stop_cases_both_models": 8,
+    "boundary_snapshot_supplement_cases": 12,
+    "boundary_snapshot_same_and_new_process_byte_exact": true,
+    "coverage_note": "Full 28 groups ran before integrating the additional snapshot group into validate.py; ran the additional group independently. Current harness has 29 groups; no claim of one all-29 execution. Product source and CPU fixture sources match the full run. Final raw-string warning fix generates identical executed Forth, checked here."
+  },
+  "prior_native_trials": {
+    "command-msx2-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 3.9153696000030322,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "46d119e4ff2f120bf9cc757db82d74539aa2d00f08b75d1c9d4254c6c490a5cd"
+      },
+      "result": {
+        "bytes": 29763,
+        "sha256": "cbb4dfc3b2617ddf6aa7d035a16b0d6682ccd81bb4930265b22429b996a675fa"
+      }
+    },
+    "command-msx2-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 10.750702999997884,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "46d119e4ff2f120bf9cc757db82d74539aa2d00f08b75d1c9d4254c6c490a5cd"
+      },
+      "result": {
+        "bytes": 29734,
+        "sha256": "47c7ce22c212ef06aa3a832273333a8c81d443fe3f86a6e5375768b4a80dd1c7"
+      }
+    },
+    "command-msx2plus-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 6.544415599997592,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "ec44c84db9e9123135edbe3c865dc536a62448bf7388189b52e560cd482dc355"
+      },
+      "result": {
+        "bytes": 29800,
+        "sha256": "d3dc7ba2a20db435b16d848b783b5e07f6f0e461d16a0843c9668123109c92fa"
+      }
+    },
+    "command-msx2plus-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 10.884450199999264,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "ec44c84db9e9123135edbe3c865dc536a62448bf7388189b52e560cd482dc355"
+      },
+      "result": {
+        "bytes": 29772,
+        "sha256": "497514263435cc1fe389e902c8250349b62dd3e023965917c7408db3ae2463aa"
+      }
+    },
+    "jailbreak-msx2-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 6.503483899999992,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "dd3b0e67c3b1fd71fbb2276a44d50d9adcc90811b6d8af67add65951a5f0e122"
+      },
+      "result": {
+        "bytes": 29617,
+        "sha256": "2c59a6ecab9d1d31c2a1ac847b18d02531635d4dad32b8a8faf1b23096be3542"
+      }
+    },
+    "jailbreak-msx2-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 12.852329099998315,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "dd3b0e67c3b1fd71fbb2276a44d50d9adcc90811b6d8af67add65951a5f0e122"
+      },
+      "result": {
+        "bytes": 29589,
+        "sha256": "69f9b6f666720e3f822668a46c397cb06e50640ae2d6707c18c39ab5d82a9845"
+      }
+    },
+    "jailbreak-msx2plus-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 4.658742899999197,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "ecc6ac33a6f1296670dcfb0c57045ca2c59cf5ef1d34c355d38e79c816291b1f"
+      },
+      "result": {
+        "bytes": 29654,
+        "sha256": "57f13493c4a76a4bf9a33b6e122f002149d0924de958aedbe0a296f1d47de0ce"
+      }
+    },
+    "jailbreak-msx2plus-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 12.649437500000204,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "ecc6ac33a6f1296670dcfb0c57045ca2c59cf5ef1d34c355d38e79c816291b1f"
+      },
+      "result": {
+        "bytes": 29626,
+        "sha256": "3c49261a8c9b01310b184f488e08334326fcf2a6713207835c88d50b4b82a477"
+      }
+    }
+  },
+  "dataset_version_note": "The first five product datasets precede the last RECT-END carry fix. Their defined-output hashes also pass in the final all-29 suite; reuse-down-final and the reuse-y datasets isolate the added carry behavior. Earlier draft completion metadata is superseded; tque R15 was never completed or committed.",
+  "accepted_scope": {
+    "case": "Reuse DY=FFFFh after upward completion as the next upward HMMV coordinate, without rewriting it",
+    "documented_input_range": "Yamaha V9938 printed p64/PDF p75: DY 0..1023",
+    "proposal": "Record this out-of-range reuse as a limitation and complete R15; do not imitate an unverified physical behavior",
+    "task_state": "Approved scope complete; no product code changed after the successful 29-group suite and eight final native/headless trials.",
+    "isolated_cpu_reproduction": {
+      "host_vram_writes": false,
+      "initialization": "128 KiB cleared by actual CPU OUT; only two HMMV commands, no debugger fixture between them",
+      "different_vram_bytes": 3060,
+      "native_registers": [
+        0,
+        0,
+        0,
+        0,
+        17,
+        0,
+        252,
+        255,
+        7,
+        0,
+        0,
+        0,
+        165,
+        8,
+        0
+      ],
+      "reference_registers": [
+        0,
+        0,
+        0,
+        0,
+        17,
+        0,
+        252,
+        251,
+        7,
+        0,
+        0,
+        0,
+        165,
+        8,
+        0
+      ]
+    },
+    "authorization": "User OK approved documenting out-of-range upward HMMV reuse of DY=FFFFh as a limitation and completing R15."
+  }
+}

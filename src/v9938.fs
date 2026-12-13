@@ -145,7 +145,7 @@ CREATE V2-VRAM-WORK 131072 ALLOT
 : DOTS/BYTE ( -- n ) CMD-MODE CASE 12 OF 2 ENDOF 16 OF 4 ENDOF 20 OF 2 ENDOF 28 OF 1 ENDOF 0 SWAP ENDCASE ;
 : LINE-BYTES ( -- n ) CMD-MODE 20 < IF 128 ELSE 256 THEN ;
 : SCREEN-W ( -- dots ) CMD-MODE DUP 16 = SWAP 20 = OR IF 512 ELSE 256 THEN ;
-: BADDR ( x y -- address ) 1023 AND LINE-BYTES * SWAP DOTS/BYTE / + 131071 AND ;
+: BADDR ( x y -- address ) 1023 AND LINE-BYTES * SWAP SCREEN-W 1- AND DOTS/BYTE / + 131071 AND ;
 : R16@ ( reg -- n ) DUP VR@ SWAP 1+ VR@ 8 LSHIFT OR ;
 : R16! { n reg -- } n 255 AND VREG reg + C! n 8 RSHIFT VREG reg 1+ + C! ;
 : XSTEP ( -- n ) 45 VR@ 4 AND IF -1 ELSE 1 THEN ;
@@ -153,11 +153,13 @@ CREATE V2-VRAM-WORK 131072 ALLOT
 : DIY ( -- step ) 45 VR@ 8 AND IF -1 ELSE 1 THEN ;
 \ Bytes per row, clipped at the screen edge in the X direction (DIX).
 : ROW-BYTES { x n -- bytes }
- x 0 SCREEN-W WITHIN 0= IF 0 EXIT THEN
+ x 0 SCREEN-W WITHIN 0= IF 1 n MIN EXIT THEN
  45 VR@ 4 AND IF x DOTS/BYTE / 1+ ELSE SCREEN-W DOTS/BYTE / x DOTS/BYTE / - THEN n MIN ;
 : NX-DOTS ( -- n ) 40 R16@ 511 AND ?DUP 0= IF 512 THEN ;
 : NX-BYTES ( -- n ) 40 R16@ 511 AND DOTS/BYTE / ?DUP 0= IF 512 DOTS/BYTE / THEN ;
 : NY-ROWS ( -- n ) 42 R16@ 1023 AND ?DUP 0= IF 1024 THEN ;
+\ Upward commands end after row zero; downward addresses wrap but counters carry.
+: ROWS-UNTIL { y rows -- n } 45 VR@ 8 AND IF y 1+ rows MIN ELSE rows THEN ;
 \ Completion clears only the command nibble. LMCM can leave its final dot ready (TR=1).
 : CMD-DONE ( -- ) 0 CMD ! 46 VR@ 15 AND VREG 46 + C! ;
 : CMD-STOP ( -- ) CMD-DONE 0 CMD-TR ! ;
@@ -165,26 +167,26 @@ CREATE V2-VRAM-WORK 131072 ALLOT
 \ Result registers follow the data book's table on printed page 85. As with VRAM,
 \ non-CPU command results are computed at start; CE remains busy for the estimate.
 : RECT-END { rows source dest -- }
- source IF 34 R16@ rows DIY * + 1023 AND 34 R16! THEN
- dest IF 38 R16@ rows DIY * + 1023 AND 38 R16! THEN
- 0 42 R16! ;
+ source IF 34 R16@ rows DIY * + 34 R16! THEN
+ dest IF 38 R16@ rows DIY * + 38 R16! THEN
+ NY-ROWS rows - 42 R16! ;
 \ Command duration estimate (decision D8): CPU clocks per byte plus per row; not measured.
 : CMD-BUSY ( bytes rows per-byte -- ) ROT * SWAP 32 * + CYCLES @ + CMD-END ! ;
 : HMMV ( -- ) { | dx dy n rows -- }
  36 R16@ 511 AND TO dx 38 R16@ 1023 AND TO dy
- dx NX-BYTES ROW-BYTES TO n NY-ROWS TO rows
+ dx NX-BYTES ROW-BYTES TO n dy NY-ROWS ROWS-UNTIL TO rows
  rows 0 ?DO n 0 ?DO 44 VR@ dx DIX I * + dy BADDR VRAM + C! LOOP dy DIY + 1023 AND TO dy LOOP
  12 CMD ! n rows * rows 8 CMD-BUSY rows FALSE TRUE RECT-END ;
 : HMMM ( -- ) { | sx sy dx dy n rows -- }
  32 R16@ 511 AND TO sx 34 R16@ 1023 AND TO sy 36 R16@ 511 AND TO dx 38 R16@ 1023 AND TO dy
- sx NX-BYTES ROW-BYTES dx SWAP ROW-BYTES TO n NY-ROWS TO rows
+ sx NX-BYTES ROW-BYTES dx SWAP ROW-BYTES TO n sy NY-ROWS ROWS-UNTIL dy SWAP ROWS-UNTIL TO rows
  rows 0 ?DO
   n 0 ?DO sx DIX I * + sy BADDR VRAM + C@ dx DIX I * + dy BADDR VRAM + C! LOOP
   sy DIY + 1023 AND TO sy dy DIY + 1023 AND TO dy
  LOOP 13 CMD ! n rows * rows 16 CMD-BUSY rows TRUE TRUE RECT-END ;
 : YMMM ( -- ) { | sy dx dy n rows -- }
  34 R16@ 1023 AND TO sy 36 R16@ 511 AND TO dx 38 R16@ 1023 AND TO dy
- dx 1024 ROW-BYTES TO n NY-ROWS TO rows
+ dx 1024 ROW-BYTES TO n sy NY-ROWS ROWS-UNTIL dy SWAP ROWS-UNTIL TO rows
  rows 0 ?DO
   n 0 ?DO dx DIX I * + sy BADDR VRAM + C@ dx DIX I * + dy BADDR VRAM + C! LOOP
   sy DIY + 1023 AND TO sy dy DIY + 1023 AND TO dy
@@ -204,17 +206,17 @@ CREATE V2-VRAM-WORK 131072 ALLOT
  x y BADDR VRAM + TO address x DOT-SHIFT TO shift DOT-MASK shift LSHIFT TO mask
  color x y DOT@ LOGIC shift LSHIFT address C@ mask INVERT AND OR address C! ;
 : ROW-DOTS { x n -- dots }
- x 0 SCREEN-W WITHIN 0= IF 0 EXIT THEN
+ x 0 SCREEN-W WITHIN 0= IF 1 n MIN EXIT THEN
  45 VR@ 4 AND IF x 1+ ELSE SCREEN-W x - THEN n MIN ;
 : LMMV ( -- ) { | dx dy n rows -- }
  36 R16@ 511 AND TO dx 38 R16@ 1023 AND TO dy
- dx NX-DOTS ROW-DOTS TO n NY-ROWS TO rows
+ dx NX-DOTS ROW-DOTS TO n dy NY-ROWS ROWS-UNTIL TO rows
  rows 0 ?DO n 0 ?DO 44 VR@ dx XSTEP I * + dy DOT! LOOP dy DIY + 1023 AND TO dy LOOP
  8 CMD ! n rows * rows 16 CMD-BUSY rows FALSE TRUE RECT-END ;
 : LMMM ( -- ) { | sx sy dx dy n rows -- }
  32 R16@ 511 AND TO sx 34 R16@ 1023 AND TO sy
  36 R16@ 511 AND TO dx 38 R16@ 1023 AND TO dy
- sx NX-DOTS ROW-DOTS dx SWAP ROW-DOTS TO n NY-ROWS TO rows
+ sx NX-DOTS ROW-DOTS dx SWAP ROW-DOTS TO n sy NY-ROWS ROWS-UNTIL dy SWAP ROWS-UNTIL TO rows
  rows 0 ?DO
   n 0 ?DO sx XSTEP I * + sy DOT@ dx XSTEP I * + dy DOT! LOOP
   sy DIY + 1023 AND TO sy dy DIY + 1023 AND TO dy
@@ -224,20 +226,22 @@ CREATE V2-VRAM-WORK 131072 ALLOT
  CMD-X @ CMD @ 15 = IF DIX ELSE XSTEP THEN + CMD-X ! -1 CMD-LEFT +!
  CMD-LEFT @ 0> IF EXIT THEN
  -1 CMD-ROWS +! CMD-ROWS @ 42 R16!
- CMD-Y @ DIY + 1023 AND CMD-Y !
- CMD @ 10 = IF 34 ELSE 38 THEN CMD-Y @ SWAP R16!
+ \ Retain the full result coordinate in SY/DY; CMD-Y is the wrapped VRAM row.
+ CMD @ 10 = IF 34 ELSE 38 THEN { reg -- }
+ reg R16@ DIY + 65535 AND DUP reg R16! DUP 1023 AND CMD-Y !
+ 65535 = DIY 0< AND IF CMD-DONE EXIT THEN
  CMD-ROWS @ 0> IF
   CMD @ 10 = IF 32 ELSE 36 THEN R16@ 511 AND CMD-X ! CMD-NXB @ CMD-LEFT !
  ELSE CMD-DONE THEN ;
 : STREAM-PUT { color -- }
  CMD @ 15 = IF color CMD-X @ CMD-Y @ BADDR VRAM + C!
  ELSE color CMD-X @ CMD-Y @ DOT! THEN
- STREAM-ADVANCE CMD @ 0= IF 0 CMD-TR ! THEN ;
+ STREAM-ADVANCE ;
 : LMCM-NEXT ( -- )
  CMD-X @ CMD-Y @ DOT@ DUP V2-S7 ! VREG 44 + C!
  STREAM-ADVANCE 1 CMD-TR ! ;
 : COLOR@ ( -- color )
- V2-S7 @ 0 CMD-TR ! CMD @ 10 = IF LMCM-NEXT THEN ;
+ 44 VR@ 0 CMD-TR ! CMD @ 10 = IF LMCM-NEXT THEN ;
 : STREAM-START ( -- )
  CMD @ 10 = IF 32 ELSE 36 THEN DUP R16@ 511 AND CMD-X ! 2 + R16@ 1023 AND CMD-Y !
  CMD-X @ CMD @ 15 = IF NX-BYTES ROW-BYTES ELSE NX-DOTS ROW-DOTS THEN
@@ -253,30 +257,33 @@ CREATE V2-VRAM-WORK 131072 ALLOT
 \ specify EQ=0 for equality, EQ=1 for inequality; use that interpretation.
 : SRCH-CMD ( -- ) { | x y count found -- }
  0 V2-BD ! 32 R16@ 511 AND TO x 34 R16@ 1023 AND TO y
- BEGIN x 0 SCREEN-W WITHIN found 0= AND WHILE
+ BEGIN
   1 +TO count x y DOT@ 44 VR@ DOT-MASK AND =
   45 VR@ 2 AND 0= = TO found
   found IF 1 V2-BD ! ELSE x XSTEP + TO x THEN
- REPEAT
+  found x SCREEN-W AND OR
+ UNTIL
  x 511 AND V2-BX ! count 1 16 CMD-BUSY ;
-\ Bresenham with half-major initial error, strict negative tie test (A22).
+\ CPU probes: nearest lattice point, exact half-way ties toward the minor step.
 : LINE-CMD ( -- ) { | x y major minor error n vertical -- }
  36 R16@ 511 AND TO x 38 R16@ 1023 AND TO y
  40 R16@ 1023 AND TO major 42 R16@ 511 AND TO minor
- major 2/ TO error 45 VR@ 1 AND TO vertical
+ major 1- 2/ TO error 45 VR@ 1 AND TO vertical
  major 1+ 0 DO
-  x 0 SCREEN-W WITHIN 0= IF LEAVE THEN
   44 VR@ x y DOT! 1 +TO n
-  vertical IF y DIY + 1023 AND TO y ELSE x XSTEP + TO x THEN
+  vertical IF y DIY + TO y y 0< IF LEAVE THEN
+  ELSE x XSTEP + TO x x SCREEN-W AND IF LEAVE THEN THEN
   I major < IF
    error minor - TO error error 0< IF
     error major + TO error
-    vertical IF x XSTEP + TO x ELSE y DIY + 1023 AND TO y THEN
+    vertical IF x XSTEP + TO x ELSE y DIY + TO y THEN
    THEN
   THEN
+  x SCREEN-W AND y 0< OR IF LEAVE THEN
  LOOP y 38 R16! n 1 24 CMD-BUSY ;
 : CMD-START ( -- )
- 0 CMD ! 0 CMD-TR ! 46 VR@ 4 RSHIFT DUP CMD !
+ 46 VR@ 4 RSHIFT DUP 0= IF DROP CMD-DONE EXIT THEN
+ 0 CMD-TR ! DUP CMD !
  DOTS/BYTE 0= IF DROP CMD-STOP EXIT THEN
  CASE
   4 OF POINT-CMD ENDOF 5 OF PSET-CMD ENDOF 6 OF SRCH-CMD ENDOF 7 OF LINE-CMD ENDOF

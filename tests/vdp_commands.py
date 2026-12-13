@@ -144,16 +144,20 @@ VARIABLE OUTPUT
                 bx = x & 511
             elif cmd == 7:
                 # Closed-form nearest lattice positions, independent of the incremental
-                # Bresenham implementation. Exact half-way ties choose the smaller offset.
-                y = dy
+                # Bresenham implementation. Exact half-way ties advance the minor axis.
+                y = last_y = dy
                 for step in range(nx+1):
-                    offset = ((step*ny + (nx-1)//2) // nx) if nx else 0
+                    offset = ((step*ny + nx//2) // nx) if nx else 0
                     x = dx + tx*(offset if arg & 1 else step)
-                    y = (dy + ty*(step if arg & 1 else offset)) % 1024
-                    if not 0 <= x < width: break
+                    y = dy + ty*(step if arg & 1 else offset)
+                    if not 0 <= x < width:
+                        if not arg & 1: y = last_y
+                        break
+                    if y < 0: break
                     put(x, y, p['color'])
-                    if arg & 1: y = (y + ty) % 1024
-                struct.pack_into('<H', regs, 6, y)
+                    last_y = y
+                    if arg & 1: y += ty
+                struct.pack_into('<H', regs, 6, y & 65535)
             else:
                 high = cmd >= 12
                 unit = ppb if high else 1
@@ -165,7 +169,11 @@ VARIABLE OUTPUT
                 starts = [sx] if cmd == 10 else [dx]
                 if cmd in [9, 13]: starts.append(sx)
                 count = min([count] + [(x//unit+1 if tx < 0 else (width-x)//unit) for x in starts])
-                rows = ny or 1024
+                requested_rows = ny or 1024
+                rows = requested_rows
+                if ty < 0:
+                    if cmd in (9, 10, 13, 14): rows = min(rows, sy+1)
+                    if cmd != 10: rows = min(rows, dy+1)
                 transfers = []
                 read_colors = []
                 for row in range(rows):
@@ -186,7 +194,7 @@ VARIABLE OUTPUT
                     body += '2 15 VW!\n'
                     for color in transfers[1:]:
                         body += f'V2-STATUS@ 129 AND 129 = ASSERT {color} 44 VW!\n'
-                    body += 'V2-STATUS@ 129 AND 0= ASSERT\n'
+                    body += 'V2-STATUS@ 129 AND 128 = ASSERT\n'
                     regs[12] = transfers[-1]
                 if cmd == 10:
                     # LMCM finishes when its last dot is buffered, before the CPU reads it.
@@ -195,9 +203,9 @@ VARIABLE OUTPUT
                         body += f'7 15 VW! V2-STATUS@ {color} = ASSERT\n'
                     body += '2 15 VW! V2-STATUS@ 129 AND 0= ASSERT\n'
                     s7 = read_colors[-1]; regs[12] = s7
-                if cmd in [9, 10, 13, 14]: struct.pack_into('<H', regs, 2, (sy+ty*rows) % 1024)
-                if cmd != 10: struct.pack_into('<H', regs, 6, (dy+ty*rows) % 1024)
-                struct.pack_into('<H', regs, 10, 0)
+                if cmd in [9, 10, 13, 14]: struct.pack_into('<H', regs, 2, (sy+ty*rows) & 65535)
+                if cmd != 10: struct.pack_into('<H', regs, 6, (dy+ty*rows) & 65535)
+                struct.pack_into('<H', regs, 10, requested_rows-rows)
             body += 'FINISH-CMD\n'
             if cmd == 6:
                 body += f'2 15 VW! V2-STATUS@ 16 AND {bd*16} = ASSERT\n'
@@ -251,7 +259,7 @@ S" build/validation/cmd-{cmd}-new-process.mss" MSX-SAVE
     msx2_forth('command-stop', 1, setup + r'''
 SETUP-CMD 176 46 VW! CMD @ 11 = ASSERT
 100000 CYCLES ! CMD-UPDATE CMD @ 11 = ASSERT 0 CYCLES !
-3 46 VW! CMD @ 0= ASSERT CMD-TR @ 0= ASSERT 46 VR@ 3 = ASSERT
+3 46 VW! CMD @ 0= ASSERT CMD-TR @ 1 = ASSERT 46 VR@ 3 = ASSERT
 VRAM 2 128 * + C@ 5 = ASSERT
 99 44 VW! VRAM 2 128 * + C@ 5 = ASSERT
 0 0 VW! 192 46 VW! CMD @ 0= ASSERT
