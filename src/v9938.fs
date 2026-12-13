@@ -337,7 +337,7 @@ CREATE V2-VRAM-WORK 131072 ALLOT
 : V2-STATUS@ ( -- byte )
  0 VLATCH ! V2-LATCH-FINISH CMD-UPDATE
  15 VR@ 15 AND CASE
-  0 OF VSTATUS @ 31 VSTATUS ! V2-IRQ ENDOF
+  0 OF VSTATUS @ V2-MODE 8 >= IF DUP 31 AND ELSE 31 THEN VSTATUS ! V2-IRQ ENDOF
   1 OF 0 VR@ 16 AND IF V2-FH @ 0<> 1 AND 0 V2-FH ! V2-IRQ
    ELSE VDRAW @ 2 AND 0<> 1 AND THEN MACHINE @ 2 = IF 4 OR THEN ENDOF
   2 OF CMD-TR @ IF 128 ELSE 0 THEN V2-EO OR V2-VR? IF 64 OR THEN
@@ -368,11 +368,11 @@ CREATE G5T 256 CELLS ALLOT VARIABLE G5T-KEY -1 G5T-KEY !
 : G5T-BUILD ( -- )
  7 VR@ 15 AND B-TP @ IF 16 OR THEN DUP G5T-KEY @ = IF DROP EXIT THEN G5T-KEY !
  256 0 DO 0 4 0 DO J 6 I 2* - RSHIFT 3 AND I 1 AND OPQ5 I 8 * LSHIFT OR LOOP G5T I CELLS + ! LOOP ;
-\ GRAPHIC7: each byte is one dot shown twice; byte 0 is the 8-bit backdrop R#7 when TP=0.
+\ GRAPHIC7: every byte is an opaque colour, including black 0 (R17 TP/R#7 probe).
 CREATE G7T 256 CELLS ALLOT VARIABLE G7T-KEY -1 G7T-KEY !
 : G7T-BUILD ( -- )
- 7 VR@ B-TP @ IF 256 OR THEN DUP G7T-KEY @ = IF DROP EXIT THEN G7T-KEY !
- 256 0 DO I $0101 * G7T I CELLS + ! LOOP B-TP @ 0= IF 7 VR@ $0101 * G7T ! THEN ;
+ G7T-KEY @ 0= IF EXIT THEN 0 G7T-KEY !
+ 256 0 DO I $0101 * G7T I CELLS + ! LOOP ;
 : V2-OFFSET ( -- rows ) 9 VR@ 128 AND IF 0 ELSE 10 THEN ;
 : FILL-CELL ( row x -- ) SWAP 64 0 DO 2DUP I CELLS + ! LOOP 2DROP ;
 : FILL-ROW ( row color -- ) ONES * FILL-CELL ;
@@ -467,24 +467,32 @@ CREATE G7T 256 CELLS ALLOT VARIABLE G7T-KEY -1 G7T-KEY !
 \ CC=1 lines show only after a CC=0 sprite on the same line and OR their colour into the
 \ dots below; IC=1 dots never collide; EC shifts 32 dots left (data book SPRITE MODE 2).
 CREATE SPR2 256 ALLOT
+\ Winning colour group is independent of collision occupancy. A hidden non-CC
+\ sprite can still collide, while a CC dot must not recolour an earlier group.
+CREATE SPR2-GROUP 256 ALLOT
 : SPR2-ATTR ( -- address ) 11 VR@ 3 AND 15 LSHIFT 5 VR@ 252 AND 7 LSHIFT OR ;
 : SPR2-HIT ( x y -- )
  VSTATUS @ 32 OR VSTATUS !
- S2-HIT @ 8 VR@ 192 AND OR IF 2DROP EXIT THEN 8 + S2-Y ! 12 + S2-X ! 1 S2-HIT ! ;
-: SPR2-DOT { px y c cc ic | e -- }
+ S2-HIT @ 8 VR@ 192 AND OR IF 2DROP EXIT THEN 7 + S2-Y ! 12 + S2-X ! 1 S2-HIT ! ;
+: SPR2-DOT { px y c cc ic group | e -- }
  SPR2 px + C@ TO e
- cc IF e IF e 15 AND c OR e 240 AND OR ELSE c 16 OR THEN SPR2 px + C! EXIT THEN
- e IF e 32 AND ic 0= AND IF px y SPR2-HIT THEN EXIT THEN
- c 16 OR ic 0= IF 32 OR THEN SPR2 px + C! ;
+ cc IF
+  e IF SPR2-GROUP px + C@ group = IF e 15 AND c OR e 240 AND OR SPR2 px + C! THEN
+  ELSE c 16 OR SPR2 px + C! group SPR2-GROUP px + C! THEN EXIT
+ THEN
+ e IF ic 0= IF e 32 AND IF px y SPR2-HIT THEN e 32 OR SPR2 px + C! THEN EXIT THEN
+ c 16 OR ic 0= IF 32 OR THEN SPR2 px + C! group SPR2-GROUP px + C! ;
 : SPRITE-LINE2 { y | count height mag address sy row sx pat cbyte c cc ic shown px -- }
  SPR2 256 ERASE
+ VSTATUS @ 191 AND VSTATUS !
  1 VR@ 2 AND IF 16 ELSE 8 THEN TO height 1 VR@ 1 AND 1+ TO mag
  32 0 DO
+  VSTATUS @ 224 AND I OR VSTATUS !
   SPR2-ATTR I 4 * + TO address address SV@ TO sy
   sy 216 = IF LEAVE THEN
   y sy - 1- 255 AND TO row
   row height mag * < IF
-   count 8 = IF VSTATUS @ 64 AND 0= IF VSTATUS @ 224 AND 64 OR I OR VSTATUS ! THEN LEAVE THEN
+   count 8 = IF VSTATUS @ 224 AND 64 OR I OR VSTATUS ! LEAVE THEN
    count 1+ TO count row mag / TO row
    address 1+ SV@ TO sx address 2 + SV@ TO pat
    SPR2-ATTR 512 - I 16 * + row + SV@ TO cbyte
@@ -492,12 +500,12 @@ CREATE SPR2 256 ALLOT
    cbyte 128 AND IF sx 32 - TO sx THEN
    height 16 = IF pat 252 AND TO pat THEN
    cc 0= shown OR IF
-    cc 0= IF 1 TO shown THEN
+    cc 0= IF I 1+ TO shown THEN
     c B-TP @ OR IF
      height 0 DO
       pat 8 * row + I 8 / 16 * + SPR-PAT-BASE + SV@ 128 I 7 AND RSHIFT AND IF
        mag 0 DO sx J mag * + I + TO px
-        px 0 256 WITHIN IF px y c cc ic SPR2-DOT THEN
+        px 0 256 WITHIN IF px y 23 VR@ - 255 AND c cc ic shown SPR2-DOT THEN
        LOOP
       THEN
      LOOP

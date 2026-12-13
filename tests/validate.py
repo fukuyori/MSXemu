@@ -21,6 +21,7 @@ from vram_banks import bank_tests
 from command_cpu import cpu_tests as command_cpu_tests
 from command_boundaries import boundary_states as command_boundary_states
 from display_phase import display_tests
+from sprite_mode2 import sprite_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build' / 'validation'
@@ -405,26 +406,30 @@ G7_SPRITE = [0, 1, 12, 13, 96, 97, 108, 109, 157, 3, 28, 31, 224, 227, 252, 255]
 def msx2_sprites2(get, regs, vy, mode, line, st):
     # Sprite mode 2 as described in the data book (SPRITE MODE 2, 2.1-2.8, Setting the
     # Sprite Colors): 8 per line, Y=216 ends the list, per-line colour/EC/CC/IC bytes at
-    # attribute base - 512, CC ORs onto earlier sprites, collisions at X+12 / Y+8.
+    # attribute base - 512, CC ORs within its preceding non-CC group.
+    # The collision Y counter precedes the displayed row by one (R17 CPU probe).
     if regs[8] & 2: return
     size = 16 if regs[1] & 2 else 8; mag = 2 if regs[1] & 1 else 1
     attr = ((regs[11] & 3) << 15) | ((regs[5] & 0xfc) << 7)
     pat = (regs[6] & 63) << 11; tp = regs[8] & 32
-    buf = [None]*256; count = 0; shown = False
+    buf = [None]*256; count = 0; shown = 0
+    st['s0'] &= ~64
     for n in range(32):
+        st['s0'] = (st['s0'] & 224) | n
         a = attr + 4*n
         if get(a) == 216: break
         r = (vy - get(a) - 1) & 255
         if r >= size*mag: continue
         if count == 8:
-            if not st['s0'] & 64: st['s0'] = (st['s0'] & 224) | 64 | n
+            st['s0'] = (st['s0'] & 224) | 64 | n
+            st['overflow_seen'] = True
             break
         count += 1; r //= mag
         sx = get(a+1); p = get(a+2) & (252 if size == 16 else 255)
         cb = get(attr - 512 + 16*n + r); c = cb & 15; cc = cb & 64; ic = cb & 32
         if cb & 128: sx -= 32
         if cc and not shown: continue
-        if not cc: shown = True
+        if not cc: shown = n+1
         if c == 0 and not tp: continue
         for i in range(size):
             if not get(pat + p*8 + r + (i//8)*16) & (128 >> (i % 8)): continue
@@ -433,14 +438,16 @@ def msx2_sprites2(get, regs, vy, mode, line, st):
                 if not 0 <= x < 256: continue
                 e = buf[x]
                 if cc:
-                    buf[x] = (e[0] | c, e[1]) if e else (c, False)
+                    if e is None: buf[x] = (c, False, shown)
+                    elif e[2] == shown: buf[x] = (e[0] | c, e[1], shown)
                 elif e:
                     if e[1] and not ic:
                         st['s0'] |= 32
                         if not st['hit'] and not regs[8] & 192:
-                            st['hit'] = 1; st['x'] = x + 12; st['y'] = vy + 8
+                            st['hit'] = 1; st['x'] = x + 12; st['y'] = ((vy-regs[23]) & 255) + 7
+                    if not ic: buf[x] = (e[0], True, e[2])
                 else:
-                    buf[x] = (c, not ic)
+                    buf[x] = (c, not ic, shown)
     for x in range(256):
         if buf[x] is None: continue
         c = buf[x][0]
@@ -471,7 +478,6 @@ def msx2_reference(vram, regs, lines=192, blink=False, st=None, frame=0):
                 c = regs[7] if mode == 28 else ((regs[7]>>2)&3 if X % 2 == 0 else regs[7]&3) if mode == 16 else back
             elif mode == 28:
                 c = get(page6*65536 + vy*256 + x)
-                if c == 0 and not tp: c = regs[7]
             elif mode == 20:
                 b = get(page6*65536 + vy*256 + X//2)
                 c = opaque(b >> 4 if X % 2 == 0 else b & 15)
@@ -580,7 +586,7 @@ def msx2_video_tests():
         assert actual == expected, (name, next((i for i, (a, b) in enumerate(zip(actual, expected)) if a != b), None))
         got = struct.unpack('<4q', (OUT/f'msx2-{name}-status.bin').read_bytes())
         assert got == (st['s0'], st['x'], st['y'], st['hit']), (name, got, st)
-        if 'spr' in name: assert st['s0'] & 64 and st['hit'], (name, st)  # the case exercises 9th sprite and collision
+        if 'spr' in name: assert st.get('overflow_seen') and st['hit'], (name, st)  # 9th sprite occurs earlier; the final line can clear its flag
     # Sprite mode 1 under the V9938: R#11 high attribute bits, doubled output and collision.
     body = r''': VW! ( value reg -- ) VREG + C! ;
 0 0 VW! 66 1 VW! 6 2 VW! 0 4 VW! 128 3 VW! 0 10 VW! 0 8 VW! 7 7 VW!
@@ -611,12 +617,12 @@ PICTURE 20 512 * + 78 + C@ 3 <> ASSERT VSTATUS @ 32 AND 32 = ASSERT
  100 40 8 0 SPR 10 V2-LINE 44 DOT 0= ASSERT 52 DOT 0= ASSERT ;
 T-CC
 : T-HIT SETUP 9 40 8 0 SPR 9 44 4 1 SPR 10 V2-LINE VSTATUS @ 32 AND ASSERT 44 DOT 8 = ASSERT 48 DOT 4 = ASSERT
- 3 SREG 56 = ASSERT 4 SREG 254 = ASSERT 6 SREG 252 = ASSERT 5 SREG 18 = ASSERT 3 SREG 0= ASSERT 5 SREG 0= ASSERT
+ 3 SREG 56 = ASSERT 4 SREG 254 = ASSERT 6 SREG 252 = ASSERT 5 SREG 17 = ASSERT 3 SREG 0= ASSERT 5 SREG 0= ASSERT
  0 VSTATUS ! 9 44 36 1 SPR 10 V2-LINE VSTATUS @ 32 AND 0= ASSERT S2-HIT @ 0= ASSERT
  SETUP 9 40 136 0 SPR 10 V2-LINE 8 DOT 8 = ASSERT 15 DOT 8 = ASSERT 16 DOT 0= ASSERT 40 DOT 0= ASSERT ;
 T-HIT
 : T-G7 SETUP 14 0 VW! 9 40 8 0 SPR 10 V2-LINE 40 DOT 157 = ASSERT 48 DOT 0= ASSERT
- 200 7 VW! 9 40 0 0 SPR 10 V2-LINE 40 DOT 200 = ASSERT 32 8 VW! 10 V2-LINE 40 DOT 0= ASSERT ;
+ 200 7 VW! 9 40 0 0 SPR 10 V2-LINE 40 DOT 0= ASSERT 32 8 VW! 10 V2-LINE 40 DOT 0= ASSERT ;
 T-G7
 : T-G5 SETUP 8 0 VW! 9 40 13 0 SPR 10 V2-LINE 40 DOT 3 = ASSERT PICTURE 20 512 * + 81 + C@ 1 = ASSERT ;
 T-G5
@@ -717,6 +723,8 @@ try:
           lambda: command_boundary_states(ROOT, OUT, msx2_forth))
     check('V9938/V9958 blink restart and zero periods / EO field and pages / TEXT1-2 position / snapshots',
           lambda: display_tests(ROOT, OUT, run, msx2_forth))
+    check('V9938/V9958 sprite groups / hidden collisions / physical Y / CPU status clear / pixels and snapshots',
+          lambda: sprite_tests(ROOT, OUT, run, msx2_forth))
     check('MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference', msx2_video_tests)
     check('V9958 horizontal scroll / YJK and YAE / RGB independent reference', lambda: v9958_video_tests(ROOT, OUT, msx2_forth, lambda v, r, s: msx2_reference(v, r, lines=212, st=s), msx2_sprites2))
     check('V9958 non-bitmap commands / silent MSX-MUSIC ports / identification', lambda: v9958_port_tests(ROOT, OUT, msx2_forth))

@@ -1,0 +1,872 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "ebc44ace57048ea4b83b4f1e2662f4979de284f3",
+  "status": "R17-completed-documented-limits",
+  "source_hashes": {
+    "src/v9938.fs": {
+      "bytes": 28962,
+      "sha256": "2b8c96d79742f37ef491133e4788e5f191012dbbe599eb7e2247b19ec8844216"
+    },
+    "tests/validate.py": {
+      "bytes": 42938,
+      "sha256": "b574a6fcfd84ba1a119fdf9254778b5a0aa6571583773559ea59ced7752cd7eb"
+    },
+    "tests/sprite_mode2.py": {
+      "bytes": 3516,
+      "sha256": "f3ba405556d492926bf8306f7aace29a00452b422df23a0c76a3e3f222306ce8"
+    },
+    "tests/sprite-mode2-reference.json": {
+      "bytes": 315050,
+      "sha256": "7301c80a0299053070452d0c624f8506284a9ff48cf2b63c9ba8e756f2b89dd2"
+    },
+    "tests/sprite-g5-zero-reference.json": {
+      "bytes": 48881,
+      "sha256": "e02612ddfca884d211ae12018751d6e035bd3809addb6d87fd0a9e098b1cf4be"
+    },
+    "bench/sprite_mode2_probe.py": {
+      "bytes": 9163,
+      "sha256": "693c17f075543e765d2e078fbfa24923208832f23e1f6ac45b1be74528bab2bb"
+    },
+    "bench/sprite_status_cpu_probe.py": {
+      "bytes": 3592,
+      "sha256": "6ef1fed93ed10b740ea394a0292122faf29f381c42412cb366158fc6913f1637"
+    }
+  },
+  "reference": {
+    "engine": "openMSX 22.0 V9938, R07_MSX2, C-BIOS 0.33",
+    "rom": "self-authored DI polling and status mailbox; independent CPU-only setup ROM also run",
+    "pixel_cases_per_machine": 254,
+    "matching_reference_status_cases_per_machine": 252,
+    "MO_LP_documented_policy_cases_per_machine": 2,
+    "machines": [
+      "MSX2",
+      "MSX2+"
+    ],
+    "pixel_comparison": "Indexed Sigma pixels mapped through reference calibration colours. Does not assert native RGB DAC or gamma equality.",
+    "status_comparison": "Actual Z80 IN reads. Only the vertical interrupt bit is masked; counts, collision/overflow flags and XY/clear bytes are compared.",
+    "extra_G5_test": "Palette 0 white, R7=9 with different background components, TP 0/1 x all 16 sprite colours",
+    "main_png_aggregate": {
+      "files": 222,
+      "sha256": "0ec3d6fcfd748982ad8dc105025514e2e6685f4792779403e5432c6f972b7e99"
+    },
+    "G5_png_aggregate": {
+      "files": 32,
+      "sha256": "63b84980a2ad1d490a70a8a81a67863b42f2a70a2538d2c14a129ed0bf573833"
+    }
+  },
+  "regression": {
+    "passed_groups": 31,
+    "groups": [
+      {
+        "name": "core 2075 assertions",
+        "passed": true,
+        "seconds": 0.099
+      },
+      {
+        "name": "upstream Z80 default wait regression 61 assertions",
+        "passed": true,
+        "seconds": 0.038
+      },
+      {
+        "name": "keyboard / controls / quick states / palette 29 assertions",
+        "passed": true,
+        "seconds": 0.541
+      },
+      {
+        "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+        "passed": true,
+        "seconds": 0.132
+      },
+      {
+        "name": "large MegaROM ceilings / highest banks / ZIP and auto / snapshots / rejection",
+        "passed": true,
+        "seconds": 5.622
+      },
+      {
+        "name": "all primary/subslot combinations / AY period zero and retrigger",
+        "passed": true,
+        "seconds": 0.103
+      },
+      {
+        "name": "four video modes / sprites independent reference",
+        "passed": true,
+        "seconds": 0.425
+      },
+      {
+        "name": "16 AY envelopes / PCM independent reference",
+        "passed": true,
+        "seconds": 1.089
+      },
+      {
+        "name": "snapshot restart / rejection / identity / ZIP / CLI",
+        "passed": true,
+        "seconds": 5.54
+      },
+      {
+        "name": "invalid CLI / ambiguous ZIP / oversized input",
+        "passed": true,
+        "seconds": 0.896
+      },
+      {
+        "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+        "passed": true,
+        "seconds": 1.926
+      },
+      {
+        "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+        "passed": true,
+        "seconds": 0.134
+      },
+      {
+        "name": "V9938/V9958 FH pulse / IRQ / mode and scroll boundaries / snapshots 270 assertions",
+        "passed": true,
+        "seconds": 2.064
+      },
+      {
+        "name": "PAL/NTSC transitions / FH / vertical blank / PCM / snapshots and pre-PAL migration",
+        "passed": true,
+        "seconds": 16.591
+      },
+      {
+        "name": "V9938/V9958 CPU palette/control latches / RGB history / legacy pending-write bridge",
+        "passed": true,
+        "seconds": 15.95
+      },
+      {
+        "name": "V9938/V9958 S#2 VR/HR / 192-line canvas / whole-line rendering boundaries",
+        "passed": true,
+        "seconds": 0.862
+      },
+      {
+        "name": "V9938/V9958 CPU cross-mode VRAM banks / full logical view / snapshots",
+        "passed": true,
+        "seconds": 7.694
+      },
+      {
+        "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+        "passed": true,
+        "seconds": 2.836
+      },
+      {
+        "name": "V9938/V9958 CPU commands / measured pixels and counters / CE and TR / documented eager STOP",
+        "passed": true,
+        "seconds": 21.57
+      },
+      {
+        "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+        "passed": true,
+        "seconds": 1.847
+      },
+      {
+        "name": "V9938/V9958 Y boundary transfer snapshots / full result counters / completed TR",
+        "passed": true,
+        "seconds": 5.848
+      },
+      {
+        "name": "V9938/V9958 blink restart and zero periods / EO field and pages / TEXT1-2 position / snapshots",
+        "passed": true,
+        "seconds": 62.686
+      },
+      {
+        "name": "V9938/V9958 sprite groups / hidden collisions / physical Y / CPU status clear / pixels and snapshots",
+        "passed": true,
+        "seconds": 66.577
+      },
+      {
+        "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+        "passed": true,
+        "seconds": 2.732
+      },
+      {
+        "name": "V9958 horizontal scroll / YJK and YAE / RGB independent reference",
+        "passed": true,
+        "seconds": 1.194
+      },
+      {
+        "name": "V9958 non-bitmap commands / silent MSX-MUSIC ports / identification",
+        "passed": true,
+        "seconds": 0.151
+      },
+      {
+        "name": "V9958 RGB and scroll snapshots / palette history / Stage 4 migration",
+        "passed": true,
+        "seconds": 1.278
+      },
+      {
+        "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch",
+        "passed": true,
+        "seconds": 12.11
+      },
+      {
+        "name": "MSX2 CLI options",
+        "passed": true,
+        "seconds": 0.286
+      },
+      {
+        "name": "Japanese C-BIOS / guest IDs / state isolation / wrapper / keyboard",
+        "passed": true,
+        "seconds": 46.46
+      },
+      {
+        "name": "MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll",
+        "passed": true,
+        "seconds": 10.122
+      }
+    ],
+    "method": "First 22 groups passed. R17 test initialisation incorrectly cleared the retained low sprite number in the disabled-sprite case; fixed the fixture. Then the old video coverage assertion expected overflow to remain set at the last line; changed it to track whether overflow occurred. Reran all nine groups from R17 onward, including the expanded 254-case R17 group. Product source unchanged across these runs; not one uninterrupted 31-group execution."
+  },
+  "cpu_only_confirmation": [
+    {
+      "case": "plain",
+      "native": [
+        162,
+        2,
+        56,
+        254,
+        252,
+        47,
+        0,
+        254,
+        252,
+        0
+      ],
+      "reference": [
+        162,
+        2,
+        56,
+        254,
+        252,
+        47,
+        0,
+        254,
+        252,
+        0
+      ]
+    },
+    {
+      "case": "hidden",
+      "native": [
+        163,
+        3,
+        52,
+        254,
+        252,
+        47,
+        0,
+        254,
+        252,
+        0
+      ],
+      "reference": [
+        163,
+        3,
+        52,
+        254,
+        252,
+        47,
+        0,
+        254,
+        252,
+        0
+      ]
+    },
+    {
+      "case": "cc-group",
+      "native": [
+        163,
+        3,
+        56,
+        254,
+        252,
+        47,
+        0,
+        254,
+        252,
+        0
+      ],
+      "reference": [
+        163,
+        3,
+        56,
+        254,
+        252,
+        47,
+        0,
+        254,
+        252,
+        0
+      ]
+    },
+    {
+      "case": "mouse",
+      "native": [
+        162,
+        2,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "reference": [
+        162,
+        2,
+        56,
+        254,
+        252,
+        47,
+        0,
+        254,
+        252,
+        0
+      ]
+    },
+    {
+      "case": "lightpen",
+      "native": [
+        162,
+        2,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "reference": [
+        162,
+        2,
+        56,
+        254,
+        252,
+        47,
+        0,
+        254,
+        252,
+        0
+      ]
+    },
+    {
+      "case": "overflow",
+      "native": [
+        138,
+        10,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "reference": [
+        138,
+        10,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ]
+    }
+  ],
+  "snapshots": {
+    "1": {
+      "r17-snapshot-1-direct.mss": {
+        "bytes": 1265310,
+        "sha256": "60d1495b9c64a701c51db539c45f8830f535e4a2bdee09c82daa3b4d75b577c7"
+      },
+      "r17-snapshot-1-restored.mss": {
+        "bytes": 1265310,
+        "sha256": "60d1495b9c64a701c51db539c45f8830f535e4a2bdee09c82daa3b4d75b577c7"
+      },
+      "r17-snapshot-1-process.mss": {
+        "bytes": 1265310,
+        "sha256": "60d1495b9c64a701c51db539c45f8830f535e4a2bdee09c82daa3b4d75b577c7"
+      },
+      "r17-snapshot-1-pending.mss": {
+        "bytes": 1265310,
+        "sha256": "144bf6119687c89a3fa90a908dfebf55d7e01b8bc6c3cccbf4e69d2a0cc04dd3"
+      }
+    },
+    "2": {
+      "r17-snapshot-2-direct.mss": {
+        "bytes": 1265310,
+        "sha256": "4fc343d61546aa9da708a6fb9a1468d09faeb21905362e4a1b087abaeab53318"
+      },
+      "r17-snapshot-2-restored.mss": {
+        "bytes": 1265310,
+        "sha256": "4fc343d61546aa9da708a6fb9a1468d09faeb21905362e4a1b087abaeab53318"
+      },
+      "r17-snapshot-2-process.mss": {
+        "bytes": 1265310,
+        "sha256": "4fc343d61546aa9da708a6fb9a1468d09faeb21905362e4a1b087abaeab53318"
+      },
+      "r17-snapshot-2-pending.mss": {
+        "bytes": 1265310,
+        "sha256": "195ec24d61dc0eae31c5ae300fb6d0517263c62b5d95d930eafb8a7ee9fcded7"
+      }
+    }
+  },
+  "native_trials": {
+    "jailbreak-msx2-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 6.852844599998207,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "006dfa5f385e4cf2275ceedddbb264aa225ce9ac98367bafd05a9e0b2a455860"
+      },
+      "result": {
+        "bytes": 31155,
+        "sha256": "4cd7079562722b569593829b062a14614fe181f5d47e152b0a35267ab5232651"
+      }
+    },
+    "jailbreak-msx2-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 12.863028499999928,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "006dfa5f385e4cf2275ceedddbb264aa225ce9ac98367bafd05a9e0b2a455860"
+      },
+      "result": {
+        "bytes": 31127,
+        "sha256": "884d9fa6c0ef14e108c9dbb22e8c0049cd0b879ce3b9a33d8c6aeca457305981"
+      }
+    },
+    "jailbreak-msx2plus-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 4.828040899999905,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "7d5de756f75ee3a2bf549f95f5294e4f652cf3884899763d724dd09e238b0397"
+      },
+      "result": {
+        "bytes": 31192,
+        "sha256": "e52f4a5b2cb41069422f97c6eefaba86e5d57644ec494b1935b174a7ef2b9884"
+      }
+    },
+    "jailbreak-msx2plus-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 12.831961299998511,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "7d5de756f75ee3a2bf549f95f5294e4f652cf3884899763d724dd09e238b0397"
+      },
+      "result": {
+        "bytes": 31164,
+        "sha256": "fe3fd21392b4a182287da0080a73b6504ba215f0394d32fe398a96dbda7c1181"
+      }
+    },
+    "sprites-msx2-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 6.3689201999986835,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "e827fa733914d99ed72623ce218b0a9003067cdd5d9f65d2a9c3f270411f128b"
+      },
+      "result": {
+        "bytes": 31166,
+        "sha256": "700d2cbcbdb9206523550f930149f720db76a86c0efd26af3b0a7071fea9edf2"
+      }
+    },
+    "sprites-msx2-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 10.90750990000015,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "e827fa733914d99ed72623ce218b0a9003067cdd5d9f65d2a9c3f270411f128b"
+      },
+      "result": {
+        "bytes": 31136,
+        "sha256": "76fb80a9fc113f8e4982abbff628221193a0023702b572823d642859712a3ccf"
+      }
+    },
+    "sprites-msx2plus-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 7.057458899998892,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "d19fd930cef3e83455d479631fe0feac7ae14d7c24de696b3d3d1329b642de87"
+      },
+      "result": {
+        "bytes": 31199,
+        "sha256": "f6fae289585a13ca78d6ed7e8341e7f2203eb34c7feca5562ba8a53c10ae123a"
+      }
+    },
+    "sprites-msx2plus-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 12.89068060000136,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "d19fd930cef3e83455d479631fe0feac7ae14d7c24de696b3d3d1329b642de87"
+      },
+      "result": {
+        "bytes": 31170,
+        "sha256": "0d7dd4dd462bb70200c88b8ae4b52650886c3e9b087f90381398789d1f7ef1bd"
+      }
+    }
+  },
+  "artifacts": {
+    "build/r17/sources/page-100.txt": {
+      "bytes": 1156,
+      "sha256": "6e9705f6e76508049d80364c4325f2b9f2e360c99b204af5697c7557cd73851b"
+    },
+    "build/r17/sources/page-101.txt": {
+      "bytes": 1398,
+      "sha256": "4ca9e1c37285f0c387e498be764a1077e6f28ce4317a05817d03de485c9472ce"
+    },
+    "build/r17/sources/page-102.txt": {
+      "bytes": 1223,
+      "sha256": "c547f06a9f4d58282986ec4d2d39a8895ab6e45a870f1aedd41436a1527f526a"
+    },
+    "build/r17/sources/page-103.txt": {
+      "bytes": 1410,
+      "sha256": "d064d62beb14e034875eb578be8de7bd6b6b4c540fdc43e0f7ec08121a19adcd"
+    },
+    "build/r17/sources/page-104.txt": {
+      "bytes": 804,
+      "sha256": "10e12a2f42e72178f04d417a80a5aa0d8b6d427c11df2a0ceae2d3c131c6a6bc"
+    },
+    "build/r17/sources/page-105.txt": {
+      "bytes": 1038,
+      "sha256": "4f032ab37cff68d920d64edc188ac8414473edf120283bbbe8e57b5977c5046e"
+    },
+    "build/r17/sources/page-106.txt": {
+      "bytes": 1637,
+      "sha256": "8023be722a4284d765e018c15c6547a316988e9d810e0ec5bacd39c136ab0d2f"
+    },
+    "build/r17/sources/page-107.txt": {
+      "bytes": 1191,
+      "sha256": "57e128ca6e0d6db3a630d1d0ef6ed5f661072f8f66be9de5f3df1af516ab9991"
+    },
+    "build/r17/sources/page-108.txt": {
+      "bytes": 1492,
+      "sha256": "cacc1a285f24d6030962bcce0a4c697859d99902ac40edb259e86773a59bbbcc"
+    },
+    "build/r17/sources/page-109.txt": {
+      "bytes": 1099,
+      "sha256": "eb22e12d9148ce1e86c26ed851f80041c34abcc41f9d1ad892b1ec9aa8a1c32c"
+    },
+    "build/r17/sources/page-110.txt": {
+      "bytes": 325,
+      "sha256": "b54773b438c39b81e667859585b7a37ad0f30c96db3e676b7df08ca6cdd245b7"
+    },
+    "build/r17/sources/page-114.txt": {
+      "bytes": 886,
+      "sha256": "7796bcbe2e15a98b1f2222ce0d283ef47dc536510988dd5627cdacbe6f832c85"
+    },
+    "build/r17/sources/page-115.txt": {
+      "bytes": 640,
+      "sha256": "9f97795660f16d7ef9b98184896dd68d64d44e516223cf52ef70872407b12c28"
+    },
+    "build/r17/sources/page-126.txt": {
+      "bytes": 1981,
+      "sha256": "6e313b98cf11f8e5f86e90741524bb7db7f77e945d47f3d7839604e8c4f7739b"
+    },
+    "build/r17/sources/page-19.txt": {
+      "bytes": 1833,
+      "sha256": "1063d1b2ee5bbf62505697b8923d637a664a1e5bcaa0938fead4557caf641e42"
+    },
+    "build/r17/sources/page-97.txt": {
+      "bytes": 1606,
+      "sha256": "bd436f8fc9ca9741557f09dbe15c0d613ad06b487141f83b61644940ba271184"
+    },
+    "build/r17/sources/page-98.txt": {
+      "bytes": 1584,
+      "sha256": "dbb6381801047c7bba591af21f1ac82926324cc4da2bc1cc3dcb1d4096f8692a"
+    },
+    "build/r17/sources/page-99.txt": {
+      "bytes": 797,
+      "sha256": "46f361248aaf4a0ff6d66a4eb658c49ddd609dc5bc5b7f153c125c04ae7db44b"
+    },
+    "build/r17/first-commands.json": {
+      "bytes": 75287,
+      "sha256": "5c415d9d0470936024089b4df2304bc680e361845254f7cb90bb839edafb7644"
+    },
+    "build/r17/first-results.json": {
+      "bytes": 2973,
+      "sha256": "5d77a7654a5f0ccd67f567b867cbe40a411ecd6f923344e22d32d4c2a8c73fa6"
+    },
+    "build/r17/second-commands.json": {
+      "bytes": 78717,
+      "sha256": "bf92b0681a5c2d11be053fc85b5858df06f3feb62724f6b010b5bd318c1432df"
+    },
+    "build/r17/second-results.json": {
+      "bytes": 3147,
+      "sha256": "7df2386045518c93a049540ed847f2cf88e8a17c9b30de4b83f7d948d72f57d8"
+    },
+    "build/r17/second-validation.log": {
+      "bytes": 1002,
+      "sha256": "8a0cd9cbc86edd87420da5baa5c0efec8ad0b06c8acff8cf11e805c584697b44"
+    },
+    "build/r17/validation-console.log": {
+      "bytes": 2861,
+      "sha256": "b73c08c2c11ae8316bd429561c9187295e37fe2cadbac4aaec2426a8b6fe6a21"
+    },
+    "build/r17/resumed-commands.json": {
+      "bytes": 96798,
+      "sha256": "8174c7eb2277bb4e136b6b0c54b7a4385690053df734889536d671663bfcfa07"
+    },
+    "build/r17/resumed-results.json": {
+      "bytes": 4229,
+      "sha256": "611ebec40e104626528ff3b6ce715a340fd58e6598e98953207d213d4e49d439"
+    },
+    "build/r17/resumed-validation.log": {
+      "bytes": 859,
+      "sha256": "20226f4392e5b5584c70838085d2df033ff0b0f3ebe6b6d84c99a258e61a0706"
+    },
+    "build/r17/cpu-confirm/comparison.json": {
+      "bytes": 1854,
+      "sha256": "d9e8844a3234f2dcadc7a9220a6f11db7cc77cebbbd33ba94e27a0e098b15d8d"
+    },
+    "build/r17/cpu-confirm/complete.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r17/cpu-confirm/console.json": {
+      "bytes": 1854,
+      "sha256": "d9e8844a3234f2dcadc7a9220a6f11db7cc77cebbbd33ba94e27a0e098b15d8d"
+    },
+    "build/r17/cpu-confirm/native.bin": {
+      "bytes": 96,
+      "sha256": "0fa02264b719fc459182cb6cc2269db62917b659a847dd583d80521438f8dc2f"
+    },
+    "build/r17/cpu-confirm/probe.rom": {
+      "bytes": 32768,
+      "sha256": "52dd10bcc8431b709b7fe34e6c29863f3bbeb233221292d9814df13c9b26ec16"
+    },
+    "build/r17/cpu-confirm/reference.bin": {
+      "bytes": 96,
+      "sha256": "606687b3b128e7cc5d3b68fc79ba4fdd377d90ea4c299d07798c0d171377fcbd"
+    },
+    "build/r17/cpu-confirm/reference.tcl": {
+      "bytes": 437,
+      "sha256": "6499f13c03aa58ba49140bea58a7c3fb2f4a3c991618d2e0dfbe186f71e7fcc3"
+    },
+    "build/r17/cpu-confirm/run-0.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/r17/cpu-confirm/run-1.log": {
+      "bytes": 10,
+      "sha256": "48f7a9a9a3de33d9668c6b18692edbe7524fa803f593ac15e2070a307d6a5d32"
+    },
+    "build/r17/cpu-confirm/sigma.fs": {
+      "bytes": 465,
+      "sha256": "a47248f4cdab0bb1ae6c69d83fabe16c714426d92578b67f14bccd3dd462fcd0"
+    },
+    "build/r17/cpu-final/comparison.json": {
+      "bytes": 1851,
+      "sha256": "26f109aa1ff0d8d4fe7fb0d3de45a400cec3af83116f8a447a0761e2d048149e"
+    },
+    "build/r17/cpu-final/complete.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r17/cpu-final/native.bin": {
+      "bytes": 96,
+      "sha256": "205e9260bd751a9f86e9868909cf12319720a6e0bdcde2a709215000962ba44a"
+    },
+    "build/r17/cpu-final/probe.rom": {
+      "bytes": 32768,
+      "sha256": "52dd10bcc8431b709b7fe34e6c29863f3bbeb233221292d9814df13c9b26ec16"
+    },
+    "build/r17/cpu-final/reference.bin": {
+      "bytes": 96,
+      "sha256": "606687b3b128e7cc5d3b68fc79ba4fdd377d90ea4c299d07798c0d171377fcbd"
+    },
+    "build/r17/cpu-final/reference.tcl": {
+      "bytes": 433,
+      "sha256": "2e9049d41cb93d5d4799610a22ee14e79a0528b4bdc99e9de72b5cb6325a1d0d"
+    },
+    "build/r17/cpu-final/run-0.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/r17/cpu-final/run-1.log": {
+      "bytes": 10,
+      "sha256": "48f7a9a9a3de33d9668c6b18692edbe7524fa803f593ac15e2070a307d6a5d32"
+    },
+    "build/r17/cpu-final/sigma.fs": {
+      "bytes": 461,
+      "sha256": "3360334988f9ec8e846b5224a8f290537621f049f60d96eb52f125bc2d6bfe3b"
+    },
+    "build/r17/overflow-clock/probe.rom": {
+      "bytes": 32768,
+      "sha256": "6f1297c40179a0b0f5fdb29413e25655e22a5033cb4a45707b0d88e0dae8c5b6"
+    },
+    "build/r17/overflow-clock/reference.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/r17/overflow-clock/reference.tcl": {
+      "bytes": 931,
+      "sha256": "74d202f072392d94b5f59aff65dc8bae262c0b002d271b3cd40f220745231664"
+    },
+    "build/r17/overflow-clock/reference.tsv": {
+      "bytes": 516,
+      "sha256": "b8c46b19190c7544e6f566c650da7241eac48c01e5f4d907903fcd27cf5c59f3"
+    },
+    "build/r17/expanded/comparison.json": {
+      "bytes": 94918,
+      "sha256": "c3b7f46d33f3589a452103a47f5aee7c6ca6f7882827c8dd446860fbee01ec7c"
+    },
+    "build/r17/expanded/compare-final-console.json": {
+      "bytes": 1038,
+      "sha256": "8acf570a28b4f29dc38c46463a4feafe65895a9fc7ccb5981e1e11cb8974ddfc"
+    },
+    "build/r17/expanded/reference.tcl": {
+      "bytes": 30807,
+      "sha256": "f1515ed75f24cd3ede9353d98c800dd4cbb6ae07abe773c4b74545b8b406a29b"
+    },
+    "build/r17/expanded/reference.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/r17/expanded/cases.json": {
+      "bytes": 52024,
+      "sha256": "4ba6ede06f82a344b82b24b5ed20569acb50b97eb237ff991c4f910165777050"
+    },
+    "build/r17/expanded/poll.rom": {
+      "bytes": 32768,
+      "sha256": "2f93550a1639c9892c14679fb0970538a1bd873325bc8d90a81ad1c11f716a28"
+    },
+    "build/r17/g5-zero/reference.tcl": {
+      "bytes": 5615,
+      "sha256": "fe4382db08ed15788094919087fb38a7abefe42e6c21f24af24e61908917904f"
+    },
+    "build/r17/g5-zero/reference.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/r17/g5-zero/cases.json": {
+      "bytes": 6365,
+      "sha256": "7ab0b52f36f557a5c6b038fe30b4673b3fa26bbf0860ac947a645871e51ddeb5"
+    },
+    "build/r17/g5-zero/poll.rom": {
+      "bytes": 32768,
+      "sha256": "2f93550a1639c9892c14679fb0970538a1bd873325bc8d90a81ad1c11f716a28"
+    },
+    "build/r17/prepare-msx2.fs": {
+      "bytes": 658,
+      "sha256": "a4c6727691fc03548eac169a345b2e4f289920e6599ed4c29ab03a710d3f18f0"
+    },
+    "build/r17/prepare-msx2.log": {
+      "bytes": 4,
+      "sha256": "776c469bf192016bb09ccea6d7cf9cecc06f63a42df666b15d28cea82af517b1"
+    },
+    "build/r17/prepare-msx2plus.fs": {
+      "bytes": 662,
+      "sha256": "9cb3382e97a46b2513cb76271d6efc127649c7dd4f30a2c6a9d8e18b2b644fb4"
+    },
+    "build/r17/prepare-msx2plus.log": {
+      "bytes": 4,
+      "sha256": "776c469bf192016bb09ccea6d7cf9cecc06f63a42df666b15d28cea82af517b1"
+    },
+    "build/r17/prepared-msx2.mss": {
+      "bytes": 1265310,
+      "sha256": "17ee0b91bdeca9a5da9ca41bc11e4351fb84a5902b76b3cfae65ece7e960f681"
+    },
+    "build/r17/prepared-msx2plus.mss": {
+      "bytes": 1265310,
+      "sha256": "c53fbe4bd610e87a7a55264145842aeddae78213e643e936f78d436d27255ce1"
+    }
+  },
+  "limitations": [
+    "No physical-chip validation; reference is an independent running emulator, not copied implementation.",
+    "MO/LP coordinate suppression follows Yamaha printed p97; reference still records XY for both cases. Both outcomes are retained and neither is claimed physically verified.",
+    "Sprite selection/collisions remain whole-line operations at line end. Continuous reference IN observes ninth-sprite reporting during the preceding line; sub-line time is not reproduced.",
+    "Legacy saved collision coordinates remain stored values until S5 clears them or subsequent activity replaces them. No state layout change.",
+    "Interlace, R18 display adjustment and mouse/lightpen peripherals not added.",
+    "R06 original audio loss cause remains unidentified; zero diagnostic counters are not listening approval."
+  ]
+}

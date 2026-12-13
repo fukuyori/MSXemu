@@ -1,0 +1,1644 @@
+{
+  "reference": "openMSX 22.0 R07_MSX2 with bundled C-BIOS 0.33; generated DI ROM, paced rendering, actual Z80 IN status reads",
+  "source": "bench/sprite_mode2_probe.py (MIT, self-authored)",
+  "palettes": {
+    "12": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        43,
+        221,
+        43
+      ],
+      [
+        118,
+        255,
+        118
+      ],
+      [
+        43,
+        43,
+        255
+      ],
+      [
+        81,
+        118,
+        255
+      ],
+      [
+        187,
+        43,
+        43
+      ],
+      [
+        81,
+        221,
+        255
+      ],
+      [
+        255,
+        43,
+        43
+      ],
+      [
+        255,
+        118,
+        118
+      ],
+      [
+        221,
+        221,
+        43
+      ],
+      [
+        221,
+        221,
+        153
+      ],
+      [
+        43,
+        153,
+        43
+      ],
+      [
+        221,
+        81,
+        187
+      ],
+      [
+        187,
+        187,
+        187
+      ],
+      [
+        255,
+        255,
+        255
+      ]
+    ],
+    "28": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        81
+      ],
+      [
+        118,
+        0,
+        0
+      ],
+      [
+        118,
+        0,
+        81
+      ],
+      [
+        0,
+        118,
+        0
+      ],
+      [
+        0,
+        118,
+        81
+      ],
+      [
+        118,
+        118,
+        0
+      ],
+      [
+        118,
+        118,
+        81
+      ],
+      [
+        255,
+        153,
+        81
+      ],
+      [
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0
+      ],
+      [
+        255,
+        0,
+        255
+      ],
+      [
+        0,
+        255,
+        0
+      ],
+      [
+        0,
+        255,
+        255
+      ],
+      [
+        255,
+        255,
+        0
+      ],
+      [
+        255,
+        255,
+        255
+      ]
+    ]
+  },
+  "cases": [
+    {
+      "id": 0,
+      "setup": {
+        "name": "g5-zero-8-0",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            0
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrtxDEBAAAMAiD72D/OuthgCeCg1yS1bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bft97TtK4w==",
+      "rgb_sha256": "f9f188d500550f3d57b60094296dd7e9bfc7d9e319aa88cd2e50d2f2d83a96db",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "c63c5f8ad44ad833bf8ca046632100c795b82f007865a0b253e6b74ac4747b2e"
+    },
+    {
+      "id": 1,
+      "setup": {
+        "name": "g5-zero-8-1",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            1
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1CEBADAQA7H3U/9ypqWjo8MfEgEHLiczE5IkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIk+dj2S8VI0v9Jkv5PkvR/kqT/kyT9nyTp/yRJ/ydJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiTJDV63tr1j",
+      "rgb_sha256": "4c43f030a8aeaaee7f83b7209cb0c135032c12c72bd58ae2ea8e42e6b39294ba",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "baf9a3987ff45047ad61c1d963de3ef8373431ac92ffca8c014bb76a06417e32"
+    },
+    {
+      "id": 2,
+      "setup": {
+        "name": "g5-zero-8-2",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            2
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1KERACAQA8HvJ/2XQy0BicSzZic64rIyMyFJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkpdtz3jXYySp/yRJ/SdJ6j9JUv9JkvpPktR/kqT+kyRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkuQPbkPpCjI=",
+      "rgb_sha256": "e37303a645b04cbcbeda0f7542c58b8465a4994f3e946275bd4763170764fb54",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "97c5949e40e5c488d373895b97e7d8230fcf7b7a7fcc3e94c00c1cf7692c588d"
+    },
+    {
+      "id": 3,
+      "setup": {
+        "name": "g5-zero-8-3",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            3
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1LENACAMA8Hs4/3YllkCZUp6TpZuABefnaoKSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIcdve6e9ZjJKn/JEn9J0nqP0lS/0mS+k+S1H+SpP6TJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmS5A8eSLQ4Mg==",
+      "rgb_sha256": "eb0369f5887bd290a20672bff3bccc29eb26aa7098dbdbdf5e7562951838c8f8",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "61bdacd6512606eb9d9aed56417782f62f90e79d649863879dadf7569c89b147"
+    },
+    {
+      "id": 4,
+      "setup": {
+        "name": "g5-zero-8-4",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            4
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1CEBACAUQ8HfZ/3jkGUgkXhu4gJMvKzMTEiSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmS5OVZ23c9RpL6T5LUf5Kk/pMk9Z8kqf8kSf0nSeo/SZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSf7gBnnYvWM=",
+      "rgb_sha256": "eb19cc3a453c63d1d85d1ac356c603d9addc1e2c7c60ec694134524d446699f8",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "2d133d7c5c0d712b7b6268bc7a9ebfd4a1c8b9514b99979b4d0361b4274d44a3"
+    },
+    {
+      "id": 5,
+      "setup": {
+        "name": "g5-zero-8-5",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            5
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1CEBADAMA8H4iX8581JaWrwLOAEB39ckJUmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSy+s8RpL6T5LUf5Kk/pMk9Z8kqf8kSf0nSeo/SZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSf7gAHrI/hQ=",
+      "rgb_sha256": "51cdc38295581d0e5cc70d2bb0e4c1fc14a09f087eb3476596c424db7b1d7217",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "c14403b47e051e75edcb2e0bf0b3e493c5460f26521844a70cca7c0c447c268e"
+    },
+    {
+      "id": 6,
+      "setup": {
+        "name": "g5-zero-8-6",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            6
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1CEBADAMA8H4iX8581JaWrwjx0ICvq9JSpIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkl9eJx0hS/0mS+k+S1H+SpP6TJPWfJKn/JEn9J0mSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJMkfHAb7SuM=",
+      "rgb_sha256": "88af03d5d3264732a3a80638b9f4236b0d186373dee51ec60607833c1463d1f4",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "ce940e335d56113e4497e150f6af25b788fbcbcf63cf7dba9520fced68cf40c0"
+    },
+    {
+      "id": 7,
+      "setup": {
+        "name": "g5-zero-8-7",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            7
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1DEBACAMA8H6ib+6RQswdmTnMpyADJ+VqgpJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkhze9e53PUaS+k+S1H+SpP6TJPWfJKn/JEn9J0nqP0mSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEn+4AELxnjj",
+      "rgb_sha256": "cfd9b4f156da18ed7fd41539103da4f19f1529ddef252bd5e9314395fcef7c03",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "76a41f342eb881f84324fe78a07fbbee653b51b008736cfc1ac4cdf9fd01d4c3"
+    },
+    {
+      "id": 8,
+      "setup": {
+        "name": "g5-zero-8-8",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            8
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1CERADAQA8H3E/9yqiXFhaU/S1bAgcvJzIQkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSb62/VIxkvR/kqT/kyT9nyTp/yRJ/ydJ+j9J0v9JkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJcr0X7EsKMg==",
+      "rgb_sha256": "a99b54e4bb24207bf42f5bb605f35463cd596e4f5052851b8caf7c4d4ed99c11",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "e10662ddb046a5d98ba727fb122d16a78b6c5083a261aae7e4bf25947295039f"
+    },
+    {
+      "id": 9,
+      "setup": {
+        "name": "g5-zero-8-9",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            9
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrtxDEBAAAMAiD72D/OuthgCeCg1yS1bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bft97TtK4w==",
+      "rgb_sha256": "f9f188d500550f3d57b60094296dd7e9bfc7d9e319aa88cd2e50d2f2d83a96db",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "b1fc42239c818407a8c695e36e4b566408a5c63b36473ca2e3279356b0ebc71f"
+    },
+    {
+      "id": 10,
+      "setup": {
+        "name": "g5-zero-8-10",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            10
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1DENAEAMA7HwCX84z6Vzx64vS5EBZLi+JilJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJktxe5zGS1H+SpP6TJPWfJKn/JEn9J0nqP0lS/0mSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEnyewd5bpej",
+      "rgb_sha256": "ae9b5f9685ba434be16f95a80f9c0bd46b4dee8cb08ec169dadb13f126c89fa4",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "634601c32495c0a5091d1a13741da4f40a8ec869ff824e1e40db675981852803"
+    },
+    {
+      "id": 11,
+      "setup": {
+        "name": "g5-zero-8-11",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            11
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1CEVACAUBMHrc/1+W7KARmJ5YybAiu1qkpIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkydvZ86RiJOn/JEn/J0n6P0nS/0mS/k+S9H+SpP+TJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmS5PcefjnFow==",
+      "rgb_sha256": "d4885e55b6d301ddb73ec3874d6d70b4edbcedf3c55f5d19a55dd8f3afb6d7ae",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "b62d36408a2de76655278f2c0c92bea4f758c7781969074e2fcc673dfe874957"
+    },
+    {
+      "id": 12,
+      "setup": {
+        "name": "g5-zero-8-12",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            12
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1CEBADAMxMD6qb+6nZYfHSzfkRMQkD5dVU2SJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJB8nk2SvYiTp/yRJ/ydJ+j9J0v9Jkv5PkvR/kqT/kyRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkuQPXnslODI=",
+      "rgb_sha256": "263fe2b018ba9231843443b356c7776d9b306072c430c6631fe318ecf47fbc59",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "5615c11758346f12b22f589cdf0ba03af13813b56c238198c4a75e7577caf3b3"
+    },
+    {
+      "id": 13,
+      "setup": {
+        "name": "g5-zero-8-13",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            13
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1CEBACAQBMHrc/2+LVnAYtGMmQArtqtJSpIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkL2fPk4qRpP+TJP2fJOn/JEn/J0n6P0nS/0mS/k+SJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSP3gAfBV44w==",
+      "rgb_sha256": "438146d11062d2dc40cb09334739e6a1d37de5ee6bf300f7fd8d7de1fc4509b4",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "88945dd0048c2d922ad9268e691c9bdc876f0b279438679053be765df5722c67"
+    },
+    {
+      "id": 14,
+      "setup": {
+        "name": "g5-zero-8-14",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            14
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1KEVACAMQ8Huk/26LbMAshLPmXvRET8rVRWSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJDns3Xe86zGS1H+SpP6TJPWfJKn/JEn9J0nqP0lS/0mSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEnyBw8ISMWj",
+      "rgb_sha256": "0610e0c878a60ec1d29c02a18f834dfed9d3fe9cbf67c476c3dd165c9b6a6155",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "4ce1e4188ea5bb2f2c94e87f5752859a56c9314bbc31c1be7b727b5dee637603"
+    },
+    {
+      "id": 15,
+      "setup": {
+        "name": "g5-zero-8-15",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            15
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 8,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1DENACAUQ8H6qb/vFi2wsjJzSXMCOryuJilJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkrycPU/zGEnqP0lS/0mS+k+S1H+SpP6TJPWfJKn/JEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJPmDBw0T86M=",
+      "rgb_sha256": "f77e14fe52b3e60fdaeff662510276912b0025814fe5882065e462e75627139f",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "1f2d3eda5c4c9ec4cb2206b7a08f90b15f225f7f37e9bf57774fe6b50f71d1f0"
+    },
+    {
+      "id": 16,
+      "setup": {
+        "name": "g5-zero-40-0",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            0
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrtwYEAAAAAwyB/6h3hAlUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADANybGUj4=",
+      "rgb_sha256": "2d0961295d7ae5117927251c6d8af5f0102757f831650474f5bd48aa44604a46",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "46c351c5782ec1ab22b1bc7514fb87f05246a9ce57a6885872442897f5d5f83b"
+    },
+    {
+      "id": 17,
+      "setup": {
+        "name": "g5-zero-40-1",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            1
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1DERAAAIA7H6N10MsLByyfASvgUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABZJTgXA/wHwfwD8HwD/B8D/AfB/APwfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOC9ASe2ku8=",
+      "rgb_sha256": "41d784876990502d95d43fa30a08012728e988bb424bf0d6f25a0a5abe4ebecc",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "c13322e693e75824532f314fa433cad502127751cae13f1dfbcdfa86688f1042"
+    },
+    {
+      "id": 18,
+      "setup": {
+        "name": "g5-zero-40-2",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            2
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1DERAAAIxDBB+JeDlscACyuXDJXQBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWFTXqQD4PwD+D4D/A+D/APg/AP4PgP8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALw3s9rfrw==",
+      "rgb_sha256": "ff5561d146da58c44294824872d4562fb4576848ff6b5249664c93541a0e5ccb",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "a91a5ec8ead1bf47a6c74ac6e47d46dabdc157d5542a58d1a0e684c945a5b781"
+    },
+    {
+      "id": 19,
+      "setup": {
+        "name": "g5-zero-40-3",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            3
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1EENAAAIAzHX2B8I4MOXtEsm4RIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGBRs8sDoP8A6D8A+g+A/gOg/wDoPwD6DwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwXgO4pQ2+",
+      "rgb_sha256": "4c39a186ea2cddd53f55f10692a02a460d8120f33fddde58459075db39064cda",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "1e6a367a7b3b345573b4ac116c6c85e7b8c78812f58168d2ff78236d1a66aec4"
+    },
+    {
+      "id": 20,
+      "setup": {
+        "name": "g5-zero-40-4",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            4
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1KEBAAAIw7D9//TwODSJ6AltAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACALcmpAPg/AP4PgP8D4P8A+D8A/g+A/wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfDDpyZLv",
+      "rgb_sha256": "5fe4d376f4df79d5aea07fd7cdf065e345cb9256a4458e9b3914f2082294bb91",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "aa33da5d54f68c8090a908bbd135bb3eb4285f1e649e8327a29eaffb4a6429d6"
+    },
+    {
+      "id": 21,
+      "setup": {
+        "name": "g5-zero-40-5",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            5
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1KEBAAAIwzD+f3r4OTTJCRVNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACANkeKAfg/AP4PgP8D4P8A+D8A/g+A/wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfLDqudOg",
+      "rgb_sha256": "7af04f5a23bef8d4b0dfe28d16849b22cf789090b96d112e9a408d1f7a4365c6",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "1da44297cbf5ebedb9d2eac196d456ddaf2b63a263db74c262a0cc3fd812d1a1"
+    },
+    {
+      "id": 22,
+      "setup": {
+        "name": "g5-zero-40-6",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            6
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1DEBADAIA8H4wb+caoGdqTt3QwRk+G4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGBLUq/+12MA+g+A/gOg/wDoPwD6D4D+A6D/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXDHbsIG8=",
+      "rgb_sha256": "163ca1b07bebb19dd4b8e0b8c77ccd4693227070df67f89e227c7b6f303c4103",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "9f3385663bdec926d7f5dd309351288d3d7faa733fc98eb866cd31ee5f712d31"
+    },
+    {
+      "id": 23,
+      "setup": {
+        "name": "g5-zero-40-7",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            7
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1KEBADAMAkGmzvrUV8XnTjAA4lsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOCXZDr79RiA/gOg/wDoPwD6D4D+A6D/AOg/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAFD3u3Tm8=",
+      "rgb_sha256": "9cb4351d369d89c558ceb9195b960532ef3469f0f1576b6bcb13f22696082355",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "06753158083eb95bb91e3275cca17ca9cec481d500c139e84622c455a6f6f123"
+    },
+    {
+      "id": 24,
+      "setup": {
+        "name": "g5-zero-40-8",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            8
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1CEBAAAIxMBA9I9Dlsfj0NyJRVgCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABs1XUqAP4PgP8D4P8A+D8A/g+A/wPg/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwxcS9+v",
+      "rgb_sha256": "4e278ae1d41efb3f2dab6905ddefb7479620ffb8626bbda05cc25f80ce940ebc",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "fcadae2fcd86cead77a9eb18857b3e30a26841663ecd79f5ee2144616e349468"
+    },
+    {
+      "id": 25,
+      "setup": {
+        "name": "g5-zero-40-9",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            9
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1DEBADAIA8H4wb+caoGdqTt3QwRk+G4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGCrV0n+12MA+g+A/gOg/wDoPwD6D4D+A6D/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXDF07IG8=",
+      "rgb_sha256": "704115230f7d4ba67eb9596ff99d3ee44cf5128fe5c1cdf07cc6254a4ab082c4",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "4bae08a5c0fe9cd375f67b570f796ce2365ddb3906648d4bbd20d36f2dad79fc"
+    },
+    {
+      "id": 26,
+      "setup": {
+        "name": "g5-zero-40-10",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            10
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1DERAAAIAzFB+JeDlrKzMZNcFXT4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2KrrNI8B6D8A+g+A/gOg/wDoPwD6D4D+AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8MOlfbS8=",
+      "rgb_sha256": "4ea2bc504d2e90510b8d9e9910f034419b647c0f546dc0f9ade1ac4a46c70559",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "62a2f058f73bc9f4dc0ff6ea780ff36388c9eaba21680cc180424d057e245d78"
+    },
+    {
+      "id": 27,
+      "setup": {
+        "name": "g5-zero-40-11",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            11
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1DEBADAIA0FB+MNttYSdqTt3QwRk+AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANjqVaf/12MA+g+A/gOg/wDoPwD6D4D+A6D/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXDO4qmy8=",
+      "rgb_sha256": "4fe9749f14596cf88098f891115bbbf48b2625b4bffa2f983b10e89dd7c66812",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "ab1a090362d8e59110e1c27ba8be6af3e6900dc69b2a3378c5cfc21b1545d0fa"
+    },
+    {
+      "id": 28,
+      "setup": {
+        "name": "g5-zero-40-12",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            12
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1LENAAAIw7Cveb8wszFjV+oJSQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgK1mlwdA/wHQfwD0HwD9B0D/AdB/APQfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOCDBusWDb4=",
+      "rgb_sha256": "1e8b8a72aef79033794421d7da12a660c8e7deb3334f5457b98f13256c9fa081",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "cb9ca96473832a9b6f96af79ea225bb822a2213407ecee08f941e3e93b8b9c64"
+    },
+    {
+      "id": 29,
+      "setup": {
+        "name": "g5-zero-40-13",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            13
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1KEBADAMAkGmzvrUV8XnTjAA4lsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOA3nST79RiA/gOg/wDoPwD6D4D+A6D/AOg/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAFD+wGTm8=",
+      "rgb_sha256": "ccd86187cb85a8042f10263d7b3eb59515026bf3a877d9bb9de5e62f854ac8a6",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "62d9410ac192bd9fd4b02aac88f39fefd7faaa8dba65d4dc0631061a68cdfa05"
+    },
+    {
+      "id": 30,
+      "setup": {
+        "name": "g5-zero-40-14",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            14
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1DEBADAIA0FB+MNttYSdqTt3QwRk+AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANg6Xa/+12MA+g+A/gOg/wDoPwD6D4D+A6D/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXDHg5my8=",
+      "rgb_sha256": "0258490ae39b44ab78262d073d78c3d4323b01a1d75c50624f3e888af952d310",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "7aa26b5d8f684ff3d9e6193ba8d1070714a73f6a2dd39853ddc15878fa33544f"
+    },
+    {
+      "id": 31,
+      "setup": {
+        "name": "g5-zero-40-15",
+        "sprites": [
+          [
+            39,
+            40,
+            0,
+            15
+          ]
+        ],
+        "mode": 16,
+        "r7": 9,
+        "r8": 40,
+        "white0": true
+      },
+      "rgb_zlib_base64": "eNrt1KERAAAMArGtWZ/6uuomxwSIbwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgC3NaR4D0H8A9B8A/QdA/wHQfwD0HwD9BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4YAB9BMkv",
+      "rgb_sha256": "d22aa51c34b6fdfcef59991493057e97a600cf972001506539581412e39dd8e7",
+      "reference_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "expected_status": [
+        129,
+        1,
+        0,
+        254,
+        252,
+        0,
+        0,
+        254,
+        252,
+        0
+      ],
+      "limitation": "",
+      "reference_png_sha256": "b856c04ff10d5d7846f10c8a9dbafbd2196f60f49181805d768b0290be1b8b0c"
+    }
+  ]
+}
