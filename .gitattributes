@@ -1,4 +1,4 @@
 # Preserve the byte-exact upstream notices checked by build-executable.ps1.
-licenses/ForthSigma-runtime.txt -text
-licenses/ForthSigma-runtime-third-party-notices.md -text
-licenses/SDL3.txt -text
+licenses/ForthSigma-runtime.txt -text -whitespace
+licenses/ForthSigma-runtime-third-party-notices.md -text -whitespace
+licenses/SDL3.txt -text -whitespace
