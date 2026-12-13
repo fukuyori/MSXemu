@@ -21,4 +21,4 @@ python bench/pcm_backpressure.py --output build/r06-api-check
 
 未作成の出力先を指定する。必要なら`--sigma '実行ファイルのフルパス'`を指定する。Forth本体は`bench/pcm-backpressure.fs`。初版の終了処理にcompile-only IFを解釈実行した誤りがあり、compiled wordへ移して修正した。初版の失敗ログはbuild/r06-backpressureに保持し、最終採用ログはbuild/r06-backpressure-verified。製品FSと実行中Sigmaは試験前後で不変だった。
 
-元SHAの実行ファイルが確認できないため、当時と現行の同じ条件での比較は未実施。[実行ファイル照合](audio-runtime-r06.md)とR05の上限を維持し、R06の原原因は未特定のままとする。
+この最小例の初回作成時は元SHAの実行ファイルを確認できなかった。その後、提示されたinstallerから同一SHAを回収して[旧/現行比較](recovered-runtime-r06.md)を追加した。[実行ファイル照合](audio-runtime-r06.md)とR05の上限を維持し、R06の原原因は未特定のままとする。

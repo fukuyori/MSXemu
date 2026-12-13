@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-13",
+  "task": 2021,
+  "installer_directory": "D:\\home\\source\\zig\\forthz\\dist\\installer",
+  "installer_executed": false,
+  "installed_runtime_replaced": false,
+  "candidates": [
+    {
+      "installer": "D:\\home\\source\\zig\\forthz\\dist\\installer\\sigma-0.15.0-windows-x86_64-setup.exe",
+      "installer_sha256": "c53e331f282159c7f3905379801cdf1b15876e2c830c56bdf3a56164d54e1219",
+      "exe_bytes": 2578680,
+      "exe_sha256": "db2e05b0526058e00ca244474991af4d70eda48104ceae3f7891b0e61ffb4a5f",
+      "version_label": "0.15.0"
+    },
+    {
+      "installer": "D:\\home\\source\\zig\\forthz\\dist\\installer\\sigma-0.15.1-windows-x86_64-setup.exe",
+      "installer_sha256": "a73e97e05385727ef672515542cd8e17ff8eafc1defe7547774837fc1a829137",
+      "exe_bytes": 2580216,
+      "exe_sha256": "78b64d2baf7150bafb29a8ea2180efcb28ef81a0b58f30ada617665e75505b9c",
+      "version_label": "0.15.1"
+    }
+  ],
+  "original_runtime_match": true,
+  "original_api_probe": {
+    "command": [
+      "D:\\home\\source\\forth\\msx1\\build\\r06-user-runtime-0150\\{app}\\sigma.exe",
+      "bench/pcm-backpressure.fs"
+    ],
+    "returncode": 0,
+    "summaries": [
+      {
+        "mode": 0,
+        "unique": 80100,
+        "accepted": 6032,
+        "unwritten": 74068,
+        "attempts": 100,
+        "peak": 8192,
+        "elapsed_us": 79
+      },
+      {
+        "mode": 1,
+        "unique": 80100,
+        "accepted": 80100,
+        "unwritten": 0,
+        "attempts": 201,
+        "peak": 8192,
+        "elapsed_us": 1579900
+      }
+    ],
+    "row_count": 301,
+    "sources_and_runtime_sha256": {
+      "D:\\home\\source\\forth\\msx1\\bench\\pcm-backpressure.fs": "cf01b6304f3ed257fec2940d50dd9dc479f3edbcf3b75618028f3b0adb143bb3",
+      "D:\\home\\source\\forth\\msx1\\bench\\pcm_backpressure.py": "4c452ff15c2680fa47489fbae779a9b78956e478cffbb34cda7f5956358b6cd1",
+      "D:\\home\\source\\forth\\msx1\\src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+      "D:\\home\\source\\forth\\msx1\\src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+      "D:\\home\\source\\forth\\msx1\\src\\machine.fs": "4876e2835a878380e70fe5c5e2ac45ea7dadeac28286352d67cde92075495af4",
+      "D:\\home\\source\\forth\\msx1\\src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+      "D:\\home\\source\\forth\\msx1\\src\\msx.fs": "d22bd870cf52807ce5b9016eb0566e8db7241ceece824444957936fb929ccdb9",
+      "D:\\home\\source\\forth\\msx1\\src\\music.fs": "f2104210eb7691b0ed281c9bcc52913d32305eabe91e611122d4f9776f9c73fe",
+      "D:\\home\\source\\forth\\msx1\\src\\opll-tables.fs": "b435bb48e32757b6c598d6876db7229e238da67f7b22e3156573a0fdc9d3688f",
+      "D:\\home\\source\\forth\\msx1\\src\\opll.fs": "56d328038c7a6095d3c8ee6105ed47db885f7ce70a09d24a455bc29df2fcfa34",
+      "D:\\home\\source\\forth\\msx1\\src\\player.fs": "600a00013442dc60cfacf7ce88919d97bc77ed9d78a5928eee84ebbbdab1011a",
+      "D:\\home\\source\\forth\\msx1\\src\\psg.fs": "6daa3356d43123989069aed69d1c21c7e665533866048626cae8181d447d77ed",
+      "D:\\home\\source\\forth\\msx1\\src\\state.fs": "d7f5fecdc83a91077288e8415901c801290dfddaff02f58070d51904547adbe5",
+      "D:\\home\\source\\forth\\msx1\\src\\v9938.fs": "2b8c96d79742f37ef491133e4788e5f191012dbbe599eb7e2247b19ec8844216",
+      "D:\\home\\source\\forth\\msx1\\src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+      "D:\\home\\source\\forth\\msx1\\src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+      "D:\\home\\source\\forth\\msx1\\build\\r06-user-runtime-0150\\{app}\\sigma.exe": "db2e05b0526058e00ca244474991af4d70eda48104ceae3f7891b0e61ffb4a5f"
+    },
+    "sources_and_runtime_unchanged": true,
+    "scope": "Controlled current API saturation, not the original Relics failure; accepted is not physical playback",
+    "status": "passed-controlled-api-check",
+    "original_Relics_failure_reproduced": false,
+    "accepted_samples_are_not_a_playback_confirmation": true
+  },
+  "current_api_probe": {
+    "command": [
+      "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+      "bench/pcm-backpressure.fs"
+    ],
+    "returncode": 0,
+    "summaries": [
+      {
+        "mode": 0,
+        "unique": 80100,
+        "accepted": 6032,
+        "unwritten": 74068,
+        "attempts": 100,
+        "peak": 8192,
+        "elapsed_us": 59
+      },
+      {
+        "mode": 1,
+        "unique": 80100,
+        "accepted": 80100,
+        "unwritten": 0,
+        "attempts": 201,
+        "peak": 8192,
+        "elapsed_us": 1581975
+      }
+    ],
+    "row_count": 301,
+    "sources_and_runtime_sha256": {
+      "D:\\home\\source\\forth\\msx1\\bench\\pcm-backpressure.fs": "cf01b6304f3ed257fec2940d50dd9dc479f3edbcf3b75618028f3b0adb143bb3",
+      "D:\\home\\source\\forth\\msx1\\bench\\pcm_backpressure.py": "4c452ff15c2680fa47489fbae779a9b78956e478cffbb34cda7f5956358b6cd1",
+      "D:\\home\\source\\forth\\msx1\\src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+      "D:\\home\\source\\forth\\msx1\\src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+      "D:\\home\\source\\forth\\msx1\\src\\machine.fs": "4876e2835a878380e70fe5c5e2ac45ea7dadeac28286352d67cde92075495af4",
+      "D:\\home\\source\\forth\\msx1\\src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+      "D:\\home\\source\\forth\\msx1\\src\\msx.fs": "d22bd870cf52807ce5b9016eb0566e8db7241ceece824444957936fb929ccdb9",
+      "D:\\home\\source\\forth\\msx1\\src\\music.fs": "f2104210eb7691b0ed281c9bcc52913d32305eabe91e611122d4f9776f9c73fe",
+      "D:\\home\\source\\forth\\msx1\\src\\opll-tables.fs": "b435bb48e32757b6c598d6876db7229e238da67f7b22e3156573a0fdc9d3688f",
+      "D:\\home\\source\\forth\\msx1\\src\\opll.fs": "56d328038c7a6095d3c8ee6105ed47db885f7ce70a09d24a455bc29df2fcfa34",
+      "D:\\home\\source\\forth\\msx1\\src\\player.fs": "600a00013442dc60cfacf7ce88919d97bc77ed9d78a5928eee84ebbbdab1011a",
+      "D:\\home\\source\\forth\\msx1\\src\\psg.fs": "6daa3356d43123989069aed69d1c21c7e665533866048626cae8181d447d77ed",
+      "D:\\home\\source\\forth\\msx1\\src\\state.fs": "d7f5fecdc83a91077288e8415901c801290dfddaff02f58070d51904547adbe5",
+      "D:\\home\\source\\forth\\msx1\\src\\v9938.fs": "2b8c96d79742f37ef491133e4788e5f191012dbbe599eb7e2247b19ec8844216",
+      "D:\\home\\source\\forth\\msx1\\src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+      "D:\\home\\source\\forth\\msx1\\src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+      "C:\\Program Files\\FORTH Sigma\\sigma.exe": "2b58c53298f2f2da060fff141864eae88bc8ab60e82701b1edbffc1059ec162c"
+    },
+    "sources_and_runtime_unchanged": true,
+    "scope": "Controlled current API saturation, not the original Relics failure; accepted is not physical playback",
+    "status": "passed-controlled-api-check",
+    "original_Relics_failure_reproduced": false,
+    "accepted_samples_are_not_a_playback_confirmation": true,
+    "date": "2026-12-13",
+    "task": 2014,
+    "log_sha256": "7db49cc8879b5ab249997c52749e4122b5e4b9e93ff277726492b09407b7b9fa",
+    "prefill_samples_per_phase": 2400,
+    "rate": 48000,
+    "channels": 1,
+    "capacity_samples": 8192,
+    "unique_samples_per_phase": 80100,
+    "retry_deadline_us": 5000000,
+    "production_audio_modified": false,
+    "initial_probe_compile_error": "Initial cleanup used interpret-only IF; fixed in a compiled word. Failed log retained in build/r06-backpressure; not accepted as a passing API run."
+  },
+  "source_match_result": "docs/R06-source-match-results.json",
+  "single_trace_result": "docs/R06-original-trace-results.json",
+  "original_version_option_supported": false,
+  "original_symptom_reproduced": false,
+  "original_cause_identified": false
+}

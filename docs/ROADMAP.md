@@ -309,3 +309,5 @@ R12〜R19は、既存の独立モデルによる試験を破棄せず、資料�
 - [R-Typeの追加検証](rtype-validation.md)
 - [Aleste・Jailbreakの追加検証](aleste-jailbreak-validation.md)
 - [openMSXの比較用操作の参照候補](https://openmsx.org/manual/user.html)
+
+2026-12-13 21:40 R06追加：提示された0.15.0通常版installerから失敗時Sigmaの全SHA一致を確認し、記録16ソースも全SHA一致で復元した。旧/現行の短いAPI飽和比較は同じ受理数、旧ソースでの単発600frameは診断全0で元損失は未再現。旧現物の所在待ちは解消したが、原因未特定でR06は未完了。追加反復は行わず調査の区切り方を利用者へ確認する。[比較記録](recovered-runtime-r06.md)。
