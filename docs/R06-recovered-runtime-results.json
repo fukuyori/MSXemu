@@ -140,5 +140,14 @@
   "single_trace_result": "docs/R06-original-trace-results.json",
   "original_version_option_supported": false,
   "original_symptom_reproduced": false,
-  "original_cause_identified": false
+  "original_cause_identified": false,
+  "investigation_closure": {
+    "date": "2026-12-13",
+    "user_response": "yoi",
+    "approved": true,
+    "task_status": "completed-investigation-with-unidentified-cause",
+    "original_problem_resolved": false,
+    "additional_repetition_planned": false,
+    "reopen_condition": "A recurrence with diagnostic evidence"
+  }
 }
