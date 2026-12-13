@@ -100,8 +100,9 @@ files are rejected before application. Format `SIGMSX01` does not promise
 compatibility with future versions. Saves use a temporary file and rename.
 
 `--bios FILE --basic` accepts an external 32 KiB Main ROM. Original BASIC
-and other firmware/machine profiles are unverified. PAL is not implemented;
-MSX2/MSX2+ support is planned as R31 in the [roadmap](ROADMAP.md). Disks, tapes,
+and other firmware/machine profiles are unverified. MSX2/MSX2+ follow R#9 for NTSC/PAL timing, independently of BIOS region.
+MSX1 remains NTSC. Pre-PAL states resume their current NTSC position before
+applying R#9 at a subsequent video boundary. See [timing and migration limits](pal-r31.md). Disks, tapes,
 SCC, FM-PAC, cartridge SRAM and manufacturer-specific extensions are excluded.
 
 ## Validation and distribution

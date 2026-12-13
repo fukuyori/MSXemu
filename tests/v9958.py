@@ -206,12 +206,15 @@ S" build/validation/v9958-process.mss" MSX-SAVE
 ''')
     direct = (out/'v9958-direct.mss').read_bytes()
     assert direct == (out/'v9958-restored.mss').read_bytes() == (out/'v9958-process.mss').read_bytes()
-    # Stage 4 has the same variables but no RGB block. A legacy snapshot of an
+    # Stage 4 has neither the four PAL timing variables nor the RGB block. A
     # indexed screen can reconstruct it using the saved palette and SHOW-G7.
     msx2_forth('v9958-legacy-source', 2, r''': FRAMES 50 0 DO RUN-FRAME LOOP ; FRAMES
 RGB-RESTORE S" build/validation/v9958-legacy-source.mss" MSX-SAVE''')
     current = bytearray((out/'v9958-legacy-source.mss').read_bytes())
-    old = current[:-RGB_BYTES]
+    variables = struct.unpack_from('<I', current, 24)[0]
+    end_variables = 64 + variables * 8
+    old = current[:end_variables-32] + current[end_variables:-RGB_BYTES]
+    struct.pack_into('<I', old, 24, variables-4)
     struct.pack_into('<I', old, 8, len(old))
     struct.pack_into('<I', old, 28, struct.unpack_from('<I', old, 28)[0]-1)
     struct.pack_into('<I', old, 32, zlib.crc32(old[64:]))

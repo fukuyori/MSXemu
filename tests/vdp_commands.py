@@ -266,17 +266,17 @@ V2-BD @ 1 = ASSERT V2-BX @ 300 = ASSERT
 ''')
     current = bytearray((out/'search-state.mss').read_bytes())
     variables = struct.unpack_from('<I', current, 24)[0]
-    position = 64 + (variables-2)*8
+    position = 64 + (variables-6)*8
 
     def checksums(b):
         struct.pack_into('<I', b, 32, zlib.crc32(b[64:]))
         struct.pack_into('<I', b, 36, zlib.crc32(b[:36]))
         return b
 
-    # Stage 3 lacks BD/BX and the RGB block added in Stage 5.
-    legacy = current[:position] + current[position+16:-434176]
+    # Stage 3 lacks BD/BX, the PAL timing cells, and the Stage 5 RGB block.
+    legacy = current[:position] + current[position+48:-434176]
     struct.pack_into('<I', legacy, 8, len(legacy))
-    struct.pack_into('<I', legacy, 24, variables-2)
+    struct.pack_into('<I', legacy, 24, variables-6)
     struct.pack_into('<I', legacy, 28, struct.unpack_from('<I', current, 28)[0]-1)
     (out/'command-legacy.mss').write_bytes(checksums(legacy))
     msx2_forth('command-legacy-load', 1, setup + r'''

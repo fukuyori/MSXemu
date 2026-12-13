@@ -15,6 +15,7 @@ from vdp_commands import command_tests, state_tests as command_state_tests
 from v9958 import video_tests as v9958_video_tests, port_tests as v9958_port_tests, state_tests as v9958_state_tests
 from large_roms import large_rom_tests
 from regions import region_tests
+from pal import pal_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build' / 'validation'
@@ -694,6 +695,8 @@ try:
     (ROOT/'build/r13-fix').mkdir(parents=True, exist_ok=True)
     check('V9938/V9958 FH pulse / IRQ / mode and scroll boundaries / snapshots 270 assertions',
           lambda: run(['tests/line-irq.fs'], 'FH checks: 270 PASS'))
+    check('PAL/NTSC transitions / FH / vertical blank / PCM / snapshots and pre-PAL migration',
+          lambda: pal_tests(ROOT, OUT, msx2_forth, forth))
     check('V9938 twelve commands / ten logical operations / four bitmap modes', lambda: command_tests(ROOT, OUT, msx2_forth))
     check('V9938 in-flight CPU transfer snapshots / STOP / CE and TR', lambda: command_state_tests(ROOT, OUT, msx2_forth))
     check('MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference', msx2_video_tests)

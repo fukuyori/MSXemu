@@ -50,3 +50,7 @@ R07は未完了。表示差・入力手順・FHの再現例は得られたが、
 ローカルの記録は`build/r07/ntsc-rendered`（比較先）、`sigma-compare.fs`・`sigma-compare.log`・`sigma-*`（現実装）、`io-trace.log`・`io-tail.log`（I/O追跡）、`timing.*`・`pulse.*`・`cold-pulse.*`（診断用比較）、`fh-probe`（自作ROM比較）。`probe-repro`の再生成ROMは実測に使ったROMと全バイト一致した。ROM・ゲーム画像・状態・生ログはGitへ追加しない。
 
 参照：[公式リリース](https://github.com/openMSX/openMSX/releases/tag/RELEASE_22_0)、[外部制御](https://openmsx.org/manual/openmsx-control.html)、[操作API](https://openmsx.org/manual/commands.html)、[FH・IE1の実機調査](https://msx.org/ja/node/65656)。openMSXとの比較を実機一致とは扱わない。
+
+## R31のPAL対応後（2026-12-13）
+
+上記はR13までの時点の記録。R31でR#9のPAL切り替え・音声・保存復元を実装し、同じ起動入力による最後の210フレームでは素材ページが製品・比較先ともに0回となった。NTSCを強制する対照条件では製品30回・比較先3回で差が残る。R07の他の終了条件も未完了として保持する。[R31の仕様・検証・制限](pal-r31.md)、[結果とハッシュ](R31-results.json)を参照。過去の固定313ライン診断や、PAL非対応だった時点の結論を現在の製品仕様と取り違えない。

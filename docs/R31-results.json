@@ -1,0 +1,780 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "3b06a9496f062905db82c12d9b8bc3a0979f6816",
+  "status": "R31-complete-R07-open",
+  "source_hashes": {
+    "src/msx.fs": {
+      "bytes": 981,
+      "sha256": "75d30bbc13e821f506105c8852ed8c8b57c3a6f8424c2d397f8e4ec1ef1a6b65"
+    },
+    "src/v9938.fs": {
+      "bytes": 25166,
+      "sha256": "ca7f01a1c39f9e719b89077a30d552dd5245e6efd16899acf9e561731a2e4642"
+    },
+    "src/state.fs": {
+      "bytes": 13911,
+      "sha256": "779386055384de0ec44135db73295af64d810d49ae59d71c8484b8853706ac14"
+    },
+    "src/player.fs": {
+      "bytes": 11051,
+      "sha256": "72b13861e26a1c6963a143c238b3ae67e0c0ad365d61e593cdeb73c0df4087c0"
+    },
+    "src/psg.fs": {
+      "bytes": 1553,
+      "sha256": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc"
+    },
+    "src/machine.fs": {
+      "bytes": 6867,
+      "sha256": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6"
+    },
+    "tests/validate.py": {
+      "bytes": 41156,
+      "sha256": "44741f2c3b1f940d20ac844ade42eca47137d5068f59491f079fd23a6bf13136"
+    },
+    "tests/pal.py": {
+      "bytes": 6149,
+      "sha256": "ead788777cac3131b4eda117e39b2338ff480bb17e532228b998943b55853640"
+    },
+    "tests/line-irq.fs": {
+      "bytes": 4858,
+      "sha256": "f89a3448ce0d02b16da5fc416cabb5c14df5d1c194d02568394c43bbc0379965"
+    },
+    "tests/vdp_commands.py": {
+      "bytes": 15133,
+      "sha256": "9146ad6e743d0dfb92f10c2840bb68debfb2806a9b18d05a71dcb963a99bbac7"
+    },
+    "tests/v9958.py": {
+      "bytes": 12201,
+      "sha256": "723bc78cdcbb4ffb3f623564e806e81424d64489f68bdf5c36916be006529733"
+    },
+    "bench/pal_timing_probe.py": {
+      "bytes": 3540,
+      "sha256": "9bea853e97c1b8616446c95e0cc05431f93ce2d754980ebf7d691fceefae247a"
+    },
+    "bench/jailbreak_frame_probe.py": {
+      "bytes": 6590,
+      "sha256": "e1538b81224a1981b7a32d78a6793c4d780a31ac3898fc28f6a72054008917ac"
+    },
+    "bench/state-cycles.fs": {
+      "bytes": 2883,
+      "sha256": "0fe6af4f6b2e283a504cb8a855b8add5d2dd4f811fe4b76f21d0c5de326088c0"
+    }
+  },
+  "validation_source_hashes": {
+    "src/msx.fs": {
+      "bytes": 981,
+      "sha256": "75d30bbc13e821f506105c8852ed8c8b57c3a6f8424c2d397f8e4ec1ef1a6b65"
+    },
+    "src/v9938.fs": {
+      "bytes": 25166,
+      "sha256": "ca7f01a1c39f9e719b89077a30d552dd5245e6efd16899acf9e561731a2e4642"
+    },
+    "src/state.fs": {
+      "bytes": 13911,
+      "sha256": "779386055384de0ec44135db73295af64d810d49ae59d71c8484b8853706ac14"
+    },
+    "src/player.fs": {
+      "bytes": 11051,
+      "sha256": "72b13861e26a1c6963a143c238b3ae67e0c0ad365d61e593cdeb73c0df4087c0"
+    },
+    "src/psg.fs": {
+      "bytes": 1588,
+      "sha256": "d6703c8a0f55c7f0b318ab7ad8641aa34c1677b14c883a341e89acae1b6fe366"
+    },
+    "src/machine.fs": {
+      "bytes": 7007,
+      "sha256": "3e5d7e5f74e7d6f81f63dbf215fd4ec8a85e5d994741812b8d742c055116b244"
+    },
+    "tests/validate.py": {
+      "bytes": 41156,
+      "sha256": "44741f2c3b1f940d20ac844ade42eca47137d5068f59491f079fd23a6bf13136"
+    },
+    "tests/pal.py": {
+      "bytes": 6149,
+      "sha256": "ead788777cac3131b4eda117e39b2338ff480bb17e532228b998943b55853640"
+    },
+    "tests/line-irq.fs": {
+      "bytes": 4858,
+      "sha256": "f89a3448ce0d02b16da5fc416cabb5c14df5d1c194d02568394c43bbc0379965"
+    },
+    "tests/vdp_commands.py": {
+      "bytes": 15133,
+      "sha256": "9146ad6e743d0dfb92f10c2840bb68debfb2806a9b18d05a71dcb963a99bbac7"
+    },
+    "tests/v9958.py": {
+      "bytes": 12201,
+      "sha256": "723bc78cdcbb4ffb3f623564e806e81424d64489f68bdf5c36916be006529733"
+    }
+  },
+  "validation_groups": [
+    {
+      "name": "core 2075 assertions",
+      "passed": true,
+      "seconds": 0.082
+    },
+    {
+      "name": "upstream Z80 default wait regression 61 assertions",
+      "passed": true,
+      "seconds": 0.038
+    },
+    {
+      "name": "keyboard / controls / quick states / palette 29 assertions",
+      "passed": true,
+      "seconds": 0.66
+    },
+    {
+      "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+      "passed": true,
+      "seconds": 0.109
+    },
+    {
+      "name": "large MegaROM ceilings / highest banks / ZIP and auto / snapshots / rejection",
+      "passed": true,
+      "seconds": 5.348
+    },
+    {
+      "name": "all primary/subslot combinations / AY period zero and retrigger",
+      "passed": true,
+      "seconds": 0.102
+    },
+    {
+      "name": "four video modes / sprites independent reference",
+      "passed": true,
+      "seconds": 0.413
+    },
+    {
+      "name": "16 AY envelopes / PCM independent reference",
+      "passed": true,
+      "seconds": 1.102
+    },
+    {
+      "name": "snapshot restart / rejection / identity / ZIP / CLI",
+      "passed": true,
+      "seconds": 5.508
+    },
+    {
+      "name": "invalid CLI / ambiguous ZIP / oversized input",
+      "passed": true,
+      "seconds": 0.808
+    },
+    {
+      "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+      "passed": true,
+      "seconds": 1.831
+    },
+    {
+      "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+      "passed": true,
+      "seconds": 0.131
+    },
+    {
+      "name": "V9938/V9958 FH pulse / IRQ / mode and scroll boundaries / snapshots 270 assertions",
+      "passed": true,
+      "seconds": 2.017
+    },
+    {
+      "name": "PAL/NTSC transitions / FH / vertical blank / PCM / snapshots and pre-PAL migration",
+      "passed": true,
+      "seconds": 14.793
+    },
+    {
+      "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+      "passed": true,
+      "seconds": 1.824
+    },
+    {
+      "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+      "passed": true,
+      "seconds": 1.509
+    },
+    {
+      "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+      "passed": true,
+      "seconds": 2.683
+    },
+    {
+      "name": "V9958 horizontal scroll / YJK and YAE / RGB independent reference",
+      "passed": true,
+      "seconds": 1.181
+    },
+    {
+      "name": "V9958 non-bitmap commands / silent MSX-MUSIC ports / identification",
+      "passed": true,
+      "seconds": 0.134
+    },
+    {
+      "name": "V9958 RGB and scroll snapshots / palette history / Stage 4 migration",
+      "passed": true,
+      "seconds": 1.219
+    },
+    {
+      "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch",
+      "passed": true,
+      "seconds": 11.116
+    },
+    {
+      "name": "MSX2 CLI options",
+      "passed": true,
+      "seconds": 0.268
+    },
+    {
+      "name": "Japanese C-BIOS / guest IDs / state isolation / wrapper / keyboard",
+      "passed": true,
+      "seconds": 47.432
+    },
+    {
+      "name": "MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll",
+      "passed": true,
+      "seconds": 10.243
+    }
+  ],
+  "validation_worktree": "build/r31/validation",
+  "validation_note": "All 24 groups passed. Final PAL CPU IRQ additions also passed in a subsequent full PAL-only suite and explicit two-model timing/IRQ runners; unrelated groups were not repeated. Product source was unchanged. Source text matches the workspace; untouched files may differ only in checkout line endings.",
+  "pal_irq_supplemental": {
+    "msx2": "PASS, empty data stack",
+    "msx2+": "PASS, empty data stack"
+  },
+  "transitions": {
+    "192": {
+      "sigma": [
+        262.0,
+        262.0,
+        289.0,
+        313.0,
+        286.0,
+        262.0,
+        289.0,
+        313.0,
+        286.0,
+        262.0
+      ],
+      "reference": [
+        261.9781,
+        262.3333,
+        288.8114,
+        313.1711,
+        285.9868,
+        261.9781,
+        288.8114,
+        313.1754,
+        285.9868,
+        261.9781
+      ]
+    },
+    "212": {
+      "sigma": [
+        262.0,
+        262.0,
+        289.0,
+        313.0,
+        286.0,
+        262.0,
+        289.0,
+        313.0,
+        286.0,
+        262.0
+      ],
+      "reference": [
+        261.9781,
+        261.9781,
+        289.1667,
+        312.8202,
+        285.9868,
+        261.9781,
+        289.1623,
+        312.8202,
+        285.9868,
+        261.9781
+      ]
+    }
+  },
+  "jailbreak": {
+    "ntsc": {
+      "native": {
+        "63": 180,
+        "31": 30
+      },
+      "reference": {
+        "63": 207,
+        "31": 3
+      }
+    },
+    "pal": {
+      "native": {
+        "63": 210
+      },
+      "reference": {
+        "63": 210
+      }
+    }
+  },
+  "real_time_and_headless": {
+    "msx2": {
+      "native": {
+        "metrics": {
+          "frames": 600,
+          "saves": 5,
+          "loads": 5,
+          "gaps": 0,
+          "lost": 0,
+          "late": 0,
+          "paint_failed": 0
+        },
+        "seconds": 12.799454800000603,
+        "command": [
+          "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+          "bench/state-cycles.fs",
+          "--machine",
+          "msx2",
+          "--region",
+          "international",
+          "--mapper",
+          "konami",
+          "--cart",
+          "D:\\home\\source\\forth\\msx1\\build\\r07\\jailbreak.rom",
+          "--frames",
+          "600",
+          "--save-on-exit",
+          "D:\\home\\source\\forth\\msx1\\build\\r31\\native\\end.mss",
+          "--load-state",
+          "D:\\home\\source\\forth\\msx1\\build\\r31\\prepared-pal.mss",
+          "--state",
+          "D:\\home\\source\\forth\\msx1\\build\\r31\\native\\quick.mss"
+        ],
+        "inputs_unchanged": true
+      },
+      "headless": {
+        "metrics": {
+          "frames": 600,
+          "saves": 5,
+          "loads": 5,
+          "gaps": 0,
+          "lost": 0,
+          "late": 0,
+          "paint_failed": 0
+        },
+        "seconds": 5.1787994999995135,
+        "command": [
+          "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+          "bench/state-cycles.fs",
+          "--machine",
+          "msx2",
+          "--region",
+          "international",
+          "--mapper",
+          "konami",
+          "--cart",
+          "D:\\home\\source\\forth\\msx1\\build\\r07\\jailbreak.rom",
+          "--frames",
+          "600",
+          "--save-on-exit",
+          "D:\\home\\source\\forth\\msx1\\build\\r31\\headless\\end.mss",
+          "--load-state",
+          "D:\\home\\source\\forth\\msx1\\build\\r31\\prepared-pal.mss",
+          "--headless",
+          "--state",
+          "D:\\home\\source\\forth\\msx1\\build\\r31\\headless\\quick.mss"
+        ],
+        "inputs_unchanged": true
+      },
+      "end_states_identical": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "f58c9ab6d0bb698b0feb0ebf5db3eca693fe94f58a4a779fed8c095da77e3f8d"
+      },
+      "timing_cells": [
+        1,
+        59,
+        313,
+        261708660
+      ]
+    },
+    "msx2+": {
+      "native": {
+        "metrics": {
+          "frames": 600,
+          "saves": 5,
+          "loads": 5,
+          "gaps": 0,
+          "lost": 0,
+          "late": 0,
+          "paint_failed": 0
+        },
+        "seconds": 12.695457399999214,
+        "command": [
+          "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+          "bench/state-cycles.fs",
+          "--machine",
+          "msx2+",
+          "--region",
+          "international",
+          "--mapper",
+          "konami",
+          "--cart",
+          "D:\\home\\source\\forth\\msx1\\build\\r07\\jailbreak.rom",
+          "--frames",
+          "600",
+          "--save-on-exit",
+          "D:\\home\\source\\forth\\msx1\\build\\r31\\native-plus\\end.mss",
+          "--load-state",
+          "D:\\home\\source\\forth\\msx1\\build\\r31\\prepared-plus-pal.mss",
+          "--state",
+          "D:\\home\\source\\forth\\msx1\\build\\r31\\native-plus\\quick.mss"
+        ],
+        "inputs_unchanged": true
+      },
+      "headless": {
+        "metrics": {
+          "frames": 600,
+          "saves": 5,
+          "loads": 5,
+          "gaps": 0,
+          "lost": 0,
+          "late": 0,
+          "paint_failed": 0
+        },
+        "seconds": 4.584394400000747,
+        "command": [
+          "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+          "bench/state-cycles.fs",
+          "--machine",
+          "msx2+",
+          "--region",
+          "international",
+          "--mapper",
+          "konami",
+          "--cart",
+          "D:\\home\\source\\forth\\msx1\\build\\r07\\jailbreak.rom",
+          "--frames",
+          "600",
+          "--save-on-exit",
+          "D:\\home\\source\\forth\\msx1\\build\\r31\\headless-plus\\end.mss",
+          "--load-state",
+          "D:\\home\\source\\forth\\msx1\\build\\r31\\prepared-plus-pal.mss",
+          "--headless",
+          "--state",
+          "D:\\home\\source\\forth\\msx1\\build\\r31\\headless-plus\\quick.mss"
+        ],
+        "inputs_unchanged": true
+      },
+      "end_states_identical": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "80fb52295d1018bc844ff5f0a0f9df628332ddb7bef14988266876ab5337c580"
+      },
+      "timing_cells": [
+        1,
+        59,
+        313,
+        72296520
+      ]
+    }
+  },
+  "legacy_real_game_state": {
+    "old_actual_ntsc_cycles": 229386241,
+    "after_three_frames_cycles": 229594865,
+    "old_load_lines": 262,
+    "after_three_frames_lines": 313
+  },
+  "limitations": [
+    "No physical-chip measurement, analog video or listening check",
+    "R18=0, non-interlaced profile; scanline rendering and integer FH edges remain approximations",
+    "Jailbreak forced-NTSC frequency differs; R07 other ending conditions remain open",
+    "VDP command duration remains approximate (R15)"
+  ],
+  "artifacts": {
+    "build/r07/jailbreak.rom": {
+      "bytes": 262144,
+      "sha256": "0ae6eec14b49ef5b10b141a174a073af7dbc76b2674f48d530199e5e6a02d8f6"
+    },
+    "build/r07/sigma-end.mss": {
+      "bytes": 1265278,
+      "sha256": "2f081b84e11ef72e0f81518a0d824b43391d564700f2168edcb39028a8c98a25"
+    },
+    "build/r13/sources/yamaha_v9938.pdf": {
+      "bytes": 6957821,
+      "sha256": "9147597f2a8c630b93fff463a94550853d53268de97180c9d6c61d633d0318e2"
+    },
+    "build/r31/headless-plus/end.mss": {
+      "bytes": 1265310,
+      "sha256": "80fb52295d1018bc844ff5f0a0f9df628332ddb7bef14988266876ab5337c580"
+    },
+    "build/r31/headless-plus/quick.mss": {
+      "bytes": 1265310,
+      "sha256": "a857ea2d8f541a8519938213da0de3a201c410c3dde042feef6f47d634241ec1"
+    },
+    "build/r31/headless-plus/result.json": {
+      "bytes": 26319,
+      "sha256": "6db07bf8be7f69ba670f3320b3479b99acda4538ad830128fa66c4c1dfd80151"
+    },
+    "build/r31/headless-plus/run.log": {
+      "bytes": 29123,
+      "sha256": "1a14fe6c05d4366e21dfd2799d9b8f7782d9848a15d42f5b4ef11cf846441565"
+    },
+    "build/r31/headless/end.mss": {
+      "bytes": 1265310,
+      "sha256": "f58c9ab6d0bb698b0feb0ebf5db3eca693fe94f58a4a779fed8c095da77e3f8d"
+    },
+    "build/r31/headless/quick.mss": {
+      "bytes": 1265310,
+      "sha256": "11928878810773904b8e78416b43e06c5041764c5d16e35848eb3e9a3d9d148a"
+    },
+    "build/r31/headless/result.json": {
+      "bytes": 26278,
+      "sha256": "414802aa4d87cb31a7946085c2b6127e471356e61ee28af5ddf8b362225a7891"
+    },
+    "build/r31/headless/run.log": {
+      "bytes": 30229,
+      "sha256": "36e4b2538cf43f464d3174a6ec93b616c3d51626d6b0a128a73ed43dbc26f036"
+    },
+    "build/r31/native-plus/end.mss": {
+      "bytes": 1265310,
+      "sha256": "80fb52295d1018bc844ff5f0a0f9df628332ddb7bef14988266876ab5337c580"
+    },
+    "build/r31/native-plus/quick.mss": {
+      "bytes": 1265310,
+      "sha256": "a857ea2d8f541a8519938213da0de3a201c410c3dde042feef6f47d634241ec1"
+    },
+    "build/r31/native-plus/result.json": {
+      "bytes": 26291,
+      "sha256": "7691ad142907b96613dd5031b87ecf8286bf9591aec6949985319d530f690289"
+    },
+    "build/r31/native-plus/run.log": {
+      "bytes": 32111,
+      "sha256": "2a71d574d5824203e82530734a15ec4397fea734fbccda9b88f24a45829cc6dc"
+    },
+    "build/r31/native/end.mss": {
+      "bytes": 1265310,
+      "sha256": "f58c9ab6d0bb698b0feb0ebf5db3eca693fe94f58a4a779fed8c095da77e3f8d"
+    },
+    "build/r31/native/quick.mss": {
+      "bytes": 1265310,
+      "sha256": "11928878810773904b8e78416b43e06c5041764c5d16e35848eb3e9a3d9d148a"
+    },
+    "build/r31/native/result.json": {
+      "bytes": 26249,
+      "sha256": "446124ac23ae990700ba2516f92beed0468b244e3d003214621fdc9eda1af8c2"
+    },
+    "build/r31/native/run.log": {
+      "bytes": 33180,
+      "sha256": "b5d9aecca92c22efe2720157acaa09dd7904ce7ed83914fc1b0a794430b3ccdd"
+    },
+    "build/r31/pal-irq-msx2.log": {
+      "bytes": 12,
+      "sha256": "bf6296112abfe8386210522669e0c17c3b148b3ab48b257584393a11805a98e1"
+    },
+    "build/r31/pal-irq-msx2plus.log": {
+      "bytes": 12,
+      "sha256": "bf6296112abfe8386210522669e0c17c3b148b3ab48b257584393a11805a98e1"
+    },
+    "build/r31/prepared-pal.mss": {
+      "bytes": 1265310,
+      "sha256": "82244e870911b2baa7abb3ecb5ca3e2278b505d71fe0a01dfc65220ae39e4ef9"
+    },
+    "build/r31/prepared-plus-pal.mss": {
+      "bytes": 1265310,
+      "sha256": "365a9c9afd7ceff2c105ea4e0a4aae5fa0b5271fcbc4a2c648111ef1f9551ea4"
+    },
+    "build/tools/openmsx-22.0/openmsx.exe": {
+      "bytes": 12580352,
+      "sha256": "6ce736c064b40d1c84ec384aceaafac02f5597018c71703caf0bc045932486eb"
+    },
+    "build/r31/jailbreak/comparison.json": {
+      "bytes": 247,
+      "sha256": "98ab5c610e7bc2ad9c025a7a95474eeba1f3000887bdb5e0a675c16b35536166"
+    },
+    "build/r31/jailbreak/native-ntsc-body-pages.bin": {
+      "bytes": 210,
+      "sha256": "a946a5c03ba290a9446928b61f3b11a09ea14d2cd745aacb8fc8864622e17959"
+    },
+    "build/r31/jailbreak/native-ntsc-body-scrolls.bin": {
+      "bytes": 210,
+      "sha256": "3b89dd13ffaf66dd138076f9485270d27f2bbc74ce5f955abc8de84271e36637"
+    },
+    "build/r31/jailbreak/native-ntsc-palette.bin": {
+      "bytes": 2048,
+      "sha256": "09313ac1fdd1edb6118f0ad39cb1b9c9371caa15f6ee929d666d4ef6c7119e70"
+    },
+    "build/r31/jailbreak/native-ntsc-picture.bin": {
+      "bytes": 108544,
+      "sha256": "7cbbde258a526ff0b01816704683a279289421c73e97412faa2b00dd80c4a555"
+    },
+    "build/r31/jailbreak/native-ntsc-switches.bin": {
+      "bytes": 210,
+      "sha256": "c2be0a3e2440b1e62a95e38a2079f73a242e312ecf9421e992f92e82b3cdfd3d"
+    },
+    "build/r31/jailbreak/native-ntsc.fs": {
+      "bytes": 1566,
+      "sha256": "e16ba00e4f83f7b4524bb85928b5cea93a68dc42d3f9d98dbacef9e05a79e46f"
+    },
+    "build/r31/jailbreak/native-pal-body-pages.bin": {
+      "bytes": 210,
+      "sha256": "84b9518838f48fc29318189dc308752e89ae5ef754bca50d5ec321e8bdd5e6ce"
+    },
+    "build/r31/jailbreak/native-pal-body-scrolls.bin": {
+      "bytes": 210,
+      "sha256": "2477a382e8256dbae634567adc98a938ab92aefce4ea29e166c012d9e897e242"
+    },
+    "build/r31/jailbreak/native-pal-palette.bin": {
+      "bytes": 2048,
+      "sha256": "09313ac1fdd1edb6118f0ad39cb1b9c9371caa15f6ee929d666d4ef6c7119e70"
+    },
+    "build/r31/jailbreak/native-pal-picture.bin": {
+      "bytes": 108544,
+      "sha256": "b545b3d8a003a6ff87707eaea2198984a8811fd9b42bd5d0dcd353b051a1535b"
+    },
+    "build/r31/jailbreak/native-pal-switches.bin": {
+      "bytes": 210,
+      "sha256": "77b5238eb85220ea1c852d4080ea8d3163cb4b979192b00bd32dd0e870543070"
+    },
+    "build/r31/jailbreak/native-pal.fs": {
+      "bytes": 1560,
+      "sha256": "864af5345f21c59bdcc0e3319d3b8f50940bcaedc0385c23acc251c95e5a05d4"
+    },
+    "build/r31/jailbreak/ntsc-msx.fs": {
+      "bytes": 1053,
+      "sha256": "5f6499e6dca5094fdd480454bf887ac2e2330a63265c71552df34c6dfb54d568"
+    },
+    "build/r31/jailbreak/ntsc-v9938.fs": {
+      "bytes": 25925,
+      "sha256": "14ff9e087ffa3e7bd0ff9e6dcaa6ea0440fdcdba4b66ed20c603f32494605880"
+    },
+    "build/r31/jailbreak/pal-msx.fs": {
+      "bytes": 1054,
+      "sha256": "4fbca6f74c2db64787f1f5c8b77c473babc7d4cddfc672dcb025dd792cab1538"
+    },
+    "build/r31/jailbreak/probe-v9938.fs": {
+      "bytes": 25879,
+      "sha256": "ba9d8979c1dd81024825811256bd774428ae73b00c7fc389d40810025dfba6e9"
+    },
+    "build/r31/jailbreak/reference-ntsc-body.tsv": {
+      "bytes": 2614,
+      "sha256": "7f8c02c147083ca2447833033741a347675f6dbc232cf270e63e0e6638b17b0d"
+    },
+    "build/r31/jailbreak/reference-ntsc-switches.tsv": {
+      "bytes": 6354,
+      "sha256": "31114f5b3161e57a626438e8f1a6dc31f11dac1af1eea9a702ccf8fd703bad86"
+    },
+    "build/r31/jailbreak/reference-ntsc.png": {
+      "bytes": 16041,
+      "sha256": "02cb5080182d40ada4bfe4e3dddf995a71699770808b3de795fbdbe09ad9892c"
+    },
+    "build/r31/jailbreak/reference-ntsc.tcl": {
+      "bytes": 1808,
+      "sha256": "32a949abbf6f4a3f5f009d8d7aae92875ec41106797a0dccd6d3e9e0fd5e1933"
+    },
+    "build/r31/jailbreak/reference-pal-body.tsv": {
+      "bytes": 2620,
+      "sha256": "ffa05f4143009bc35b629f79e5603708c803b3965c4b8a023974d92fb4c5ec39"
+    },
+    "build/r31/jailbreak/reference-pal-switches.tsv": {
+      "bytes": 6265,
+      "sha256": "74c7148fe2e742f40c1e3c9a01e074db38fc29121f42fb9835763c34c6b329ac"
+    },
+    "build/r31/jailbreak/reference-pal.png": {
+      "bytes": 16038,
+      "sha256": "4613740a54e860ed1f3daec980347daf5f2a73eef6ca477826b9ed6d821760e3"
+    },
+    "build/r31/jailbreak/reference-pal.tcl": {
+      "bytes": 1772,
+      "sha256": "d47fee693b0f177ff12ed0a4dcc1a768105978ec584a11d6b3cc52fb819dff82"
+    },
+    "build/r31/transitions-v2/comparison.json": {
+      "bytes": 759,
+      "sha256": "79b69aac33fbdb0449b492143bc75c641c3f85a8265c089913922bd8a15667d4"
+    },
+    "build/r31/transitions-v2/poll.rom": {
+      "bytes": 32768,
+      "sha256": "5518e470037be100484eb61e960ff2a88a33dd4d46d4b3e1b457c1c1f1d4e1b2"
+    },
+    "build/r31/transitions-v2/reference-192.tcl": {
+      "bytes": 884,
+      "sha256": "5ee8287af2a81fce3aa60e1d5f0415a7c1bab196978056d41c0ffef561fc33f1"
+    },
+    "build/r31/transitions-v2/reference-192.tsv": {
+      "bytes": 433,
+      "sha256": "4346a59a83e12e8ddd1e33c6e9c25f1d59cc36d7cc27772979160c6b2054eec5"
+    },
+    "build/r31/transitions-v2/reference-212.tcl": {
+      "bytes": 886,
+      "sha256": "46d8b920f69402e72db20d80c2f23a419a62f73e11e4b71bd245319acbf40fa0"
+    },
+    "build/r31/transitions-v2/reference-212.tsv": {
+      "bytes": 435,
+      "sha256": "076890155ef09b0fcc4b6609c5d37dcad3a99592f5cbe1e2ca7c212bc08aca6d"
+    },
+    "build/r31/transitions-v2/sigma-192.fs": {
+      "bytes": 816,
+      "sha256": "236547dae0ea09ce86f594eb5999af8fac8afedc863a69e72d11acaacb8cb995"
+    },
+    "build/r31/transitions-v2/sigma-192.tsv": {
+      "bytes": 307,
+      "sha256": "d6f398fdaf72bb8b242f5bf0399816508813d183188f183b741b0f3677e3dcf0"
+    },
+    "build/r31/transitions-v2/sigma-212.fs": {
+      "bytes": 818,
+      "sha256": "898200a82d0a1fd1d857564ac78a9193c5ecabf5f67e644e5f3700d01335c5f7"
+    },
+    "build/r31/transitions-v2/sigma-212.tsv": {
+      "bytes": 307,
+      "sha256": "a864e2a1f7e049f5498a27e96c8fad4f581cc197a1b2a6627e2396c5a68ba196"
+    },
+    "build/r31/validation/build/validation/commands.json": {
+      "bytes": 54635,
+      "sha256": "3591d0fbdb90bb9178c345278a0a5259596f41899bea2e6f3f127291ffc619a2"
+    },
+    "build/r31/validation/build/validation/results.json": {
+      "bytes": 3141,
+      "sha256": "ee857d97e8d27c4e73c428554d3bd01933700084c8a09d389cb9cf805188c30c"
+    },
+    "firmware/cbios/cbios_logo_msx1.rom": {
+      "bytes": 16384,
+      "sha256": "98786b6877c7e7d29f5c4c9ff8088eef8c0d1c3d75beee54818f6967ab25ee21"
+    },
+    "firmware/cbios/cbios_logo_msx2+.rom": {
+      "bytes": 16384,
+      "sha256": "ae66a2b075541eb1115d1b811952ff666acd6905f81642d36e515a29ae3ff3ee"
+    },
+    "firmware/cbios/cbios_logo_msx2.rom": {
+      "bytes": 16384,
+      "sha256": "7d4cab3347e8d11562b033ec49b5ce3860cbb3b9313182c4c186e9a4154bafff"
+    },
+    "firmware/cbios/cbios_main_msx1.rom": {
+      "bytes": 32768,
+      "sha256": "2fcc2c2b19480d6b3efd9afff8c99a5c9e5a8d7696a30a764b03d87186eb298c"
+    },
+    "firmware/cbios/cbios_main_msx1_jp.rom": {
+      "bytes": 32768,
+      "sha256": "45e34638dba4e6c5c9e826b4666eb3377a6f74744fb18eee8fb8d81c435afc50"
+    },
+    "firmware/cbios/cbios_main_msx2+.rom": {
+      "bytes": 32768,
+      "sha256": "1187fa3bb6cb694e3ebb9fbcb54e619fcab2533710b9358d5e62c589c560affc"
+    },
+    "firmware/cbios/cbios_main_msx2+_jp.rom": {
+      "bytes": 32768,
+      "sha256": "0c7680e7135965b05416e731c229797be3db79e168dc1a522dc899c6b9630988"
+    },
+    "firmware/cbios/cbios_main_msx2.rom": {
+      "bytes": 32768,
+      "sha256": "32a9d0817a82afe33a7342782ebc81f4af2a8fec86fe3c97ae00019e66b3c8c0"
+    },
+    "firmware/cbios/cbios_main_msx2_jp.rom": {
+      "bytes": 32768,
+      "sha256": "987902895e435cbd2a04a6a7d8efd334b07372a9a313a478ec40ae9667f6ef57"
+    },
+    "firmware/cbios/cbios_music.rom": {
+      "bytes": 16384,
+      "sha256": "8b4adaea1893d8176f32f64fbb87603663b070ee7c0c3f028d141a37d7ed4bc4"
+    },
+    "firmware/cbios/cbios_sub.rom": {
+      "bytes": 16384,
+      "sha256": "beb563ec8a375bb0ae29aeabb065a9e06bddfbe834e00548c2af6149a002d93a"
+    },
+    "build/r31/help.txt": {
+      "bytes": 1604,
+      "sha256": "ff2ebcabd812949aefe3d0109cf30100244de6a4d4b9aaabfd61d2c57841ba9b"
+    }
+  },
+  "jailbreak_comparison_kind": "Aggregate counts, not frame-by-frame identity: Sigma uses active-line origin and reference uses physical-frame origin."
+}

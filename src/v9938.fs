@@ -43,14 +43,22 @@ CREATE G7-SPR 0 C, 1 C, 12 C, 13 C, 96 C, 97 C, 108 C, 109 C,
 \ Mode number M5 M4 M3 M2 M1: G1 0, T1 1, MC 2, G2 4, G3 8, T2 9, G4 12, G5 16, G6 20, G7 28.
 : V2-MODE ( -- mode ) 1 VR@ 4 RSHIFT 1 AND 1 VR@ 2 RSHIFT 2 AND OR 0 VR@ 1 LSHIFT 28 AND OR ;
 : ACTIVE-LINES ( -- n ) MACHINE @ IF 9 VR@ 128 AND IF 212 EXIT THEN THEN 192 ;
+\ Physical frame origin precedes active line 0 by 42/32 NTSC, 69/59 PAL
+\ lines (R#18=0). Keep the existing active-line origin, including the hybrid
+\ interval when *NT or LN changes at the next physical frame boundary.
+: V2-NOMINAL ( -- lines ) V2-PAL @ IF 313 ELSE 262 THEN ;
+: V2-TOP-LINES ( -- lines ) V2-PAL @ IF 69 ELSE 42 THEN 9 VR@ 128 AND IF 10 - THEN ;
+: V2-Y ( line -- y ) V2-NOMINAL V2-TOTAL @ - + ;
+: V2-TIMING-RESET ( -- )
+ 0 V2-PAL ! V2-TOP-LINES V2-TOP ! 262 V2-TOTAL ! 0 V2-EPOCH ! ;
 \ FH: published Grauw timing discussion (MRC node 65656), plus R13 probes.
 \ Rounded up to CPU T states: graphics 1282/6, text 1254/6; pulse ends at 202/6.
 : V2-FH-RISE ( -- ticks ) V2-MODE DUP 1 = SWAP 9 = OR IF 209 ELSE 214 THEN ;
-\ Default R#18=0, fixed NTSC profile. These vertical limits were checked against
+\ Default R#18=0. These vertical limits were checked against
 \ openMSX with CPU reads (R13); they have not been measured on a physical chip.
-: V2-FH-LINES ( -- n ) 9 VR@ 128 AND IF 245 ELSE 235 THEN ;
+: V2-FH-LINES ( -- n ) V2-PAL @ IF 256 ELSE 9 VR@ 128 AND IF 245 ELSE 235 THEN THEN ;
 : V2-FH-MATCH? ( line -- flag )
- DUP 0 V2-FH-LINES WITHIN IF 23 VR@ + 255 AND 19 VR@ = ELSE DROP FALSE THEN ;
+ V2-Y DUP 0 V2-FH-LINES WITHIN IF 23 VR@ + 255 AND 19 VR@ = ELSE DROP FALSE THEN ;
 \ VDRAW is the pixel cursor only on MSX1. MSX2 uses its existing snapshot cell:
 \ bit 2 = new FH model, bit 1 = raw pulse, bit 0 = this line's edge processed.
 : V2-FH-RESTORE { | pos flags -- }
@@ -67,12 +75,18 @@ CREATE G7-SPR 0 C, 1 C, 12 C, 13 C, 96 C, 97 C, 108 C, 109 C,
  0 VR@ 16 AND IF
   19 VR@ 23 VR@ - 255 AND TO line
   line V2-FH-LINES < IF
+   line V2-TOTAL @ V2-NOMINAL - + TO line
    VSTART @ VLINE @ LINE-TICKS * - line LINE-TICKS * + V2-FH-RISE + TO edge
    edge CYCLES @ <= line VLINE @ = VDRAW @ 1 AND 0<> AND OR
-   IF edge FRAME-LINES LINE-TICKS * + TO edge THEN
+   IF V2-EPOCH @ FRAME-LINES LINE-TICKS * +
+    19 VR@ 23 VR@ - 255 AND LINE-TICKS * + V2-FH-RISE + TO edge THEN
    edge NEVER INT-SET EXIT
   THEN
  THEN NEVER NEVER INT-SET ;
+: V2-TIMING-LATCH ( -- )
+ V2-TOTAL @ V2-TOP @ -
+ 9 VR@ 2 AND 0<> 1 AND V2-PAL !
+ V2-TOP-LINES DUP V2-TOP ! + V2-TOTAL ! V2-IRQ ;
 : V2-FH-STEP { pos -- }
  VDRAW @ 1 AND IF EXIT THEN
  pos 34 >= IF VDRAW @ 2 INVERT AND VDRAW ! THEN
@@ -475,14 +489,20 @@ INCLUDE src/v9958.fs
   line ACTIVE-LINES < IF line MACHINE @ 2 = IF V3-LINE ELSE V2-LINE THEN THEN
   edge VSTART !
   VDRAW @ 6 AND VDRAW !
-  line 1+ DUP FRAME-LINES = IF DROP 0 1 VFRAMES +! THEN DUP VLINE !
+  line 1+ VLINE !
+  VLINE @ V2-TOTAL @ V2-TOP @ - = IF V2-TIMING-LATCH THEN
+  VLINE @ FRAME-LINES = IF
+   0 VLINE ! 1 VFRAMES +! edge V2-EPOCH !
+   V2-NOMINAL V2-TOTAL ! V2-IRQ
+  THEN
+  VLINE @
   ACTIVE-LINES = IF
    VSTATUS @ 128 OR VSTATUS ! V2-BORDERS MACHINE @ 2 = IF RGB-BORDERS THEN
    V2-MODE 28 = 1 AND SHOW-G7 ! BLINK-STEP V2-IRQ
   THEN
  REPEAT tick VSTART @ - V2-FH-STEP CMD-UPDATE ;
 : V2-RESET ( -- )
- V-RESET 4 VDRAW ! 0 V2-ADDR ! 0 V2-FH ! 0 V2-PALLATCH ! 0 V2-PALFIRST ! 0 V2-S7 !
+ V-RESET V2-TIMING-RESET 4 VDRAW ! 0 V2-ADDR ! 0 V2-FH ! 0 V2-PALLATCH ! 0 V2-PALFIRST ! 0 V2-S7 !
  0 CMD ! 0 CMD-TR ! 0 CMD-END ! -1 G4T-KEY ! -1 G5T-KEY ! -1 G7T-KEY ! PAL-RESET
  0 CMD-X ! 0 CMD-Y ! 0 CMD-LEFT ! 0 CMD-ROWS ! 0 CMD-NXB ! 0 V2-BD ! 0 V2-BX !
  RGB-PICTURE RGB-PICTURE# ERASE

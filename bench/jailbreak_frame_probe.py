@@ -1,7 +1,7 @@
 """Generate R07 frame-switch diagnostics (MIT, 2026 fukuyori).
 
-Requires a local Jailbreak Konami ROM. The fixed 313-line variant is diagnostic
-only, not an implementation of PAL support. No game data is copied to outputs.
+Requires a local Jailbreak Konami ROM. PAL follows the product's R#9 timing;
+the NTSC counterfactual masks *NT on register writes. No game data is copied.
 """
 import argparse
 import json
@@ -19,7 +19,6 @@ def generate(out, cart):
         raise ValueError('paths must not contain braces, quotes or line breaks')
     out.mkdir(parents=True, exist_ok=False)
     msx = Path('src/msx.fs').read_text(encoding='utf-8')
-    assert msx.count('262 CONSTANT FRAME-LINES') == 1
     vdp = Path('src/v9938.fs').read_text(encoding='utf-8')
     assert vdp.count('  VLINE @ TO line') == 1
     vdp = ('CREATE BODY-PAGES 210 ALLOT CREATE BODY-SCROLLS 210 ALLOT\n' + vdp).replace(
@@ -30,11 +29,13 @@ def generate(out, cart):
    23 VR@ BODY-SCROLLS VFRAMES @ 3630 - + C!
   THEN''')
     (out / 'probe-v9938.fs').write_text(vdp, encoding='utf-8')
-    msx = msx.replace('INCLUDE src/v9938.fs', f'INCLUDE {root}/probe-v9938.fs')
-    (out / 'ntsc-msx.fs').write_text(msx, encoding='utf-8')
-    (out / 'pal-msx.fs').write_text(
-        msx.replace('262 CONSTANT FRAME-LINES', '313 CONSTANT FRAME-LINES'),
-        encoding='utf-8')
+    marker = ' CMD-UPDATE reg 47 >= IF EXIT THEN value reg VREG + C!'
+    assert vdp.count(marker) == 1
+    forced = vdp.replace(marker, ' reg 9 = IF value 2 INVERT AND TO value THEN\n'+marker)
+    (out / 'ntsc-v9938.fs').write_text(forced, encoding='utf-8')
+    for mode, vdp_name in [('ntsc', 'ntsc-v9938.fs'), ('pal', 'probe-v9938.fs')]:
+        (out / f'{mode}-msx.fs').write_text(
+            msx.replace('INCLUDE src/v9938.fs', f'INCLUDE {root}/{vdp_name}'), encoding='utf-8')
     forth = '''INCLUDE INCLUDEPATH
 ALSO EXTENSION ALSO Z80 ALSO MSX
 1 MACHINE ! 0 REGION ! LOAD-CBIOS 3 MAPPER ! S" ROMPATH" LOAD-CART MSX-RESET
