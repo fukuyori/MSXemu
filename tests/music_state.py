@@ -39,7 +39,10 @@ S" {names['same']}" MSX-SAVE
         run([str(path.relative_to(root))], 'R25 PASS')
 
     execute('same-process', body)
-    execute('other-process', f'''S" {names['base']}" MSX-LOAD 0 125 PORT-WRITE
+    # Begin with the reset-silence shortcut active, then restore playing FM.
+    # A stale derived cache must never suppress the restored notes.
+    execute('other-process', f'''720 MUSIC-TO
+S" {names['base']}" MSX-LOAD 0 125 PORT-WRITE
 S" {(capture/'process.pcm').as_posix()}" W/O BIN CREATE-FILE THROW FILE ! SEGMENT FILE @ CLOSE-FILE THROW
 S" {names['process']}" MSX-SAVE''')
     saved = Path(names['base']).read_bytes()

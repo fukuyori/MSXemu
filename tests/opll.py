@@ -47,3 +47,28 @@ CREATE R23-BUFFER 50000 ALLOT VARIABLE R23-FILE
             current[case['name']] = (digest, hashlib.sha256((capture/(case['name']+'.state')).read_bytes()).hexdigest())
         if first is not None: assert current == first
         first = current
+    # Exercise the exact-reset shortcut and its invalidation against the full
+    # tick path. Include quiet clocks, TEST, key-on and a second reset.
+    for slow in [False, True]:
+        name = 'quiet-full' if slow else 'quiet-fast'
+        pcm = (capture/(name+'.pcm')).as_posix()
+        state = (capture/(name+'.state')).as_posix()
+        path = capture/(name+'.fs')
+        path.write_text('''INCLUDE src/msx.fs
+ALSO EXTENSION ALSO Z80 ALSO MSX DEFINITIONS
+CREATE BUFFER 50000 ALLOT VARIABLE FILE
+: GEN 0 DO '''+('-1 OPLL-ZERO-CACHE ! ' if slow else '')+'''OPLL-TICK BUFFER I 2* + ZX-LE! LOOP
+ BUFFER 24000 FILE @ WRITE-FILE THROW ;
+'''+f'''S" {pcm}" W/O BIN CREATE-FILE THROW FILE !
+OPLL-RESET 12000 GEN
+9 15 OPLL-WRITE 12000 GEN 0 15 OPLL-WRITE
+241 0 OPLL-WRITE 241 1 OPLL-WRITE 240 4 OPLL-WRITE 240 5 OPLL-WRITE
+34 16 OPLL-WRITE 25 32 OPLL-WRITE 12000 GEN
+OPLL-RESET 12000 GEN FILE @ CLOSE-FILE THROW
+S" {state}" W/O BIN CREATE-FILE THROW FILE !
+OPLL-STATE OPLL-STATE# FILE @ WRITE-FILE THROW FILE @ CLOSE-FILE THROW
+." QUIET PASS" CR .S BYE
+''', encoding='utf-8')
+        run([str(path.relative_to(root))], 'QUIET PASS')
+    for suffix in ['pcm', 'state']:
+        assert (capture/('quiet-fast.'+suffix)).read_bytes() == (capture/('quiet-full.'+suffix)).read_bytes()

@@ -1,0 +1,597 @@
+{
+  "base_commit": "91efc1550950ee9a117948359b868cfd2a3f80c3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "sources": {
+    "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+    "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+    "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+    "src\\machine.fs": "4876e2835a878380e70fe5c5e2ac45ea7dadeac28286352d67cde92075495af4",
+    "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+    "src\\msx.fs": "d22bd870cf52807ce5b9016eb0566e8db7241ceece824444957936fb929ccdb9",
+    "src\\music.fs": "f2104210eb7691b0ed281c9bcc52913d32305eabe91e611122d4f9776f9c73fe",
+    "src\\opll-tables.fs": "b435bb48e32757b6c598d6876db7229e238da67f7b22e3156573a0fdc9d3688f",
+    "src\\opll.fs": "56d328038c7a6095d3c8ee6105ed47db885f7ce70a09d24a455bc29df2fcfa34",
+    "src\\player.fs": "0b96a4693cc7b617f4c0ba52b6cdc47dfb5eded52b83fbd5d5ff01eafb3897f2",
+    "src\\psg.fs": "6daa3356d43123989069aed69d1c21c7e665533866048626cae8181d447d77ed",
+    "src\\state.fs": "d7f5fecdc83a91077288e8415901c801290dfddaff02f58070d51904547adbe5",
+    "src\\v9938.fs": "2b8c96d79742f37ef491133e4788e5f191012dbbe599eb7e2247b19ec8844216",
+    "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+    "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+    "tests\\command_boundaries.py": "dc6f9b65362cb2ef7ca8e4b44b49fe682b31f8ec6d4604fee4254edf2cfc2601",
+    "tests\\command_cpu.py": "a474a32e6a6cb36ce1295e7be1a8814a101e5fe94c34bd6f2adb93652177dd0d",
+    "tests\\core.fs": "5b4fb074b03971756c1ff4b15f478fdb4816cce89dfd43d65ea8c2539a3fa074",
+    "tests\\display_phase.py": "1fa2b86fc4e3ec2ca674783ba8f542b948b66eea74371c4a862dc5ea6092adef",
+    "tests\\generate_fixtures.py": "a7b40cae73df001e727328bd59d84bd767565b5555df223f0245e5ae36a8ffd2",
+    "tests\\input.fs": "a5d6fdd29889b4e6b32242d0c15fd53d0869c6837423b97a7be2a5795a07d3c5",
+    "tests\\large_roms.py": "663e3ec17c45a802226e99757070e8c53e40757b15347d06049602cd0126a703",
+    "tests\\line-irq.fs": "f89a3448ce0d02b16da5fc416cabb5c14df5d1c194d02568394c43bbc0379965",
+    "tests\\music-reference.json": "45abb165e84e171fa964e3f882f9723db5847d5f57bad1094db88ebf058d8d36",
+    "tests\\music.py": "9d2366929b0a88c40d642412c70a36effdc6f388a7d2b0b708822e3501560ed6",
+    "tests\\music_state.py": "62e82fef8eb296344e0e9feeed8698cd0dde2669f1b2197ac162c2de7ae9db48",
+    "tests\\native.fs": "041ce47382312ed765d8a984efd3b07e1b04f6835d5ba9fda7bdfab8cc49e151",
+    "tests\\opll-reference.json": "932895e1a15971761036c1fe9ab97f55ca2094e63944779abd0c19ec0222c803",
+    "tests\\opll.py": "f097fe5a8547abadfcd6a64769e5b69d0ae4f28fccba28f153a1e0b60c225f82",
+    "tests\\pal-guest.fs": "7ebd64b99a31868b8d30e11fa8cd5ff5f966294ac2aa79cb76870715d8a8a252",
+    "tests\\pal.py": "fca760b04e5a763cffa90abf8ec1b2744800d5382fdd987c8b4242577d0210d3",
+    "tests\\palette.py": "5ed26bf6f5e317e5c9a90fc328abc2cb08d21f8abb19b4bb3f88b1d80f663ee6",
+    "tests\\peripheral-reference.json": "10f8d1f8e28ecc9945c7beb0d5bc3c5fd5b931ae112b8c43c6f4497d84ac92f6",
+    "tests\\peripherals.py": "88a4b2dc0ef5c9c859441a68b55127f72989e18035d8d2bd99ad7bcf41a1cddb",
+    "tests\\region-input.fs": "da0dc2ad42ca88ac4ad5774e10ce256865f89bd818f13c8d91ab2aa14827f908",
+    "tests\\regions.py": "69333b81943095139db38c9cd79cc2dc59ec5b04952eafb3a375cc449596e127",
+    "tests\\sprite-g5-zero-reference.json": "e02612ddfca884d211ae12018751d6e035bd3809addb6d87fd0a9e098b1cf4be",
+    "tests\\sprite-mode2-reference.json": "7301c80a0299053070452d0c624f8506284a9ff48cf2b63c9ba8e756f2b89dd2",
+    "tests\\sprite_mode2.py": "f3ba405556d492926bf8306f7aace29a00452b422df23a0c76a3e3f222306ce8",
+    "tests\\startup.fs": "ffe0bcd73ac9340f906f315e8ec3265e757c637c3e8408ec5cc3cc2d9f556ebe",
+    "tests\\state-pause.fs": "f1d23076837f88b24420724dabfbf19c7a366b3b5cf3117be62ea2c875dd2ce6",
+    "tests\\state-resume-failure.fs": "bff3d50320c6154d8f62dbc8b437c0475a81fc6d57c0a9bd89a812135111e0a2",
+    "tests\\state_formats.py": "d9de3993811d298ea57da22c0fcc452f17c65a57d5642935acc8999e8fa00a27",
+    "tests\\v9958-colour-reference.json": "33d97419cfec95466b98fb2efe3c5e1a863937a7cfe383ac99dbda2cb8367305",
+    "tests\\v9958-native.fs": "4b535d08e3e3d52fbba20481324521371cb19f452e7ff08066ccb006e5ed871d",
+    "tests\\v9958-scroll-reference.json": "663433b97a486a5482646e95799570acb67c8644ccdb7d9d113399b802c5e210",
+    "tests\\v9958.py": "696773473f3f4e1b8ae3c00d33ac1fdb7caaaadbef61116b8d8437b054266a2b",
+    "tests\\v9958_reference.py": "ad1f782eaae347942cb173b5a05043d9f2b8d80c332d7b948954caca695a926c",
+    "tests\\validate.py": "6ba4928612fb4bfec4207be6f9c9fd3c29000141879da55ffbee72f72243cbaa",
+    "tests\\vdp-boundaries.fs": "552fb01a4aed2c2fc6b00322c61b484a5a2ade7246dd4138d48ff88367e8d3ae",
+    "tests\\vdp-command-reference.json": "231872c57209c0daf7394c49eb635a8d3a7fc992eb55f9f669ad97b724bf8688",
+    "tests\\vdp_commands.py": "62274b6cfdaedbdeccaae53c7194a564c3b449d085b4d91d36ce966af4919b50",
+    "tests\\vram_banks.py": "9a5bb0e6f7e4700b5cacb2a9613e1cc2ec0e6eb4ed34909fbd98f965bb9f721d",
+    "tests\\z80-regression.fs": "5fc6ffe10122fe0270e864698f04b49a17ab1d90c23945c392b552290cc24a15",
+    "vendor\\forth-sigma\\ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+    "vendor\\forth-sigma\\bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+    "vendor\\forth-sigma\\cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+    "vendor\\forth-sigma\\zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b"
+  },
+  "sources_unchanged": true,
+  "results": [
+    {
+      "name": "regression",
+      "command": [
+        "python",
+        "tests/validate.py"
+      ],
+      "returncode": 0,
+      "seconds": 392.10787159999745,
+      "marker": "PASS MSX2/MSX2+ diagnostic",
+      "passed": true
+    },
+    {
+      "name": "state-pause",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "tests/state-pause.fs"
+      ],
+      "returncode": 0,
+      "seconds": 24.497103900001093,
+      "marker": "State pause checks:",
+      "passed": true
+    },
+    {
+      "name": "resume-errors",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "tests/state-resume-failure.fs"
+      ],
+      "returncode": 0,
+      "seconds": 4.089359199999308,
+      "marker": "Resume error checks:",
+      "passed": true
+    },
+    {
+      "name": "startup",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "tests/startup.fs"
+      ],
+      "returncode": 0,
+      "seconds": 8.121517200001108,
+      "marker": "Startup checks:",
+      "passed": true
+    },
+    {
+      "name": "native",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "tests/native.fs"
+      ],
+      "returncode": 0,
+      "seconds": 11.692282900003192,
+      "marker": "PASS",
+      "passed": true
+    },
+    {
+      "name": "v9958-native",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "tests/v9958-native.fs"
+      ],
+      "returncode": 0,
+      "seconds": 0.12769590000243625,
+      "marker": "PASS",
+      "passed": true
+    }
+  ],
+  "date": "2026-12-13",
+  "status": "passed",
+  "regression_groups": [
+    {
+      "name": "YM2413 standalone native-rate presets / user edits / rhythm / reset / deterministic replay",
+      "passed": true,
+      "seconds": 6.316
+    },
+    {
+      "name": "MSX2+ guest MSX-MUSIC I/O timing / 48kHz PCM / reset / mix saturation / MSX1-2 isolation",
+      "passed": true,
+      "seconds": 2.823
+    },
+    {
+      "name": "SIGMSX03 active FM/PSG replay / pending latch and rates / legacy reset / transactional rejection",
+      "passed": true,
+      "seconds": 15.175
+    },
+    {
+      "name": "core 2075 assertions",
+      "passed": true,
+      "seconds": 0.074
+    },
+    {
+      "name": "upstream Z80 default wait regression 61 assertions",
+      "passed": true,
+      "seconds": 0.036
+    },
+    {
+      "name": "keyboard / controls / quick states / palette 29 assertions",
+      "passed": true,
+      "seconds": 0.522
+    },
+    {
+      "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+      "passed": true,
+      "seconds": 0.102
+    },
+    {
+      "name": "large MegaROM ceilings / highest banks / ZIP and auto / snapshots / rejection",
+      "passed": true,
+      "seconds": 5.453
+    },
+    {
+      "name": "all primary/subslot combinations / AY period zero and retrigger",
+      "passed": true,
+      "seconds": 0.108
+    },
+    {
+      "name": "four video modes / sprites independent reference",
+      "passed": true,
+      "seconds": 0.42
+    },
+    {
+      "name": "16 AY envelopes / PCM independent reference",
+      "passed": true,
+      "seconds": 1.13
+    },
+    {
+      "name": "snapshot restart / rejection / identity / ZIP / CLI",
+      "passed": true,
+      "seconds": 5.615
+    },
+    {
+      "name": "invalid CLI / ambiguous ZIP / oversized input",
+      "passed": true,
+      "seconds": 0.829
+    },
+    {
+      "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+      "passed": true,
+      "seconds": 1.884
+    },
+    {
+      "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+      "passed": true,
+      "seconds": 0.138
+    },
+    {
+      "name": "MSX2/MSX2+ CPU mapper readback / RTC masks and alarm reset / fixed clock and legacy snapshots",
+      "passed": true,
+      "seconds": 17.559
+    },
+    {
+      "name": "V9938/V9958 FH pulse / IRQ / mode and scroll boundaries / snapshots 270 assertions",
+      "passed": true,
+      "seconds": 2.153
+    },
+    {
+      "name": "PAL/NTSC transitions / FH / vertical blank / PCM / snapshots and pre-PAL migration",
+      "passed": true,
+      "seconds": 17.206
+    },
+    {
+      "name": "V9938/V9958 CPU palette/control latches / RGB history / legacy pending-write bridge",
+      "passed": true,
+      "seconds": 16.256
+    },
+    {
+      "name": "V9938/V9958 S#2 VR/HR / 192-line canvas / whole-line rendering boundaries",
+      "passed": true,
+      "seconds": 0.883
+    },
+    {
+      "name": "V9938/V9958 CPU cross-mode VRAM banks / full logical view / snapshots",
+      "passed": true,
+      "seconds": 8.169
+    },
+    {
+      "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+      "passed": true,
+      "seconds": 2.72
+    },
+    {
+      "name": "V9938/V9958 CPU commands / measured pixels and counters / CE and TR / documented eager STOP",
+      "passed": true,
+      "seconds": 22.364
+    },
+    {
+      "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+      "passed": true,
+      "seconds": 1.851
+    },
+    {
+      "name": "V9938/V9958 Y boundary transfer snapshots / full result counters / completed TR",
+      "passed": true,
+      "seconds": 5.78
+    },
+    {
+      "name": "V9938/V9958 blink restart and zero periods / EO field and pages / TEXT1-2 position / snapshots",
+      "passed": true,
+      "seconds": 64.876
+    },
+    {
+      "name": "V9938/V9958 sprite groups / hidden collisions / physical Y / CPU status clear / pixels and snapshots",
+      "passed": true,
+      "seconds": 68.397
+    },
+    {
+      "name": "V9958 measured YJK/YAE colours / scroll page boundaries and defined mask pixels",
+      "passed": true,
+      "seconds": 48.34
+    },
+    {
+      "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+      "passed": true,
+      "seconds": 2.752
+    },
+    {
+      "name": "V9958 horizontal scroll / YJK and YAE / RGB independent reference",
+      "passed": true,
+      "seconds": 1.213
+    },
+    {
+      "name": "V9958 non-bitmap commands / MSX-MUSIC slot and read ports / identification",
+      "passed": true,
+      "seconds": 0.152
+    },
+    {
+      "name": "V9958 RGB and scroll snapshots / palette history / Stage 4 migration",
+      "passed": true,
+      "seconds": 1.184
+    },
+    {
+      "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02-03 snapshots / machine mismatch",
+      "passed": true,
+      "seconds": 12.813
+    },
+    {
+      "name": "MSX2 CLI options",
+      "passed": true,
+      "seconds": 0.267
+    },
+    {
+      "name": "Japanese C-BIOS / guest IDs / state isolation / wrapper / keyboard",
+      "passed": true,
+      "seconds": 46.264
+    },
+    {
+      "name": "MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll",
+      "passed": true,
+      "seconds": 10.173
+    }
+  ],
+  "initial_failure": {
+    "audio_gaps": 5,
+    "late_frames": 1,
+    "late_us": 113743,
+    "log": "build/r27/state-pause.log",
+    "reference": "build/r27/first-results.json"
+  },
+  "original_30_PCM_and_all_states_equal": true,
+  "reset_shortcut_vs_full_tick_PCM_and_states_equal": true,
+  "accepted_R26_PCM_24_and_WAV_3_byte_identical": true,
+  "no_new_listening_required": "The accepted WAV bytes are unchanged",
+  "valid_clock_no_FM_control": {
+    "checks": 420,
+    "passed": true,
+    "log": "build/r27/profile-no-fm-valid-clock.log"
+  },
+  "invalid_clock_first_control_excluded": true,
+  "PCM_prefill_ms": {
+    "msx1": 50,
+    "msx2": 66.66666666666667,
+    "msx2+": 100
+  },
+  "raw_logs": "build/r27/",
+  "known_signal_recheck": {
+    "status": "numeric-passed-listening-pending",
+    "base_commit": "91efc1550950ee9a117948359b868cfd2a3f80c3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy_version": "2.5.1",
+    "sigma_version": "0.15.2",
+    "sources": {
+      "src/files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+      "src/input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+      "src/machine.fs": "4876e2835a878380e70fe5c5e2ac45ea7dadeac28286352d67cde92075495af4",
+      "src/mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+      "src/msx.fs": "d22bd870cf52807ce5b9016eb0566e8db7241ceece824444957936fb929ccdb9",
+      "src/music.fs": "f2104210eb7691b0ed281c9bcc52913d32305eabe91e611122d4f9776f9c73fe",
+      "src/opll-tables.fs": "b435bb48e32757b6c598d6876db7229e238da67f7b22e3156573a0fdc9d3688f",
+      "src/opll.fs": "56d328038c7a6095d3c8ee6105ed47db885f7ce70a09d24a455bc29df2fcfa34",
+      "src/player.fs": "0b96a4693cc7b617f4c0ba52b6cdc47dfb5eded52b83fbd5d5ff01eafb3897f2",
+      "src/psg.fs": "6daa3356d43123989069aed69d1c21c7e665533866048626cae8181d447d77ed",
+      "src/state.fs": "d7f5fecdc83a91077288e8415901c801290dfddaff02f58070d51904547adbe5",
+      "src/v9938.fs": "2b8c96d79742f37ef491133e4788e5f191012dbbe599eb7e2247b19ec8844216",
+      "src/v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+      "src/vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+      "vendor/forth-sigma/ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+      "vendor/forth-sigma/bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+      "vendor/forth-sigma/cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+      "vendor/forth-sigma/zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b",
+      "bench/fm_review.py": "cab5f5c163db428e317b028e77ebd4d4e2477401b23b52847ff3b4c0fe0d06e1"
+    },
+    "signals": [
+      {
+        "name": "pitch-b2-m0",
+        "block": 2,
+        "multiple": 0.5,
+        "register": 0,
+        "expected_hz": 54.9988243314955,
+        "measured_hz": 54.99872817423446,
+        "error_hz": -9.615726104073019e-05,
+        "rms": 600.5439086886378,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b2-m1",
+        "block": 2,
+        "multiple": 1,
+        "register": 1,
+        "expected_hz": 109.997648662991,
+        "measured_hz": 109.99745572624806,
+        "error_hz": -0.00019293674293408003,
+        "rms": 686.1808203890588,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b2-m2",
+        "block": 2,
+        "multiple": 2,
+        "register": 2,
+        "expected_hz": 219.995297325982,
+        "measured_hz": 219.99491242902513,
+        "error_hz": -0.00038489695685939296,
+        "rms": 713.960048590612,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b3-m0",
+        "block": 3,
+        "multiple": 0.5,
+        "register": 0,
+        "expected_hz": 109.997648662991,
+        "measured_hz": 109.99745572624806,
+        "error_hz": -0.00019293674293408003,
+        "rms": 686.1808203890588,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b3-m1",
+        "block": 3,
+        "multiple": 1,
+        "register": 1,
+        "expected_hz": 219.995297325982,
+        "measured_hz": 219.99491242902513,
+        "error_hz": -0.00038489695685939296,
+        "rms": 713.960048590612,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b3-m2",
+        "block": 3,
+        "multiple": 2,
+        "register": 2,
+        "expected_hz": 439.990594651964,
+        "measured_hz": 439.98982705470615,
+        "error_hz": -0.0007675972578340406,
+        "rms": 721.3161628624282,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b4-m0",
+        "block": 4,
+        "multiple": 0.5,
+        "register": 0,
+        "expected_hz": 219.995297325982,
+        "measured_hz": 219.99491242902513,
+        "error_hz": -0.00038489695685939296,
+        "rms": 713.960048590612,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b4-m1",
+        "block": 4,
+        "multiple": 1,
+        "register": 1,
+        "expected_hz": 439.990594651964,
+        "measured_hz": 439.98982705470615,
+        "error_hz": -0.0007675972578340406,
+        "rms": 721.3161628624282,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b4-m2",
+        "block": 4,
+        "multiple": 2,
+        "register": 2,
+        "expected_hz": 879.981189303928,
+        "measured_hz": 879.979676796438,
+        "error_hz": -0.0015125074900197433,
+        "rms": 722.6683125424556,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b5-m0",
+        "block": 5,
+        "multiple": 0.5,
+        "register": 0,
+        "expected_hz": 439.990594651964,
+        "measured_hz": 439.98982705470615,
+        "error_hz": -0.0007675972578340406,
+        "rms": 721.3161628624282,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b5-m1",
+        "block": 5,
+        "multiple": 1,
+        "register": 1,
+        "expected_hz": 879.981189303928,
+        "measured_hz": 879.979676796438,
+        "error_hz": -0.0015125074900197433,
+        "rms": 722.6683125424556,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b5-m2",
+        "block": 5,
+        "multiple": 2,
+        "register": 2,
+        "expected_hz": 1759.962378607856,
+        "measured_hz": 1759.9595356156158,
+        "error_hz": -0.0028429922401755903,
+        "rms": 720.9090026620382,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b6-m0",
+        "block": 6,
+        "multiple": 0.5,
+        "register": 0,
+        "expected_hz": 879.981189303928,
+        "measured_hz": 879.979676796438,
+        "error_hz": -0.0015125074900197433,
+        "rms": 722.6683125424556,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b6-m1",
+        "block": 6,
+        "multiple": 1,
+        "register": 1,
+        "expected_hz": 1759.962378607856,
+        "measured_hz": 1759.9595356156158,
+        "error_hz": -0.0028429922401755903,
+        "rms": 720.9090026620382,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b6-m2",
+        "block": 6,
+        "multiple": 2,
+        "register": 2,
+        "expected_hz": 3519.924757215712,
+        "measured_hz": 3519.92054726654,
+        "error_hz": -0.004209949172036431,
+        "rms": 712.165674191326,
+        "key_off_tail_rms": 0.0
+      }
+    ],
+    "volumes": [
+      {
+        "name": "volume-0",
+        "volume": 0,
+        "rms": 721.3166471222911,
+        "ratio_to_volume_0": 1.0,
+        "nominal_3dB_ratio": 1.0
+      },
+      {
+        "name": "volume-1",
+        "volume": 1,
+        "rms": 510.0906782577378,
+        "ratio_to_volume_0": 0.707166097292716,
+        "nominal_3dB_ratio": 0.7079457843841379
+      },
+      {
+        "name": "volume-2",
+        "volume": 2,
+        "rms": 360.6689754599631,
+        "ratio_to_volume_0": 0.5000147672992993,
+        "nominal_3dB_ratio": 0.5011872336272722
+      },
+      {
+        "name": "volume-4",
+        "volume": 4,
+        "rms": 180.33206650245504,
+        "ratio_to_volume_0": 0.2500040269719184,
+        "nominal_3dB_ratio": 0.251188643150958
+      },
+      {
+        "name": "volume-8",
+        "volume": 8,
+        "rms": 45.049507229442014,
+        "ratio_to_volume_0": 0.062454550867733376,
+        "nominal_3dB_ratio": 0.06309573444801933
+      }
+    ],
+    "listening": [
+      {
+        "name": "01-fm-tones",
+        "seconds": 15.0,
+        "peak": 1651,
+        "clipped": 0,
+        "sha256": "0bcf42b3e379207d5e0ad20cdbf9970fc159fd018fdfa294ac4c3102dcca756a"
+      },
+      {
+        "name": "02-rhythm-chord",
+        "seconds": 8.0,
+        "peak": 7165,
+        "clipped": 0,
+        "sha256": "1bc81cc889fe738b5a288eb829c19ba89eb27f2d7b702c2c344c0048424872e3"
+      },
+      {
+        "name": "03-psg-fm-balance",
+        "seconds": 6.0,
+        "peak": 5461,
+        "clipped": 0,
+        "sha256": "ef5584c85f549e0daf4fcf351973867e4b75c8e9d73d8bec8b6177c7fa385a01"
+      }
+    ],
+    "component_test_without_CPU_or_VDP": true,
+    "PCM_normalized_or_faded": false
+  }
+}

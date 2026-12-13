@@ -12,6 +12,9 @@ OPLL-STATE 13 CELLS + CONSTANT MUSIC-DC-READY
  REPEAT ;
 : MUSIC-SAMPLE { cycle | sample -- s16 }
  cycle MUSIC-TO
+ MUSIC-LAST @ MUSIC-PREV @ OR MUSIC-DC @ OR 0= IF
+  MUSIC-DC-READY @ 0= IF TRUE MUSIC-DC-READY ! THEN 0 EXIT
+ THEN
  \ Causal linear interpolation with one internal tick of delay.
  MUSIC-LAST @ MUSIC-PREV @ - cycle 72 + MUSIC-NEXT @ - 72 */ MUSIC-PREV @ + TO sample
  MUSIC-DC-READY @ 0= IF sample 65536 * MUSIC-DC ! TRUE MUSIC-DC-READY ! THEN
