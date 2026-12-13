@@ -1,0 +1,74 @@
+{
+  "emu2413_revision": "cfcf0386c8bc1eba283cd032c5e27e75ee10d94d",
+  "sources": {
+    "ym2413-datasheet.pdf": {
+      "url": "https://map.grauw.nl/resources/sound/yamaha_ym2413_ds.pdf",
+      "bytes": 668599,
+      "sha256": "7cd04823015b7b72b387a0eb636b613918d8b05b5849744b5997d2ad39b18fc1"
+    },
+    "ym2413-application.pdf": {
+      "url": "https://map.grauw.nl/resources/sound/yamaha_ym2413.pdf",
+      "bytes": 1315186,
+      "sha256": "d5e4864a76ae538b80a910c56a32218919148adde1a7101aafdfd8eb63bcc656"
+    },
+    "emu2413-LICENSE": {
+      "url": "https://raw.githubusercontent.com/digital-sound-antiques/emu2413/cfcf0386c8bc1eba283cd032c5e27e75ee10d94d/LICENSE",
+      "bytes": 1089,
+      "sha256": "8fb093f26ed0d78c8ca033bbec7063ac5b34c5d2475e6bd121d03ccfaaf2355f"
+    },
+    "emu2413-README.md": {
+      "url": "https://raw.githubusercontent.com/digital-sound-antiques/emu2413/cfcf0386c8bc1eba283cd032c5e27e75ee10d94d/README.md",
+      "bytes": 704,
+      "sha256": "48d65776cfbf20c663fb10dabdb091d0a59fb8c6cb31df2d47ce1fc0f99cf524"
+    },
+    "emu2413-emu2413.c": {
+      "url": "https://raw.githubusercontent.com/digital-sound-antiques/emu2413/cfcf0386c8bc1eba283cd032c5e27e75ee10d94d/emu2413.c",
+      "bytes": 48576,
+      "sha256": "c8ce871802c4e3c4382560cb4ba18085f978ab6db4a79e6769b2b48a5431906d"
+    },
+    "emu2413-emu2413.h": {
+      "url": "https://raw.githubusercontent.com/digital-sound-antiques/emu2413/cfcf0386c8bc1eba283cd032c5e27e75ee10d94d/emu2413.h",
+      "bytes": 7263,
+      "sha256": "77e97488e1f20718cb69bc3960923f91bbb93f8859fc5eb4bb87acaa24dc29ac"
+    },
+    "emu2413-CHANGELOG.md": {
+      "url": "https://raw.githubusercontent.com/digital-sound-antiques/emu2413/cfcf0386c8bc1eba283cd032c5e27e75ee10d94d/CHANGELOG.md",
+      "bytes": 5818,
+      "sha256": "ea588dfa481fbe4f61202677bb7066f5f69086e3a50d0ec516b2be71c5b4d30d"
+    }
+  },
+  "date": "2026-12-13",
+  "base_commit": "2048a59283854013a61493c83d5d6e47c0e09485",
+  "status": "R21-completed-reference-and-license-inventory",
+  "product_changed": false,
+  "imported_external_code_or_presets": false,
+  "datasheet_printed_pages": [
+    1,
+    4,
+    5,
+    6
+  ],
+  "application_printed_pages": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    24
+  ],
+  "license": "MIT; retain original copyright and full license on adoption",
+  "preset_candidate": "emu2413 default_inst[0], 19 x 8 bytes; rhythm triplet explicitly from VRC7, not asserted as YM2413 ROM dump",
+  "next": "R22 Forth performance prototype; no synthesis conformance claim"
+}
