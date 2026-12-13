@@ -1,8 +1,9 @@
-# Sigma MSX1 0.1.0
+# Sigma MSX1 0.2.0
 
-MSX1 emulator in Forth. Requires a separately installed FORTH Sigma, tested
-with 0.15.0 on Windows. NTSC, 64 KiB RAM, 16 KiB VRAM, US PC physical key
-positions. Sigma is not bundled.
+MSX1 and experimental MSX2/MSX2+ emulator in Forth. Tested with a separately
+installed FORTH Sigma 0.15.2 on Windows; Sigma is not bundled. MSX1 uses NTSC,
+64 KiB RAM and 16 KiB VRAM. MSX2/MSX2+ support NTSC/PAL. Physical PC key
+positions use the US layout.
 
 Run from the project root:
 
@@ -166,6 +167,25 @@ the sound by listening.
 `scripts/build-installer.ps1 -Sign` builds Inno Setup and signs installer and
 uninstaller using the subject in `CODESIGN_CERT`. The installer asks for an
 installed `sigma.exe`. There is no separate application EXE or bundled Sigma.
+
+For a normal signed build, use a new output root. This is an example procedure,
+not a record of signing or publication:
+
+```powershell
+.\scripts\build-installer.ps1 -Sign -OutputRoot .\build\release-0.2.0-signed -Compiler 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+```
+
+For the source distribution alone, use `build-release.ps1 -Sign -OutputRoot
+.\build\release-0.2.0-sources`. `-OutputRoot` defaults to `dist`; a nonempty
+`release` directory below that root is rejected rather than overwritten.
+The installer script also assembles the source distribution, so use a fresh
+output root instead of reusing a completed release directory. `-Compiler`
+accepts a command on PATH or a full executable path.
+
+Script verification uses a separate new output root without `-Sign`; those
+unsigned test artifacts are distinct from a normal signed distribution.
+The existing 0.1.0 test artifacts in `dist` were not changed in this work.
+See the [R29 packaging record](packaging-r29.md).
 
 See [validation](VALIDATION.md), [plan](PLAN.md) and
 [third-party notices](../THIRD_PARTY_NOTICES.md).
