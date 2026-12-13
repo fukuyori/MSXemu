@@ -1,11 +1,18 @@
 [CmdletBinding()]
-param([string]$Sigma='sigma', [switch]$Sign)
+param([string]$Sigma='sigma', [switch]$Sign, [string]$OutputRoot)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 . (Join-Path $PSScriptRoot 'sign.ps1')
 if ($Sign) { $null = Get-CodeSignSettings }
 $sigmaExe = (Get-Command $Sigma -ErrorAction Stop).Source
-$release = Join-Path $root 'dist\release'
+$output = if ($OutputRoot) { $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputRoot) } else { Join-Path $root 'dist' }
+$release = Join-Path $output 'release'
+if (Test-Path -LiteralPath $release) {
+    if (-not (Test-Path -LiteralPath $release -PathType Container) -or @(Get-ChildItem -LiteralPath $release -Force).Count -gt 0) {
+        throw "Release output already exists and is not empty: $release. Specify a new -OutputRoot."
+    }
+}
+New-Item -ItemType Directory -Force -Path (Join-Path $root 'build') | Out-Null
 New-Item -ItemType Directory -Force -Path $release | Out-Null
 $version = (Get-Content -LiteralPath (Join-Path $root 'VERSION') -Raw).Trim()
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid VERSION.' }

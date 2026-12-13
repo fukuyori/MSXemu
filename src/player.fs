@@ -101,7 +101,7 @@ DEFER PLAYER-LOAD ( a n -- ) ' MSX-LOAD IS PLAYER-LOAD
  SAVE-EXIT-PATH# @ IF SAVE-EXIT-PATH SAVE-EXIT-PATH# @ MSX-SAVE THEN ;
 : CLEANUP ( -- ) SOUND-CLOSE HOST-OPENED @ IF FALSE WINDOW-KEEP-OPEN WINDOW-CLOSE FALSE HOST-OPENED ! THEN ;
 : USAGE ( -- )
- ." Sigma MSX1 0.1.0 - MSX1 NTSC; MSX2/MSX2+ NTSC/PAL (R#9), US PC keyboard" CR
+ ." Sigma MSX1 0.2.0 - MSX1 NTSC; MSX2/MSX2+ NTSC/PAL (R#9), US PC keyboard" CR
  ." Usage: sigma play.fs [--machine TYPE] [--bios FILE] [--cart FILE] [options]" CR
  ." --machine TYPE    msx1 (default: 64 KiB RAM), msx2 or msx2+ (512 KiB mapper RAM)" CR
  ." MSX2+ audio: PSG + YM2413 MSX-MUSIC, mixed at 48 kHz mono." CR
