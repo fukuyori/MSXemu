@@ -1,5 +1,18 @@
 # Third-party notices
 
+## emu2413 YM2413 synthesis reference
+
+The standalone Forth core in `src/opll.fs` and tables in `src/opll-tables.fs`
+are adapted from [emu2413](https://github.com/digital-sound-antiques/emu2413),
+revision `cfcf0386c8bc1eba283cd032c5e27e75ee10d94d`.
+Copyright (c) 2001-2019, 2026 Mitsutaka Okazaki, MIT:
+[full license](licenses/emu2413.txt).
+Forth adaptation copyright (c) 2026 fukuyori, MIT.
+The YM2413 preset set includes three rhythm patches marked by the upstream
+source as originating from VRC7; they are not claimed as an exact YM2413 ROM dump.
+Other chip preset sets are not incorporated. No C synthesis runtime is required.
+See [specifications and provenance](docs/fm-r21.md).
+
 ## FORTH Sigma
 
 Z80 CPU, memory bus and AY components originate from

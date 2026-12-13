@@ -1,0 +1,287 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "ebc281f80d59ab06eb70513cb9998816c7897d84",
+  "status": "R23-completed-standalone-core",
+  "guest_integration": false,
+  "upstream_revision": "cfcf0386c8bc1eba283cd032c5e27e75ee10d94d",
+  "source_hashes": {
+    "src/opll.fs": "85ef0876ce55e5bc87416cdaea1a1b270727f29ae52323396714703e1e2fa6d2",
+    "src/opll-tables.fs": "b435bb48e32757b6c598d6876db7229e238da67f7b22e3156573a0fdc9d3688f",
+    "licenses/emu2413.txt": "8fb093f26ed0d78c8ca033bbec7063ac5b34c5d2475e6bd121d03ccfaaf2355f",
+    "THIRD_PARTY_NOTICES.md": "0467ad7fccf16f6e439c175f679d7f30e7951260276734338e7de3b675a9d00c",
+    "tests/opll.py": "ca0b64d1ed87d6632f813d83ee1cd3b2acc92fbed0dc2bc052472678893328cf",
+    "tests/opll-reference.json": "261175f2d41bbb5c66e2d56ea518db8ce131e5c39b8435434a7eaf0c460828e5",
+    "tests/validate.py": "410fde92f9dcdca3d610441ac8a16dd5c0586ac46cdef2a4ba066299156deb09",
+    "bench/opll-reference.c": "88d9b2521d862b8d80bad5c0d721b23c0674ee4670115c7659fd20752a71c8d9",
+    "bench/opll_reference.py": "570103aac5edf3bba3ab66929817e5b9b30d1b62a5beb1dca52a5fe8dbfbd741"
+  },
+  "pcm_cases": 29,
+  "samples_per_process": 439096,
+  "unmodified_reference_exact_cases": 28,
+  "unmodified_reference_exact_samples": 427096,
+  "transition_control_exact_samples": 12000,
+  "final_pcm_and_full_state_deterministic_processes": 2,
+  "full_validation_before_internal_optimization": [
+    {
+      "name": "YM2413 standalone native-rate presets / user edits / rhythm / reset / deterministic replay",
+      "passed": true,
+      "seconds": 6.363
+    },
+    {
+      "name": "core 2075 assertions",
+      "passed": true,
+      "seconds": 0.069
+    },
+    {
+      "name": "upstream Z80 default wait regression 61 assertions",
+      "passed": true,
+      "seconds": 0.036
+    },
+    {
+      "name": "keyboard / controls / quick states / palette 29 assertions",
+      "passed": true,
+      "seconds": 0.517
+    },
+    {
+      "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+      "passed": true,
+      "seconds": 0.095
+    },
+    {
+      "name": "large MegaROM ceilings / highest banks / ZIP and auto / snapshots / rejection",
+      "passed": true,
+      "seconds": 5.269
+    },
+    {
+      "name": "all primary/subslot combinations / AY period zero and retrigger",
+      "passed": true,
+      "seconds": 0.096
+    },
+    {
+      "name": "four video modes / sprites independent reference",
+      "passed": true,
+      "seconds": 0.4
+    },
+    {
+      "name": "16 AY envelopes / PCM independent reference",
+      "passed": true,
+      "seconds": 1.085
+    },
+    {
+      "name": "snapshot restart / rejection / identity / ZIP / CLI",
+      "passed": true,
+      "seconds": 5.168
+    },
+    {
+      "name": "invalid CLI / ambiguous ZIP / oversized input",
+      "passed": true,
+      "seconds": 0.763
+    },
+    {
+      "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+      "passed": true,
+      "seconds": 1.758
+    },
+    {
+      "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+      "passed": true,
+      "seconds": 0.129
+    },
+    {
+      "name": "MSX2/MSX2+ CPU mapper readback / RTC masks and alarm reset / fixed clock and legacy snapshots",
+      "passed": true,
+      "seconds": 16.186
+    },
+    {
+      "name": "V9938/V9958 FH pulse / IRQ / mode and scroll boundaries / snapshots 270 assertions",
+      "passed": true,
+      "seconds": 2.088
+    },
+    {
+      "name": "PAL/NTSC transitions / FH / vertical blank / PCM / snapshots and pre-PAL migration",
+      "passed": true,
+      "seconds": 15.704
+    },
+    {
+      "name": "V9938/V9958 CPU palette/control latches / RGB history / legacy pending-write bridge",
+      "passed": true,
+      "seconds": 15.238
+    },
+    {
+      "name": "V9938/V9958 S#2 VR/HR / 192-line canvas / whole-line rendering boundaries",
+      "passed": true,
+      "seconds": 0.825
+    },
+    {
+      "name": "V9938/V9958 CPU cross-mode VRAM banks / full logical view / snapshots",
+      "passed": true,
+      "seconds": 7.401
+    },
+    {
+      "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+      "passed": true,
+      "seconds": 2.567
+    },
+    {
+      "name": "V9938/V9958 CPU commands / measured pixels and counters / CE and TR / documented eager STOP",
+      "passed": true,
+      "seconds": 20.699
+    },
+    {
+      "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+      "passed": true,
+      "seconds": 1.608
+    },
+    {
+      "name": "V9938/V9958 Y boundary transfer snapshots / full result counters / completed TR",
+      "passed": true,
+      "seconds": 6.147
+    },
+    {
+      "name": "V9938/V9958 blink restart and zero periods / EO field and pages / TEXT1-2 position / snapshots",
+      "passed": true,
+      "seconds": 59.439
+    },
+    {
+      "name": "V9938/V9958 sprite groups / hidden collisions / physical Y / CPU status clear / pixels and snapshots",
+      "passed": true,
+      "seconds": 64.524
+    },
+    {
+      "name": "V9958 measured YJK/YAE colours / scroll page boundaries and defined mask pixels",
+      "passed": true,
+      "seconds": 44.039
+    },
+    {
+      "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+      "passed": true,
+      "seconds": 2.599
+    },
+    {
+      "name": "V9958 horizontal scroll / YJK and YAE / RGB independent reference",
+      "passed": true,
+      "seconds": 1.142
+    },
+    {
+      "name": "V9958 non-bitmap commands / silent MSX-MUSIC ports / identification",
+      "passed": true,
+      "seconds": 0.143
+    },
+    {
+      "name": "V9958 RGB and scroll snapshots / palette history / Stage 4 migration",
+      "passed": true,
+      "seconds": 1.145
+    },
+    {
+      "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch",
+      "passed": true,
+      "seconds": 11.836
+    },
+    {
+      "name": "MSX2 CLI options",
+      "passed": true,
+      "seconds": 0.253
+    },
+    {
+      "name": "Japanese C-BIOS / guest IDs / state isolation / wrapper / keyboard",
+      "passed": true,
+      "seconds": 43.465
+    },
+    {
+      "name": "MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll",
+      "passed": true,
+      "seconds": 10.838
+    }
+  ],
+  "full_validation_core_sha256_before_optimization": "2bb043706525a33e79ad085baa8d13ad0b00122c92f9fe96db84d5ce4d68d61e",
+  "final_focused_log": [
+    {
+      "args": [
+        "build\\r23\\r23-6si_9v1_\\run.fs"
+      ],
+      "code": 0,
+      "output": "OPLL cases: 29\n<0> "
+    },
+    {
+      "args": [
+        "build\\r23\\r23-6si_9v1_\\run.fs"
+      ],
+      "code": 0,
+      "output": "OPLL cases: 29\n<0> "
+    }
+  ],
+  "budget_variants": [
+    {
+      "variant": "original",
+      "trial": 0,
+      "us": 4045619,
+      "checksum": -824113917,
+      "source_sha256": "2bb043706525a33e79ad085baa8d13ad0b00122c92f9fe96db84d5ce4d68d61e"
+    },
+    {
+      "variant": "inline",
+      "trial": 0,
+      "us": 3807629,
+      "checksum": -824113917,
+      "source_sha256": "75873c711782d082239179fbe28da9cb9cb18629238d5aff951308b584f1f962"
+    },
+    {
+      "variant": "jump",
+      "trial": 0,
+      "us": 3639603,
+      "checksum": -824113917,
+      "source_sha256": "a449a4218f22c5b93b10e21f93a2fccd568eaf92833b528ecd87ddd75f1ca4a9"
+    },
+    {
+      "variant": "original",
+      "trial": 1,
+      "us": 4078161,
+      "checksum": -824113917,
+      "source_sha256": "2bb043706525a33e79ad085baa8d13ad0b00122c92f9fe96db84d5ce4d68d61e"
+    },
+    {
+      "variant": "inline",
+      "trial": 1,
+      "us": 3709058,
+      "checksum": -824113917,
+      "source_sha256": "75873c711782d082239179fbe28da9cb9cb18629238d5aff951308b584f1f962"
+    },
+    {
+      "variant": "jump",
+      "trial": 1,
+      "us": 3683777,
+      "checksum": -824113917,
+      "source_sha256": "a449a4218f22c5b93b10e21f93a2fccd568eaf92833b528ecd87ddd75f1ca4a9"
+    },
+    {
+      "variant": "original",
+      "trial": 2,
+      "us": 4083269,
+      "checksum": -824113917,
+      "source_sha256": "2bb043706525a33e79ad085baa8d13ad0b00122c92f9fe96db84d5ce4d68d61e"
+    },
+    {
+      "variant": "inline",
+      "trial": 2,
+      "us": 3759736,
+      "checksum": -824113917,
+      "source_sha256": "75873c711782d082239179fbe28da9cb9cb18629238d5aff951308b584f1f962"
+    },
+    {
+      "variant": "jump",
+      "trial": 2,
+      "us": 3654676,
+      "checksum": -824113917,
+      "source_sha256": "a449a4218f22c5b93b10e21f93a2fccd568eaf92833b528ecd87ddd75f1ca4a9"
+    }
+  ],
+  "limitations": [
+    "Core not yet included by src/msx.fs; guest MSX-MUSIC still silent at R23",
+    "Internal chip-rate reference only; 48kHz conversion and I/O timing belong to R24",
+    "Reference algorithm shared by Forth port; not independent physical-chip validation",
+    "Live rhythm transition differs from unmodified reference by stale channel DC; separate clearing control exact",
+    "State persistence is not yet added to SIGMSX02; R25 will use SIGMSX03",
+    "Preset rhythm triplet from upstream VRC7-derived parameters; real chip listening not performed",
+    "Performance budget from R22 was a lighter prototype; full core needs integrated remeasurement"
+  ]
+}

@@ -24,6 +24,7 @@ from display_phase import display_tests
 from sprite_mode2 import sprite_tests
 from v9958_reference import reference_tests as v9958_reference_tests
 from peripherals import peripheral_tests
+from opll import opll_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build' / 'validation'
@@ -693,6 +694,8 @@ ZX-REGS @ 180 = ASSERT ZX-REGS 2 CELLS + @ 127 = ASSERT ZX-REGS 4 CELLS + @ 96 =
 
 try:
     generate(ROOT/'build/fixtures')
+    check('YM2413 standalone native-rate presets / user edits / rhythm / reset / deterministic replay',
+          lambda: opll_tests(ROOT, OUT, run))
     check('core 2075 assertions', lambda:run(['tests/core.fs'],'Core checks: 2075'))
     check('upstream Z80 default wait regression 61 assertions',lambda:run(['tests/z80-regression.fs'],'61 checks, 0 failures'))
     check('keyboard / controls / quick states / palette 29 assertions', lambda:run(['tests/input.fs'],'Input checks: 29'))

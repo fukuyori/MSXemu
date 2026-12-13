@@ -1,0 +1,1491 @@
+{
+  "reference": "digital-sound-antiques/emu2413",
+  "revision": "cfcf0386c8bc1eba283cd032c5e27e75ee10d94d",
+  "license": "MIT; see licenses/emu2413.txt",
+  "rate": "native internal clock/72, bypass external rate converter via update_output/mix_output",
+  "cases": [
+    {
+      "name": "silence",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          4096,
+          -1,
+          0
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "expected_sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "name": "preset-1",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          16
+        ],
+        [
+          0,
+          16,
+          173
+        ],
+        [
+          9000,
+          32,
+          25
+        ],
+        [
+          6000,
+          32,
+          9
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "210cc6af91d8e5c592742022967a8eeb6c5fd6a9816f1a4904df8f3609502cc8",
+      "expected_sha256": "210cc6af91d8e5c592742022967a8eeb6c5fd6a9816f1a4904df8f3609502cc8"
+    },
+    {
+      "name": "preset-2",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          32
+        ],
+        [
+          0,
+          16,
+          173
+        ],
+        [
+          9000,
+          32,
+          25
+        ],
+        [
+          6000,
+          32,
+          9
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "fdcadde7b030f5de7ba4169e2922df9c1b76795bafe8e306ca50845efbdf2a40",
+      "expected_sha256": "fdcadde7b030f5de7ba4169e2922df9c1b76795bafe8e306ca50845efbdf2a40"
+    },
+    {
+      "name": "preset-3",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          48
+        ],
+        [
+          0,
+          16,
+          173
+        ],
+        [
+          9000,
+          32,
+          25
+        ],
+        [
+          6000,
+          32,
+          9
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "3f374eb8197a88b840faa72dba7b260a60ac52a84118e4c1c726973419ecfc05",
+      "expected_sha256": "3f374eb8197a88b840faa72dba7b260a60ac52a84118e4c1c726973419ecfc05"
+    },
+    {
+      "name": "preset-4",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          64
+        ],
+        [
+          0,
+          16,
+          173
+        ],
+        [
+          9000,
+          32,
+          25
+        ],
+        [
+          6000,
+          32,
+          9
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "2a89c8976aba0151b678850bb1875d13e1533114c79c79b86f4690c87a7e38e6",
+      "expected_sha256": "2a89c8976aba0151b678850bb1875d13e1533114c79c79b86f4690c87a7e38e6"
+    },
+    {
+      "name": "preset-5",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          80
+        ],
+        [
+          0,
+          16,
+          173
+        ],
+        [
+          9000,
+          32,
+          25
+        ],
+        [
+          6000,
+          32,
+          9
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "ebcfd687a055594a6ec275776749bbc36dd4f74107655e282a4d62ecbe760965",
+      "expected_sha256": "ebcfd687a055594a6ec275776749bbc36dd4f74107655e282a4d62ecbe760965"
+    },
+    {
+      "name": "preset-6",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          96
+        ],
+        [
+          0,
+          16,
+          173
+        ],
+        [
+          9000,
+          32,
+          25
+        ],
+        [
+          6000,
+          32,
+          9
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "57a6ed5276f0ef448317b40689849be728d01d0dbef9021632eee9c4a18df2c6",
+      "expected_sha256": "57a6ed5276f0ef448317b40689849be728d01d0dbef9021632eee9c4a18df2c6"
+    },
+    {
+      "name": "preset-7",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          112
+        ],
+        [
+          0,
+          16,
+          173
+        ],
+        [
+          9000,
+          32,
+          25
+        ],
+        [
+          6000,
+          32,
+          9
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "59c71f914c4c969b8c32f8e1c663891da8df9e43c9f5efc25c9914034ea86b76",
+      "expected_sha256": "59c71f914c4c969b8c32f8e1c663891da8df9e43c9f5efc25c9914034ea86b76"
+    },
+    {
+      "name": "preset-8",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          128
+        ],
+        [
+          0,
+          16,
+          173
+        ],
+        [
+          9000,
+          32,
+          25
+        ],
+        [
+          6000,
+          32,
+          9
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "1a1c8b662b3f3469314c5cf698bd4f8ee8729703401b68c5e669b20baa59b8d6",
+      "expected_sha256": "1a1c8b662b3f3469314c5cf698bd4f8ee8729703401b68c5e669b20baa59b8d6"
+    },
+    {
+      "name": "preset-9",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          144
+        ],
+        [
+          0,
+          16,
+          173
+        ],
+        [
+          9000,
+          32,
+          25
+        ],
+        [
+          6000,
+          32,
+          9
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "1da7a30f4670c7c17ad3e9cfc2e9e90b9cbc5c07f166d14b303173a3e2ca4763",
+      "expected_sha256": "1da7a30f4670c7c17ad3e9cfc2e9e90b9cbc5c07f166d14b303173a3e2ca4763"
+    },
+    {
+      "name": "preset-10",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          160
+        ],
+        [
+          0,
+          16,
+          173
+        ],
+        [
+          9000,
+          32,
+          25
+        ],
+        [
+          6000,
+          32,
+          9
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "71991f847c4702982a86faea127ca42fce22dc63b0ff26bc5cd5d4a2ae11465d",
+      "expected_sha256": "71991f847c4702982a86faea127ca42fce22dc63b0ff26bc5cd5d4a2ae11465d"
+    },
+    {
+      "name": "preset-11",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          176
+        ],
+        [
+          0,
+          16,
+          173
+        ],
+        [
+          9000,
+          32,
+          25
+        ],
+        [
+          6000,
+          32,
+          9
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "be2a7f592845a8863bf51f3309d1bea5ec2ce72b0715b3ad5045cbdd9f1e3c2f",
+      "expected_sha256": "be2a7f592845a8863bf51f3309d1bea5ec2ce72b0715b3ad5045cbdd9f1e3c2f"
+    },
+    {
+      "name": "preset-12",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          192
+        ],
+        [
+          0,
+          16,
+          173
+        ],
+        [
+          9000,
+          32,
+          25
+        ],
+        [
+          6000,
+          32,
+          9
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "f85fc06879a279ad7b59b15ab22cd81f278f3c99ed1a70b77513011f1f541be5",
+      "expected_sha256": "f85fc06879a279ad7b59b15ab22cd81f278f3c99ed1a70b77513011f1f541be5"
+    },
+    {
+      "name": "preset-13",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          208
+        ],
+        [
+          0,
+          16,
+          173
+        ],
+        [
+          9000,
+          32,
+          25
+        ],
+        [
+          6000,
+          32,
+          9
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "780f07889e46bcaee253a43ed446860b86410852a090a03cf15bbdced674a641",
+      "expected_sha256": "780f07889e46bcaee253a43ed446860b86410852a090a03cf15bbdced674a641"
+    },
+    {
+      "name": "preset-14",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          224
+        ],
+        [
+          0,
+          16,
+          173
+        ],
+        [
+          9000,
+          32,
+          25
+        ],
+        [
+          6000,
+          32,
+          9
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "e0e632d36c9df95738408d8ad299e46356158fba6007f180db860ef61f184f40",
+      "expected_sha256": "e0e632d36c9df95738408d8ad299e46356158fba6007f180db860ef61f184f40"
+    },
+    {
+      "name": "preset-15",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          240
+        ],
+        [
+          0,
+          16,
+          173
+        ],
+        [
+          9000,
+          32,
+          25
+        ],
+        [
+          6000,
+          32,
+          9
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "fbe2317f358b482ffd5a641c2f0014448bb9daa3e16a6114f195c471b54958eb",
+      "expected_sha256": "fbe2317f358b482ffd5a641c2f0014448bb9daa3e16a6114f195c471b54958eb"
+    },
+    {
+      "name": "nine-channels",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          16
+        ],
+        [
+          0,
+          49,
+          32
+        ],
+        [
+          0,
+          50,
+          48
+        ],
+        [
+          0,
+          51,
+          64
+        ],
+        [
+          0,
+          52,
+          80
+        ],
+        [
+          0,
+          53,
+          96
+        ],
+        [
+          0,
+          54,
+          112
+        ],
+        [
+          0,
+          55,
+          128
+        ],
+        [
+          0,
+          56,
+          144
+        ],
+        [
+          0,
+          16,
+          128
+        ],
+        [
+          0,
+          17,
+          141
+        ],
+        [
+          0,
+          18,
+          154
+        ],
+        [
+          0,
+          19,
+          167
+        ],
+        [
+          0,
+          20,
+          180
+        ],
+        [
+          0,
+          21,
+          193
+        ],
+        [
+          0,
+          22,
+          206
+        ],
+        [
+          0,
+          23,
+          219
+        ],
+        [
+          0,
+          24,
+          232
+        ],
+        [
+          0,
+          32,
+          24
+        ],
+        [
+          0,
+          33,
+          25
+        ],
+        [
+          0,
+          34,
+          24
+        ],
+        [
+          0,
+          35,
+          25
+        ],
+        [
+          0,
+          36,
+          24
+        ],
+        [
+          0,
+          37,
+          25
+        ],
+        [
+          0,
+          38,
+          24
+        ],
+        [
+          0,
+          39,
+          25
+        ],
+        [
+          0,
+          40,
+          24
+        ],
+        [
+          12000,
+          -1,
+          0
+        ],
+        [
+          0,
+          32,
+          8
+        ],
+        [
+          0,
+          33,
+          9
+        ],
+        [
+          0,
+          34,
+          8
+        ],
+        [
+          0,
+          35,
+          9
+        ],
+        [
+          0,
+          36,
+          8
+        ],
+        [
+          0,
+          37,
+          9
+        ],
+        [
+          0,
+          38,
+          8
+        ],
+        [
+          0,
+          39,
+          9
+        ],
+        [
+          0,
+          40,
+          8
+        ],
+        [
+          6000,
+          -1,
+          0
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "22a497643f1a9b4635c85cdce0fbe366c3c5098823a7773acf6e3a512e2549ef",
+      "expected_sha256": "22a497643f1a9b4635c85cdce0fbe366c3c5098823a7773acf6e3a512e2549ef"
+    },
+    {
+      "name": "user-mid-note",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          0,
+          241
+        ],
+        [
+          0,
+          1,
+          225
+        ],
+        [
+          0,
+          2,
+          30
+        ],
+        [
+          0,
+          3,
+          31
+        ],
+        [
+          0,
+          4,
+          248
+        ],
+        [
+          0,
+          5,
+          248
+        ],
+        [
+          0,
+          6,
+          85
+        ],
+        [
+          0,
+          7,
+          85
+        ],
+        [
+          0,
+          16,
+          128
+        ],
+        [
+          5000,
+          32,
+          24
+        ],
+        [
+          4000,
+          3,
+          0
+        ],
+        [
+          4000,
+          4,
+          86
+        ],
+        [
+          3000,
+          0,
+          127
+        ],
+        [
+          3000,
+          32,
+          56
+        ],
+        [
+          3000,
+          32,
+          40
+        ],
+        [
+          3000,
+          32,
+          24
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "b5488f0a61e13e50af3526a104f28af20a056f7f653fdb8224c8d28097926f35",
+      "expected_sha256": "b5488f0a61e13e50af3526a104f28af20a056f7f653fdb8224c8d28097926f35"
+    },
+    {
+      "name": "rhythm-all",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          22,
+          32
+        ],
+        [
+          0,
+          23,
+          80
+        ],
+        [
+          0,
+          24,
+          192
+        ],
+        [
+          0,
+          38,
+          5
+        ],
+        [
+          0,
+          39,
+          5
+        ],
+        [
+          0,
+          40,
+          1
+        ],
+        [
+          0,
+          54,
+          0
+        ],
+        [
+          0,
+          55,
+          0
+        ],
+        [
+          0,
+          56,
+          0
+        ],
+        [
+          9000,
+          14,
+          63
+        ],
+        [
+          6000,
+          14,
+          32
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "74c69557bf2982984626b23687621ec711360594a273bc9388bd572bcc4c1998",
+      "expected_sha256": "74c69557bf2982984626b23687621ec711360594a273bc9388bd572bcc4c1998"
+    },
+    {
+      "name": "rhythm-bd",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          22,
+          32
+        ],
+        [
+          0,
+          23,
+          80
+        ],
+        [
+          0,
+          24,
+          192
+        ],
+        [
+          0,
+          38,
+          5
+        ],
+        [
+          0,
+          39,
+          5
+        ],
+        [
+          0,
+          40,
+          1
+        ],
+        [
+          0,
+          54,
+          0
+        ],
+        [
+          0,
+          55,
+          0
+        ],
+        [
+          0,
+          56,
+          0
+        ],
+        [
+          9000,
+          14,
+          48
+        ],
+        [
+          6000,
+          14,
+          32
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "047223c179a33c3a92e13a7b62be1e19e844180b8c7fdd11b07ff7e4356e285f",
+      "expected_sha256": "047223c179a33c3a92e13a7b62be1e19e844180b8c7fdd11b07ff7e4356e285f"
+    },
+    {
+      "name": "rhythm-sd",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          22,
+          32
+        ],
+        [
+          0,
+          23,
+          80
+        ],
+        [
+          0,
+          24,
+          192
+        ],
+        [
+          0,
+          38,
+          5
+        ],
+        [
+          0,
+          39,
+          5
+        ],
+        [
+          0,
+          40,
+          1
+        ],
+        [
+          0,
+          54,
+          0
+        ],
+        [
+          0,
+          55,
+          0
+        ],
+        [
+          0,
+          56,
+          0
+        ],
+        [
+          9000,
+          14,
+          40
+        ],
+        [
+          6000,
+          14,
+          32
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "866ddf9c67df70fa14d67e0f576f0fb30be6625111f4a60055075496dbca2c45",
+      "expected_sha256": "866ddf9c67df70fa14d67e0f576f0fb30be6625111f4a60055075496dbca2c45"
+    },
+    {
+      "name": "rhythm-tom",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          22,
+          32
+        ],
+        [
+          0,
+          23,
+          80
+        ],
+        [
+          0,
+          24,
+          192
+        ],
+        [
+          0,
+          38,
+          5
+        ],
+        [
+          0,
+          39,
+          5
+        ],
+        [
+          0,
+          40,
+          1
+        ],
+        [
+          0,
+          54,
+          0
+        ],
+        [
+          0,
+          55,
+          0
+        ],
+        [
+          0,
+          56,
+          0
+        ],
+        [
+          9000,
+          14,
+          36
+        ],
+        [
+          6000,
+          14,
+          32
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "80c0dd4e2ca474a6f13a0519b6793c00eccd543cce998a73d54489d051306843",
+      "expected_sha256": "80c0dd4e2ca474a6f13a0519b6793c00eccd543cce998a73d54489d051306843"
+    },
+    {
+      "name": "rhythm-cym",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          22,
+          32
+        ],
+        [
+          0,
+          23,
+          80
+        ],
+        [
+          0,
+          24,
+          192
+        ],
+        [
+          0,
+          38,
+          5
+        ],
+        [
+          0,
+          39,
+          5
+        ],
+        [
+          0,
+          40,
+          1
+        ],
+        [
+          0,
+          54,
+          0
+        ],
+        [
+          0,
+          55,
+          0
+        ],
+        [
+          0,
+          56,
+          0
+        ],
+        [
+          9000,
+          14,
+          34
+        ],
+        [
+          6000,
+          14,
+          32
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "6c150899b7330ca39254a01b548b945cfc09630c8df171ed4b138d8ee6c28e0d",
+      "expected_sha256": "6c150899b7330ca39254a01b548b945cfc09630c8df171ed4b138d8ee6c28e0d"
+    },
+    {
+      "name": "rhythm-hh",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          22,
+          32
+        ],
+        [
+          0,
+          23,
+          80
+        ],
+        [
+          0,
+          24,
+          192
+        ],
+        [
+          0,
+          38,
+          5
+        ],
+        [
+          0,
+          39,
+          5
+        ],
+        [
+          0,
+          40,
+          1
+        ],
+        [
+          0,
+          54,
+          0
+        ],
+        [
+          0,
+          55,
+          0
+        ],
+        [
+          0,
+          56,
+          0
+        ],
+        [
+          9000,
+          14,
+          33
+        ],
+        [
+          6000,
+          14,
+          32
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "cc9e42584b959be134d6a0583d1c983eb9f226cedaa762a3440e9a63e3342810",
+      "expected_sha256": "cc9e42584b959be134d6a0583d1c983eb9f226cedaa762a3440e9a63e3342810"
+    },
+    {
+      "name": "rhythm-switch-live",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          54,
+          16
+        ],
+        [
+          0,
+          22,
+          192
+        ],
+        [
+          3000,
+          38,
+          25
+        ],
+        [
+          3000,
+          14,
+          63
+        ],
+        [
+          3000,
+          14,
+          0
+        ],
+        [
+          3000,
+          38,
+          9
+        ]
+      ],
+      "comparison": "transition-stale-output-control",
+      "unmodified_difference_per_3000_samples": [
+        0,
+        -532,
+        756,
+        756
+      ],
+      "unmodified_reference_sha256": "82bd692537cfdc577af9e85ac4f8738bfe241424fd1a20ad8464fd25832a9735",
+      "expected_sha256": "a036e072b616dd42ec710d38b29ebb096ce73ea2cb09bf3f1660cde027cd2bf2"
+    },
+    {
+      "name": "zero-rate",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          0,
+          33
+        ],
+        [
+          0,
+          1,
+          33
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          16,
+          128
+        ],
+        [
+          6000,
+          32,
+          24
+        ],
+        [
+          6000,
+          32,
+          8
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "151ff79f29e96d211576b9a2e3e78f518b26109916616945d50cdee82dd2ba8b",
+      "expected_sha256": "151ff79f29e96d211576b9a2e3e78f518b26109916616945d50cdee82dd2ba8b"
+    },
+    {
+      "name": "rekey-sustain",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          16
+        ],
+        [
+          0,
+          16,
+          128
+        ],
+        [
+          4000,
+          32,
+          24
+        ],
+        [
+          1000,
+          32,
+          8
+        ],
+        [
+          5000,
+          32,
+          24
+        ],
+        [
+          4000,
+          32,
+          56
+        ],
+        [
+          5000,
+          32,
+          40
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "5c5fe0eb91b62c0827cb1febda2125a790159290061b067fe8debbda8b8d6ee5",
+      "expected_sha256": "5c5fe0eb91b62c0827cb1febda2125a790159290061b067fe8debbda8b8d6ee5"
+    },
+    {
+      "name": "mirrors",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          57,
+          16
+        ],
+        [
+          0,
+          25,
+          128
+        ],
+        [
+          7000,
+          41,
+          24
+        ],
+        [
+          7000,
+          41,
+          8
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "167341a2bf067e2f22797969b2f0341d1589d7979d432b24ea239f8db2ffba29",
+      "expected_sha256": "167341a2bf067e2f22797969b2f0341d1589d7979d432b24ea239f8db2ffba29"
+    },
+    {
+      "name": "fnum-block",
+      "events": [
+        [
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          48,
+          48
+        ],
+        [
+          0,
+          16,
+          255
+        ],
+        [
+          2000,
+          32,
+          17
+        ],
+        [
+          2000,
+          32,
+          19
+        ],
+        [
+          2000,
+          32,
+          21
+        ],
+        [
+          2000,
+          32,
+          23
+        ],
+        [
+          2000,
+          32,
+          25
+        ],
+        [
+          2000,
+          32,
+          27
+        ],
+        [
+          2000,
+          32,
+          29
+        ],
+        [
+          2000,
+          32,
+          31
+        ],
+        [
+          4000,
+          32,
+          15
+        ]
+      ],
+      "comparison": "unmodified-reference-exact",
+      "unmodified_reference_sha256": "b0a9000026d6ab056884f8e8dc75299221beb0736c13949e95185a28ee3e142f",
+      "expected_sha256": "b0a9000026d6ab056884f8e8dc75299221beb0736c13949e95185a28ee3e142f"
+    }
+  ]
+}
