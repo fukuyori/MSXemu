@@ -1,6 +1,28 @@
-# R07 Jailbreakの表示差の調査（継続中）
+# R07 Jailbreakの表示差の調査（完了）
 
 2026-12-12開始、2026-12-13追記。担当：ロク。調査開始の製品コミットは`72b6dc9`。当初の調査では製品コードを変更せず、その後R13でFH処理を修正した。openMSXの実装コードを製品へ取り込んでいない。
+
+## 結論（2026-12-13、R31後）
+
+`Busted!Out of fuel!Clear!`が横に並ぶ画像は、HUD・車なども収めた非表示用の素材ページそのものだった。三つの終了状態が同時に成立した証拠ではない。ROMが要求するPALをNTSC固定で実行するとこのページが表示領域に露出していた。R31で方式選択を実装し、今回は画面全体の採取と修正前との再比較で、元の問題が解消したことを確認した。以下の古い未完了記録は当時の経過として保持する。
+
+同じROM・C-BIOS・コールド入力（待機3000、Space30、解除600、上210）で、最後の210フレームの全212表示ライン、44,520件を採取。主表示領域y=32〜211では修正前`3b06a94`の31/210フレーム、5,580ラインに素材ページR#2=31が露出した。現在の`454290b`とopenMSX 22.0はともに0/210で、37,800ラインすべて道路ページR#2=63だった。HUDは意図的に素材と同じページを使うので、ページ31自体を異常とは判定しない。
+
+`tests/pal-guest.fs`はゲームROM不要。CPUのOUT命令でR#9を変更し、新しい内部タイミング変数を参照せず、実際の経過CPU時刻から周期を確認する。現在はMSX2／MSX2+で8項目合格、同じ試験を修正前で動かすとチェック2が失敗。既存のPAL試験群へ組み込み、変更した群全体を隔離ワークツリーで再実行して合格。製品ソースはR31から変更しておらず、全24群を今回再実行したとは扱わない。
+
+フレーム原点は両者で位相が異なるため集計比較。HUDから道路への境界は製品y=25、比較先y=26で、ライン描画の近似はR14に残る。NTSCを強制した対照条件の頻度差はR15の時間モデルと関連づける。色の履歴はR12、ゲームの個々の終了条件・交差点の操作は既存のR20の範囲として区別する。R07を全ゲーム・全終了条件・実機一致の保証には広げない。
+
+再実行用の`bench/jailbreak_display_probe.py`、[集計・根拠とハッシュ](R07-completion-results.json)を追加した。`build/r07-pal-finish/current`と`old`の画像・ROM・状態・生データはGitへ含めない。
+
+```powershell
+python bench/jailbreak_display_probe.py --output build/jailbreak-display-new --cart '手元のJailbreak.rom'
+sigma build/jailbreak-display-new/sigma.fs
+# 同じC-BIOSとROMの比較先でreference.tclを実行する
+python bench/jailbreak_display_probe.py --output build/jailbreak-display-new --summarize
+sigma tests/pal-guest.fs
+```
+
+旧版比較では`--source-root`で旧チェックアウトを指定して生成し、Sigmaもそのチェックアウトを作業ディレクトリとして実行する。出力先は新しいディレクトリを使う。
 
 ## 2026-12-13の追加結果
 

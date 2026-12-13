@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "454290b46875620213707ad8091502ba06b938bb",
+  "status": "R07-complete",
+  "scope": "Exposed assets with all three end messages, not verification of every gameplay ending (R20)",
+  "product_source_changed": false,
+  "before_commit": "3b06a9496f062905db82c12d9b8bc3a0979f6816",
+  "native_and_reference": {
+    "native": {
+      "fields": 210,
+      "body_fields_with_asset_page": 0,
+      "body_line_pages": {
+        "63": 37800
+      },
+      "row_page_runs": [
+        {
+          "start_y": 0,
+          "end_y": 24,
+          "counts": {
+            "31": 210
+          }
+        },
+        {
+          "start_y": 25,
+          "end_y": 211,
+          "counts": {
+            "63": 210
+          }
+        }
+      ]
+    },
+    "reference": {
+      "fields": 210,
+      "body_fields_with_asset_page": 0,
+      "body_line_pages": {
+        "63": 37800
+      },
+      "row_page_runs": [
+        {
+          "start_y": 0,
+          "end_y": 25,
+          "counts": {
+            "31": 210
+          }
+        },
+        {
+          "start_y": 26,
+          "end_y": 211,
+          "counts": {
+            "63": 210
+          }
+        }
+      ]
+    }
+  },
+  "before": {
+    "native": {
+      "fields": 210,
+      "body_fields_with_asset_page": 31,
+      "body_line_pages": {
+        "63": 32220,
+        "31": 5580
+      },
+      "row_page_runs": [
+        {
+          "start_y": 0,
+          "end_y": 24,
+          "counts": {
+            "31": 210
+          }
+        },
+        {
+          "start_y": 25,
+          "end_y": 211,
+          "counts": {
+            "63": 179,
+            "31": 31
+          }
+        }
+      ]
+    }
+  },
+  "guest_regression": {
+    "current": "8 PASS, empty stack",
+    "before": "FAIL check 2: guest PAL write leaves frame at 262 lines",
+    "pal_group": "passed including final guest-only regression",
+    "full_suite": "Product unchanged since R31 24-group pass; reran changed PAL group, not all 24 groups"
+  },
+  "remaining_tasks": {
+    "R14": "HUD page boundary is line 25 in Sigma and 26 in reference; scanline timing approximation",
+    "R15": "Forced-NTSC counterfactual retains command/timing differences, not the cartridge requested PAL condition",
+    "R12": "Captured indexed output and end-of-frame palette do not reproduce all visible color history",
+    "R20": "Individual Busted/Out of fuel/Clear gameplay paths remain outside this issue"
+  },
+  "comparison_kind": "Aggregate raster rows across 210 fields; different frame origins are not byte-identical phase",
+  "source_hashes": {
+    "bench/jailbreak_display_probe.py": {
+      "bytes": 5123,
+      "sha256": "76f042c03a2d5949a81632b793be1fe29c37b9d4eaa2671b8e647263b8b0bfc2"
+    },
+    "tests/pal-guest.fs": {
+      "bytes": 1100,
+      "sha256": "7ebd64b99a31868b8d30e11fa8cd5ff5f966294ac2aa79cb76870715d8a8a252"
+    },
+    "tests/validate.py": {
+      "bytes": 41235,
+      "sha256": "69cb71b43f5baa34331becbad3ad99113e2eeef1d1d5292b34a8f52ba876200c"
+    },
+    "src/msx.fs": {
+      "bytes": 981,
+      "sha256": "75d30bbc13e821f506105c8852ed8c8b57c3a6f8424c2d397f8e4ec1ef1a6b65"
+    },
+    "src/v9938.fs": {
+      "bytes": 25166,
+      "sha256": "ca7f01a1c39f9e719b89077a30d552dd5245e6efd16899acf9e561731a2e4642"
+    },
+    "src/state.fs": {
+      "bytes": 13911,
+      "sha256": "779386055384de0ec44135db73295af64d810d49ae59d71c8484b8853706ac14"
+    }
+  },
+  "artifacts": {
+    "build/r07-pal-finish/pal-guest-current.log": {
+      "bytes": 32,
+      "sha256": "420f19310ccdd46b251e8fd04ae66ce3315ed88a2dd07adc19cda016622ae8e7"
+    },
+    "build/r07-pal-finish/pal-guest-old.log": {
+      "bytes": 25,
+      "sha256": "6f25a8acc338f670eaaedaaab4eefe224034c45110acce28c65f0bd91a70607b"
+    },
+    "build/r07-pal-finish/validation/build/validation/commands.json": {
+      "bytes": 3602,
+      "sha256": "4f9681622b916188263e71c24e1dc3576150aa3b4aef7c4468a3af717e82d8bc"
+    },
+    "build/r07-pal-finish/validation/build/validation/results.json": {
+      "bytes": 157,
+      "sha256": "358698e93363e32e7f6989d50ea0fcb221e02632afec0275a2529398fa13e3ed"
+    },
+    "build/r07/jailbreak.rom": {
+      "bytes": 262144,
+      "sha256": "0ae6eec14b49ef5b10b141a174a073af7dbc76b2674f48d530199e5e6a02d8f6"
+    },
+    "build/r07-pal-finish/current/assets.png": {
+      "bytes": 4488,
+      "sha256": "1f30a091fa9feb8d09315cd1f5d2ac097cae8108ece97e6d1e50a73e384cde67"
+    },
+    "build/r07-pal-finish/current/native-pages.bin": {
+      "bytes": 44520,
+      "sha256": "d8d2013206d60c2cbdef92f8b35da78aac60d93945eba7ab9627f9ead138525a"
+    },
+    "build/r07-pal-finish/current/native-palette.bin": {
+      "bytes": 2048,
+      "sha256": "09313ac1fdd1edb6118f0ad39cb1b9c9371caa15f6ee929d666d4ef6c7119e70"
+    },
+    "build/r07-pal-finish/current/native-picture.bin": {
+      "bytes": 108544,
+      "sha256": "b545b3d8a003a6ff87707eaea2198984a8811fd9b42bd5d0dcd353b051a1535b"
+    },
+    "build/r07-pal-finish/current/native-regs.bin": {
+      "bytes": 64,
+      "sha256": "daf2f35178b1e5faa8878c9be6063be3b624bc8869840a369ef341834e2cce8b"
+    },
+    "build/r07-pal-finish/current/native-vram.bin": {
+      "bytes": 131072,
+      "sha256": "367e343e95dd6a2de802392d9776f103f189823c6912044978303deda24ceffc"
+    },
+    "build/r07-pal-finish/current/picture.png": {
+      "bytes": 11416,
+      "sha256": "0050140eb270035e19abfd40a2e9ab764ec1286ede90b724a670b881537831a2"
+    },
+    "build/r07-pal-finish/current/probe-msx.fs": {
+      "bytes": 1063,
+      "sha256": "e36393a73c30f2c28d7a3b16d217d9ae973e15a070db2215615ad91bd045474f"
+    },
+    "build/r07-pal-finish/current/probe-v9938.fs": {
+      "bytes": 25819,
+      "sha256": "635b64932bc16f880f27d96d9e4cb3c22a40e88e220b04a93c70c8a238763b89"
+    },
+    "build/r07-pal-finish/current/reference-pages.tsv": {
+      "bytes": 555673,
+      "sha256": "222e15e5e6f58a8d117c4446bc15eb7043dd2ccb78b2fb78f88f8025047e2f75"
+    },
+    "build/r07-pal-finish/current/reference.png": {
+      "bytes": 16038,
+      "sha256": "a2c465a305723bea9731c8880f306fc3fdcf2b93863146bebbd0c00522e11c96"
+    },
+    "build/r07-pal-finish/current/reference.tcl": {
+      "bytes": 1347,
+      "sha256": "98cefac0bfb99722961acd7c06d15de84b006e9b336b4a27ae997e49b20401df"
+    },
+    "build/r07-pal-finish/current/sigma.fs": {
+      "bytes": 1008,
+      "sha256": "d91cab6a335fe73d6fd80702044afb514ada8e1d641d5c80906a7030b3ceb8e5"
+    },
+    "build/r07-pal-finish/current/summary.json": {
+      "bytes": 16450,
+      "sha256": "5af6b15c697a5c74160a17642cd497bcb3cdf14c7e04a1d495d01a7d69f53792"
+    },
+    "build/r07-pal-finish/old/assets.png": {
+      "bytes": 4545,
+      "sha256": "128faac5971a2ff2372f5b3f7d93826fa42e0d9d506a289e8334d473fb4d49ce"
+    },
+    "build/r07-pal-finish/old/native-pages.bin": {
+      "bytes": 44520,
+      "sha256": "093dd3d356df1e49b01cc0ffcd992809ac9b2c508481778caf6c2fa219513fc6"
+    },
+    "build/r07-pal-finish/old/native-palette.bin": {
+      "bytes": 2048,
+      "sha256": "09313ac1fdd1edb6118f0ad39cb1b9c9371caa15f6ee929d666d4ef6c7119e70"
+    },
+    "build/r07-pal-finish/old/native-picture.bin": {
+      "bytes": 108544,
+      "sha256": "6839c1b438ec0e6651b99c416100af37c13eadc555b768833b76e7bad8b62ce4"
+    },
+    "build/r07-pal-finish/old/native-regs.bin": {
+      "bytes": 64,
+      "sha256": "58e27a11a75ac817eabea44c5cee7d195d600fe36f0552ad03ca70168fa28036"
+    },
+    "build/r07-pal-finish/old/native-vram.bin": {
+      "bytes": 131072,
+      "sha256": "b7b21392515633f3fed761e532e1a62fe5a9b8ea3e8fb345bed4e9ea8f838a51"
+    },
+    "build/r07-pal-finish/old/picture.png": {
+      "bytes": 4545,
+      "sha256": "128faac5971a2ff2372f5b3f7d93826fa42e0d9d506a289e8334d473fb4d49ce"
+    },
+    "build/r07-pal-finish/old/probe-msx.fs": {
+      "bytes": 876,
+      "sha256": "36631902b07f8a660b06c425573cb461b6efca91c8131d7ebc4b9aa7d2072562"
+    },
+    "build/r07-pal-finish/old/probe-v9938.fs": {
+      "bytes": 24912,
+      "sha256": "34ca3c6f1b0bdead0322816f2c36aaf540b02ca76c18289aa5cd0ceb6329f60e"
+    },
+    "build/r07-pal-finish/old/reference.tcl": {
+      "bytes": 1339,
+      "sha256": "a7c63554d45fd52903bfefe4535fdee7af08198826df66d2b5558d700795ac7d"
+    },
+    "build/r07-pal-finish/old/sigma.fs": {
+      "bytes": 984,
+      "sha256": "cf61518834c1d30a58da1b1fe877f6fe9d2664bfd22d2dd7c523bfdc1aed7f4f"
+    },
+    "build/r07-pal-finish/old/summary.json": {
+      "bytes": 11799,
+      "sha256": "b024fd150ad21e5adcbf6523f1ffea113459105a492d8d3dd91c1ddc7fc3bb3b"
+    },
+    "firmware/cbios/cbios_logo_msx2.rom": {
+      "bytes": 16384,
+      "sha256": "7d4cab3347e8d11562b033ec49b5ce3860cbb3b9313182c4c186e9a4154bafff"
+    },
+    "firmware/cbios/cbios_main_msx2.rom": {
+      "bytes": 32768,
+      "sha256": "32a9d0817a82afe33a7342782ebc81f4af2a8fec86fe3c97ae00019e66b3c8c0"
+    },
+    "firmware/cbios/cbios_sub.rom": {
+      "bytes": 16384,
+      "sha256": "beb563ec8a375bb0ae29aeabb065a9e06bddfbe834e00548c2af6149a002d93a"
+    }
+  }
+}
