@@ -1,0 +1,501 @@
+{
+  "existing_dist_unchanged": true,
+  "status": "passed",
+  "version": "0.2.0",
+  "commands": [
+    {
+      "name": "source-help",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--help"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1",
+      "returncode": 0,
+      "seconds": 0.06697140000323998
+    },
+    {
+      "name": "wrapper-help",
+      "command": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+        "-NoProfile",
+        "-File",
+        "D:\\home\\source\\forth\\msx1\\run.ps1",
+        "-Sigma",
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "-Help"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1\\build\\r29",
+      "returncode": 0,
+      "seconds": 0.5144379999983357
+    },
+    {
+      "name": "release-nonempty-rejected",
+      "command": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+        "-NoProfile",
+        "-File",
+        "scripts/build-release.ps1",
+        "-Sigma",
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "-OutputRoot",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\occupied output"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1",
+      "returncode": 1,
+      "seconds": 0.5402753000016673
+    },
+    {
+      "name": "release-build",
+      "command": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+        "-NoProfile",
+        "-File",
+        "scripts/build-release.ps1",
+        "-Sigma",
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "-OutputRoot",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\release-only"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1",
+      "returncode": 0,
+      "seconds": 0.6896019000050728
+    },
+    {
+      "name": "release-rebuild-rejected",
+      "command": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+        "-NoProfile",
+        "-File",
+        "scripts/build-release.ps1",
+        "-Sigma",
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "-OutputRoot",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\release-only"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1",
+      "returncode": 1,
+      "seconds": 0.5118423000021721
+    },
+    {
+      "name": "installer-build",
+      "command": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+        "-NoProfile",
+        "-File",
+        "scripts/build-installer.ps1",
+        "-Sigma",
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "-Compiler",
+        "C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe",
+        "-OutputRoot",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\installer check"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1",
+      "returncode": 0,
+      "seconds": 1.7311005000010482
+    },
+    {
+      "name": "package-help",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\installer check\\release\\play.fs",
+        "--help"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1\\build\\r29\\installer check\\release",
+      "returncode": 0,
+      "seconds": 0.06873499999346677
+    },
+    {
+      "name": "msx1-international-source",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx1",
+        "--region",
+        "international",
+        "--mapper",
+        "normal",
+        "--cart",
+        "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+        "--headless",
+        "--frames",
+        "60",
+        "--save-on-exit",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\msx1-international-source.mss"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1",
+      "returncode": 0,
+      "seconds": 0.41873689999920316
+    },
+    {
+      "name": "msx1-international-package",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx1",
+        "--region",
+        "international",
+        "--mapper",
+        "normal",
+        "--cart",
+        "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+        "--headless",
+        "--frames",
+        "60",
+        "--save-on-exit",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\msx1-international-package.mss"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1\\build\\r29\\installer check\\release",
+      "returncode": 0,
+      "seconds": 0.41719759999978123
+    },
+    {
+      "name": "msx1-jp-source",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx1",
+        "--region",
+        "jp",
+        "--mapper",
+        "normal",
+        "--cart",
+        "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+        "--headless",
+        "--frames",
+        "60",
+        "--save-on-exit",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\msx1-jp-source.mss"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1",
+      "returncode": 0,
+      "seconds": 0.425871500003268
+    },
+    {
+      "name": "msx1-jp-package",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx1",
+        "--region",
+        "jp",
+        "--mapper",
+        "normal",
+        "--cart",
+        "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+        "--headless",
+        "--frames",
+        "60",
+        "--save-on-exit",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\msx1-jp-package.mss"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1\\build\\r29\\installer check\\release",
+      "returncode": 0,
+      "seconds": 0.42563899999368005
+    },
+    {
+      "name": "msx2-international-source",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "international",
+        "--mapper",
+        "normal",
+        "--cart",
+        "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+        "--headless",
+        "--frames",
+        "60",
+        "--save-on-exit",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\msx2-international-source.mss"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1",
+      "returncode": 0,
+      "seconds": 0.5583196000006865
+    },
+    {
+      "name": "msx2-international-package",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "international",
+        "--mapper",
+        "normal",
+        "--cart",
+        "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+        "--headless",
+        "--frames",
+        "60",
+        "--save-on-exit",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\msx2-international-package.mss"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1\\build\\r29\\installer check\\release",
+      "returncode": 0,
+      "seconds": 0.5558296000017435
+    },
+    {
+      "name": "msx2-jp-source",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "normal",
+        "--cart",
+        "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+        "--headless",
+        "--frames",
+        "60",
+        "--save-on-exit",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\msx2-jp-source.mss"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1",
+      "returncode": 0,
+      "seconds": 0.5623278999992181
+    },
+    {
+      "name": "msx2-jp-package",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx2",
+        "--region",
+        "jp",
+        "--mapper",
+        "normal",
+        "--cart",
+        "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+        "--headless",
+        "--frames",
+        "60",
+        "--save-on-exit",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\msx2-jp-package.mss"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1\\build\\r29\\installer check\\release",
+      "returncode": 0,
+      "seconds": 0.5544998000041232
+    },
+    {
+      "name": "msx2plus-international-source",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx2+",
+        "--region",
+        "international",
+        "--mapper",
+        "normal",
+        "--cart",
+        "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+        "--headless",
+        "--frames",
+        "60",
+        "--save-on-exit",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\msx2plus-international-source.mss"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1",
+      "returncode": 0,
+      "seconds": 0.5874395999999251
+    },
+    {
+      "name": "msx2plus-international-package",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx2+",
+        "--region",
+        "international",
+        "--mapper",
+        "normal",
+        "--cart",
+        "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+        "--headless",
+        "--frames",
+        "60",
+        "--save-on-exit",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\msx2plus-international-package.mss"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1\\build\\r29\\installer check\\release",
+      "returncode": 0,
+      "seconds": 0.5883860000030836
+    },
+    {
+      "name": "msx2plus-jp-source",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx2+",
+        "--region",
+        "jp",
+        "--mapper",
+        "normal",
+        "--cart",
+        "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+        "--headless",
+        "--frames",
+        "60",
+        "--save-on-exit",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\msx2plus-jp-source.mss"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1",
+      "returncode": 0,
+      "seconds": 0.5994968000013614
+    },
+    {
+      "name": "msx2plus-jp-package",
+      "command": [
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "play.fs",
+        "--machine",
+        "msx2+",
+        "--region",
+        "jp",
+        "--mapper",
+        "normal",
+        "--cart",
+        "D:\\home\\source\\forth\\msx1\\build\\fixtures\\demo.rom",
+        "--headless",
+        "--frames",
+        "60",
+        "--save-on-exit",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\msx2plus-jp-package.mss"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1\\build\\r29\\installer check\\release",
+      "returncode": 0,
+      "seconds": 0.58450549999543
+    },
+    {
+      "name": "signing-certificate-required",
+      "command": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+        "-NoProfile",
+        "-File",
+        "scripts/build-installer.ps1",
+        "-Sigma",
+        "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+        "-Compiler",
+        "C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe",
+        "-OutputRoot",
+        "D:\\home\\source\\forth\\msx1\\build\\r29\\signing-negative",
+        "-Sign"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1",
+      "returncode": 1,
+      "seconds": 0.5037960999979987
+    },
+    {
+      "name": "installer-version",
+      "command": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+        "-NoProfile",
+        "-Command",
+        "(Get-Item -LiteralPath 'D:\\home\\source\\forth\\msx1\\build\\r29\\installer check\\installer\\sigma-msx1-0.2.0-setup.exe').VersionInfo.ProductVersion"
+      ],
+      "cwd": "D:\\home\\source\\forth\\msx1",
+      "returncode": 0,
+      "seconds": 0.42102080000040587
+    }
+  ],
+  "inventories": [
+    {
+      "path": "build\\r29\\release-only\\release",
+      "files": 133,
+      "sha256": "10b244eed34e296b3c158b9299a12d1820988bd7e01e924b9236ca10fcbd86cc"
+    },
+    {
+      "path": "build\\r29\\installer check\\release",
+      "files": 133,
+      "sha256": "10b244eed34e296b3c158b9299a12d1820988bd7e01e924b9236ca10fcbd86cc"
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "msx1-international",
+      "bytes": 132394,
+      "sha256": "503c5a08bd69fb2cb09ae303427fc58ebe68476bada9bb17d3d25dc5eec0d461"
+    },
+    {
+      "name": "msx1-jp",
+      "bytes": 132394,
+      "sha256": "e9170f01961bc15bcb858e0778980e8713031b0ef77d06340c4bafbb0e2f7f27"
+    },
+    {
+      "name": "msx2-international",
+      "bytes": 1265310,
+      "sha256": "de087586794382c742987cf40af842ad358e759486d7598499602f22f949e987"
+    },
+    {
+      "name": "msx2-jp",
+      "bytes": 1265310,
+      "sha256": "ee50220dd96e44a96ea14ef8eb9962c060837105a0a4b13b647ac23491d50f0e"
+    },
+    {
+      "name": "msx2plus-international",
+      "bytes": 1273502,
+      "sha256": "e1545efb5b275fa314c1eb586b917f074a1c30c35a9e948cee58cb2c6e74933e"
+    },
+    {
+      "name": "msx2plus-jp",
+      "bytes": 1273502,
+      "sha256": "7d22ffe0462aa8454b01650f595d613aed77294260af14f46b3717ae4eda0976"
+    }
+  ],
+  "installer": {
+    "path": "build\\r29\\installer check\\installer\\sigma-msx1-0.2.0-setup.exe",
+    "bytes": 2427104,
+    "sha256": "f29f13a3bf254814c6c242c00b85c66c49689ff14115749ac96c970569ffb2c0",
+    "purpose": "unsigned script verification only; not installed or published"
+  },
+  "signing": "missing-certificate guard tested; actual signing not performed",
+  "sources": {
+    "VERSION": "c58a749f70f5e1ba5394ebcdbfcfa02fa938c4a173d8e41e6c476a7c8b2acddd",
+    "play.fs": "6b24ff8198fdf91d4f1b67121d6d684f7a76753493fbf4e40433c36463aa6812",
+    "run.ps1": "344c99691aa3282329078349e82b55494a81371dd51d678c0968997375b697f4",
+    "src\\files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+    "src\\input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+    "src\\machine.fs": "4876e2835a878380e70fe5c5e2ac45ea7dadeac28286352d67cde92075495af4",
+    "src\\mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+    "src\\msx.fs": "d22bd870cf52807ce5b9016eb0566e8db7241ceece824444957936fb929ccdb9",
+    "src\\music.fs": "f2104210eb7691b0ed281c9bcc52913d32305eabe91e611122d4f9776f9c73fe",
+    "src\\opll-tables.fs": "b435bb48e32757b6c598d6876db7229e238da67f7b22e3156573a0fdc9d3688f",
+    "src\\opll.fs": "56d328038c7a6095d3c8ee6105ed47db885f7ce70a09d24a455bc29df2fcfa34",
+    "src\\player.fs": "600a00013442dc60cfacf7ce88919d97bc77ed9d78a5928eee84ebbbdab1011a",
+    "src\\psg.fs": "6daa3356d43123989069aed69d1c21c7e665533866048626cae8181d447d77ed",
+    "src\\state.fs": "d7f5fecdc83a91077288e8415901c801290dfddaff02f58070d51904547adbe5",
+    "src\\v9938.fs": "2b8c96d79742f37ef491133e4788e5f191012dbbe599eb7e2247b19ec8844216",
+    "src\\v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+    "src\\vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+    "scripts\\build-installer.ps1": "0549da3a5864f9169f897d24908fd3e9645d67b7881b0f144b94f229f937b003",
+    "scripts\\build-release.ps1": "4c4cf275e7ca76df98521c71b3f256e7eaa8f37d90193094979f71622f4beb04",
+    "scripts\\sign.ps1": "5305f649a7e4875b6d0c9dc4491be6510282160f14452eeda4e891a7cbc1cf42",
+    "installer\\msx1.iss": "0a16395582857c68560d2afdb14ca200c1156137ba045a974bfee65a3834490f"
+  },
+  "sources_unchanged": true,
+  "date": "2026-12-13",
+  "task": 1992,
+  "product_source_equal_to_R28_except_version_banner": true,
+  "unsigned_PE_certificate_directory_zero": true,
+  "installer_product_version": "0.2.0",
+  "negative_output_reuse_guards_passed": true,
+  "package_snapshot_note": "These are unsigned script-validation outputs captured before appending final result documentation, not a published release",
+  "all_runtime_core_tests_reference": "R27 and R28; R29 changes only the runtime version banner",
+  "base_commit": "544b40181197ecb07f2dd2de0f0dbbf82e9635a5"
+}
