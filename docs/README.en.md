@@ -35,7 +35,10 @@ C-BIOS boot, SCREEN 0 to 8 (80 columns included), sprite modes 1 and 2, the
 12 VDP commands with ten logical operations, 512 KiB memory mapper, RTC and `SIGMSX02` quick
 states. MSX2+ also supports YJK/YAE (SCREEN 10-12), horizontal scrolling in
 graphics modes and commands in non-bitmap modes. Both MSX2 and MSX2+ retain
-per-line palette and mode colors in RGB output. MSX-MUSIC has its
+per-line palette and mode colors in RGB output. G6/G7 transitions account for
+the alternating 64 KiB VRAM banks while preserving the logical address view in
+legacy states. See [CPU-visible VR/HR boundaries and scanline limits](vdp-r14.md).
+MSX-MUSIC has its
 ROM and write ports, without sound. Interlace, R#18 display adjustment and horizontal text-mode scrolling
 are excluded. The standard MSX2+ profile retains WTE without adding CPU waits
 (MSX-Datapack 8.2.2). `--bios` is MSX1 only. See the plan.

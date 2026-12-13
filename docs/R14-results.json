@@ -1,0 +1,933 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "05db0cc42d8b470896cc1d577d0661e07782ab88",
+  "status": "R14-complete",
+  "status_probe": {
+    "conditions": "R18=0, noninterlaced; T1/T2/G4/G6/G7 x 192/212 x NTSC/PAL x BL off/on",
+    "before": {
+      "native": {
+        "cases": 40,
+        "samples": 228395,
+        "mismatches": 31567
+      },
+      "reference": {
+        "cases": 40,
+        "samples": 261795,
+        "mismatches": 0
+      }
+    },
+    "after": {
+      "native": {
+        "cases": 40,
+        "samples": 228395,
+        "mismatches": 0
+      },
+      "reference": {
+        "cases": 40,
+        "samples": 261795,
+        "mismatches": 0
+      }
+    },
+    "version_note": "Status comparison measured the VR/HR fix before adding the VRAM view reorder; the final product also passes both-model 900-boundary regressions. Before reference data is reused from the matching cold probe, not a separate reference measurement."
+  },
+  "vram_cpu_probe": {
+    "before": [
+      {
+        "case": "G4 seed read",
+        "native": [
+          17,
+          34,
+          51,
+          68,
+          85,
+          102,
+          119,
+          136
+        ],
+        "reference": [
+          17,
+          34,
+          51,
+          68,
+          85,
+          102,
+          119,
+          136
+        ],
+        "different_bytes": 0
+      },
+      {
+        "case": "G6 read",
+        "native": [
+          17,
+          34,
+          0,
+          0,
+          85,
+          102,
+          0,
+          0
+        ],
+        "reference": [
+          17,
+          85,
+          34,
+          102,
+          51,
+          119,
+          68,
+          136
+        ],
+        "different_bytes": 7
+      },
+      {
+        "case": "G7 read",
+        "native": [
+          17,
+          34,
+          0,
+          0,
+          85,
+          102,
+          0,
+          0
+        ],
+        "reference": [
+          17,
+          85,
+          34,
+          102,
+          51,
+          119,
+          68,
+          136
+        ],
+        "different_bytes": 7
+      },
+      {
+        "case": "G4 return read",
+        "native": [
+          17,
+          34,
+          51,
+          68,
+          85,
+          102,
+          119,
+          136
+        ],
+        "reference": [
+          17,
+          34,
+          51,
+          68,
+          85,
+          102,
+          119,
+          136
+        ],
+        "different_bytes": 0
+      },
+      {
+        "case": "G7 write then G4 read",
+        "native": [
+          225,
+          226
+        ],
+        "reference": [
+          153,
+          170
+        ],
+        "different_bytes": 2
+      }
+    ],
+    "after": [
+      {
+        "case": "G4 seed read",
+        "native": [
+          17,
+          34,
+          51,
+          68,
+          85,
+          102,
+          119,
+          136
+        ],
+        "reference": [
+          17,
+          34,
+          51,
+          68,
+          85,
+          102,
+          119,
+          136
+        ],
+        "different_bytes": 0
+      },
+      {
+        "case": "G6 read",
+        "native": [
+          17,
+          85,
+          34,
+          102,
+          51,
+          119,
+          68,
+          136
+        ],
+        "reference": [
+          17,
+          85,
+          34,
+          102,
+          51,
+          119,
+          68,
+          136
+        ],
+        "different_bytes": 0
+      },
+      {
+        "case": "G7 read",
+        "native": [
+          17,
+          85,
+          34,
+          102,
+          51,
+          119,
+          68,
+          136
+        ],
+        "reference": [
+          17,
+          85,
+          34,
+          102,
+          51,
+          119,
+          68,
+          136
+        ],
+        "different_bytes": 0
+      },
+      {
+        "case": "G4 return read",
+        "native": [
+          17,
+          34,
+          51,
+          68,
+          85,
+          102,
+          119,
+          136
+        ],
+        "reference": [
+          17,
+          34,
+          51,
+          68,
+          85,
+          102,
+          119,
+          136
+        ],
+        "different_bytes": 0
+      },
+      {
+        "case": "G7 write then G4 read",
+        "native": [
+          153,
+          170
+        ],
+        "reference": [
+          153,
+          170
+        ],
+        "different_bytes": 0
+      }
+    ],
+    "final_suite": "Both machine models reproduce all 34 independently observed CPU bytes; full 128 KiB independent permutation, R0/R1 mode changes, same/new-process snapshots."
+  },
+  "snapshot": {
+    "format": "SIGMSX02",
+    "bytes": 1265310,
+    "legacy_g7_load_resave_byte_exact": true,
+    "legacy_vram_byte_exact": true,
+    "meaning": "Current-mode logical address order preserved; no format flag or reinterpretation on load"
+  },
+  "full_suite": {
+    "groups": [
+      {
+        "name": "core 2075 assertions",
+        "passed": true,
+        "seconds": 0.077
+      },
+      {
+        "name": "upstream Z80 default wait regression 61 assertions",
+        "passed": true,
+        "seconds": 0.038
+      },
+      {
+        "name": "keyboard / controls / quick states / palette 29 assertions",
+        "passed": true,
+        "seconds": 0.521
+      },
+      {
+        "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+        "passed": true,
+        "seconds": 0.105
+      },
+      {
+        "name": "large MegaROM ceilings / highest banks / ZIP and auto / snapshots / rejection",
+        "passed": true,
+        "seconds": 5.496
+      },
+      {
+        "name": "all primary/subslot combinations / AY period zero and retrigger",
+        "passed": true,
+        "seconds": 0.106
+      },
+      {
+        "name": "four video modes / sprites independent reference",
+        "passed": true,
+        "seconds": 0.438
+      },
+      {
+        "name": "16 AY envelopes / PCM independent reference",
+        "passed": true,
+        "seconds": 1.162
+      },
+      {
+        "name": "snapshot restart / rejection / identity / ZIP / CLI",
+        "passed": true,
+        "seconds": 5.735
+      },
+      {
+        "name": "invalid CLI / ambiguous ZIP / oversized input",
+        "passed": true,
+        "seconds": 0.869
+      },
+      {
+        "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+        "passed": true,
+        "seconds": 1.908
+      },
+      {
+        "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+        "passed": true,
+        "seconds": 0.14
+      },
+      {
+        "name": "V9938/V9958 FH pulse / IRQ / mode and scroll boundaries / snapshots 270 assertions",
+        "passed": true,
+        "seconds": 2.073
+      },
+      {
+        "name": "PAL/NTSC transitions / FH / vertical blank / PCM / snapshots and pre-PAL migration",
+        "passed": true,
+        "seconds": 16.925
+      },
+      {
+        "name": "V9938/V9958 CPU palette/control latches / RGB history / legacy pending-write bridge",
+        "passed": true,
+        "seconds": 16.18
+      },
+      {
+        "name": "V9938/V9958 S#2 VR/HR / 192-line canvas / whole-line rendering boundaries",
+        "passed": true,
+        "seconds": 0.883
+      },
+      {
+        "name": "V9938/V9958 CPU cross-mode VRAM banks / full logical view / snapshots",
+        "passed": true,
+        "seconds": 7.891
+      },
+      {
+        "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+        "passed": true,
+        "seconds": 2.689
+      },
+      {
+        "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+        "passed": true,
+        "seconds": 1.714
+      },
+      {
+        "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+        "passed": true,
+        "seconds": 2.797
+      },
+      {
+        "name": "V9958 horizontal scroll / YJK and YAE / RGB independent reference",
+        "passed": true,
+        "seconds": 1.236
+      },
+      {
+        "name": "V9958 non-bitmap commands / silent MSX-MUSIC ports / identification",
+        "passed": true,
+        "seconds": 0.158
+      },
+      {
+        "name": "V9958 RGB and scroll snapshots / palette history / Stage 4 migration",
+        "passed": true,
+        "seconds": 1.267
+      },
+      {
+        "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch",
+        "passed": true,
+        "seconds": 12.252
+      },
+      {
+        "name": "MSX2 CLI options",
+        "passed": true,
+        "seconds": 0.275
+      },
+      {
+        "name": "Japanese C-BIOS / guest IDs / state isolation / wrapper / keyboard",
+        "passed": true,
+        "seconds": 48.047
+      },
+      {
+        "name": "MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll",
+        "passed": true,
+        "seconds": 10.055
+      }
+    ],
+    "passed_groups": 27,
+    "first_attempt": "New test saved at cycle 0, violating existing state timing validation; corrected fixture to cycle 1, then all 27 groups reran in a fresh worktree. Initial log retained."
+  },
+  "native_trials": {
+    "jailbreak-msx2-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 6.721058200000698,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "dd3b0e67c3b1fd71fbb2276a44d50d9adcc90811b6d8af67add65951a5f0e122"
+      },
+      "result": {
+        "bytes": 29300,
+        "sha256": "94cdb0b5004e9e3ffe08f026d9cd8a69b26e839064c2b3392de56b8cc69fc296"
+      }
+    },
+    "jailbreak-msx2-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 12.882333100002143,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "dd3b0e67c3b1fd71fbb2276a44d50d9adcc90811b6d8af67add65951a5f0e122"
+      },
+      "result": {
+        "bytes": 29272,
+        "sha256": "137a1758c9176c70fe5b103296a9a74147b49f5338006aa642f6375a32eaaa7b"
+      }
+    },
+    "jailbreak-msx2plus-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 4.726874800002406,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "ecc6ac33a6f1296670dcfb0c57045ca2c59cf5ef1d34c355d38e79c816291b1f"
+      },
+      "result": {
+        "bytes": 29337,
+        "sha256": "f63a2b501bbf5756eb6dcc4c5d58b7b2ff042e3035bc6488f5f6fcd629a96862"
+      }
+    },
+    "jailbreak-msx2plus-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 12.875838199997816,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "ecc6ac33a6f1296670dcfb0c57045ca2c59cf5ef1d34c355d38e79c816291b1f"
+      },
+      "result": {
+        "bytes": 29309,
+        "sha256": "abe375a1d58aa921376edd3f420a9f350325d77f11b190a84a5c4759b5e1cd5e"
+      }
+    },
+    "stress-msx2-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 7.079701700000442,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "d42ba705bf157b42b641771bd767f252d82fd78233bbf59e86bb361d37679ff5"
+      },
+      "result": {
+        "bytes": 29302,
+        "sha256": "1c23529385203cbeac21270e645ff7856f441eef49337d608f284a0f5ef701c3"
+      }
+    },
+    "stress-msx2-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 10.893282299999555,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "d42ba705bf157b42b641771bd767f252d82fd78233bbf59e86bb361d37679ff5"
+      },
+      "result": {
+        "bytes": 29274,
+        "sha256": "cf633ea65ccf6c583fe10fd7e6aab3f0376f15f130dff3299a1daf2eef74b71f"
+      }
+    },
+    "stress-msx2plus-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 7.008078700000624,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "17c914e0b9b5838f4bf04709a5079fa3ebd2bdd4d110155188ee458beaa9c051"
+      },
+      "result": {
+        "bytes": 29339,
+        "sha256": "bccef3b5c9336143f9e6ffbddd095ca9983eb39d4da3a7631b468dfbf9cdbb2a"
+      }
+    },
+    "stress-msx2plus-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 10.8623368999979,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "17c914e0b9b5838f4bf04709a5079fa3ebd2bdd4d110155188ee458beaa9c051"
+      },
+      "result": {
+        "bytes": 29309,
+        "sha256": "6335701b59e33abeaea3be39ec5227641c99ea328afa563ad57583b391c60cee"
+      }
+    }
+  },
+  "stress_rom": {
+    "purpose": "G4/G7 twice per field under NTSC, display enabled, sprites disabled; black VRAM and silent PSG are not a maximum graphics/audio workload",
+    "counter_check": "Both models: warm field 600 count 117, final field 1050 count 55 modulo 256. Quick-load rewinds 150 of 600 processed fields; 450 net field increment matches pair-counter delta."
+  },
+  "jailbreak_raster": {
+    "native": {
+      "fields": 210,
+      "body_fields_with_asset_page": 0,
+      "body_line_pages": {
+        "63": 37800
+      },
+      "row_page_runs": [
+        {
+          "start_y": 0,
+          "end_y": 24,
+          "counts": {
+            "31": 210
+          }
+        },
+        {
+          "start_y": 25,
+          "end_y": 211,
+          "counts": {
+            "63": 210
+          }
+        }
+      ]
+    },
+    "reference": {
+      "fields": 210,
+      "body_fields_with_asset_page": 0,
+      "body_line_pages": {
+        "63": 37800
+      },
+      "row_page_runs": [
+        {
+          "start_y": 0,
+          "end_y": 25,
+          "counts": {
+            "31": 210
+          }
+        },
+        {
+          "start_y": 26,
+          "end_y": 211,
+          "counts": {
+            "63": 210
+          }
+        }
+      ]
+    }
+  },
+  "source_hashes": {
+    "bench/jailbreak_frame_probe.py": {
+      "bytes": 6558,
+      "sha256": "f354e49fb98e50d2544b894feb09367a23254472c7f3bc0a544f6226fa9b0897"
+    },
+    "bench/vdp_status_probe.py": {
+      "bytes": 6198,
+      "sha256": "242a298a6041e4ae49adaf09d2034dcef1a2715ab2512f6a4e41e9b2092cb0c8"
+    },
+    "bench/vram_address_probe.py": {
+      "bytes": 4299,
+      "sha256": "e352188270694a4affac720ad91a248f2aa2c3c9c24c1db7aec2f6b1355a9361"
+    },
+    "bench/vram_mode_stress.py": {
+      "bytes": 1603,
+      "sha256": "af5f240dab0281674b418eb285de61c15361c10d675de643f30968021c5ae3e2"
+    },
+    "src/v9938.fs": {
+      "bytes": 27318,
+      "sha256": "1910bb4ba70838c955fc78a2cd7f61dbdfe282871bea0c4da132b6a53040a32c"
+    },
+    "tests/pal.py": {
+      "bytes": 6151,
+      "sha256": "c00a95e58b21efdd76d2fcdac9c5a9835302146baaf4488df566a32c0bfa1f59"
+    },
+    "tests/v9958.py": {
+      "bytes": 12201,
+      "sha256": "ccf58222b888d2867a631e78fb185c240a38743d1f91f3da0dd2f2c4c26c73b9"
+    },
+    "tests/validate.py": {
+      "bytes": 41782,
+      "sha256": "5d74eeaab05c0cd44dc2e682dcf7e6fec89c1ba75afdcac830718bf173266b65"
+    },
+    "tests/vdp-boundaries.fs": {
+      "bytes": 2203,
+      "sha256": "552fb01a4aed2c2fc6b00322c61b484a5a2ade7246dd4138d48ff88367e8d3ae"
+    },
+    "tests/vdp_commands.py": {
+      "bytes": 15214,
+      "sha256": "8aff2aa4da0f6d85420ebb4bdcf4847e29592640ff69174985b9a74b47915de0"
+    },
+    "tests/vram_banks.py": {
+      "bytes": 3015,
+      "sha256": "f511dda4c2125999088e104419e4acc6d2f023b17c861efdad84a56ee0f40a8f"
+    }
+  },
+  "artifacts": {
+    "build/r14/status-explicit/cases.json": {
+      "bytes": 3025,
+      "sha256": "a96e6c49c08fa06cdbd25254a29ce580d38e1c8c6812ec15c7a2e0c967fe37f9"
+    },
+    "build/r14/status-explicit/comparison.json": {
+      "bytes": 13608,
+      "sha256": "25193d18b96a3cf202f6853e57e3342489c1cfbca768b129a132c8e763330d9c"
+    },
+    "build/r14/status-explicit/native.tsv": {
+      "bytes": 3792816,
+      "sha256": "e7a3aea82e0af7e7385a9a7f1e323511c55c1d2dd9ca8a4ed53ecc82c9137d87"
+    },
+    "build/r14/status-explicit/poll.rom": {
+      "bytes": 32768,
+      "sha256": "5518e470037be100484eb61e960ff2a88a33dd4d46d4b3e1b457c1c1f1d4e1b2"
+    },
+    "build/r14/status-explicit/reference.tcl": {
+      "bytes": 1948,
+      "sha256": "e717f1c15ef7ed77a223bfb369542f20f2320a4a884ae7ad86ab1ba45ea549ee"
+    },
+    "build/r14/status-explicit/reference.tsv": {
+      "bytes": 4247941,
+      "sha256": "2a04d9504b7938b62882211372d297bf206ee511139bfc3623f0755df1a2054a"
+    },
+    "build/r14/status-explicit/sigma.fs": {
+      "bytes": 1903,
+      "sha256": "d0f86e24182886bb4b7a21c6ae9aefd914cf0f810944af9c97c0897497b5802c"
+    },
+    "build/r14/status-before/comparison.json": {
+      "bytes": 13688,
+      "sha256": "9d406563d100beaf1594e6e7a91faa6dd8a4e2d7b6346ec539cb4d4675a6bc1f"
+    },
+    "build/r14/address-explicit/comparison.json": {
+      "bytes": 1355,
+      "sha256": "636e24f604304b8724a46a0e1d784448a3d39c24cdb8089c621e73b6afe7d64d"
+    },
+    "build/r14/address-explicit/migration-proposal.json": {
+      "bytes": 820,
+      "sha256": "c95c171ccc525df8f695df106bace18357b35d272e2c1ac0b3b90975ccda3b6f"
+    },
+    "build/r14/address-explicit/native-g7.mss": {
+      "bytes": 1265310,
+      "sha256": "83e4f349075e1d8e4bfd27de37604a812c4bc72da12b6b6e4a160a60a54b1c54"
+    },
+    "build/r14/address-explicit/native-vram.bin": {
+      "bytes": 131072,
+      "sha256": "baacf67942ba65f7383d57260735f56a98a2da81b41e1f3f9e02291ef5c8feae"
+    },
+    "build/r14/address-explicit/native.bin": {
+      "bytes": 34,
+      "sha256": "b2f22053e4bb7fdb08b1ba67c4feee346a1057274d1a1948734c06e05855f460"
+    },
+    "build/r14/address-explicit/native.log": {
+      "bytes": 18,
+      "sha256": "8738022b6d0026927775b28ce0557840f34b78890a8ee9ecb755cf4e3300ddd7"
+    },
+    "build/r14/address-explicit/probe.rom": {
+      "bytes": 32768,
+      "sha256": "99c9636a097ebdec459992a0fe27b0d7fe275ba82025559fd28207ea8ccabcbc"
+    },
+    "build/r14/address-explicit/proposed-physical-vram.bin": {
+      "bytes": 131072,
+      "sha256": "64eb992ee4594cedb4edf60ed1d1bafc516e74c4a61dfd17d5cd13de897958c9"
+    },
+    "build/r14/address-explicit/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r14/address-explicit/reference.bin": {
+      "bytes": 34,
+      "sha256": "0df01069a28cd434b8fa8c2f9b3bc6616a3d7eb95c964a248776d5fa02405685"
+    },
+    "build/r14/address-explicit/reference.tcl": {
+      "bytes": 481,
+      "sha256": "516e9ea9705d574c28f62aff9f747b3778b31731b4c25e2ac3dd731f904ec5f8"
+    },
+    "build/r14/address-explicit/report.txt": {
+      "bytes": 1355,
+      "sha256": "636e24f604304b8724a46a0e1d784448a3d39c24cdb8089c621e73b6afe7d64d"
+    },
+    "build/r14/address-explicit/sigma.fs": {
+      "bytes": 833,
+      "sha256": "84efcd1f6ea204f7bed97229179e2d31c9c4c3cd015692b79ed852ae5ae27acf"
+    },
+    "build/r14/address-fixed/comparison.json": {
+      "bytes": 1367,
+      "sha256": "20da3b8e3f5a2dc717022e3abced5c16899f46b86a76985d2f37fbf2100a8245"
+    },
+    "build/r14/address-fixed/native-g7.mss": {
+      "bytes": 1265310,
+      "sha256": "d3856fc1f0656077c996b8067e070589a06e00dd82d25824788663db18b7dc34"
+    },
+    "build/r14/address-fixed/native-vram.bin": {
+      "bytes": 131072,
+      "sha256": "0a787f4021ee04bea62aa0bacd0cc93897f234d019c8dc9f4f5d59c58c0f4f28"
+    },
+    "build/r14/address-fixed/native.bin": {
+      "bytes": 34,
+      "sha256": "0df01069a28cd434b8fa8c2f9b3bc6616a3d7eb95c964a248776d5fa02405685"
+    },
+    "build/r14/address-fixed/probe.rom": {
+      "bytes": 32768,
+      "sha256": "99c9636a097ebdec459992a0fe27b0d7fe275ba82025559fd28207ea8ccabcbc"
+    },
+    "build/r14/address-fixed/reference-done.txt": {
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    "build/r14/address-fixed/reference.bin": {
+      "bytes": 34,
+      "sha256": "0df01069a28cd434b8fa8c2f9b3bc6616a3d7eb95c964a248776d5fa02405685"
+    },
+    "build/r14/address-fixed/reference.tcl": {
+      "bytes": 475,
+      "sha256": "ab7017573fe89c5aec55354f83cea9c551c3be931b7ea8842d73846fc314efe1"
+    },
+    "build/r14/address-fixed/report.txt": {
+      "bytes": 1367,
+      "sha256": "20da3b8e3f5a2dc717022e3abced5c16899f46b86a76985d2f37fbf2100a8245"
+    },
+    "build/r14/address-fixed/sigma.fs": {
+      "bytes": 821,
+      "sha256": "46209a7f979be0dfecd55ced2d571bc55db955fe7bc82c752f377b3873f204ed"
+    },
+    "build/r14/jailbreak-final/native-pages.bin": {
+      "bytes": 44520,
+      "sha256": "d8d2013206d60c2cbdef92f8b35da78aac60d93945eba7ab9627f9ead138525a"
+    },
+    "build/r14/jailbreak-final/native-palette.bin": {
+      "bytes": 2048,
+      "sha256": "09313ac1fdd1edb6118f0ad39cb1b9c9371caa15f6ee929d666d4ef6c7119e70"
+    },
+    "build/r14/jailbreak-final/native-picture.bin": {
+      "bytes": 108544,
+      "sha256": "b545b3d8a003a6ff87707eaea2198984a8811fd9b42bd5d0dcd353b051a1535b"
+    },
+    "build/r14/jailbreak-final/native-regs.bin": {
+      "bytes": 64,
+      "sha256": "daf2f35178b1e5faa8878c9be6063be3b624bc8869840a369ef341834e2cce8b"
+    },
+    "build/r14/jailbreak-final/native-rgb.bin": {
+      "bytes": 434176,
+      "sha256": "f68fc8d3975ecb8991515d854a5cc36f78e6edd34592394d2a2e7e275d5c595c"
+    },
+    "build/r14/jailbreak-final/native-vram.bin": {
+      "bytes": 131072,
+      "sha256": "367e343e95dd6a2de802392d9776f103f189823c6912044978303deda24ceffc"
+    },
+    "build/r14/jailbreak-final/native.log": {
+      "bytes": 21,
+      "sha256": "5f6d32bfcc02934845aa279704f5bd58e2b16cd4caa707bc5c56041f81c21eff"
+    },
+    "build/r14/jailbreak-final/probe-msx.fs": {
+      "bytes": 1060,
+      "sha256": "e25100a9cb066d424afc9463a633b603b8a68ce774413c6bed6d5953fc710767"
+    },
+    "build/r14/jailbreak-final/probe-v9938.fs": {
+      "bytes": 28020,
+      "sha256": "1ac06c035385c2225da4ed930bbee7405891a2a265f3a1fa76382e8189879a78"
+    },
+    "build/r14/jailbreak-final/reference-pages.tsv": {
+      "bytes": 555673,
+      "sha256": "222e15e5e6f58a8d117c4446bc15eb7043dd2ccb78b2fb78f88f8025047e2f75"
+    },
+    "build/r14/jailbreak-final/reference.log": {
+      "bytes": 10,
+      "sha256": "3c3d8a87b1c31f5ab500fbbfeffb1768cdfb3f6422d42a6dfcdf777942e576cf"
+    },
+    "build/r14/jailbreak-final/reference.png": {
+      "bytes": 16038,
+      "sha256": "72c086277d1eb897ee62eb584c7da52572fcd50592b60524640c52e293ac2827"
+    },
+    "build/r14/jailbreak-final/reference.tcl": {
+      "bytes": 1341,
+      "sha256": "6128d590bb617490921d2204d42193eeb143ad6625fa1c4f7016e2565b29de2d"
+    },
+    "build/r14/jailbreak-final/sigma.fs": {
+      "bytes": 1098,
+      "sha256": "105673673dfd73f6e510e0206d6655d119401f01c1414e894752486c9c441544"
+    },
+    "build/r14/jailbreak-final/summary.json": {
+      "bytes": 16450,
+      "sha256": "5af6b15c697a5c74160a17642cd497bcb3cdf14c7e04a1d495d01a7d69f53792"
+    },
+    "build/r14/stress/stress.rom": {
+      "bytes": 32768,
+      "sha256": "71933857ef21afa7d99093fedba1258afd89d74e922faf572a952d81980da680"
+    },
+    "build/r14/stress/warm-plus.fs": {
+      "bytes": 347,
+      "sha256": "6a5cec6f925d15586347b79af56c528800d1961550352dea62273981d9318794"
+    },
+    "build/r14/stress/warm-plus.mss": {
+      "bytes": 1265310,
+      "sha256": "268af3638afe959f4e173bd08b06c3495532611281ab6f9ac024ab9990762277"
+    },
+    "build/r14/stress/warm.fs": {
+      "bytes": 340,
+      "sha256": "217cda2ed86f0bcdc1d1bb75e9e95cb08dc4d96041175a318442b6a821823fb3"
+    },
+    "build/r14/stress/warm.mss": {
+      "bytes": 1265310,
+      "sha256": "63669f00aa6b7e8efdecab8854aa6e2f87037ff2f13bb5852e3a18ea30a34d1a"
+    },
+    "build/r14/legacy-resaved.mss": {
+      "bytes": 1265310,
+      "sha256": "83e4f349075e1d8e4bfd27de37604a812c4bc72da12b6b6e4a160a60a54b1c54"
+    },
+    "build/r14/legacy-restored-vram.bin": {
+      "bytes": 131072,
+      "sha256": "baacf67942ba65f7383d57260735f56a98a2da81b41e1f3f9e02291ef5c8feae"
+    },
+    "build/r14/legacy-view.fs": {
+      "bytes": 401,
+      "sha256": "80010c44178dfd787e01f7e8453b6f2ee94bb4b2072a66a02971a1aa9dbce01a"
+    },
+    "build/r14/stress-counts.fs": {
+      "bytes": 632,
+      "sha256": "214a7fe977786cac5aca3819cd926d18e113ad0ccab1d85c6db9c8cf6e984d6c"
+    },
+    "build/r14/stress-counts.log": {
+      "bytes": 130,
+      "sha256": "117f2c625c6b35c9a5a7e65983afe9b2c9a76187a531ce245d3616da5719a4d1"
+    },
+    "build/r14/first-suite-results.json": {
+      "bytes": 2092,
+      "sha256": "c6f1a9b5a01d77fa49beaa3da8a99e3927e8bf2e8fb9c5fa986708f1a0c87ae3"
+    },
+    "build/r14/first-suite.log": {
+      "bytes": 2758,
+      "sha256": "683b2eff5051e2e4c457eec3a2d42ea0fdabb118d90038cbd2284bafd90e3729"
+    },
+    "build/r14/final-validation/validation-console.log": {
+      "bytes": 1967,
+      "sha256": "3873e97cb0142dec30a4e0c463ee077b86cf816234c72b3e8535f6db0aa82cfc"
+    },
+    "build/r14/final-validation/build/validation/results.json": {
+      "bytes": 3579,
+      "sha256": "920585dbaf179b1d9e13613ee9e39ca398c670aed40d52caf0bb70946597d17a"
+    },
+    "build/r14/final-validation/build/validation/commands.json": {
+      "bytes": 57730,
+      "sha256": "05166687af5ec57405fe62a90e72c9a4f796b793016da3a33fd6deb1fdf014a1"
+    }
+  },
+  "limitations": [
+    "Direct reference is openMSX 22.0 V9938, not physical V9938/V9958 measurement",
+    "Scanline rendering applies midline changes to the whole line; no dot/bus phase accuracy",
+    "No R18 adjustment/interlace/internal mode-change delay model",
+    "Old snapshots preserve their stored contents, not data already lost by historical mode-switch behavior",
+    "Original R06 loss remains unidentified; queue counters are not a listening test"
+  ]
+}

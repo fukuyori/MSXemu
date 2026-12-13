@@ -17,6 +17,7 @@ from large_roms import large_rom_tests
 from regions import region_tests
 from pal import pal_tests
 from palette import palette_tests
+from vram_banks import bank_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build' / 'validation'
@@ -701,6 +702,10 @@ try:
                    run(['tests/pal-guest.fs'], 'PAL guest checks: 8 PASS')))
     check('V9938/V9958 CPU palette/control latches / RGB history / legacy pending-write bridge',
           lambda: palette_tests(ROOT, OUT, msx2_forth, run))
+    check('V9938/V9958 S#2 VR/HR / 192-line canvas / whole-line rendering boundaries',
+          lambda: run(['tests/vdp-boundaries.fs'], 'R14 boundary checks: 900 PASS'))
+    check('V9938/V9958 CPU cross-mode VRAM banks / full logical view / snapshots',
+          lambda: bank_tests(ROOT, OUT, msx2_forth, run))
     check('V9938 twelve commands / ten logical operations / four bitmap modes', lambda: command_tests(ROOT, OUT, msx2_forth))
     check('V9938 in-flight CPU transfer snapshots / STOP / CE and TR', lambda: command_state_tests(ROOT, OUT, msx2_forth))
     check('MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference', msx2_video_tests)

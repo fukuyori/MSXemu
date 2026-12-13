@@ -188,9 +188,10 @@ def state_tests(root, out, msx2_forth):
 : FINISH-IMAGE 6 0 VW! 0 25 VW! 212 100 DO I V3-LINE LOOP ;
 '''
     msx2_forth('v9958-state', 2, setup + r'''RUN-FRAME
+14 0 VW! 64 1 VW!
 S" build/validation/v9958-vram.bin" R/O BIN OPEN-FILE THROW >R
 VRAM 131072 R@ READ-FILE THROW DROP R> CLOSE-FILE THROW
-14 0 VW! 64 1 VW! 63 2 VW! 130 8 VW! 128 9 VW! 27 25 VW! 33 26 VW! 7 27 VW!
+63 2 VW! 130 8 VW! 128 9 VW! 27 25 VW! 33 26 VW! 7 27 VW!
 : FIRST-HALF 100 0 DO I V3-LINE LOOP ; FIRST-HALF
 \ A palette change must not recolor RGB lines already rendered in this frame.
 6 16 VW! 0 V2-PALETTE! 0 V2-PALETTE!

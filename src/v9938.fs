@@ -49,6 +49,30 @@ CREATE G7-SPR 0 C, 1 C, 12 C, 13 C, 96 C, 97 C, 108 C, 109 C,
  157 C, 3 C, 28 C, 31 C, 224 C, 227 C, 252 C, 255 C,
 \ Mode number M5 M4 M3 M2 M1: G1 0, T1 1, MC 2, G2 4, G3 8, T2 9, G4 12, G5 16, G6 20, G7 28.
 : V2-MODE ( -- mode ) 1 VR@ 4 RSHIFT 1 AND 1 VR@ 2 RSHIFT 2 AND OR 0 VR@ 1 LSHIFT 28 AND OR ;
+\ VRAM is always the selected mode's linear logical view, including snapshots.
+\ Reorder once when entering/leaving G6/G7, which alternate the two 64 KiB banks.
+\ Four bytes from each bank become one 64-bit cell; no DRAM bus timing is added.
+CREATE V2-VRAM-WORK 131072 ALLOT
+: V2-INTERLEAVED? ( -- flag ) V2-MODE DUP 20 = SWAP 28 = OR ;
+: V2-SPREAD32 ( u32 -- u64 )
+ DUP 16 LSHIFT OR $0000FFFF0000FFFF AND
+ DUP 8 LSHIFT OR $00FF00FF00FF00FF AND ;
+: V2-COMPACT32 ( u64 -- u32 )
+ $00FF00FF00FF00FF AND DUP 8 RSHIFT OR $0000FFFF0000FFFF AND
+ DUP 16 RSHIFT OR $FFFFFFFF AND ;
+: V2-VRAM-VIEW { interleaved -- }
+ interleaved IF
+  16384 0 DO
+   VRAM I 4 * + L@ V2-SPREAD32
+   VRAM 65536 + I 4 * + L@ V2-SPREAD32 8 LSHIFT OR
+   V2-VRAM-WORK I 8 * + !
+  LOOP
+ ELSE
+  16384 0 DO
+   VRAM I 8 * + @ DUP V2-COMPACT32 V2-VRAM-WORK I 4 * + L!
+   8 RSHIFT V2-COMPACT32 V2-VRAM-WORK 65536 + I 4 * + L!
+  LOOP
+ THEN V2-VRAM-WORK VRAM 131072 MOVE ;
 : ACTIVE-LINES ( -- n ) MACHINE @ IF 9 VR@ 128 AND IF 212 EXIT THEN THEN 192 ;
 \ Physical frame origin precedes active line 0 by 42/32 NTSC, 69/59 PAL
 \ lines (R#18=0). Keep the existing active-line origin, including the hybrid
@@ -263,8 +287,11 @@ CREATE G7-SPR 0 C, 1 C, 12 C, 13 C, 96 C, 97 C, 108 C, 109 C,
 \ ---- Registers and ports ----
 \ R#25 WTE is retained, but the standard MSX2+ profile has no VDP-to-CPU WAIT
 \ connection (MSX-Datapack 8.2.2); it adds no CPU wait states.
-: V2-REG! { value reg -- }
- CMD-UPDATE reg 47 >= IF EXIT THEN value reg VREG + C!
+: V2-REG! { value reg | old-view -- }
+ CMD-UPDATE reg 47 >= IF EXIT THEN
+ reg 2 < IF V2-INTERLEAVED? TO old-view THEN
+ value reg VREG + C!
+ reg 2 < IF V2-INTERLEAVED? DUP old-view XOR IF V2-VRAM-VIEW ELSE DROP THEN THEN
  V2-LEGACY-LATCH? 0= IF value VFIRST ! THEN
  reg CASE
   0 OF value 16 AND 0= IF 0 V2-FH ! THEN ENDOF
@@ -288,15 +315,22 @@ CREATE G7-SPR 0 C, 1 C, 12 C, 13 C, 96 C, 97 C, 108 C, 109 C,
 : V2-INDIRECT! { value | r -- }
  17 VR@ 63 AND TO r r 17 <> IF value r V2-REG! THEN
  17 VR@ 128 AND 0= IF 17 VR@ 1+ 63 AND 17 VREG + C! THEN ;
-\ HR: outside the 256 display dots, using the same beam mapping as the MSX1 renderer.
-: V2-HR? ( -- flag ) CYCLES @ VSTART @ - DUP 29 < SWAP 199 >= OR ;
+\ R14 CPU-read probes, R#18=0: HR/VR transitions rounded to CPU T states.
+\ The status window includes border timing and is not the renderer's dot range.
+: V2-HR? ( -- flag )
+ CYCLES @ VSTART @ - V2-MODE DUP 1 = SWAP 9 = OR
+ IF 49 209 ELSE 38 214 THEN WITHIN 0= ;
+: V2-VR? ( -- flag )
+ VLINE @ FRAME-LINES 1- = IF CYCLES @ VSTART @ - 34 < EXIT THEN
+ VLINE @ ACTIVE-LINES < IF FALSE EXIT THEN
+ VLINE @ ACTIVE-LINES = IF CYCLES @ VSTART @ - 34 >= EXIT THEN TRUE ;
 : V2-STATUS@ ( -- byte )
  0 VLATCH ! V2-LATCH-FINISH CMD-UPDATE
  15 VR@ 15 AND CASE
   0 OF VSTATUS @ 31 VSTATUS ! V2-IRQ ENDOF
   1 OF 0 VR@ 16 AND IF V2-FH @ 0<> 1 AND 0 V2-FH ! V2-IRQ
    ELSE VDRAW @ 2 AND 0<> 1 AND THEN MACHINE @ 2 = IF 4 OR THEN ENDOF
-  2 OF CMD-TR @ IF 128 ELSE 0 THEN VLINE @ ACTIVE-LINES >= IF 64 OR THEN
+  2 OF CMD-TR @ IF 128 ELSE 0 THEN V2-VR? IF 64 OR THEN
    V2-HR? IF 32 OR THEN V2-BD @ IF 16 OR THEN 12 OR CMD @ 0<> 1 AND OR ENDOF
   3 OF S2-X @ 255 AND ENDOF 4 OF S2-X @ 8 RSHIFT 1 AND 254 OR ENDOF
   5 OF S2-Y @ 255 AND 0 S2-X ! 0 S2-Y ! 0 S2-HIT ! ENDOF 6 OF S2-Y @ 8 RSHIFT 3 AND 252 OR ENDOF

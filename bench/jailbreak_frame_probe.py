@@ -29,9 +29,9 @@ def generate(out, cart):
    23 VR@ BODY-SCROLLS VFRAMES @ 3630 - + C!
   THEN''')
     (out / 'probe-v9938.fs').write_text(vdp, encoding='utf-8')
-    marker = ' CMD-UPDATE reg 47 >= IF EXIT THEN value reg VREG + C!'
+    marker = 'value reg VREG + C!'
     assert vdp.count(marker) == 1
-    forced = vdp.replace(marker, ' reg 9 = IF value 2 INVERT AND TO value THEN\n'+marker)
+    forced = vdp.replace(marker, '\n reg 9 = IF value 2 INVERT AND TO value THEN\n '+marker)
     (out / 'ntsc-v9938.fs').write_text(forced, encoding='utf-8')
     for mode, vdp_name in [('ntsc', 'ntsc-v9938.fs'), ('pal', 'probe-v9938.fs')]:
         (out / f'{mode}-msx.fs').write_text(

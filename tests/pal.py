@@ -34,7 +34,7 @@ def pal_tests(root, out, msx2_forth, forth):
  \ Vertical status remains tied to active display height, independent of PAL.
  ln SETUP ln 2 OR 9 V2-REG!
  289 LINE-TICKS * AT
- VSTART @ ACTIVE-LINES LINE-TICKS * + 1- AT
+ VSTART @ ACTIVE-LINES LINE-TICKS * + 33 + AT
  2 15 V2-REG! V2-STATUS@ 64 AND 0= ASSERT
  CYCLES @ 1+ AT V2-STATUS@ 64 AND 64 = ASSERT
  VSTATUS @ 128 AND 128 = ASSERT

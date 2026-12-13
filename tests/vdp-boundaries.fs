@@ -1,0 +1,52 @@
+\ R14 CPU-visible S#2 timing and documented scanline/canvas boundaries.
+\ Thresholds are from the independent CPU probe, not the MSX1 renderer.
+\ MIT copyright 2026 fukuyori.
+INCLUDE src/msx.fs
+ALSO EXTENSION ALSO Z80 ALSO MSX
+VARIABLE BOUNDARY-CHECKS VARIABLE BOUNDARY-EPOCH
+: B-ASSERT 1 BOUNDARY-CHECKS +! 0= IF
+ ." FAIL R14 boundary check " BOUNDARY-CHECKS @ . CR -1 THROW THEN ;
+: B-AT DUP CYCLES ! DEVICES-TO ;
+: B-READ 2 15 V2-REG! V2-STATUS@ ;
+: B-HR ( tick expected -- ) >R B-AT B-READ 32 AND R> = B-ASSERT ;
+: B-VR ( tick expected -- ) >R B-AT B-READ 64 AND R> = B-ASSERT ;
+: B-PROFILE { r0 r1 r9 low high | base height -- }
+ MSX-RESET r0 0 V2-REG! r1 1 V2-REG!
+ r9 128 AND 9 V2-REG! V2-TIMING-RESET
+ r9 2 AND IF r9 9 V2-REG! 289 LINE-TICKS * B-AT THEN
+ V2-EPOCH @ DUP BOUNDARY-EPOCH ! TO base ACTIVE-LINES TO height
+ base 20 LINE-TICKS * + low + 1- 32 B-HR
+ base 20 LINE-TICKS * + low + 0 B-HR
+ base 20 LINE-TICKS * + high + 1- 0 B-HR
+ base 20 LINE-TICKS * + high + 32 B-HR
+ base height 1- LINE-TICKS * + 0 B-VR
+ base height LINE-TICKS * + 1- 0 B-VR
+ base height LINE-TICKS * + 33 + 0 B-VR
+ base height LINE-TICKS * + 34 + 64 B-VR
+ base FRAME-LINES 1- LINE-TICKS * + 33 + 64 B-VR
+ base FRAME-LINES 1- LINE-TICKS * + 34 + 0 B-VR
+ base FRAME-LINES LINE-TICKS * + 0 B-VR ;
+: B-MODE { r0 r1 low high -- }
+ 4 0 DO 2 0 DO
+  r0 r1 I 64 * OR J 1 AND 128 * J 2 AND OR low high B-PROFILE
+ LOOP LOOP ;
+: B-CANVAS
+ MSX-RESET 6 0 V2-REG! 64 1 V2-REG! 2 8 V2-REG! 5 7 V2-REG!
+ VRAM 24576 102 FILL 192 LINE-TICKS * B-AT
+ PICTURE C@ 5 = B-ASSERT PICTURE 9 512 * + C@ 5 = B-ASSERT
+ PICTURE 10 512 * + C@ 6 = B-ASSERT PICTURE 201 512 * + 511 + C@ 6 = B-ASSERT
+ PICTURE 202 512 * + C@ 5 = B-ASSERT PICTURE 211 512 * + 511 + C@ 5 = B-ASSERT ;
+: B-WHOLE-LINE
+ MSX-RESET 2 7 V2-REG! 114 B-AT
+ PICTURE 10 512 * + C@ 0= B-ASSERT
+ 4 7 V2-REG! 227 B-AT PICTURE 10 512 * + C@ 0= B-ASSERT
+ 228 B-AT PICTURE 10 512 * + C@ 4 = B-ASSERT
+ PICTURE 10 512 * + 511 + C@ 4 = B-ASSERT ;
+: B-TEST
+ 3 1 DO I MACHINE ! LOAD-CBIOS
+  0 16 49 209 B-MODE 4 16 49 209 B-MODE
+  6 0 38 214 B-MODE 10 0 38 214 B-MODE 14 0 38 214 B-MODE
+  B-CANVAS B-WHOLE-LINE
+ LOOP
+ ." R14 boundary checks: " BOUNDARY-CHECKS @ . ." PASS" CR ;
+B-TEST .S BYE

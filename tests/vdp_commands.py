@@ -120,14 +120,14 @@ VARIABLE OUTPUT
                 fill = 255 if p['search'] == 'miss' and arg & 2 else 0
                 vram[:] = bytes([fill])*len(vram)
                 # A match is two dots away, including X8 in 512-wide modes.
-                body += f'MSX-RESET VRAM 131072 {fill} FILL\n'
+                body += f'MSX-RESET {mode//2} 0 VW! 64 1 VW! VRAM 131072 {fill} FILL\n'
                 if p['search'] != 'miss':
                     put(sx + 2*tx, sy, mask)
                     address, shift = location(sx + 2*tx, sy)
                     body += f'{vram[address]} VRAM {address} + C!\n'
             else:
-                body += 'MSX-RESET ORIGINAL VRAM 131072 MOVE\n'
-            body += f'{mode//2} 0 VW! 64 1 VW!\n'
+                # Seed bytes describe the selected mode's logical address view.
+                body += f'MSX-RESET {mode//2} 0 VW! 64 1 VW! ORIGINAL VRAM 131072 MOVE\n'
             body += ' '.join(f'{v} {32+i} VW!' for i, v in enumerate(regs)) + '\n'
             body += f'{cmd*16+op} 46 VW!\n'
 
