@@ -167,3 +167,5 @@ notices are in [licenses/C-BIOS.txt](../licenses/C-BIOS.txt).
 MSX2 TEXT1/TEXT2 occupy x=18–497 in the 512-dot output. R#13 writes restart blinking; its clock advances at the physical field boundary. Old snapshots retain their saved phase and old clock until the next guest R#13 write. R15 and earlier binaries reject snapshots using the new clock. See [R16 results and limitations](display-r16.md).
 
 MSX2 sprites combine CC colours within their group and detect collisions between hidden IC=0 sprites. Collision coordinates, status clearing, line limits, GRAPHIC5 palette-zero components and GRAPHIC7 black pixels are covered by [R17 checks and limitations](sprites-r17.md).
+
+All YJK combinations, mixed YAE pixels and defined scroll boundaries were checked against an independent V9958 runtime. Undefined left pixels, the relative YJK output start and VR=0 DRAM folding retain the limitations documented in [R18 results](v9958-r18.md).

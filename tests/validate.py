@@ -22,6 +22,7 @@ from command_cpu import cpu_tests as command_cpu_tests
 from command_boundaries import boundary_states as command_boundary_states
 from display_phase import display_tests
 from sprite_mode2 import sprite_tests
+from v9958_reference import reference_tests as v9958_reference_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build' / 'validation'
@@ -725,6 +726,8 @@ try:
           lambda: display_tests(ROOT, OUT, run, msx2_forth))
     check('V9938/V9958 sprite groups / hidden collisions / physical Y / CPU status clear / pixels and snapshots',
           lambda: sprite_tests(ROOT, OUT, run, msx2_forth))
+    check('V9958 measured YJK/YAE colours / scroll page boundaries and defined mask pixels',
+          lambda: v9958_reference_tests(ROOT, OUT, run, msx2_forth))
     check('MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference', msx2_video_tests)
     check('V9958 horizontal scroll / YJK and YAE / RGB independent reference', lambda: v9958_video_tests(ROOT, OUT, msx2_forth, lambda v, r, s: msx2_reference(v, r, lines=212, st=s), msx2_sprites2))
     check('V9958 non-bitmap commands / silent MSX-MUSIC ports / identification', lambda: v9958_port_tests(ROOT, OUT, msx2_forth))
