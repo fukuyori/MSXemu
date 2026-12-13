@@ -1,0 +1,2290 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "dd14d340f14e074dbcdec1955c5d5aae837ee518",
+  "status": "R20-completed-documented-limits",
+  "product_changed": false,
+  "roms": {
+    "metal-gear": {
+      "zip": "Metal Gear (1987) Konami [1.995 Remix + Nekura Hoka - RC-750] [Hack] [9703].zip",
+      "member": "Metal Gear (1987) Konami [1.995 Remix + Nekura Hoka - RC-750] [Hack] [9703].rom",
+      "bytes": 131072,
+      "sha1": "836ce9432d7625aa4af6c95d87c38a00910186b7",
+      "sha256": "58a41e4c7a067b788b7a1dc6f8f115178d61c332a3e6f7a7f9807b027e046451"
+    },
+    "aleste": {
+      "zip": "Aleste - Compile (1988) [Enhanced by JOM v1.00].zip",
+      "member": "Aleste - Compile (1988) [Enhanced by JOM v1.00].rom",
+      "bytes": 524288,
+      "sha1": "273615f0bcfa47e7b04b3b35fd14bb8e7a637b1d",
+      "sha256": "d24de7ced8f559be8e8d0e3874e2cea166555c3453754e6ed1bf3cb535833538"
+    },
+    "relics": {
+      "zip": "Relics - MSX2 Version - Bothtec (1986) [1924].zip",
+      "member": "Relics - MSX2 Version - Bothtec (1986) [1924].rom",
+      "bytes": 262144,
+      "sha1": "4bd533cd7859489a3b26787fb5c7e4d8662cc420",
+      "sha256": "a1980b8bc2d65b21c05884464c6af908f35ca42fc45ab49610c4574589f99a95"
+    },
+    "jailbreak": {
+      "zip": "Jailbreak - Infinite (2010) [Passion MSX2 Contest Entry] [original] [1126].zip",
+      "member": "Jailbreak - Infinite (2010) [Passion MSX2 Contest Entry] [original] [1126].rom",
+      "bytes": 262144,
+      "sha1": "3e18ead4dcbeef4985a43bb5d082969e2ea424ac",
+      "sha256": "0ae6eec14b49ef5b10b141a174a073af7dbc76b2674f48d530199e5e6a02d8f6"
+    },
+    "rtype": {
+      "zip": "R-Type - IREM (1988) [Smooth Scroll by Saeba Ryo].zip",
+      "member": "R-Type - IREM (1988) [Smooth Scroll by Saeba Ryo].rom",
+      "bytes": 524288,
+      "sha1": "7c3cdd0d2b70ee9edb663fc7f57d62eb823d5b68",
+      "sha256": "ed11ebf70efe32a6648fef748aa872da79b029671e9ff4d910866a7bd9846b4c"
+    }
+  },
+  "verified_episodes": {
+    "metal-gear-actions": {
+      "machine": "msx2",
+      "mapper": "konami",
+      "region": "jp",
+      "inputs": {
+        "cart": {
+          "bytes": 131072,
+          "sha256": "58a41e4c7a067b788b7a1dc6f8f115178d61c332a3e6f7a7f9807b027e046451"
+        },
+        "sequence": {
+          "bytes": 1044,
+          "sha256": "9f779345b27c4d952ae2206aff18694993fe57648285bb887500ace1fee9a858"
+        },
+        "load_state": {
+          "bytes": 1265310,
+          "sha256": "58098842c56f71efa687ae6c8986bb173edbc8a5e9020acffcd770bed56460e1"
+        }
+      },
+      "events": [
+        {
+          "name": "up-to-shore",
+          "frames": 80,
+          "keys": {
+            "8": 223
+          }
+        },
+        {
+          "name": "right",
+          "frames": 70,
+          "keys": {
+            "8": 127
+          }
+        },
+        {
+          "name": "up",
+          "frames": 90,
+          "keys": {
+            "8": 223
+          }
+        },
+        {
+          "name": "punch-M",
+          "frames": 8,
+          "keys": {
+            "4": 251
+          }
+        },
+        {
+          "name": "release",
+          "frames": 20
+        },
+        {
+          "name": "punch-N",
+          "frames": 8,
+          "keys": {
+            "4": 247
+          }
+        },
+        {
+          "name": "release",
+          "frames": 20
+        },
+        {
+          "name": "codec-F4",
+          "frames": 5,
+          "keys": {
+            "7": 254
+          }
+        },
+        {
+          "name": "codec-release",
+          "frames": 30
+        },
+        {
+          "name": "codec-F4-again",
+          "frames": 5,
+          "keys": {
+            "7": 254
+          }
+        },
+        {
+          "name": "release",
+          "frames": 30
+        },
+        {
+          "name": "left",
+          "frames": 30,
+          "keys": {
+            "8": 239
+          }
+        },
+        {
+          "name": "down",
+          "frames": 30,
+          "keys": {
+            "8": 191
+          }
+        }
+      ],
+      "state_and_PCM_same_and_other_process_exact": true,
+      "inputs_and_product_unchanged": true,
+      "frames": 426,
+      "artifacts": {
+        "checkpoint-00.mss": {
+          "bytes": 1265310,
+          "sha256": "bc1a27eec60f49d03b5ec065af452655a102d9031b61c7bc7dbfdf0044d2474d"
+        },
+        "checkpoint-00.png": {
+          "bytes": 7369,
+          "sha256": "fc11f41b54a3470e3c1872f17351f23f2dba14a3c275bb6f73aaf6ea7b94a26e"
+        },
+        "checkpoint-01.mss": {
+          "bytes": 1265310,
+          "sha256": "776b175a1a1ccf46cb40c79ea1264cd5e6ee9772a6937d432e75d80ccb15e5f7"
+        },
+        "checkpoint-01.png": {
+          "bytes": 395,
+          "sha256": "1f24a58ce87852b5485e13ec42131ee6235b8821986dcc84a28810c97a90dd1c"
+        },
+        "checkpoint-02.mss": {
+          "bytes": 1265310,
+          "sha256": "3876fb569295bd82a78b57677608365bd6d5d557c40fa110be13f4262acc20e5"
+        },
+        "checkpoint-02.png": {
+          "bytes": 3512,
+          "sha256": "8ad967d68d5d27315a8a205616efa08c2e6166417dc55c8eb9c6b1b1e1a5c1b0"
+        },
+        "checkpoint-03.mss": {
+          "bytes": 1265310,
+          "sha256": "90b41e8a45072fb36506fa873f56dd518f949e5c8992461a30adb0a9b1b2a434"
+        },
+        "checkpoint-03.png": {
+          "bytes": 3557,
+          "sha256": "7e7f893b9a5a1f04381f17bcce1ef8c9c1ca1ccd2cbbbcd2003f9f00613d9285"
+        },
+        "checkpoint-04.mss": {
+          "bytes": 1265310,
+          "sha256": "b656d681d97464b6ad18dbb99b10a0d01312393a61b29868ac17ce57a1a7d249"
+        },
+        "checkpoint-04.png": {
+          "bytes": 3650,
+          "sha256": "6eb3bbad5df97d92f64fa9755358baf2daed80b38ab7a84488ad35ccd2dc5595"
+        },
+        "checkpoint-05.mss": {
+          "bytes": 1265310,
+          "sha256": "ca7c6d3eb611e8a387a97447228d123f6fa2e67b5e731d7531464e79701fb05c"
+        },
+        "checkpoint-05.png": {
+          "bytes": 3669,
+          "sha256": "30013ac32f89857efc687e9afa3f640c47505b47322afb4aa9bd914494998e9a"
+        },
+        "checkpoint-06.mss": {
+          "bytes": 1265310,
+          "sha256": "74feadd7d7e66d66afb9933720ae2136f487757054202f911eb5b841add299a9"
+        },
+        "checkpoint-06.png": {
+          "bytes": 3739,
+          "sha256": "7692f33521bac3c6f573546c724900ce5e05b4b5ded83287340c02b54e4cd215"
+        },
+        "checkpoint-07.mss": {
+          "bytes": 1265310,
+          "sha256": "0a939edfb8fd983a79b2252783ffb8e54445e40e289ee6f250eb7cf1f71864f6"
+        },
+        "checkpoint-07.png": {
+          "bytes": 3752,
+          "sha256": "4aa00a8d9f583bbb8baadcf060b1faa6580c372edd406415253441335c4cbf3b"
+        },
+        "checkpoint-08.mss": {
+          "bytes": 1265310,
+          "sha256": "f8a4010888e094a8caec3c15e74514736e8c34ca00c48394d5d5a4b93eb463d3"
+        },
+        "checkpoint-08.png": {
+          "bytes": 3836,
+          "sha256": "353a879751fca7ab12a6f307f53255af7e9760bf4cbf3ee81e62c2090d26a5e0"
+        },
+        "checkpoint-09.mss": {
+          "bytes": 1265310,
+          "sha256": "6448a254d0929b9200f1191f9192853a01b385ed7c0b5047d1343888b592a796"
+        },
+        "checkpoint-09.png": {
+          "bytes": 3852,
+          "sha256": "46c29dc53de597e24625d79e0d33233c4df67991cfe068956c1508e85dd04677"
+        },
+        "checkpoint-10.mss": {
+          "bytes": 1265310,
+          "sha256": "810857563589c095c9419ee68a836b6d2b9ea8449d65e5cd23a12e47eb62c39b"
+        },
+        "checkpoint-10.png": {
+          "bytes": 3975,
+          "sha256": "ba8baa758ec90b836387f4e6c1bd7c29b1cf68e84996ae9b3b60c6ee1dc622dc"
+        },
+        "checkpoint-11.mss": {
+          "bytes": 1265310,
+          "sha256": "0caff19ba436fa513477726930d5858cb793bcc23cbc6d1c2083e22b816774bf"
+        },
+        "checkpoint-11.png": {
+          "bytes": 4060,
+          "sha256": "d3540771dfbd7c005acd3f35879de67dd263b5ff40a928d64c598b68d0b9abd5"
+        },
+        "checkpoint-12.mss": {
+          "bytes": 1265310,
+          "sha256": "13e6ea4bf0a5278c12127c1fb3699dcc5762c444d9da5f141599ec34f9c0fd75"
+        },
+        "checkpoint-12.png": {
+          "bytes": 4163,
+          "sha256": "0d58bc504f87d8f6da43f7ca5a0308d644f55dc232e5602c37941825acf3743b"
+        },
+        "direct.pcm": {
+          "bytes": 682478,
+          "sha256": "458a11377f51e8f41e04cc01cb7d00ab77bcd8797a4211663311a25832926df8"
+        },
+        "end-direct.mss": {
+          "bytes": 1265310,
+          "sha256": "13e6ea4bf0a5278c12127c1fb3699dcc5762c444d9da5f141599ec34f9c0fd75"
+        },
+        "end-process.mss": {
+          "bytes": 1265310,
+          "sha256": "13e6ea4bf0a5278c12127c1fb3699dcc5762c444d9da5f141599ec34f9c0fd75"
+        },
+        "end-restored.mss": {
+          "bytes": 1265310,
+          "sha256": "13e6ea4bf0a5278c12127c1fb3699dcc5762c444d9da5f141599ec34f9c0fd75"
+        },
+        "process.pcm": {
+          "bytes": 682478,
+          "sha256": "458a11377f51e8f41e04cc01cb7d00ab77bcd8797a4211663311a25832926df8"
+        },
+        "restored.pcm": {
+          "bytes": 682478,
+          "sha256": "458a11377f51e8f41e04cc01cb7d00ab77bcd8797a4211663311a25832926df8"
+        },
+        "start.mss": {
+          "bytes": 1265310,
+          "sha256": "58098842c56f71efa687ae6c8986bb173edbc8a5e9020acffcd770bed56460e1"
+        },
+        "start.png": {
+          "bytes": 7197,
+          "sha256": "0bc491d0316e4dc6fe8d28365ff52002b6b5de3dd0433d3ea48f1bd843433456"
+        }
+      },
+      "checkpoints": [
+        "CHECK start 3660 218633772 20178 31 128 0 ",
+        "CHECK checkpoint-00 3740 223412642 20437 31 128 0 ",
+        "CHECK checkpoint-01 3810 227594170 20871 31 128 0 ",
+        "CHECK checkpoint-02 3900 232970408 20304 31 128 0 ",
+        "CHECK checkpoint-03 3908 233448301 20199 31 128 0 ",
+        "CHECK checkpoint-04 3928 234643016 20188 31 128 0 ",
+        "CHECK checkpoint-05 3936 235120907 20188 31 128 0 ",
+        "CHECK checkpoint-06 3956 236315617 16966 31 128 0 ",
+        "CHECK checkpoint-07 3961 236614296 16966 31 128 0 ",
+        "CHECK checkpoint-08 3991 238406379 6545 31 128 0 ",
+        "CHECK checkpoint-09 3996 238705064 16966 31 128 0 ",
+        "CHECK checkpoint-10 4026 240497138 16966 31 128 0 ",
+        "CHECK checkpoint-11 4056 242289224 16966 31 128 0 ",
+        "CHECK checkpoint-12 4086 244081303 16966 31 128 0 ",
+        "R20 DONE",
+        "<0> "
+      ]
+    },
+    "metal-gear-punch": {
+      "machine": "msx2",
+      "mapper": "konami",
+      "region": "jp",
+      "inputs": {
+        "cart": {
+          "bytes": 131072,
+          "sha256": "58a41e4c7a067b788b7a1dc6f8f115178d61c332a3e6f7a7f9807b027e046451"
+        },
+        "sequence": {
+          "bytes": 616,
+          "sha256": "9fa14fc0c005d943f0b24c118dea85a603dc912e00cf57020704a7abaeefb61e"
+        },
+        "load_state": {
+          "bytes": 1265310,
+          "sha256": "c5e6696f9a1adcd94eb8e3e8bea0d9c8a2dbfc8fa72a3d84652987434e052d19"
+        }
+      },
+      "events": [
+        {
+          "name": "M-5",
+          "frames": 5,
+          "keys": {
+            "4": 251
+          }
+        },
+        {
+          "name": "M-15",
+          "frames": 10,
+          "keys": {
+            "4": 251
+          }
+        },
+        {
+          "name": "M-release",
+          "frames": 15
+        },
+        {
+          "name": "N-5",
+          "frames": 5,
+          "keys": {
+            "4": 247
+          }
+        },
+        {
+          "name": "N-15",
+          "frames": 10,
+          "keys": {
+            "4": 247
+          }
+        },
+        {
+          "name": "N-release",
+          "frames": 15
+        },
+        {
+          "name": "right-to-edge",
+          "frames": 210,
+          "keys": {
+            "8": 127
+          }
+        },
+        {
+          "name": "settle",
+          "frames": 30
+        }
+      ],
+      "state_and_PCM_same_and_other_process_exact": true,
+      "inputs_and_product_unchanged": true,
+      "frames": 300,
+      "artifacts": {
+        "checkpoint-00.mss": {
+          "bytes": 1265310,
+          "sha256": "292575342441fd715ad6020162df8b5a51bcf2dee381bbb801c81e97bfce8054"
+        },
+        "checkpoint-00.png": {
+          "bytes": 7471,
+          "sha256": "c3857aa3db763cb91ae821be0fc686be39a5bc70c3059351c71330aff957df0e"
+        },
+        "checkpoint-01.mss": {
+          "bytes": 1265310,
+          "sha256": "7173cc5e8b3e1e92ef87208ca4aff8937cd7b453eb3b2b8fbd22aa8bea883f3c"
+        },
+        "checkpoint-01.png": {
+          "bytes": 7471,
+          "sha256": "c3857aa3db763cb91ae821be0fc686be39a5bc70c3059351c71330aff957df0e"
+        },
+        "checkpoint-02.mss": {
+          "bytes": 1265310,
+          "sha256": "6d9fda339fcfa6997a14fb6bed51f5826cdf9c13716c6218467ada08ece20315"
+        },
+        "checkpoint-02.png": {
+          "bytes": 7473,
+          "sha256": "5314300fc5c23fbcfb761ab9902158d6414f5c26013c9295e476651bc7cdb30d"
+        },
+        "checkpoint-03.mss": {
+          "bytes": 1265310,
+          "sha256": "66fd45a9d89f04f3815c2a31d3f528caa00fcd799e39058b487241503da47307"
+        },
+        "checkpoint-03.png": {
+          "bytes": 7471,
+          "sha256": "c3857aa3db763cb91ae821be0fc686be39a5bc70c3059351c71330aff957df0e"
+        },
+        "checkpoint-04.mss": {
+          "bytes": 1265310,
+          "sha256": "97f6196f6c3c3ec3dbf7e2c2bc9d11f509538b031d3a2050a34c986f441c17be"
+        },
+        "checkpoint-04.png": {
+          "bytes": 7471,
+          "sha256": "c3857aa3db763cb91ae821be0fc686be39a5bc70c3059351c71330aff957df0e"
+        },
+        "checkpoint-05.mss": {
+          "bytes": 1265310,
+          "sha256": "cd0d6efca5664482da3891c681c6530435a1287397ca12beb8c008103f4681a5"
+        },
+        "checkpoint-05.png": {
+          "bytes": 7473,
+          "sha256": "5314300fc5c23fbcfb761ab9902158d6414f5c26013c9295e476651bc7cdb30d"
+        },
+        "checkpoint-06.mss": {
+          "bytes": 1265310,
+          "sha256": "3842a27f6708fd3596931b40d705817c63d756ce9fc498d162f5927c485d0b72"
+        },
+        "checkpoint-06.png": {
+          "bytes": 7456,
+          "sha256": "2a7bc55be375b5e8b59c668df39541300f90285021255ec1854ca8c4797759a6"
+        },
+        "checkpoint-07.mss": {
+          "bytes": 1265310,
+          "sha256": "09aa7726876975b33eabab4f0bcdead06c2289c87d8c88cbcef7d82db10535d6"
+        },
+        "checkpoint-07.png": {
+          "bytes": 7512,
+          "sha256": "afd62d72b08830f5f5df1164f691c7d427383a45e62f1d869e2047d0b9b24bb3"
+        },
+        "direct.pcm": {
+          "bytes": 480620,
+          "sha256": "669488e070887df2f7161fd5edf5301d548de77a972bf1c6cef7e07b57cc19d7"
+        },
+        "end-direct.mss": {
+          "bytes": 1265310,
+          "sha256": "09aa7726876975b33eabab4f0bcdead06c2289c87d8c88cbcef7d82db10535d6"
+        },
+        "end-process.mss": {
+          "bytes": 1265310,
+          "sha256": "09aa7726876975b33eabab4f0bcdead06c2289c87d8c88cbcef7d82db10535d6"
+        },
+        "end-restored.mss": {
+          "bytes": 1265310,
+          "sha256": "09aa7726876975b33eabab4f0bcdead06c2289c87d8c88cbcef7d82db10535d6"
+        },
+        "process.pcm": {
+          "bytes": 480620,
+          "sha256": "669488e070887df2f7161fd5edf5301d548de77a972bf1c6cef7e07b57cc19d7"
+        },
+        "restored.pcm": {
+          "bytes": 480620,
+          "sha256": "669488e070887df2f7161fd5edf5301d548de77a972bf1c6cef7e07b57cc19d7"
+        },
+        "start.mss": {
+          "bytes": 1265310,
+          "sha256": "c5e6696f9a1adcd94eb8e3e8bea0d9c8a2dbfc8fa72a3d84652987434e052d19"
+        },
+        "start.png": {
+          "bytes": 7473,
+          "sha256": "5314300fc5c23fbcfb761ab9902158d6414f5c26013c9295e476651bc7cdb30d"
+        }
+      },
+      "checkpoints": [
+        "CHECK start 5297 316421602 47439 31 128 0 ",
+        "CHECK checkpoint-00 5302 316720275 20190 31 128 0 ",
+        "CHECK checkpoint-01 5312 317317642 20215 31 128 0 ",
+        "CHECK checkpoint-02 5327 318213672 47439 31 128 0 ",
+        "CHECK checkpoint-03 5332 318512358 20206 31 128 0 ",
+        "CHECK checkpoint-04 5342 319109715 20201 31 128 0 ",
+        "CHECK checkpoint-05 5357 320005757 47439 31 128 0 ",
+        "CHECK checkpoint-06 5567 332550333 47439 31 128 0 ",
+        "CHECK checkpoint-07 5597 334342407 35853 31 128 0 ",
+        "R20 DONE",
+        "<0> "
+      ]
+    },
+    "aleste-actions": {
+      "machine": "msx2",
+      "mapper": "ascii16",
+      "region": "international",
+      "inputs": {
+        "cart": {
+          "bytes": 524288,
+          "sha256": "d24de7ced8f559be8e8d0e3874e2cea166555c3453754e6ed1bf3cb535833538"
+        },
+        "sequence": {
+          "bytes": 416,
+          "sha256": "a0a1ca3b35c21831285ea4d62c7f51de769e54a0c0734a8812bcb0b16cf86cba"
+        },
+        "load_state": {
+          "bytes": 1265310,
+          "sha256": "0000f65f532087f4003ea49b53424c5bdc11898304103a86e829152f3d0276f2"
+        }
+      },
+      "events": [
+        {
+          "name": "fire",
+          "frames": 30,
+          "joy1": 239
+        },
+        {
+          "name": "left-fire",
+          "frames": 60,
+          "joy1": 235
+        },
+        {
+          "name": "right-fire",
+          "frames": 120,
+          "joy1": 231
+        },
+        {
+          "name": "up-fire",
+          "frames": 30,
+          "joy1": 238
+        },
+        {
+          "name": "down-fire",
+          "frames": 60,
+          "joy1": 237
+        },
+        {
+          "name": "release",
+          "frames": 30
+        }
+      ],
+      "state_and_PCM_same_and_other_process_exact": true,
+      "inputs_and_product_unchanged": true,
+      "frames": 330,
+      "artifacts": {
+        "checkpoint-00.mss": {
+          "bytes": 1265310,
+          "sha256": "c3a8997034c75e422affbacc8977df04848b364d3d6ea971b7eff924370f2fd1"
+        },
+        "checkpoint-00.png": {
+          "bytes": 11466,
+          "sha256": "ff0a470982346e98f1dfcc11984585ce4898969140f29621bddfecf94581acd1"
+        },
+        "checkpoint-01.mss": {
+          "bytes": 1265310,
+          "sha256": "a0e4a53dc4c75484920785a2637c655ed7be48c87c23282b8d51d13b9084e571"
+        },
+        "checkpoint-01.png": {
+          "bytes": 11966,
+          "sha256": "f557efa76b563e0795ef62dafd57e612494c700fe453e4fa870f7209e8ec5311"
+        },
+        "checkpoint-02.mss": {
+          "bytes": 1265310,
+          "sha256": "d8f10d8f8b2b8a761104bb9bf35d92e9170ad33337c1d09feb694fdbc180347e"
+        },
+        "checkpoint-02.png": {
+          "bytes": 11349,
+          "sha256": "50fc200a073cf814cc548a25aad24f74ec6e1f6a2e499c19eabce309c6dffd10"
+        },
+        "checkpoint-03.mss": {
+          "bytes": 1265310,
+          "sha256": "0d8d8e84bd454cbf439706f37e4282e4b56e96096dd5efef4fd55f2f73f24f54"
+        },
+        "checkpoint-03.png": {
+          "bytes": 11454,
+          "sha256": "e876b41e0736d8f302b73b87ee2b4fae3b81491578414c5817925929d1ce2ad1"
+        },
+        "checkpoint-04.mss": {
+          "bytes": 1265310,
+          "sha256": "89aca5717e06762957c4f76e0d41af14259ec9d8c5ed3461355752d2f3571e79"
+        },
+        "checkpoint-04.png": {
+          "bytes": 11877,
+          "sha256": "8c25d938962944c4ef9e963e1a8d9ca7b223eb1b72c28b719e8d231ad1cd02f2"
+        },
+        "checkpoint-05.mss": {
+          "bytes": 1265310,
+          "sha256": "62476ec6617dd81b70cae3d3dfece080deb03a2282796a6c4bf0081733d2bcb9"
+        },
+        "checkpoint-05.png": {
+          "bytes": 11624,
+          "sha256": "dda92784451b9e350f653fb14540bc9fabbe68ac8645466d15f846c20403fff8"
+        },
+        "direct.pcm": {
+          "bytes": 528680,
+          "sha256": "91dda16e9635d5a9322d44b73569c168d26683425f968588ed93a5bdda283dde"
+        },
+        "end-direct.mss": {
+          "bytes": 1265310,
+          "sha256": "62476ec6617dd81b70cae3d3dfece080deb03a2282796a6c4bf0081733d2bcb9"
+        },
+        "end-process.mss": {
+          "bytes": 1265310,
+          "sha256": "62476ec6617dd81b70cae3d3dfece080deb03a2282796a6c4bf0081733d2bcb9"
+        },
+        "end-restored.mss": {
+          "bytes": 1265310,
+          "sha256": "62476ec6617dd81b70cae3d3dfece080deb03a2282796a6c4bf0081733d2bcb9"
+        },
+        "process.pcm": {
+          "bytes": 528680,
+          "sha256": "91dda16e9635d5a9322d44b73569c168d26683425f968588ed93a5bdda283dde"
+        },
+        "restored.pcm": {
+          "bytes": 528680,
+          "sha256": "91dda16e9635d5a9322d44b73569c168d26683425f968588ed93a5bdda283dde"
+        },
+        "start.mss": {
+          "bytes": 1265310,
+          "sha256": "0000f65f532087f4003ea49b53424c5bdc11898304103a86e829152f3d0276f2"
+        },
+        "start.png": {
+          "bytes": 11546,
+          "sha256": "a26fb88b38fb9810065d7f11ace75e23c0e29a5b940cf8c412936c237e92b00f"
+        }
+      },
+      "checkpoints": [
+        "CHECK start 7930 473706480 34354 63 128 0 ",
+        "CHECK checkpoint-00 7960 475498574 42735 63 128 0 ",
+        "CHECK checkpoint-01 8020 479082720 19786 63 128 0 ",
+        "CHECK checkpoint-02 8140 486251043 19261 63 128 0 ",
+        "CHECK checkpoint-03 8170 488043121 19290 63 128 0 ",
+        "CHECK checkpoint-04 8230 491627283 34340 63 128 0 ",
+        "CHECK checkpoint-05 8260 493419367 34357 63 128 0 ",
+        "R20 DONE",
+        "<0> "
+      ]
+    },
+    "relics-body-actions": {
+      "machine": "msx2",
+      "mapper": "ascii8",
+      "region": "jp",
+      "inputs": {
+        "cart": {
+          "bytes": 262144,
+          "sha256": "a1980b8bc2d65b21c05884464c6af908f35ca42fc45ab49610c4574589f99a95"
+        },
+        "sequence": {
+          "bytes": 720,
+          "sha256": "3912c52976a5b6fbf1d8c69b582e691923fe2e283473a4501f8f76d9b8f62273"
+        },
+        "load_state": {
+          "bytes": 1265310,
+          "sha256": "a5d26bf497c12ed68748076952dcc1f5c7bc2ab14905f08ee8792e37ed82a9da"
+        }
+      },
+      "events": [
+        {
+          "name": "Z-held",
+          "frames": 8,
+          "keys": {
+            "5": 127
+          }
+        },
+        {
+          "name": "Z-release-4",
+          "frames": 4
+        },
+        {
+          "name": "Z-release-12",
+          "frames": 8
+        },
+        {
+          "name": "land",
+          "frames": 20
+        },
+        {
+          "name": "X-held",
+          "frames": 8,
+          "keys": {
+            "5": 223
+          }
+        },
+        {
+          "name": "X-release",
+          "frames": 12
+        },
+        {
+          "name": "Space-held",
+          "frames": 8,
+          "keys": {
+            "8": 254
+          }
+        },
+        {
+          "name": "Space-release",
+          "frames": 12
+        },
+        {
+          "name": "Right-and-Z",
+          "frames": 12,
+          "keys": {
+            "8": 127,
+            "5": 127
+          }
+        },
+        {
+          "name": "release",
+          "frames": 24
+        }
+      ],
+      "state_and_PCM_same_and_other_process_exact": true,
+      "inputs_and_product_unchanged": true,
+      "frames": 116,
+      "artifacts": {
+        "checkpoint-00.mss": {
+          "bytes": 1265310,
+          "sha256": "fc00fa38df8e8290dde654de1b4d82afa1673edb025954b91f2942801e8a1602"
+        },
+        "checkpoint-00.png": {
+          "bytes": 6110,
+          "sha256": "947fbb28cd79a959196cb2de79f8aacb61057faa18322cec31baebdcf398312f"
+        },
+        "checkpoint-01.mss": {
+          "bytes": 1265310,
+          "sha256": "d0a5792a33df44fb70c179fe690287b0d310b22a5c15129aaf29c67367fb6782"
+        },
+        "checkpoint-01.png": {
+          "bytes": 6110,
+          "sha256": "947fbb28cd79a959196cb2de79f8aacb61057faa18322cec31baebdcf398312f"
+        },
+        "checkpoint-02.mss": {
+          "bytes": 1265310,
+          "sha256": "fa09ea3ddc5b797e081019c189ec3eeb12df12a35f398dfc2245426a27b775c5"
+        },
+        "checkpoint-02.png": {
+          "bytes": 6103,
+          "sha256": "bfd4bb18701b551501ae3ba74b77ab0927babe4298f0003142c69c02a7378060"
+        },
+        "checkpoint-03.mss": {
+          "bytes": 1265310,
+          "sha256": "56453e51ee9dfa1d42bac01f9d56d5e707b0c164e55a68591192aa394e7b1dc2"
+        },
+        "checkpoint-03.png": {
+          "bytes": 6296,
+          "sha256": "8415fa49f0239a8b14517e94e6d9403e2d3b1bfc9bf5c64d8787a413d9ed5313"
+        },
+        "checkpoint-04.mss": {
+          "bytes": 1265310,
+          "sha256": "cb45e7738c14ff35f807ddb31eb301eb579e573664ec774f16868da815aee4de"
+        },
+        "checkpoint-04.png": {
+          "bytes": 6296,
+          "sha256": "8415fa49f0239a8b14517e94e6d9403e2d3b1bfc9bf5c64d8787a413d9ed5313"
+        },
+        "checkpoint-05.mss": {
+          "bytes": 1265310,
+          "sha256": "e89e6899d3c96c92f0e2b1847ec3b894ebb77b8a0b6205a3987918d4ddf9900a"
+        },
+        "checkpoint-05.png": {
+          "bytes": 6299,
+          "sha256": "e236b5c10e0ded3e83210e275150d028007434eefca714f4036b80e4c76a8881"
+        },
+        "checkpoint-06.mss": {
+          "bytes": 1265310,
+          "sha256": "86d2f4d332ce49c66b216f24482d781532be06dce89be22cfcc68b06e1303cb0"
+        },
+        "checkpoint-06.png": {
+          "bytes": 6299,
+          "sha256": "e236b5c10e0ded3e83210e275150d028007434eefca714f4036b80e4c76a8881"
+        },
+        "checkpoint-07.mss": {
+          "bytes": 1265310,
+          "sha256": "ccc44285be2557c6374d41b3ae9491ff88e11175b57c96f716b6c00839ab12f4"
+        },
+        "checkpoint-07.png": {
+          "bytes": 6296,
+          "sha256": "8415fa49f0239a8b14517e94e6d9403e2d3b1bfc9bf5c64d8787a413d9ed5313"
+        },
+        "checkpoint-08.mss": {
+          "bytes": 1265310,
+          "sha256": "2bda2321298090f33998cd382b455610ba85b1dcec416f42651a4219bb287e31"
+        },
+        "checkpoint-08.png": {
+          "bytes": 6300,
+          "sha256": "5dc7f92195e321692645a70a474d20ad488a83d4d05cd5b479cd9f7ea4b6c8c2"
+        },
+        "checkpoint-09.mss": {
+          "bytes": 1265310,
+          "sha256": "ff55e8afc21667587dc94538a6956e220aadc7e19afa6a2487233281284a76fc"
+        },
+        "checkpoint-09.png": {
+          "bytes": 6110,
+          "sha256": "54d5fcda29b2f898be35cf57588e018e67d42aaada6d65ea80dfe17d79234d3a"
+        },
+        "direct.pcm": {
+          "bytes": 185838,
+          "sha256": "fbc5f70a332573e6ebd227c4f1a32e555b3daf7acb45a2a2f6644c7be1474242"
+        },
+        "end-direct.mss": {
+          "bytes": 1265310,
+          "sha256": "ff55e8afc21667587dc94538a6956e220aadc7e19afa6a2487233281284a76fc"
+        },
+        "end-process.mss": {
+          "bytes": 1265310,
+          "sha256": "ff55e8afc21667587dc94538a6956e220aadc7e19afa6a2487233281284a76fc"
+        },
+        "end-restored.mss": {
+          "bytes": 1265310,
+          "sha256": "ff55e8afc21667587dc94538a6956e220aadc7e19afa6a2487233281284a76fc"
+        },
+        "process.pcm": {
+          "bytes": 185838,
+          "sha256": "fbc5f70a332573e6ebd227c4f1a32e555b3daf7acb45a2a2f6644c7be1474242"
+        },
+        "restored.pcm": {
+          "bytes": 185838,
+          "sha256": "fbc5f70a332573e6ebd227c4f1a32e555b3daf7acb45a2a2f6644c7be1474242"
+        },
+        "start.mss": {
+          "bytes": 1265310,
+          "sha256": "7d6ac5fc9a6289a5f2d7fa8e5381cfad4ca35991f549652531e93f765da49dab"
+        },
+        "start.png": {
+          "bytes": 6108,
+          "sha256": "e477438da46e82f0d78141797adedc19e3566b0bbe60f84a85333b73dbcb6536"
+        }
+      },
+      "checkpoints": [
+        "CHECK start 7800 465940800 33960 31 0 0 ",
+        "CHECK checkpoint-00 7808 466418690 38864 31 0 0 ",
+        "CHECK checkpoint-01 7812 466657632 16941 31 0 0 ",
+        "CHECK checkpoint-02 7820 467135521 16930 31 0 0 ",
+        "CHECK checkpoint-03 7840 468330245 16939 31 0 0 ",
+        "CHECK checkpoint-04 7848 468808133 16919 31 0 0 ",
+        "CHECK checkpoint-05 7860 469524973 33573 31 0 0 ",
+        "CHECK checkpoint-06 7868 470002849 18961 31 0 0 ",
+        "CHECK checkpoint-07 7880 470719684 38608 31 0 0 ",
+        "CHECK checkpoint-08 7892 471436520 16918 31 0 0 ",
+        "CHECK checkpoint-09 7916 472870182 18688 31 0 0 ",
+        "R20 DONE",
+        "<0> "
+      ]
+    },
+    "jailbreak-actions": {
+      "machine": "msx2",
+      "mapper": "konami",
+      "region": "international",
+      "inputs": {
+        "cart": {
+          "bytes": 262144,
+          "sha256": "0ae6eec14b49ef5b10b141a174a073af7dbc76b2674f48d530199e5e6a02d8f6"
+        },
+        "sequence": {
+          "bytes": 607,
+          "sha256": "53515084006849369d56f493f14081ec517725f6ea569d10c5de314b56dabe84"
+        },
+        "load_state": {
+          "bytes": 1265310,
+          "sha256": "1b111ea9bc3392e22ba1ddc78fb6b89023492d032f13edb7b0548351f52ca810"
+        }
+      },
+      "events": [
+        {
+          "name": "up",
+          "frames": 60,
+          "keys": {
+            "8": 223
+          }
+        },
+        {
+          "name": "left-up",
+          "frames": 60,
+          "keys": {
+            "8": 207
+          }
+        },
+        {
+          "name": "left-up-hold",
+          "frames": 60,
+          "keys": {
+            "8": 207
+          }
+        },
+        {
+          "name": "right-up",
+          "frames": 60,
+          "keys": {
+            "8": 95
+          }
+        },
+        {
+          "name": "down",
+          "frames": 60,
+          "keys": {
+            "8": 191
+          }
+        },
+        {
+          "name": "up-hold",
+          "frames": 120,
+          "keys": {
+            "8": 223
+          }
+        },
+        {
+          "name": "release",
+          "frames": 180
+        }
+      ],
+      "state_and_PCM_same_and_other_process_exact": true,
+      "inputs_and_product_unchanged": true,
+      "frames": 600,
+      "artifacts": {
+        "checkpoint-00.mss": {
+          "bytes": 1265310,
+          "sha256": "41e2d50a10c965e92effbc25017d6581ccb3efd2bd5def496bf642fe31a37022"
+        },
+        "checkpoint-00.png": {
+          "bytes": 11107,
+          "sha256": "cd54608994290f6de71fff941f971da2ca3e63675cf7568f98065bf11c663389"
+        },
+        "checkpoint-01.mss": {
+          "bytes": 1265310,
+          "sha256": "bc9d42afb9de94a8ba67fbd35352fd9463d39e216d6f3bb616063d6a5d18c46a"
+        },
+        "checkpoint-01.png": {
+          "bytes": 11185,
+          "sha256": "3f26252cb55d2538823d12e54d351c29813a8ff84b9c3b03522a27e238835623"
+        },
+        "checkpoint-02.mss": {
+          "bytes": 1265310,
+          "sha256": "293e76d1e6dc9a724b563c00e547ab45793407ac062580e8f614995cbd7eef1f"
+        },
+        "checkpoint-02.png": {
+          "bytes": 10613,
+          "sha256": "aa4c1f2090e7629453c6e7e7f573b2788daa4c09e19023e7cfd2ec7e0fcba7f4"
+        },
+        "checkpoint-03.mss": {
+          "bytes": 1265310,
+          "sha256": "657dbe931b656b154f06f01a070f9004c816751b405bde31924b0b1f3d15935a"
+        },
+        "checkpoint-03.png": {
+          "bytes": 10775,
+          "sha256": "518db69882a8fb8481ba78ca33c47bb938f6d93f2495549fccd93a7d0555ca9b"
+        },
+        "checkpoint-04.mss": {
+          "bytes": 1265310,
+          "sha256": "1634ba5d2bb816cf16af6946ba23bb5117f7a7f980913412e979de744b9f1bd2"
+        },
+        "checkpoint-04.png": {
+          "bytes": 10753,
+          "sha256": "492256fd09d7b696f2a2149b7bcd58919d5398f839d8e38f230e3a11b200ee3f"
+        },
+        "checkpoint-05.mss": {
+          "bytes": 1265310,
+          "sha256": "7ee22b34bc225ecf42049895738971c3d5698d54a6dc65961d344b47b738055d"
+        },
+        "checkpoint-05.png": {
+          "bytes": 10755,
+          "sha256": "73fb398b6b095c028a96a316b0c44216d04cea634f13d385de7b1a17a820598a"
+        },
+        "checkpoint-06.mss": {
+          "bytes": 1265310,
+          "sha256": "cbf600d45dce2919b0e0a4c5df6e202c63b01af647757188e82ab8181b3e7403"
+        },
+        "checkpoint-06.png": {
+          "bytes": 10765,
+          "sha256": "c3c917e9176cce18e6a9074d3bd6da48d8e38b8551564d820025efdd775cd824"
+        },
+        "direct.pcm": {
+          "bytes": 1148350,
+          "sha256": "9ae65c93eb03919d21a8d5dde2693f79f4827e84d322f076eaa1e9bf17a77f9b"
+        },
+        "end-direct.mss": {
+          "bytes": 1265310,
+          "sha256": "cbf600d45dce2919b0e0a4c5df6e202c63b01af647757188e82ab8181b3e7403"
+        },
+        "end-process.mss": {
+          "bytes": 1265310,
+          "sha256": "cbf600d45dce2919b0e0a4c5df6e202c63b01af647757188e82ab8181b3e7403"
+        },
+        "end-restored.mss": {
+          "bytes": 1265310,
+          "sha256": "cbf600d45dce2919b0e0a4c5df6e202c63b01af647757188e82ab8181b3e7403"
+        },
+        "process.pcm": {
+          "bytes": 1148350,
+          "sha256": "9ae65c93eb03919d21a8d5dde2693f79f4827e84d322f076eaa1e9bf17a77f9b"
+        },
+        "restored.pcm": {
+          "bytes": 1148350,
+          "sha256": "9ae65c93eb03919d21a8d5dde2693f79f4827e84d322f076eaa1e9bf17a77f9b"
+        },
+        "start.mss": {
+          "bytes": 1265310,
+          "sha256": "1b111ea9bc3392e22ba1ddc78fb6b89023492d032f13edb7b0548351f52ca810"
+        },
+        "start.png": {
+          "bytes": 11258,
+          "sha256": "3a79b64890817e83c9568b8a8ed7e7ea51894af43e168d71c18eba68c7a69e6b"
+        }
+      },
+      "checkpoints": [
+        "CHECK start 3873 231735786 17232 31 130 0 ",
+        "CHECK checkpoint-00 3933 236017629 17232 31 130 0 ",
+        "CHECK checkpoint-01 3993 240299461 17234 31 130 0 ",
+        "CHECK checkpoint-02 4053 244581300 17235 31 130 0 ",
+        "CHECK checkpoint-03 4113 248863150 17232 31 130 0 ",
+        "CHECK checkpoint-04 4173 253144984 17234 31 130 0 ",
+        "CHECK checkpoint-05 4293 261708665 17234 31 130 0 ",
+        "CHECK checkpoint-06 4473 274554186 17234 31 130 0 ",
+        "R20 DONE",
+        "<0> "
+      ]
+    },
+    "rtype-actions": {
+      "machine": "msx2+",
+      "mapper": "ascii16",
+      "region": "international",
+      "inputs": {
+        "cart": {
+          "bytes": 524288,
+          "sha256": "ed11ebf70efe32a6648fef748aa872da79b029671e9ff4d910866a7bd9846b4c"
+        },
+        "sequence": {
+          "bytes": 780,
+          "sha256": "2cc98e83e0caa28f86d3e7eb93fe16c61c35c199b0e5035c89a8fa5c8fad5482"
+        },
+        "load_state": {
+          "bytes": 1265310,
+          "sha256": "8c59c61243edc7842cc31deea1ff655756c2a5d44e0f347bf917e7efff0855a3"
+        }
+      },
+      "events": [
+        {
+          "name": "charge-space",
+          "frames": 90,
+          "keys": {
+            "8": 254
+          }
+        },
+        {
+          "name": "release-4",
+          "frames": 4
+        },
+        {
+          "name": "release-12",
+          "frames": 8
+        },
+        {
+          "name": "up",
+          "frames": 24,
+          "keys": {
+            "8": 223
+          }
+        },
+        {
+          "name": "down",
+          "frames": 48,
+          "keys": {
+            "8": 191
+          }
+        },
+        {
+          "name": "left",
+          "frames": 24,
+          "keys": {
+            "8": 239
+          }
+        },
+        {
+          "name": "right",
+          "frames": 48,
+          "keys": {
+            "8": 127
+          }
+        },
+        {
+          "name": "fire",
+          "frames": 10,
+          "keys": {
+            "8": 254
+          }
+        },
+        {
+          "name": "release",
+          "frames": 30
+        },
+        {
+          "name": "right-fire",
+          "frames": 60,
+          "joy1": 231
+        }
+      ],
+      "state_and_PCM_same_and_other_process_exact": true,
+      "inputs_and_product_unchanged": true,
+      "frames": 346,
+      "artifacts": {
+        "checkpoint-00.mss": {
+          "bytes": 1265310,
+          "sha256": "6856b955cbbacfd1d3e09fab5a49bddda7bb03dcf84ce4c05e07b2d25febfc7f"
+        },
+        "checkpoint-00.png": {
+          "bytes": 3287,
+          "sha256": "33dc36fc36639a06186aa0dc6458659b894ded317b793ed56a4361d2d8c49098"
+        },
+        "checkpoint-01.mss": {
+          "bytes": 1265310,
+          "sha256": "6c9e1136f7a7350af74aebdec9fd21d318881215014525a52101252786e4800e"
+        },
+        "checkpoint-01.png": {
+          "bytes": 3180,
+          "sha256": "ffc62b52121249e38e2b12640a96cc53b8456ed194813df463993188a19b4afd"
+        },
+        "checkpoint-02.mss": {
+          "bytes": 1265310,
+          "sha256": "638caa46dc7bc5a963f1964e2a573c8f48af1981651cd1f1c66e36dec9fe4f7c"
+        },
+        "checkpoint-02.png": {
+          "bytes": 2744,
+          "sha256": "2a7fca1994fa050363a73cc062855c5b38c1d18388c31f0b0bc57a47c29d9963"
+        },
+        "checkpoint-03.mss": {
+          "bytes": 1265310,
+          "sha256": "b867ba092a8a404c082c1fa71e425e251899c0da6e5d1ec53430b8ed74ff397f"
+        },
+        "checkpoint-03.png": {
+          "bytes": 2757,
+          "sha256": "8a952e8a0c4473cdad49dfbe86be99be72874eaea1043d5937f3fc8a3ca25502"
+        },
+        "checkpoint-04.mss": {
+          "bytes": 1265310,
+          "sha256": "205b7a33b5245c9664b628747e8d72129b4d07a8b7a48d5892f94852643750d3"
+        },
+        "checkpoint-04.png": {
+          "bytes": 2701,
+          "sha256": "71d6dfd4c9f5f7ed4b96dfab6824f0594eee4c49f501d31d4dfa37c9ceecb2f0"
+        },
+        "checkpoint-05.mss": {
+          "bytes": 1265310,
+          "sha256": "2534015d14080fbcd5535a998179a9a32081dc290ee8c4ca808a30a6f72caba2"
+        },
+        "checkpoint-05.png": {
+          "bytes": 3159,
+          "sha256": "aba4bb2475f67cf3643cb04084c2b460d3586e9924dcc7b48f883d8b7eb7143c"
+        },
+        "checkpoint-06.mss": {
+          "bytes": 1265310,
+          "sha256": "c4ea7f2b18dea74438630d15470bfa735615946e5b37be59f7276912846d25af"
+        },
+        "checkpoint-06.png": {
+          "bytes": 3210,
+          "sha256": "9cdeefe63ab6ca96e5e96115cc6e8cf23ef377ad42c0cb71bdea2c2b6563e5a9"
+        },
+        "checkpoint-07.mss": {
+          "bytes": 1265310,
+          "sha256": "c1650bd588d274731f017ce6d75fb66db7ff4cf4d4b45bdad0d9786d5b899c63"
+        },
+        "checkpoint-07.png": {
+          "bytes": 3180,
+          "sha256": "d2d1da076f8e4ad0987e94c14563442aabbc94f5e601f323cc479ab7f26edf43"
+        },
+        "checkpoint-08.mss": {
+          "bytes": 1265310,
+          "sha256": "16c34954f616a987fd2292e30180e6dc58c3ff4264dec3dffd1b20652d0bea06"
+        },
+        "checkpoint-08.png": {
+          "bytes": 3765,
+          "sha256": "83486ada3696465f267ae004ff80fc066324b6781bbf450dfbf95db92244fbc4"
+        },
+        "checkpoint-09.mss": {
+          "bytes": 1265310,
+          "sha256": "0854daa8547a6306a222af368e31cf9b21d5609a05d546a17634f8edf0a68f07"
+        },
+        "checkpoint-09.png": {
+          "bytes": 3550,
+          "sha256": "e0af1796048337e752dc508293c15371456b1be72f8c447321b28cb97d38fb32"
+        },
+        "direct.pcm": {
+          "bytes": 554314,
+          "sha256": "b3f09350b75350c43463e706b4582af3b12e8764d1c7ea02ad8e421bd9971c67"
+        },
+        "end-direct.mss": {
+          "bytes": 1265310,
+          "sha256": "0854daa8547a6306a222af368e31cf9b21d5609a05d546a17634f8edf0a68f07"
+        },
+        "end-process.mss": {
+          "bytes": 1265310,
+          "sha256": "0854daa8547a6306a222af368e31cf9b21d5609a05d546a17634f8edf0a68f07"
+        },
+        "end-restored.mss": {
+          "bytes": 1265310,
+          "sha256": "0854daa8547a6306a222af368e31cf9b21d5609a05d546a17634f8edf0a68f07"
+        },
+        "process.pcm": {
+          "bytes": 554314,
+          "sha256": "b3f09350b75350c43463e706b4582af3b12e8764d1c7ea02ad8e421bd9971c67"
+        },
+        "restored.pcm": {
+          "bytes": 554314,
+          "sha256": "b3f09350b75350c43463e706b4582af3b12e8764d1c7ea02ad8e421bd9971c67"
+        },
+        "start.mss": {
+          "bytes": 1265310,
+          "sha256": "8c59c61243edc7842cc31deea1ff655756c2a5d44e0f347bf917e7efff0855a3"
+        },
+        "start.png": {
+          "bytes": 3186,
+          "sha256": "0f39e4e975739815fd36303e399e92846229e4f2c73218277050af220325b0b0"
+        }
+      },
+      "checkpoints": [
+        "CHECK start 3990 238346643 62135 6 0 0 ",
+        "CHECK checkpoint-00 4080 243722880 62135 6 0 0 ",
+        "CHECK checkpoint-01 4084 243961828 62135 6 0 0 ",
+        "CHECK checkpoint-02 4092 244439713 62135 6 0 0 ",
+        "CHECK checkpoint-03 4116 245873377 62135 6 0 0 ",
+        "CHECK checkpoint-04 4164 248740705 62135 6 0 0 ",
+        "CHECK checkpoint-05 4188 250174369 62135 6 0 0 ",
+        "CHECK checkpoint-06 4236 253041697 62135 6 0 0 ",
+        "CHECK checkpoint-07 4246 253639059 18772 6 0 0 ",
+        "CHECK checkpoint-08 4276 255431149 17274 6 0 0 ",
+        "CHECK checkpoint-09 4336 259015298 16905 6 0 0 ",
+        "R20 DONE",
+        "<0> "
+      ]
+    },
+    "rtype-start-again": {
+      "machine": "msx2+",
+      "mapper": "ascii16",
+      "region": "international",
+      "inputs": {
+        "cart": {
+          "bytes": 524288,
+          "sha256": "ed11ebf70efe32a6648fef748aa872da79b029671e9ff4d910866a7bd9846b4c"
+        },
+        "sequence": {
+          "bytes": 352,
+          "sha256": "ca35f24697e7c438bbc76d0e7de7c188f4ba69379ccfab022f66507758b4ee22"
+        },
+        "load_state": {
+          "bytes": 1265310,
+          "sha256": "7969a4de6ca4b8d8f1c724c0746c98d848a922afa212cb36876723a4f47b5b43"
+        }
+      },
+      "events": [
+        {
+          "name": "space-start",
+          "frames": 30,
+          "keys": {
+            "8": 254
+          }
+        },
+        {
+          "name": "release-60",
+          "frames": 60
+        },
+        {
+          "name": "up-fire",
+          "frames": 30,
+          "joy1": 238
+        },
+        {
+          "name": "down-fire",
+          "frames": 30,
+          "joy1": 237
+        },
+        {
+          "name": "release",
+          "frames": 10
+        }
+      ],
+      "state_and_PCM_same_and_other_process_exact": true,
+      "inputs_and_product_unchanged": true,
+      "frames": 160,
+      "artifacts": {
+        "checkpoint-00.mss": {
+          "bytes": 1265310,
+          "sha256": "6d442c5e1394b4b25fc0c2ec5e8701cce6f6f6f504880cc13f0ad7418f7e209d"
+        },
+        "checkpoint-00.png": {
+          "bytes": 395,
+          "sha256": "1f24a58ce87852b5485e13ec42131ee6235b8821986dcc84a28810c97a90dd1c"
+        },
+        "checkpoint-01.mss": {
+          "bytes": 1265310,
+          "sha256": "51d58c90b3bc18577e33cc80b835c90bfb0cc4699bb1dbe3b5414b1d747bde31"
+        },
+        "checkpoint-01.png": {
+          "bytes": 2979,
+          "sha256": "4f8c8632a7e9be6d4d2629cd30a30ec95d454ff7a1c9c3e93450b79a77760c3c"
+        },
+        "checkpoint-02.mss": {
+          "bytes": 1265310,
+          "sha256": "76c3d700d8eadcb49375e6f4ade955eeba6184c09eba580401ff7f8c0840849b"
+        },
+        "checkpoint-02.png": {
+          "bytes": 2929,
+          "sha256": "b92aa7ab680f75b83ff77324a51096aae0535e56a59fc3bc625e712ffff5a55f"
+        },
+        "checkpoint-03.mss": {
+          "bytes": 1265310,
+          "sha256": "2e064fd026151785c3cc1ad716678fcf895c979e30ad47311dc07497448d13fb"
+        },
+        "checkpoint-03.png": {
+          "bytes": 2834,
+          "sha256": "36329c206b43ac280fbd6012270c674630fdaf54831cfbbbf9012d3dd51b2e67"
+        },
+        "checkpoint-04.mss": {
+          "bytes": 1265310,
+          "sha256": "5f686778468221b0d50eac0f7e9c922cdcaa3cd25943ad2ce35f7b844332afd2"
+        },
+        "checkpoint-04.png": {
+          "bytes": 2836,
+          "sha256": "55b5c0f23f15cc90bd722365e72a33e2741b658bdaf3edc0c813e4f98231dc50"
+        },
+        "direct.pcm": {
+          "bytes": 256330,
+          "sha256": "ec14b92ee023db2f599a703c716d3e5467faa8e4b9ab2e3f26d21e1d1366b77b"
+        },
+        "end-direct.mss": {
+          "bytes": 1265310,
+          "sha256": "5f686778468221b0d50eac0f7e9c922cdcaa3cd25943ad2ce35f7b844332afd2"
+        },
+        "end-process.mss": {
+          "bytes": 1265310,
+          "sha256": "5f686778468221b0d50eac0f7e9c922cdcaa3cd25943ad2ce35f7b844332afd2"
+        },
+        "end-restored.mss": {
+          "bytes": 1265310,
+          "sha256": "5f686778468221b0d50eac0f7e9c922cdcaa3cd25943ad2ce35f7b844332afd2"
+        },
+        "process.pcm": {
+          "bytes": 256330,
+          "sha256": "ec14b92ee023db2f599a703c716d3e5467faa8e4b9ab2e3f26d21e1d1366b77b"
+        },
+        "restored.pcm": {
+          "bytes": 256330,
+          "sha256": "ec14b92ee023db2f599a703c716d3e5467faa8e4b9ab2e3f26d21e1d1366b77b"
+        },
+        "start.mss": {
+          "bytes": 1265310,
+          "sha256": "7969a4de6ca4b8d8f1c724c0746c98d848a922afa212cb36876723a4f47b5b43"
+        },
+        "start.png": {
+          "bytes": 3087,
+          "sha256": "49abede1a45984015b8cce11846eba550f4e2c139ef515ad8f1b4d72f648f211"
+        }
+      },
+      "checkpoints": [
+        "CHECK start 1630 97369684 6065 6 0 0 ",
+        "CHECK checkpoint-00 1660 99161765 19656 6 0 0 ",
+        "CHECK checkpoint-01 1720 102745925 22656 6 0 0 ",
+        "CHECK checkpoint-02 1750 104538001 22653 6 0 0 ",
+        "CHECK checkpoint-03 1780 106330081 22656 6 0 0 ",
+        "CHECK checkpoint-04 1790 106927441 22657 6 0 0 ",
+        "R20 DONE",
+        "<0> "
+      ]
+    },
+    "rtype-fresh-actions": {
+      "machine": "msx2+",
+      "mapper": "ascii16",
+      "region": "international",
+      "inputs": {
+        "cart": {
+          "bytes": 524288,
+          "sha256": "ed11ebf70efe32a6648fef748aa872da79b029671e9ff4d910866a7bd9846b4c"
+        },
+        "sequence": {
+          "bytes": 551,
+          "sha256": "81a34107e19105c5f0e17586ce610a069f9b7cbc1527df239bd18f6b5ee21f65"
+        },
+        "load_state": {
+          "bytes": 1265310,
+          "sha256": "5f686778468221b0d50eac0f7e9c922cdcaa3cd25943ad2ce35f7b844332afd2"
+        }
+      },
+      "events": [
+        {
+          "name": "up-fire",
+          "frames": 30,
+          "joy1": 238
+        },
+        {
+          "name": "down-fire",
+          "frames": 30,
+          "joy1": 237
+        },
+        {
+          "name": "charge",
+          "frames": 30,
+          "keys": {
+            "8": 254
+          }
+        },
+        {
+          "name": "release-beam",
+          "frames": 4
+        },
+        {
+          "name": "beam-travel",
+          "frames": 8
+        },
+        {
+          "name": "right-fire",
+          "frames": 30,
+          "joy1": 231
+        },
+        {
+          "name": "left-fire",
+          "frames": 30,
+          "joy1": 235
+        },
+        {
+          "name": "release",
+          "frames": 30
+        }
+      ],
+      "state_and_PCM_same_and_other_process_exact": true,
+      "inputs_and_product_unchanged": true,
+      "frames": 192,
+      "artifacts": {
+        "checkpoint-00.mss": {
+          "bytes": 1265310,
+          "sha256": "fac315fd5cbd62b4ad712e4de37684cbb78c2d513e1da8ed8c5ad5c41f94737f"
+        },
+        "checkpoint-00.png": {
+          "bytes": 2834,
+          "sha256": "a445939dee976e8073cafd946d796918d92117fb971d183f0ab0bf52443c35ad"
+        },
+        "checkpoint-01.mss": {
+          "bytes": 1265310,
+          "sha256": "61497466ad0c7e49aecfebe07271cbe7890040299ad6e55bd7fdd6ad15aa9829"
+        },
+        "checkpoint-01.png": {
+          "bytes": 2839,
+          "sha256": "3dddc8fbe5ce328315137490d77e553a08baa68eb2bc214495591014003c18e7"
+        },
+        "checkpoint-02.mss": {
+          "bytes": 1265310,
+          "sha256": "272df3707d3654dbc7f9598223aae84a37b3747e506e66722d10785acb7c6cdd"
+        },
+        "checkpoint-02.png": {
+          "bytes": 2835,
+          "sha256": "7761cd4ca3a8ac74a59d6ec818939f97be0b4cdbe714d4f59d269f74fb767b03"
+        },
+        "checkpoint-03.mss": {
+          "bytes": 1265310,
+          "sha256": "45965ccc52da4f3892438a84efea16d7e6dca830f0590f1c365ae7e8a093267a"
+        },
+        "checkpoint-03.png": {
+          "bytes": 2841,
+          "sha256": "a42df15c6a28e9d1c975d268181c0e678cf29951fd162d1764443a492f7b2a6f"
+        },
+        "checkpoint-04.mss": {
+          "bytes": 1265310,
+          "sha256": "1a4b10126673f4734909c19aaa62da1e87a6604dd1f6c6f08ddba6700bdbbec6"
+        },
+        "checkpoint-04.png": {
+          "bytes": 2837,
+          "sha256": "3411478e47d06ff03c725714dc3d3bc5fdecae6384b9a7ae3fc10117f3773443"
+        },
+        "checkpoint-05.mss": {
+          "bytes": 1265310,
+          "sha256": "8bcd95f69b312fbbfcca3c4066bd42e04b3b36fd199d3c16371a2c9d11ea88c4"
+        },
+        "checkpoint-05.png": {
+          "bytes": 2795,
+          "sha256": "677dbfd926956790294ac96188f852d081195a520b9e754abf05229bc7528462"
+        },
+        "checkpoint-06.mss": {
+          "bytes": 1265310,
+          "sha256": "32d4c81283c2465e7756552cbffa8dbcda40f411eb4c8bebffa536dc9831dc2f"
+        },
+        "checkpoint-06.png": {
+          "bytes": 2771,
+          "sha256": "1d45cae4b9e56f40647dd997dfbb9b5d514bbe5b5d6fddd684d58bfb929faf0b"
+        },
+        "checkpoint-07.mss": {
+          "bytes": 1265310,
+          "sha256": "c6901e1520e75f6c85cbf6effe5f0e4f43ff9119ffc224d910aec53546081f8d"
+        },
+        "checkpoint-07.png": {
+          "bytes": 2740,
+          "sha256": "e465860e72e6ae34fb6586501e336d53562e5d26fb550300f83cffe170f5584f"
+        },
+        "direct.pcm": {
+          "bytes": 307596,
+          "sha256": "4692dedadb012f445e2d65db534570e371ddbdbbb45baeefe03f8b2d50d7fdf3"
+        },
+        "end-direct.mss": {
+          "bytes": 1265310,
+          "sha256": "c6901e1520e75f6c85cbf6effe5f0e4f43ff9119ffc224d910aec53546081f8d"
+        },
+        "end-process.mss": {
+          "bytes": 1265310,
+          "sha256": "c6901e1520e75f6c85cbf6effe5f0e4f43ff9119ffc224d910aec53546081f8d"
+        },
+        "end-restored.mss": {
+          "bytes": 1265310,
+          "sha256": "c6901e1520e75f6c85cbf6effe5f0e4f43ff9119ffc224d910aec53546081f8d"
+        },
+        "process.pcm": {
+          "bytes": 307596,
+          "sha256": "4692dedadb012f445e2d65db534570e371ddbdbbb45baeefe03f8b2d50d7fdf3"
+        },
+        "restored.pcm": {
+          "bytes": 307596,
+          "sha256": "4692dedadb012f445e2d65db534570e371ddbdbbb45baeefe03f8b2d50d7fdf3"
+        },
+        "start.mss": {
+          "bytes": 1265310,
+          "sha256": "5f686778468221b0d50eac0f7e9c922cdcaa3cd25943ad2ce35f7b844332afd2"
+        },
+        "start.png": {
+          "bytes": 2836,
+          "sha256": "55b5c0f23f15cc90bd722365e72a33e2741b658bdaf3edc0c813e4f98231dc50"
+        }
+      },
+      "checkpoints": [
+        "CHECK start 1790 106927441 22657 6 0 0 ",
+        "CHECK checkpoint-00 1820 108719526 22653 6 0 0 ",
+        "CHECK checkpoint-01 1850 110511604 22657 6 0 0 ",
+        "CHECK checkpoint-02 1880 112303684 22657 6 0 0 ",
+        "CHECK checkpoint-03 1884 112542626 22653 6 0 0 ",
+        "CHECK checkpoint-04 1892 113020513 22657 6 0 0 ",
+        "CHECK checkpoint-05 1922 114812596 16905 6 0 0 ",
+        "CHECK checkpoint-06 1952 116604675 16905 6 0 0 ",
+        "CHECK checkpoint-07 1982 118396755 16905 6 0 0 ",
+        "R20 DONE",
+        "<0> "
+      ]
+    },
+    "rtype-keyboard-actions": {
+      "machine": "msx2+",
+      "mapper": "ascii16",
+      "region": "international",
+      "inputs": {
+        "cart": {
+          "bytes": 524288,
+          "sha256": "ed11ebf70efe32a6648fef748aa872da79b029671e9ff4d910866a7bd9846b4c"
+        },
+        "sequence": {
+          "bytes": 392,
+          "sha256": "c962a91625c803525e93e474f863dbb349b4de3ff7ddbc6ad5c1a8e3ddb98b90"
+        },
+        "load_state": {
+          "bytes": 1265310,
+          "sha256": "c6901e1520e75f6c85cbf6effe5f0e4f43ff9119ffc224d910aec53546081f8d"
+        }
+      },
+      "events": [
+        {
+          "name": "right-space",
+          "frames": 60,
+          "keys": {
+            "8": 126
+          }
+        },
+        {
+          "name": "space-release",
+          "frames": 4
+        },
+        {
+          "name": "shot-travel",
+          "frames": 8
+        },
+        {
+          "name": "up-space",
+          "frames": 30,
+          "keys": {
+            "8": 222
+          }
+        },
+        {
+          "name": "down-space",
+          "frames": 60,
+          "keys": {
+            "8": 190
+          }
+        },
+        {
+          "name": "space-hold",
+          "frames": 60,
+          "keys": {
+            "8": 254
+          }
+        },
+        {
+          "name": "charged-release",
+          "frames": 4
+        },
+        {
+          "name": "charged-travel",
+          "frames": 8
+        }
+      ],
+      "state_and_PCM_same_and_other_process_exact": true,
+      "inputs_and_product_unchanged": true,
+      "frames": 234,
+      "artifacts": {
+        "checkpoint-00.mss": {
+          "bytes": 1265310,
+          "sha256": "4a06fd9b84a0d2db94444eff3eb605439a8f3112094619ef8ee1d431ce72e2a2"
+        },
+        "checkpoint-00.png": {
+          "bytes": 2909,
+          "sha256": "bff994d747e412c70aa8390397e806d49a479e3ae6aa0dcb18593274a73269a9"
+        },
+        "checkpoint-01.mss": {
+          "bytes": 1265310,
+          "sha256": "edd7bce5086e2e57b745d2e86d7790a5ee4b0fb2416f8d6ca321069fe5f97630"
+        },
+        "checkpoint-01.png": {
+          "bytes": 2967,
+          "sha256": "58dae2c9114ed1da920c9133e6d5842d700e9c12a26d5c7c340f1963430f4220"
+        },
+        "checkpoint-02.mss": {
+          "bytes": 1265310,
+          "sha256": "a238d0ac6d34f972e418f2762125d1ed5114c571ecb782b27f57ec9ee197637e"
+        },
+        "checkpoint-02.png": {
+          "bytes": 3088,
+          "sha256": "51ebc0f2b4fb9ba83b5cd263ed118b5b42148f02e07b7c0f17114e81839c290f"
+        },
+        "checkpoint-03.mss": {
+          "bytes": 1265310,
+          "sha256": "cdc07ae81072ba5d40dd3117b83604b1979e9e649fe1a0a0094f3330a01d9a1a"
+        },
+        "checkpoint-03.png": {
+          "bytes": 3092,
+          "sha256": "17f5064a7b17ee292b3fbb1dabd566fbc0d5f47294bfd0be7eddd6ca3ef4518b"
+        },
+        "checkpoint-04.mss": {
+          "bytes": 1265310,
+          "sha256": "0c6a3a73e9720b507ce599544e456f645cb5ef2d4aaaf7df9c1dbda6e2e213ca"
+        },
+        "checkpoint-04.png": {
+          "bytes": 2959,
+          "sha256": "256edb5006d722f808731a9155f2cfcdf676f9f5df8eb6e18691788756c6d1c9"
+        },
+        "checkpoint-05.mss": {
+          "bytes": 1265310,
+          "sha256": "b0f5b6971a57326c0f34caf444140bf0c74925114c5f4b925506b387932c6335"
+        },
+        "checkpoint-05.png": {
+          "bytes": 3089,
+          "sha256": "5b1dc6bb7eeacbee23f6cfc652fa83a20333909f73fa202c0cd3ebaa37689943"
+        },
+        "checkpoint-06.mss": {
+          "bytes": 1265310,
+          "sha256": "f194be0f6cc8d4bddd65228ea379c10a95f5fcfd84fdc303c04c0431f896979a"
+        },
+        "checkpoint-06.png": {
+          "bytes": 3144,
+          "sha256": "111e883fae6a40d821efbb6f9a86fef8659e342addd8cffa45306e1aae2acb16"
+        },
+        "checkpoint-07.mss": {
+          "bytes": 1265310,
+          "sha256": "da059b833306bbbfb40041ae29a305218d725ecaf26e4cc61a2e1b88f9d9bb21"
+        },
+        "checkpoint-07.png": {
+          "bytes": 3397,
+          "sha256": "ea3fc374c32b610cdabadba6fffd513f4f8f0ff1c7ab88c96b49aa5eede42bda"
+        },
+        "direct.pcm": {
+          "bytes": 374882,
+          "sha256": "ea3cd033993512d99dcc43c5fd4ab5f4acf26fbd4bb0dc50dfdd949be7b4b2f9"
+        },
+        "end-direct.mss": {
+          "bytes": 1265310,
+          "sha256": "da059b833306bbbfb40041ae29a305218d725ecaf26e4cc61a2e1b88f9d9bb21"
+        },
+        "end-process.mss": {
+          "bytes": 1265310,
+          "sha256": "da059b833306bbbfb40041ae29a305218d725ecaf26e4cc61a2e1b88f9d9bb21"
+        },
+        "end-restored.mss": {
+          "bytes": 1265310,
+          "sha256": "da059b833306bbbfb40041ae29a305218d725ecaf26e4cc61a2e1b88f9d9bb21"
+        },
+        "process.pcm": {
+          "bytes": 374882,
+          "sha256": "ea3cd033993512d99dcc43c5fd4ab5f4acf26fbd4bb0dc50dfdd949be7b4b2f9"
+        },
+        "restored.pcm": {
+          "bytes": 374882,
+          "sha256": "ea3cd033993512d99dcc43c5fd4ab5f4acf26fbd4bb0dc50dfdd949be7b4b2f9"
+        },
+        "start.mss": {
+          "bytes": 1265310,
+          "sha256": "c6901e1520e75f6c85cbf6effe5f0e4f43ff9119ffc224d910aec53546081f8d"
+        },
+        "start.png": {
+          "bytes": 2740,
+          "sha256": "e465860e72e6ae34fb6586501e336d53562e5d26fb550300f83cffe170f5584f"
+        }
+      },
+      "checkpoints": [
+        "CHECK start 1982 118396755 16905 6 0 0 ",
+        "CHECK checkpoint-00 2042 121980916 16905 6 0 0 ",
+        "CHECK checkpoint-01 2046 122219858 16905 6 0 0 ",
+        "CHECK checkpoint-02 2054 122697747 16905 6 0 0 ",
+        "CHECK checkpoint-03 2084 124489826 16692 6 0 0 ",
+        "CHECK checkpoint-04 2144 128073988 16905 6 0 0 ",
+        "CHECK checkpoint-05 2204 131658149 16905 6 0 0 ",
+        "CHECK checkpoint-06 2208 131897091 16905 6 0 0 ",
+        "CHECK checkpoint-07 2216 132374979 16905 6 0 0 ",
+        "R20 DONE",
+        "<0> "
+      ]
+    }
+  },
+  "source_hashes": {
+    "src/files.fs": {
+      "bytes": 3608,
+      "sha256": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59"
+    },
+    "src/input.fs": {
+      "bytes": 3121,
+      "sha256": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95"
+    },
+    "src/machine.fs": {
+      "bytes": 7325,
+      "sha256": "5a438845eab2dd8617e09b4471696a86b51b5ebb07d5132d9e82c1be3e430395"
+    },
+    "src/mapper.fs": {
+      "bytes": 2688,
+      "sha256": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb"
+    },
+    "src/msx.fs": {
+      "bytes": 981,
+      "sha256": "75d30bbc13e821f506105c8852ed8c8b57c3a6f8424c2d397f8e4ec1ef1a6b65"
+    },
+    "src/player.fs": {
+      "bytes": 11039,
+      "sha256": "d5302fa3b66549dce2fc79e4c8843efa04b2c5bbd2ea25e901703b09763b1c0a"
+    },
+    "src/psg.fs": {
+      "bytes": 1553,
+      "sha256": "cd60dcbf325fc58ff11a01a3a444347003ebec347bdd23e5682abb2c9ac4c2dc"
+    },
+    "src/state.fs": {
+      "bytes": 14684,
+      "sha256": "c617e2db6f1bf88f9e010265e3064b8fdb0493cc4cd562315b74ff876f1315f1"
+    },
+    "src/v9938.fs": {
+      "bytes": 28962,
+      "sha256": "2b8c96d79742f37ef491133e4788e5f191012dbbe599eb7e2247b19ec8844216"
+    },
+    "src/v9958.fs": {
+      "bytes": 5378,
+      "sha256": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944"
+    },
+    "src/vdp.fs": {
+      "bytes": 7441,
+      "sha256": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc"
+    }
+  },
+  "helper_sha256": "3b40d7262653cb56113c2aa6cfef1755567280fe28367abeb81c2d79b0550629",
+  "exploration_without_three_way_verification": {
+    "relics-possession": {
+      "inputs": {
+        "cart": {
+          "bytes": 262144,
+          "sha256": "a1980b8bc2d65b21c05884464c6af908f35ca42fc45ab49610c4574589f99a95"
+        },
+        "sequence": {
+          "bytes": 451,
+          "sha256": "6cc0eb7d4aa4da5d3a0928489606bcf319bfbdcc101db305b8ad69e6a8e36d62"
+        },
+        "load_state": {
+          "bytes": 1265310,
+          "sha256": "a248c47a344994c7b4c9fee6de90b5da20ca6f2f4a4baa2a644f5ffbba1da43e"
+        }
+      },
+      "events": [
+        {
+          "name": "down-contact",
+          "frames": 180,
+          "keys": {
+            "8": 191
+          }
+        },
+        {
+          "name": "wait-contact",
+          "frames": 240
+        },
+        {
+          "name": "left-ground",
+          "frames": 60,
+          "keys": {
+            "8": 239
+          }
+        },
+        {
+          "name": "right-ground",
+          "frames": 120,
+          "keys": {
+            "8": 127
+          }
+        },
+        {
+          "name": "down-ground",
+          "frames": 120,
+          "keys": {
+            "8": 191
+          }
+        }
+      ],
+      "status": "passed",
+      "inputs_and_product_unchanged": true
+    },
+    "relics-traverse": {
+      "inputs": {
+        "cart": {
+          "bytes": 262144,
+          "sha256": "a1980b8bc2d65b21c05884464c6af908f35ca42fc45ab49610c4574589f99a95"
+        },
+        "sequence": {
+          "bytes": 2419,
+          "sha256": "90a58ab19b08cb7af3586e3c7ff7aab7458c3f142aed4450544cf58090e53585"
+        },
+        "load_state": {
+          "bytes": 1265310,
+          "sha256": "ff55e8afc21667587dc94538a6956e220aadc7e19afa6a2487233281284a76fc"
+        }
+      },
+      "events": [
+        {
+          "name": "right-0",
+          "frames": 300,
+          "keys": {
+            "8": 127
+          }
+        },
+        {
+          "name": "release-0",
+          "frames": 30
+        },
+        {
+          "name": "dismiss-0",
+          "frames": 8,
+          "keys": {
+            "8": 254
+          }
+        },
+        {
+          "name": "release-after-0",
+          "frames": 30
+        },
+        {
+          "name": "right-1",
+          "frames": 300,
+          "keys": {
+            "8": 127
+          }
+        },
+        {
+          "name": "release-1",
+          "frames": 30
+        },
+        {
+          "name": "dismiss-1",
+          "frames": 8,
+          "keys": {
+            "8": 254
+          }
+        },
+        {
+          "name": "release-after-1",
+          "frames": 30
+        },
+        {
+          "name": "right-2",
+          "frames": 300,
+          "keys": {
+            "8": 127
+          }
+        },
+        {
+          "name": "release-2",
+          "frames": 30
+        },
+        {
+          "name": "dismiss-2",
+          "frames": 8,
+          "keys": {
+            "8": 254
+          }
+        },
+        {
+          "name": "release-after-2",
+          "frames": 30
+        },
+        {
+          "name": "right-3",
+          "frames": 300,
+          "keys": {
+            "8": 127
+          }
+        },
+        {
+          "name": "release-3",
+          "frames": 30
+        },
+        {
+          "name": "dismiss-3",
+          "frames": 8,
+          "keys": {
+            "8": 254
+          }
+        },
+        {
+          "name": "release-after-3",
+          "frames": 30
+        },
+        {
+          "name": "right-4",
+          "frames": 300,
+          "keys": {
+            "8": 127
+          }
+        },
+        {
+          "name": "release-4",
+          "frames": 30
+        },
+        {
+          "name": "dismiss-4",
+          "frames": 8,
+          "keys": {
+            "8": 254
+          }
+        },
+        {
+          "name": "release-after-4",
+          "frames": 30
+        },
+        {
+          "name": "right-5",
+          "frames": 300,
+          "keys": {
+            "8": 127
+          }
+        },
+        {
+          "name": "release-5",
+          "frames": 30
+        },
+        {
+          "name": "dismiss-5",
+          "frames": 8,
+          "keys": {
+            "8": 254
+          }
+        },
+        {
+          "name": "release-after-5",
+          "frames": 30
+        },
+        {
+          "name": "right-6",
+          "frames": 300,
+          "keys": {
+            "8": 127
+          }
+        },
+        {
+          "name": "release-6",
+          "frames": 30
+        },
+        {
+          "name": "dismiss-6",
+          "frames": 8,
+          "keys": {
+            "8": 254
+          }
+        },
+        {
+          "name": "release-after-6",
+          "frames": 30
+        },
+        {
+          "name": "right-7",
+          "frames": 300,
+          "keys": {
+            "8": 127
+          }
+        },
+        {
+          "name": "release-7",
+          "frames": 30
+        },
+        {
+          "name": "dismiss-7",
+          "frames": 8,
+          "keys": {
+            "8": 254
+          }
+        },
+        {
+          "name": "release-after-7",
+          "frames": 30
+        }
+      ],
+      "status": "passed",
+      "inputs_and_product_unchanged": true
+    },
+    "jailbreak-ending": {
+      "inputs": {
+        "cart": {
+          "bytes": 262144,
+          "sha256": "0ae6eec14b49ef5b10b141a174a073af7dbc76b2674f48d530199e5e6a02d8f6"
+        },
+        "sequence": {
+          "bytes": 295,
+          "sha256": "81373d03629111bf4c305fe0ae1ddc35aeac9fe32bdfd8977c8ef8d14784117f"
+        },
+        "load_state": {
+          "bytes": 1265310,
+          "sha256": "cbf600d45dce2919b0e0a4c5df6e202c63b01af647757188e82ab8181b3e7403"
+        }
+      },
+      "events": [
+        {
+          "name": "up-long",
+          "frames": 1800,
+          "keys": {
+            "8": 223
+          }
+        },
+        {
+          "name": "right-up-long",
+          "frames": 1800,
+          "keys": {
+            "8": 95
+          }
+        },
+        {
+          "name": "left-up-long",
+          "frames": 1800,
+          "keys": {
+            "8": 207
+          }
+        }
+      ],
+      "status": "passed",
+      "inputs_and_product_unchanged": true
+    },
+    "jailbreak-start-confirm": {
+      "inputs": {
+        "cart": {
+          "bytes": 262144,
+          "sha256": "0ae6eec14b49ef5b10b141a174a073af7dbc76b2674f48d530199e5e6a02d8f6"
+        },
+        "sequence": {
+          "bytes": 315,
+          "sha256": "f0b6ccfc3d93987aaf8c66c31e972d6e16a9513e00703d76800f8601e23929d5"
+        },
+        "load_state": {
+          "bytes": 1265310,
+          "sha256": "d24367c80704d77e787ae9a7818af9f60faee653697095b58f38f6e983cd73b7"
+        }
+      },
+      "events": [
+        {
+          "name": "space-confirm",
+          "frames": 30,
+          "keys": {
+            "8": 254
+          }
+        },
+        {
+          "name": "after-confirm",
+          "frames": 300
+        },
+        {
+          "name": "accelerate-fire",
+          "frames": 300,
+          "keys": {
+            "8": 222
+          }
+        },
+        {
+          "name": "release",
+          "frames": 60
+        }
+      ],
+      "status": "passed",
+      "inputs_and_product_unchanged": true
+    },
+    "metal-gear-message": {
+      "inputs": {
+        "cart": {
+          "bytes": 131072,
+          "sha256": "58a41e4c7a067b788b7a1dc6f8f115178d61c332a3e6f7a7f9807b027e046451"
+        },
+        "sequence": {
+          "bytes": 2030,
+          "sha256": "47c605f31d522fd4fd0f05f0c8e436f0b2f991cf2ff5357c837e8988d7fced5e"
+        },
+        "load_state": {
+          "bytes": 1265310,
+          "sha256": "13e6ea4bf0a5278c12127c1fb3699dcc5762c444d9da5f141599ec34f9c0fd75"
+        }
+      },
+      "events": [
+        {
+          "name": "advance-message-0",
+          "frames": 8,
+          "keys": {
+            "4": 251
+          }
+        },
+        {
+          "name": "release-0",
+          "frames": 80
+        },
+        {
+          "name": "advance-message-1",
+          "frames": 8,
+          "keys": {
+            "4": 251
+          }
+        },
+        {
+          "name": "release-1",
+          "frames": 80
+        },
+        {
+          "name": "advance-message-2",
+          "frames": 8,
+          "keys": {
+            "4": 251
+          }
+        },
+        {
+          "name": "release-2",
+          "frames": 80
+        },
+        {
+          "name": "advance-message-3",
+          "frames": 8,
+          "keys": {
+            "4": 251
+          }
+        },
+        {
+          "name": "release-3",
+          "frames": 80
+        },
+        {
+          "name": "advance-message-4",
+          "frames": 8,
+          "keys": {
+            "4": 251
+          }
+        },
+        {
+          "name": "release-4",
+          "frames": 80
+        },
+        {
+          "name": "advance-message-5",
+          "frames": 8,
+          "keys": {
+            "4": 251
+          }
+        },
+        {
+          "name": "release-5",
+          "frames": 80
+        },
+        {
+          "name": "advance-message-6",
+          "frames": 8,
+          "keys": {
+            "4": 251
+          }
+        },
+        {
+          "name": "release-6",
+          "frames": 80
+        },
+        {
+          "name": "advance-message-7",
+          "frames": 8,
+          "keys": {
+            "4": 251
+          }
+        },
+        {
+          "name": "release-7",
+          "frames": 80
+        },
+        {
+          "name": "advance-message-8",
+          "frames": 8,
+          "keys": {
+            "4": 251
+          }
+        },
+        {
+          "name": "release-8",
+          "frames": 80
+        },
+        {
+          "name": "advance-message-9",
+          "frames": 8,
+          "keys": {
+            "4": 251
+          }
+        },
+        {
+          "name": "release-9",
+          "frames": 80
+        },
+        {
+          "name": "advance-message-10",
+          "frames": 8,
+          "keys": {
+            "4": 251
+          }
+        },
+        {
+          "name": "release-10",
+          "frames": 80
+        },
+        {
+          "name": "advance-message-11",
+          "frames": 8,
+          "keys": {
+            "4": 251
+          }
+        },
+        {
+          "name": "release-11",
+          "frames": 80
+        },
+        {
+          "name": "F4-close",
+          "frames": 5,
+          "keys": {
+            "7": 254
+          }
+        },
+        {
+          "name": "close-release",
+          "frames": 60
+        }
+      ],
+      "status": "passed",
+      "inputs_and_product_unchanged": true
+    },
+    "metal-gear-exit-F4": {
+      "inputs": {
+        "cart": {
+          "bytes": 131072,
+          "sha256": "58a41e4c7a067b788b7a1dc6f8f115178d61c332a3e6f7a7f9807b027e046451"
+        },
+        "sequence": {
+          "bytes": 143,
+          "sha256": "507d88fc136090bbfb012a4ceea3f72767b09232bca8340b6cd2fb5b9833314f"
+        },
+        "load_state": {
+          "bytes": 1265310,
+          "sha256": "200858878cee6e9eebdaa445cf6e1f6342fba69618262af274673d5b5fee98dd"
+        }
+      },
+      "events": [
+        {
+          "name": "F4",
+          "frames": 30,
+          "keys": {
+            "7": 254
+          }
+        },
+        {
+          "name": "release",
+          "frames": 60
+        }
+      ],
+      "status": "passed",
+      "inputs_and_product_unchanged": true
+    }
+  },
+  "limits": [
+    "Relics other room, successful attack damage and Jailbreak ending conditions not reached",
+    "No physical-chip or physical-input comparison or listening in this headless run",
+    "Existing R06 audio-loss report remains unresolved",
+    "Original harness READ observation altered IO-CYCLE; final runs use MM-READ",
+    "No performance claim from functional replay elapsed time",
+    "Product regression 33 groups and 8 realtime/headless trials inherited unchanged from R19"
+  ]
+}
