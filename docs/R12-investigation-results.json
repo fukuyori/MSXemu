@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "4fe570956679e31a1a715c880dc3f173fef403ed",
+  "status": "R12-investigated-awaiting-legacy-state-policy",
+  "product_source_changed": false,
+  "comparison": [
+    {
+      "case": "base",
+      "equal": true,
+      "native": "00000000000052060000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000052060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "status",
+      "equal": true,
+      "native": "00000000000052060000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000052060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "control-write",
+      "equal": false,
+      "native": "00000000000052060000000000000000000000000000000000000000000000001104",
+      "reference": "00000000000011060000000000000000000000000000000000000000000000001104"
+    },
+    {
+      "case": "control-first",
+      "equal": false,
+      "native": "00000000000052060000000000000000000000000000000000000000000000001104",
+      "reference": "00000000000011060000000000000000000000000000000000000000000000001104"
+    },
+    {
+      "case": "vram-write",
+      "equal": true,
+      "native": "00000000000052060000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000052060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "vram-read",
+      "equal": true,
+      "native": "00000000000052060000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000052060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "indirect-write",
+      "equal": false,
+      "native": "00000000000052060000000000000000000000000000000000000000000000001104",
+      "reference": "00000000000011060000000000000000000000000000000000000000000000001104"
+    },
+    {
+      "case": "reg16-reset",
+      "equal": false,
+      "native": "00000000000006050000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000003060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "indirect16-reset",
+      "equal": false,
+      "native": "00000000000006050000000000000000000000000000000000000000000000000004",
+      "reference": "00000000000003060000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "case": "palette-in-control",
+      "equal": false,
+      "native": "00000000000052060000000000000000000000000000000000000000000000001104",
+      "reference": "00000000000052060000000000000000000000000000000000000000000000005204"
+    }
+  ],
+  "cases": 10,
+  "equal": 4,
+  "different": 6,
+  "native_completed_cases": 10,
+  "reference_completed_cases": 10,
+  "reference_done_marker": 165,
+  "history_probe": {
+    "before_first_line_rgb": 16711680,
+    "after_first_line_rgb": 255,
+    "after_last_line_rgb": 255
+  },
+  "legacy_state_probe": {
+    "control_pending": 1,
+    "palette_pending": 1,
+    "control_first": 17,
+    "palette_first": 82,
+    "continuous_R7_RB_G": [
+      17,
+      82,
+      6
+    ],
+    "restored_R7_RB_G": [
+      17,
+      82,
+      6
+    ]
+  },
+  "proposal": "Preserve old separate latches only for pending operations restored from legacy states; switch to shared-latch semantics when both pending operations clear. Save migration mode when resaving. Await user policy before product changes.",
+  "failed_or_excluded_trials": [
+    "Initial native memory hook missed the direct-mapped RAM mailbox; fixed by waiting for the ROM entry and mapping the mailbox through the I/O hook. Only final 10-row captures are compared.",
+    "Initial legacy-state demonstration saved before device synchronization at CYCLES=0 and was rejected by existing state validation. Synchronized CYCLES=1 v2 demonstration loaded and reproduced both results."
+  ],
+  "checks": [
+    "Final generator reproduces measured ROM/scripts after substituting the output directory",
+    "python -W error -m py_compile passed",
+    "Native data stacks empty",
+    "Product source unchanged; no full regression rerun",
+    "Physical-chip comparison not performed"
+  ],
+  "source_hashes": {
+    "bench/palette_latch_probe.py": {
+      "bytes": 5189,
+      "sha256": "e8e0da9af42ad1884285bd9ce594f82cb71406f1a6418bed02e32c4725da40b9"
+    },
+    "bench/palette-history.fs": {
+      "bytes": 709,
+      "sha256": "c25ca12ee5a5420ff099ee677f85cd738519f29dd5be82a53a2eec28f9373277"
+    },
+    "src/v9938.fs": {
+      "bytes": 25166,
+      "sha256": "ca7f01a1c39f9e719b89077a30d552dd5245e6efd16899acf9e561731a2e4642"
+    },
+    "src/v9958.fs": {
+      "bytes": 5378,
+      "sha256": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944"
+    },
+    "src/state.fs": {
+      "bytes": 13911,
+      "sha256": "779386055384de0ec44135db73295af64d810d49ae59d71c8484b8853706ac14"
+    },
+    "src/player.fs": {
+      "bytes": 11051,
+      "sha256": "72b13861e26a1c6963a143c238b3ae67e0c0ad365d61e593cdeb73c0df4087c0"
+    }
+  },
+  "artifacts": {
+    "build/r12/ambiguous-old-v2.fs": {
+      "bytes": 592,
+      "sha256": "e5e344c5cd941a6563f620c502f2d95c3a612954507273257e6611daeda56bcc"
+    },
+    "build/r12/ambiguous-old-v2.log": {
+      "bytes": 154,
+      "sha256": "69e8eeec2bf7300860261052165497ca0ec690f03b1d8451ae4cbe22fc81ea1f"
+    },
+    "build/r12/ambiguous-old-v2.mss": {
+      "bytes": 1265310,
+      "sha256": "6d04af111f12e31e7079ef00c43281df4f9fbdc390ccd3432c65062ceabc330c"
+    },
+    "build/r12/history-current.log": {
+      "bytes": 136,
+      "sha256": "6f8fa7e70f612dce47215d358be303a5540151f35c2f7ec50b6c7900ffe640d6"
+    },
+    "build/r12/ports-1.png": {
+      "bytes": 150464,
+      "sha256": "879a50582985742cc79ea1e71211a9a0bfcf51bd8150479d80b994e84e1a6899"
+    },
+    "build/r12/ports-2.png": {
+      "bytes": 125182,
+      "sha256": "16cf19d98feb9686d92783110a590195cb6c52356a87fe132baf1c36f9671d62"
+    },
+    "build/r12/vdp_tut.html": {
+      "bytes": 32192,
+      "sha256": "2ecea328b522189bba1e0808c6475abdf2ee445b8ec355650b7cfd394dfea372"
+    },
+    "build/r13/sources/yamaha_v9938.pdf": {
+      "bytes": 6957821,
+      "sha256": "9147597f2a8c630b93fff463a94550853d53268de97180c9d6c61d633d0318e2"
+    },
+    "build/tools/openmsx-22.0/openmsx.exe": {
+      "bytes": 12580352,
+      "sha256": "6ce736c064b40d1c84ec384aceaafac02f5597018c71703caf0bc045932486eb"
+    },
+    "build\\r12\\latch-final\\cases.json": {
+      "bytes": 189,
+      "sha256": "c3014a402139193d553ed94554bc9f3ec6a84c36bdbd7122ea57732dd75b3d7f"
+    },
+    "build\\r12\\latch-final\\comparison.json": {
+      "bytes": 2365,
+      "sha256": "457d6a15bd6a6ff22320382aca4d8a5996feebc03e3d4e1d15b237df0ba23b94"
+    },
+    "build\\r12\\latch-final\\native.bin": {
+      "bytes": 340,
+      "sha256": "77275d06e30dd1c989f0d350ba3a17c29cc14ef60dd7923ed41a9307dc19e84b"
+    },
+    "build\\r12\\latch-final\\native.log": {
+      "bytes": 17,
+      "sha256": "cf76ba01a917a650f3d7e4e508841d770b6a7eba10eab59053637c8aaef3ebf8"
+    },
+    "build\\r12\\latch-final\\probe.rom": {
+      "bytes": 32768,
+      "sha256": "b34242cbc48db119b5fd8606ce13e8657b9906dfee60a14daa9aa3887a439463"
+    },
+    "build\\r12\\latch-final\\reference-done.txt": {
+      "bytes": 8,
+      "sha256": "07b8b54d63b2eb7f392652bce50abda3172b5763b091d422e483e0c4a1ab7ead"
+    },
+    "build\\r12\\latch-final\\reference.bin": {
+      "bytes": 340,
+      "sha256": "ff23a4f56b256c29c286c1f977ddf4b0bb7c8c7d6789bf05fe33e9952141f6a4"
+    },
+    "build\\r12\\latch-final\\reference.tcl": {
+      "bytes": 857,
+      "sha256": "2e3139f527c371107ee2c2c63685158f416afc7e142f9a024ac7a44ec9cea691"
+    },
+    "build\\r12\\latch-final\\sigma.fs": {
+      "bytes": 1332,
+      "sha256": "a3861651de8038b057d75d744e644c17b32fedf2db8a37bf3b3e24d20a8d7478"
+    },
+    "firmware/cbios/cbios_logo_msx2.rom": {
+      "bytes": 16384,
+      "sha256": "7d4cab3347e8d11562b033ec49b5ce3860cbb3b9313182c4c186e9a4154bafff"
+    },
+    "firmware/cbios/cbios_main_msx2.rom": {
+      "bytes": 32768,
+      "sha256": "32a9d0817a82afe33a7342782ebc81f4af2a8fec86fe3c97ae00019e66b3c8c0"
+    },
+    "firmware/cbios/cbios_sub.rom": {
+      "bytes": 16384,
+      "sha256": "beb563ec8a375bb0ae29aeabb065a9e06bddfbe834e00548c2af6149a002d93a"
+    }
+  }
+}
