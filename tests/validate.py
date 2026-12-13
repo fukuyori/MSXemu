@@ -23,6 +23,7 @@ from command_boundaries import boundary_states as command_boundary_states
 from display_phase import display_tests
 from sprite_mode2 import sprite_tests
 from v9958_reference import reference_tests as v9958_reference_tests
+from peripherals import peripheral_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build' / 'validation'
@@ -704,6 +705,8 @@ try:
     check('invalid CLI / ambiguous ZIP / oversized input',rejected_cli)
     check('auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection',auto_mapper_tests)
     check('MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h', msx2_port_tests)
+    check('MSX2/MSX2+ CPU mapper readback / RTC masks and alarm reset / fixed clock and legacy snapshots',
+          lambda: peripheral_tests(ROOT, OUT, run, msx2_forth))
     (ROOT/'build/r13-fix').mkdir(parents=True, exist_ok=True)
     check('V9938/V9958 FH pulse / IRQ / mode and scroll boundaries / snapshots 270 assertions',
           lambda: run(['tests/line-irq.fs'], 'FH checks: 270 PASS'))

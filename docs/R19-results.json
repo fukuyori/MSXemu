@@ -1,0 +1,738 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "2aad85f8f0e199a42df931ab65a37f8ea10ebc35",
+  "status": "R19-completed-documented-limits",
+  "source_hashes": {
+    "src/machine.fs": {
+      "bytes": 7325,
+      "sha256": "5a438845eab2dd8617e09b4471696a86b51b5ebb07d5132d9e82c1be3e430395"
+    },
+    "bench/peripheral_probe.py": {
+      "bytes": 6033,
+      "sha256": "50558bd4a569bb5f92d3d2c144da7506dfd3b26a269a8b28645f1d4c8e686998"
+    },
+    "tests/peripherals.py": {
+      "bytes": 3802,
+      "sha256": "88a4b2dc0ef5c9c859441a68b55127f72989e18035d8d2bd99ad7bcf41a1cddb"
+    },
+    "tests/peripheral-reference.json": {
+      "bytes": 216763,
+      "sha256": "10f8d1f8e28ecc9945c7beb0d5bc3c5fd5b931ae112b8c43c6f4497d84ac92f6"
+    },
+    "tests/validate.py": {
+      "bytes": 43387,
+      "sha256": "612ec411ffad6853666a4d9c27520ffc416fb83aea934fdb3c6542c0bc985c25"
+    }
+  },
+  "pre_R19_machine_source": {
+    "bytes": 6867,
+    "sha256": "d30b1f96062109386d5d06a1525fa4233660cfa921ba8cb548211b4900655ac6"
+  },
+  "primary_RTC_source": "Ricoh RP/RF5C01A, printed pp5-6: https://hansotten.file-hunter.com/uploads/files/chipsrp5c01.pdf",
+  "mapper_policy": "Single 512KiB/32-segment mapper, five readback bits and high three 1s, matching pinned C-BIOS reference largest policy; not a universal MSX mapper read guarantee.",
+  "probes": {
+    "msx2": {
+      "readouts": 2050,
+      "defined_reference_matches": 1983,
+      "out_of_BCD_policy_cases": 67,
+      "native": {
+        "bytes": 2050,
+        "sha256": "81e5cd70210b6f0cb61e2a92d7a63e6214e61fb40f3225f845d7e2fbd62507ea"
+      },
+      "reference": {
+        "bytes": 2050,
+        "sha256": "828e870c7abef86d52de6d1add93d8e146a0c2523a8c80b6f69caa5395c731a9"
+      },
+      "comparison": {
+        "bytes": 410650,
+        "sha256": "cf4962191f184d67807e8908f6dfee999ffaf6e87e4303aebbee1668c9e1c780"
+      }
+    },
+    "msx2plus": {
+      "readouts": 2050,
+      "defined_reference_matches": 1983,
+      "out_of_BCD_policy_cases": 67,
+      "native": {
+        "bytes": 2050,
+        "sha256": "81e5cd70210b6f0cb61e2a92d7a63e6214e61fb40f3225f845d7e2fbd62507ea"
+      },
+      "reference": {
+        "bytes": 2050,
+        "sha256": "828e870c7abef86d52de6d1add93d8e146a0c2523a8c80b6f69caa5395c731a9"
+      },
+      "comparison": {
+        "bytes": 410650,
+        "sha256": "cf4962191f184d67807e8908f6dfee999ffaf6e87e4303aebbee1668c9e1c780"
+      }
+    }
+  },
+  "regression": {
+    "passed_groups": 33,
+    "groups": [
+      {
+        "name": "core 2075 assertions",
+        "passed": true,
+        "seconds": 0.074
+      },
+      {
+        "name": "upstream Z80 default wait regression 61 assertions",
+        "passed": true,
+        "seconds": 0.035
+      },
+      {
+        "name": "keyboard / controls / quick states / palette 29 assertions",
+        "passed": true,
+        "seconds": 0.525
+      },
+      {
+        "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+        "passed": true,
+        "seconds": 0.114
+      },
+      {
+        "name": "large MegaROM ceilings / highest banks / ZIP and auto / snapshots / rejection",
+        "passed": true,
+        "seconds": 5.736
+      },
+      {
+        "name": "all primary/subslot combinations / AY period zero and retrigger",
+        "passed": true,
+        "seconds": 0.102
+      },
+      {
+        "name": "four video modes / sprites independent reference",
+        "passed": true,
+        "seconds": 0.415
+      },
+      {
+        "name": "16 AY envelopes / PCM independent reference",
+        "passed": true,
+        "seconds": 1.096
+      },
+      {
+        "name": "snapshot restart / rejection / identity / ZIP / CLI",
+        "passed": true,
+        "seconds": 5.391
+      },
+      {
+        "name": "invalid CLI / ambiguous ZIP / oversized input",
+        "passed": true,
+        "seconds": 0.796
+      },
+      {
+        "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+        "passed": true,
+        "seconds": 1.915
+      },
+      {
+        "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+        "passed": true,
+        "seconds": 0.132
+      },
+      {
+        "name": "MSX2/MSX2+ CPU mapper readback / RTC masks and alarm reset / fixed clock and legacy snapshots",
+        "passed": true,
+        "seconds": 16.717
+      },
+      {
+        "name": "V9938/V9958 FH pulse / IRQ / mode and scroll boundaries / snapshots 270 assertions",
+        "passed": true,
+        "seconds": 2.079
+      },
+      {
+        "name": "PAL/NTSC transitions / FH / vertical blank / PCM / snapshots and pre-PAL migration",
+        "passed": true,
+        "seconds": 16.251
+      },
+      {
+        "name": "V9938/V9958 CPU palette/control latches / RGB history / legacy pending-write bridge",
+        "passed": true,
+        "seconds": 16.038
+      },
+      {
+        "name": "V9938/V9958 S#2 VR/HR / 192-line canvas / whole-line rendering boundaries",
+        "passed": true,
+        "seconds": 0.872
+      },
+      {
+        "name": "V9938/V9958 CPU cross-mode VRAM banks / full logical view / snapshots",
+        "passed": true,
+        "seconds": 7.647
+      },
+      {
+        "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+        "passed": true,
+        "seconds": 2.667
+      },
+      {
+        "name": "V9938/V9958 CPU commands / measured pixels and counters / CE and TR / documented eager STOP",
+        "passed": true,
+        "seconds": 21.673
+      },
+      {
+        "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+        "passed": true,
+        "seconds": 1.62
+      },
+      {
+        "name": "V9938/V9958 Y boundary transfer snapshots / full result counters / completed TR",
+        "passed": true,
+        "seconds": 5.823
+      },
+      {
+        "name": "V9938/V9958 blink restart and zero periods / EO field and pages / TEXT1-2 position / snapshots",
+        "passed": true,
+        "seconds": 59.68
+      },
+      {
+        "name": "V9938/V9958 sprite groups / hidden collisions / physical Y / CPU status clear / pixels and snapshots",
+        "passed": true,
+        "seconds": 63.367
+      },
+      {
+        "name": "V9958 measured YJK/YAE colours / scroll page boundaries and defined mask pixels",
+        "passed": true,
+        "seconds": 43.997
+      },
+      {
+        "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+        "passed": true,
+        "seconds": 2.592
+      },
+      {
+        "name": "V9958 horizontal scroll / YJK and YAE / RGB independent reference",
+        "passed": true,
+        "seconds": 1.137
+      },
+      {
+        "name": "V9958 non-bitmap commands / silent MSX-MUSIC ports / identification",
+        "passed": true,
+        "seconds": 0.147
+      },
+      {
+        "name": "V9958 RGB and scroll snapshots / palette history / Stage 4 migration",
+        "passed": true,
+        "seconds": 1.271
+      },
+      {
+        "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch",
+        "passed": true,
+        "seconds": 11.53
+      },
+      {
+        "name": "MSX2 CLI options",
+        "passed": true,
+        "seconds": 0.258
+      },
+      {
+        "name": "Japanese C-BIOS / guest IDs / state isolation / wrapper / keyboard",
+        "passed": true,
+        "seconds": 44.687
+      },
+      {
+        "name": "MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll",
+        "passed": true,
+        "seconds": 9.567
+      }
+    ],
+    "method": "One uninterrupted complete 33-group run after the focused peripheral and legacy checks passed."
+  },
+  "legacy_states": {
+    "1": {
+      "pre_R19_state": {
+        "bytes": 1265310,
+        "sha256": "1184ee3c35550c2a1f22ae606e7a65860791304d40606a378e976a0a5dd380e4"
+      },
+      "resaved": {
+        "bytes": 1265310,
+        "sha256": "1184ee3c35550c2a1f22ae606e7a65860791304d40606a378e976a0a5dd380e4"
+      },
+      "masked_reads_preserve_stored_unused_bits": true
+    },
+    "2": {
+      "pre_R19_state": {
+        "bytes": 1265310,
+        "sha256": "dc0541523ae2cea44755a5b23470f63908d9318f82e4e091e40ca2594f0110fd"
+      },
+      "resaved": {
+        "bytes": 1265310,
+        "sha256": "dc0541523ae2cea44755a5b23470f63908d9318f82e4e091e40ca2594f0110fd"
+      },
+      "masked_reads_preserve_stored_unused_bits": true
+    }
+  },
+  "snapshots": {
+    "1": {
+      "r19-lifecycle-1-direct.mss": {
+        "bytes": 1265310,
+        "sha256": "e557afa0684eef9368a0577c8d357515849c4c370f146433be53dbeafb311753"
+      },
+      "r19-lifecycle-1-restored.mss": {
+        "bytes": 1265310,
+        "sha256": "e557afa0684eef9368a0577c8d357515849c4c370f146433be53dbeafb311753"
+      },
+      "r19-lifecycle-1-process.mss": {
+        "bytes": 1265310,
+        "sha256": "e557afa0684eef9368a0577c8d357515849c4c370f146433be53dbeafb311753"
+      },
+      "r19-lifecycle-1-pending.mss": {
+        "bytes": 1265310,
+        "sha256": "b7da61d8833c792a5b2c1479511d671a70c3626b1ddf019660c213927eb97287"
+      },
+      "r19-lifecycle-1-roundtrip.mss": {
+        "bytes": 1265310,
+        "sha256": "b7da61d8833c792a5b2c1479511d671a70c3626b1ddf019660c213927eb97287"
+      }
+    },
+    "2": {
+      "r19-lifecycle-2-direct.mss": {
+        "bytes": 1265310,
+        "sha256": "f0109036d70c54de44417ea8cbccf0deb2f30d59751e48ac9495affda01ad1a6"
+      },
+      "r19-lifecycle-2-restored.mss": {
+        "bytes": 1265310,
+        "sha256": "f0109036d70c54de44417ea8cbccf0deb2f30d59751e48ac9495affda01ad1a6"
+      },
+      "r19-lifecycle-2-process.mss": {
+        "bytes": 1265310,
+        "sha256": "f0109036d70c54de44417ea8cbccf0deb2f30d59751e48ac9495affda01ad1a6"
+      },
+      "r19-lifecycle-2-pending.mss": {
+        "bytes": 1265310,
+        "sha256": "c77a2f5f485ccf1047dd3ae2b12e8f13f5630e91ef9ddc976a8fac7f0a510cc3"
+      },
+      "r19-lifecycle-2-roundtrip.mss": {
+        "bytes": 1265310,
+        "sha256": "c77a2f5f485ccf1047dd3ae2b12e8f13f5630e91ef9ddc976a8fac7f0a510cc3"
+      }
+    }
+  },
+  "native_trials": {
+    "jailbreak-msx2-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 6.254990299999918,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "006dfa5f385e4cf2275ceedddbb264aa225ce9ac98367bafd05a9e0b2a455860"
+      },
+      "result": {
+        "bytes": 32500,
+        "sha256": "f99ada25830dbb420169413dab5936df035795962eda08c6f3b967899f934327"
+      }
+    },
+    "jailbreak-msx2-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 12.820864299999812,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "006dfa5f385e4cf2275ceedddbb264aa225ce9ac98367bafd05a9e0b2a455860"
+      },
+      "result": {
+        "bytes": 32472,
+        "sha256": "7959ddb528a90e9c2cc545e9dbea4380129f607e2d370792f116f23b6f6f0e9d"
+      }
+    },
+    "jailbreak-msx2plus-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 4.407673400000931,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "7d5de756f75ee3a2bf549f95f5294e4f652cf3884899763d724dd09e238b0397"
+      },
+      "result": {
+        "bytes": 32537,
+        "sha256": "e61f7f6e93fc349d8e2e4fb1c8686051ed80b34abefc5bca3934c7abdb33a9f4"
+      }
+    },
+    "jailbreak-msx2plus-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 12.72807660000035,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "7d5de756f75ee3a2bf549f95f5294e4f652cf3884899763d724dd09e238b0397"
+      },
+      "result": {
+        "bytes": 32508,
+        "sha256": "eb989b156faea429f6429d2c761b896be08e9a4e988ec0ef4789a1c8510a3d8e"
+      }
+    },
+    "rtc-msx2-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 4.232280199998058,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "a395f11808e997cba74d06ec69e0aadfff7bbaaed7f8e557a9b32cfaaf7b4013"
+      },
+      "result": {
+        "bytes": 32502,
+        "sha256": "f37324d69ba5e11030528f7d77a4c60b408d64c63416f8dfcae65bbd4700dc93"
+      }
+    },
+    "rtc-msx2-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 10.885470799999894,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "a395f11808e997cba74d06ec69e0aadfff7bbaaed7f8e557a9b32cfaaf7b4013"
+      },
+      "result": {
+        "bytes": 32474,
+        "sha256": "828952e63b41ce3b5c01c464bd4f91f3034ab2a5e608e0745e6cd82fab41541d"
+      }
+    },
+    "rtc-msx2plus-headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 4.23925969999982,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "151b8c9fb35f665d112c7aaed92418bbf6ed9115d28975ae8656330dc4651216"
+      },
+      "result": {
+        "bytes": 32535,
+        "sha256": "5b16af4d553d3d40714a71f466ec49152f2540110f27ca2d747dc4e05fb25a9a"
+      }
+    },
+    "rtc-msx2plus-native": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 10.896372199997131,
+      "inputs_unchanged": true,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "151b8c9fb35f665d112c7aaed92418bbf6ed9115d28975ae8656330dc4651216"
+      },
+      "result": {
+        "bytes": 32508,
+        "sha256": "d2dd00125da53d26cf119cd78d50b4d21bc6dd6681e2c3925b1bf2ce7acb7e49"
+      }
+    }
+  },
+  "fixed_clock_and_reset_policy": {
+    "clock_does_not_advance_after_120_frames_with_Timer_EN": true,
+    "MSX_RESET_zeroes_RTC_and_selector": true,
+    "new_process_starts_without_battery_data": true,
+    "mapper_reset_registers": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "save_format": "SIGMSX02, unchanged 1265310 bytes"
+  },
+  "retained_trial_repairs": [
+    "Initial unrolled probe crossed the initial 16KiB cartridge page; actual reference execution stopped after 1959 readouts in BIOS. Replaced mapper writes with a compact Z80 loop and assert code below 16384 bytes.",
+    "Clock digit tests initially inherited invalid surrounding digits. Added per-write coherent 24h date setup.",
+    "TEST write-only register tests initially left a nonzero test value active. Restored TEST=0 before subsequent tests; all defined mask cases then match."
+  ],
+  "limitations": [
+    "No clock/calendar progression, alarm time matching/output, divider/test clock behavior or battery file. Host MSX_RESET clears RTC; this is not physical battery-backed power-on state.",
+    "67 invalid-BCD cases retain masked nibbles while the reference normalises decimal fields; both outcomes recorded, no physical-chip equivalence claimed.",
+    "Only one 512KiB mapper/readback circuit; other mapper sizes or multiple-mapper readback are not inferred.",
+    "Legacy stored unused bits remain in snapshots, but guest reads now mask them. New writes drop unused bits.",
+    "Original R06 loss cause remains unidentified; native counters do not constitute listening approval."
+  ],
+  "artifacts": {
+    "build/r19/sources/msx-io-ports.html": {
+      "bytes": 37864,
+      "sha256": "37c56f50ea18bd0a2b2b80b8a351b74682f3e3dae910148b11b3e260f7a2e9a3"
+    },
+    "build/r19/sources/page-0.txt": {
+      "bytes": 1704,
+      "sha256": "6c65a873489b20bd480e8e457d15346046802faec4a951941c89cb0f77a40d74"
+    },
+    "build/r19/sources/page-1.txt": {
+      "bytes": 1604,
+      "sha256": "b2f010470f6cc93345164a5378f4943233d7a5b2aeafc32d600bbbdff7292150"
+    },
+    "build/r19/sources/page-2.txt": {
+      "bytes": 1804,
+      "sha256": "c3f53ca4ede1da8ab702831a698bc4f06a415d3cce641bfd2e96da4c3c4bfc62"
+    },
+    "build/r19/sources/page-3.txt": {
+      "bytes": 1199,
+      "sha256": "8ae77850360492af9d7dac76664d8ac58c859f88afb80e96e5d40a2aafc6bf80"
+    },
+    "build/r19/sources/page-4.txt": {
+      "bytes": 1529,
+      "sha256": "0c2b33771d9b972d5f6dbd57cff276dcad2104cfd53492ea69e05525eac6868a"
+    },
+    "build/r19/sources/page-5.txt": {
+      "bytes": 1606,
+      "sha256": "db99ae968590078b752cd526c5786dae1e065f01ba94c0b633d33147ca944a7f"
+    },
+    "build/r19/sources/page-6.txt": {
+      "bytes": 1533,
+      "sha256": "bd2d0c081bbcdfa05525f34bffb2c2fce8a0e11d3000c9b323d85ece571b4c79"
+    },
+    "build/r19/sources/page-7.txt": {
+      "bytes": 665,
+      "sha256": "cef2c59060186d3e41dfe7969719a3eb0d17a55710c5bc115b605d5b829912ac"
+    },
+    "build/r19/sources/page-8.txt": {
+      "bytes": 2477,
+      "sha256": "beb2a2ef7e4e528b2e08ecbd41c20624905ac0a4fa8b67d02207de636a04ca4c"
+    },
+    "build/r19/sources/page-9.txt": {
+      "bytes": 565,
+      "sha256": "c5bf3af8f770ae6e4edc25fc7d3b07c1a063d500469506df34509e893f96b846"
+    },
+    "build/r19/sources/registers.png": {
+      "bytes": 173935,
+      "sha256": "0bf03bf026a1c2cbee045e825b2e3c8358728f95114165c9f2b364de8682dbea"
+    },
+    "build/r19/sources/ricoh-rp5c01a.pdf": {
+      "bytes": 150759,
+      "sha256": "554a74cf1d4d4fb47444282555b1baf6365524a7eb34beedaa435cfce72b640b"
+    },
+    "build/r19/baseline/run-0.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/r19/baseline/run-1.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/r19/baseline/timeout.txt": {
+      "bytes": 12,
+      "sha256": "cdc7fcc3fadb3431668831143bf63ca43eb6e4ac4c575250e72bdb5eac30f53b"
+    },
+    "build/r19/baseline-v2/run-0.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/r19/baseline-v2/run-1.log": {
+      "bytes": 18,
+      "sha256": "9249dea6dd60133b87e6c493bc02fa72f483aff6ce02510ac8e6f49acd8b9412"
+    },
+    "build/r19/baseline-v2/comparison.json": {
+      "bytes": 368501,
+      "sha256": "1b31ba154078266bff8ae0da9bc72221cd5cb0833cd066588e64fc577bf631fb"
+    },
+    "build/r19/baseline-v3/run-0.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/r19/baseline-v3/run-1.log": {
+      "bytes": 18,
+      "sha256": "65e510326c625a0a51ecbdfeec801ee53fd3858778fe9a5c6911cf3a03a8fe51"
+    },
+    "build/r19/baseline-v3/comparison.json": {
+      "bytes": 410855,
+      "sha256": "f9fb1ab96ba4ebcbe832263275fde2edc0383eaf6113b526f51362681bfec4f5"
+    },
+    "build/r19/baseline-v4/run-0.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/r19/baseline-v4/run-1.log": {
+      "bytes": 18,
+      "sha256": "65e510326c625a0a51ecbdfeec801ee53fd3858778fe9a5c6911cf3a03a8fe51"
+    },
+    "build/r19/baseline-v4/comparison.json": {
+      "bytes": 410853,
+      "sha256": "cf8e115b5786519f5a616e43750e388d64bf4f87c5d3b029bf06a016c05a437d"
+    },
+    "build/r19/fixed-msx2/cases.json": {
+      "bytes": 186593,
+      "sha256": "d77d628b16fa8915373eedc98a3de483ae28838ee1bdb8b46b6bb9a9a0767de9"
+    },
+    "build/r19/fixed-msx2/compare-console.json": {
+      "bytes": 4639,
+      "sha256": "ae85e75b7f4f6eb05b9f5528136d338a8cce1159c575f19392cb3ba18f129f96"
+    },
+    "build/r19/fixed-msx2/comparison.json": {
+      "bytes": 410650,
+      "sha256": "cf4962191f184d67807e8908f6dfee999ffaf6e87e4303aebbee1668c9e1c780"
+    },
+    "build/r19/fixed-msx2/run-0.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/r19/fixed-msx2/run-1.log": {
+      "bytes": 18,
+      "sha256": "65e510326c625a0a51ecbdfeec801ee53fd3858778fe9a5c6911cf3a03a8fe51"
+    },
+    "build/r19/fixed-msx2/reference.tcl": {
+      "bytes": 680,
+      "sha256": "37e6bd374134abeade9eea41ea5962f91b07bb87f7f7b95b0e6125f2a7a670bd"
+    },
+    "build/r19/fixed-msx2/probe.rom": {
+      "bytes": 32768,
+      "sha256": "8c067fee13f0ee62f075de49b790a4fa53667d92d25fe4caa5e34e0a1bf59c62"
+    },
+    "build/r19/fixed-msx2plus/cases.json": {
+      "bytes": 186593,
+      "sha256": "d77d628b16fa8915373eedc98a3de483ae28838ee1bdb8b46b6bb9a9a0767de9"
+    },
+    "build/r19/fixed-msx2plus/compare-console.json": {
+      "bytes": 4639,
+      "sha256": "ae85e75b7f4f6eb05b9f5528136d338a8cce1159c575f19392cb3ba18f129f96"
+    },
+    "build/r19/fixed-msx2plus/comparison.json": {
+      "bytes": 410650,
+      "sha256": "cf4962191f184d67807e8908f6dfee999ffaf6e87e4303aebbee1668c9e1c780"
+    },
+    "build/r19/fixed-msx2plus/run-0.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/r19/fixed-msx2plus/run-1.log": {
+      "bytes": 18,
+      "sha256": "65e510326c625a0a51ecbdfeec801ee53fd3858778fe9a5c6911cf3a03a8fe51"
+    },
+    "build/r19/fixed-msx2plus/reference.tcl": {
+      "bytes": 688,
+      "sha256": "a91db42a24e981fbde055c9e82567d03629bb94c350f2f5ba44ffc6ac75b2a77"
+    },
+    "build/r19/fixed-msx2plus/probe.rom": {
+      "bytes": 32768,
+      "sha256": "8c067fee13f0ee62f075de49b790a4fa53667d92d25fe4caa5e34e0a1bf59c62"
+    },
+    "build/r19/focused-commands.json": {
+      "bytes": 815,
+      "sha256": "74050bc108cd8ab377e486ed7c9f3ded6a5c97de14cec96b514561bf204b6703"
+    },
+    "build/r19/focused.log": {
+      "bytes": 160,
+      "sha256": "7e2fd1d77d67aa55bdec7b70ea4612ab89346335d6ea04455e2ef65dee753135"
+    },
+    "build/r19/check-legacy-1.fs": {
+      "bytes": 698,
+      "sha256": "f8eb99d3181d1027c6c959f92c4cb0561dc73d019fa285e7d22b6f9b1f119433"
+    },
+    "build/r19/check-legacy-2.fs": {
+      "bytes": 698,
+      "sha256": "7df49b47c16065e4da89dec642313a789c9e8d3350ba8538e87cdd033d18131c"
+    },
+    "build/r19/create-legacy-1.fs": {
+      "bytes": 469,
+      "sha256": "8132285284e22edeb41f95abb636777b9f1dc83819eff394f771d830bf113a16"
+    },
+    "build/r19/create-legacy-2.fs": {
+      "bytes": 469,
+      "sha256": "ec5a9dfd6b2decf9b56446cae8874029ba3c0aed479e583c2066f66645996425"
+    },
+    "build/r19/check-legacy-1.log": {
+      "bytes": 4,
+      "sha256": "776c469bf192016bb09ccea6d7cf9cecc06f63a42df666b15d28cea82af517b1"
+    },
+    "build/r19/check-legacy-2.log": {
+      "bytes": 4,
+      "sha256": "776c469bf192016bb09ccea6d7cf9cecc06f63a42df666b15d28cea82af517b1"
+    },
+    "build/r19/create-legacy-1.log": {
+      "bytes": 4,
+      "sha256": "776c469bf192016bb09ccea6d7cf9cecc06f63a42df666b15d28cea82af517b1"
+    },
+    "build/r19/create-legacy-2.log": {
+      "bytes": 4,
+      "sha256": "776c469bf192016bb09ccea6d7cf9cecc06f63a42df666b15d28cea82af517b1"
+    },
+    "build/r19/prepare-msx2.fs": {
+      "bytes": 293,
+      "sha256": "31eb54becb0a155496b544a28e709ef2b4dd95c6ceeb75f4983d880439c55da0"
+    },
+    "build/r19/prepare-msx2.log": {
+      "bytes": 4,
+      "sha256": "776c469bf192016bb09ccea6d7cf9cecc06f63a42df666b15d28cea82af517b1"
+    },
+    "build/r19/prepare-msx2plus.fs": {
+      "bytes": 297,
+      "sha256": "426f064a590cd5b2f75599d4540d05998900ef16e51a6170eaeb39449d40c972"
+    },
+    "build/r19/prepare-msx2plus.log": {
+      "bytes": 4,
+      "sha256": "776c469bf192016bb09ccea6d7cf9cecc06f63a42df666b15d28cea82af517b1"
+    },
+    "build/validation/results.json": {
+      "bytes": 4544,
+      "sha256": "0b9640f9a5ee7ab5e450bdc69a3181c5ee9bff8cf973d7b2e8c5796098c6c53a"
+    },
+    "build/validation/commands.json": {
+      "bytes": 97729,
+      "sha256": "a96d12a918f0128f67627700b11fd7f6d762ea734616f61d77a257de1b320aab"
+    },
+    "build/r19/validation-console.log": {
+      "bytes": 3103,
+      "sha256": "866dc4d07d3f32d239b029303998fb3e9e024e2e1dc7ec4e1ec9891d63622191"
+    }
+  }
+}

@@ -75,9 +75,19 @@ VARIABLE SLOT-A VARIABLE PPI-B VARIABLE PPI-C VARIABLE PPI-MODE
  PPI-C @ mask INVERT AND value 1 AND IF mask OR THEN PPI-C! ;
 : DEVICES-TO ( cycle -- ) DUP MACHINE @ IF V2-TO ELSE V-TO THEN PSG-TO ;
 : RTC-REG ( -- address ) RTC-SEL @ 15 AND DUP 13 < IF RTC 13 + C@ 3 AND 16 * + THEN RTC + ;
-\ Unused upper bits of the RTC and mapper ports read as 1 (not stated by the sources read).
-: RTC@ ( -- byte ) RTC-SEL @ 15 AND 14 >= IF 255 ELSE RTC-REG C@ 15 AND 240 OR THEN ;
-: RTC! ( value -- ) 15 AND RTC-REG C! ;
+\ RP/RF5C01A data sheet p5: unused low bits read 0; blocks 2/3 are full nibbles.
+\ Our profiles read D4..D7 as 1 (R19 CPU reference probe). Clock stays fixed (A7).
+CREATE RTC-MASKS
+ 15 C, 7 C, 15 C, 7 C, 15 C, 3 C, 7 C, 15 C, 3 C, 15 C, 1 C, 15 C, 15 C,
+ 0 C, 0 C, 15 C, 7 C, 15 C, 3 C, 7 C, 15 C, 3 C, 0 C, 1 C, 3 C, 0 C,
+: RTC-MASK ( -- mask )
+ RTC-SEL @ 15 AND DUP 13 >= IF DROP 15 EXIT THEN
+ RTC 13 + C@ 3 AND DUP 2 >= IF 2DROP 15 ELSE 13 * + RTC-MASKS + C@ THEN ;
+: RTC@ ( -- byte )
+ RTC-SEL @ 15 AND 14 >= IF 255 ELSE RTC-REG C@ RTC-MASK AND 240 OR THEN ;
+: RTC! ( value -- )
+ RTC-MASK AND DUP RTC-REG C!
+ RTC-SEL @ 15 AND 15 = SWAP 1 AND AND IF RTC 18 + 7 ERASE THEN ;
 \ MSX2+ F4h: C-BIOS's MSX2+ machine configuration marks the register as inverted.
 : SYSFLAGS@ ( -- byte ) SYSFLAGS @ 255 XOR ;
 \ MSX2/MSX2+ ports; the flag tells whether the port was handled here.

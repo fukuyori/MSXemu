@@ -74,6 +74,15 @@ mapper. Use `run.ps1 -Mapper auto` (the wrapper's default) or select a type manu
 Use `run.ps1 -Cart FILE` from another directory; its paths are resolved at the
 caller. Use `-Sigma PATH` if Sigma is not on PATH.
 
+MSX2 TEXT1/TEXT2 occupy x=18–497 in the 512-dot output. R#13 writes restart blinking; its clock advances at the physical field boundary. Old snapshots retain their saved phase and old clock until the next guest R#13 write. R15 and earlier binaries reject snapshots using the new clock. See [R16 results and limitations](display-r16.md).
+
+MSX2 sprites combine CC colours within their group and detect collisions between hidden IC=0 sprites. Collision coordinates, status clearing, line limits, GRAPHIC5 palette-zero components and GRAPHIC7 black pixels are covered by [R17 checks and limitations](sprites-r17.md).
+
+All YJK combinations, mixed YAE pixels and defined scroll boundaries were checked against an independent V9958 runtime. Undefined left pixels, the relative YJK output start and VR=0 DRAM folding retain the limitations documented in [R18 results](v9958-r18.md).
+
+RTC reads/writes mask unused bits, and its RESET register can clear alarm data. Time remains fixed and no battery file is written; RTC data is included in quick states. See [initialisation, mapper readback and limits](peripherals-r19.md).
+
+
 ## Controls
 
 | Action | PC input |
@@ -163,9 +172,3 @@ See [validation](VALIDATION.md), [plan](PLAN.md) and
 
 Own code is MIT. The C-BIOS ROMs in `firmware/cbios/` are BSD-2-Clause; their
 notices are in [licenses/C-BIOS.txt](../licenses/C-BIOS.txt).
-
-MSX2 TEXT1/TEXT2 occupy x=18–497 in the 512-dot output. R#13 writes restart blinking; its clock advances at the physical field boundary. Old snapshots retain their saved phase and old clock until the next guest R#13 write. R15 and earlier binaries reject snapshots using the new clock. See [R16 results and limitations](display-r16.md).
-
-MSX2 sprites combine CC colours within their group and detect collisions between hidden IC=0 sprites. Collision coordinates, status clearing, line limits, GRAPHIC5 palette-zero components and GRAPHIC7 black pixels are covered by [R17 checks and limitations](sprites-r17.md).
-
-All YJK combinations, mixed YAE pixels and defined scroll boundaries were checked against an independent V9958 runtime. Undefined left pixels, the relative YJK output start and VR=0 DRAM folding retain the limitations documented in [R18 results](v9958-r18.md).
