@@ -102,7 +102,7 @@ sigma play.fs --machine msx2 --cart D:\games\game.rom
 sigma play.fs --machine msx2+ --cart D:\games\game.rom --mapper ascii16
 ```
 
-MSX2の開始直後に音声キュー切れが出る条件を調査中です。[試験結果と音声補充の検討](docs/palette-r12.md)を参照してください。
+MSX2／MSX2+では、開始・復元後の音声補充を約66.7 ms分としています（MSX1は従来の50 ms分）。以前より音声出力の遅れが約16.7 ms増えます。[承認した方針と検証結果](docs/palette-r12.md)を参照してください。
 
 MSX2／MSX2+はR#9に従うNTSC／PALの切り替えに対応しています。BIOSの地域指定とは独立しており、MSX1はNTSC固定です。[切り替え・旧セーブの移行と制限](docs/pal-r31.md)を参照してください。ディスク、カセット、SCC、FM-PAC、SRAM付きカートリッジ、機種固有機能は対象外です。VDPは表示モードと走査位置を再現しますが、アナログ信号や全ての未定義動作までは再現しません。
 

@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "65d83b0c02471efa66e53044a8f50ca64e41936c",
+  "status": "R12-complete",
+  "authorization": "User OK approved 2400->3200 samples for MSX2/MSX2+ with about 16.7 ms additional audio output latency; MSX1 remains 2400.",
+  "prefill": {
+    "msx1_samples": 2400,
+    "msx2_msx2plus_samples": 3200,
+    "rate_hz": 48000,
+    "additional_msx2_output_latency_ms": 16.666666666666668
+  },
+  "prior_feature_validation": "R12-fix-results.json records the 25-group feature suite and all earlier passing/failing trials. Only SOUND-RESUME prefill changed afterwards; reran affected native startup/state I/O/error paths and gameplay, not all 25 headless groups.",
+  "native_regressions": {
+    "startup-final.log": "Startup checks: 36 PASS",
+    "state-pause-final.log": "State pause checks: 420 PASS",
+    "resume-errors-final.log": "Resume error checks: 294 PASS"
+  },
+  "gameplay_trials": {
+    "native-1": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 12.838672099998803,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+      },
+      "inputs_unchanged": true
+    },
+    "headless": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 5.9982694999998785,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+      },
+      "inputs_unchanged": true
+    },
+    "native-2": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 12.848502999999255,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+      },
+      "inputs_unchanged": true
+    },
+    "native-plus": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 12.826189400000658,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "c1958b6ac41097b0692274f059b48e1b7afe3b8c4b28615aed9281db8073d12c"
+      },
+      "inputs_unchanged": true
+    },
+    "headless-plus": {
+      "metrics": {
+        "frames": 600,
+        "saves": 5,
+        "loads": 5,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0
+      },
+      "seconds": 4.424748999999792,
+      "end_matches_headless": true,
+      "end_state": {
+        "bytes": 1265310,
+        "sha256": "c1958b6ac41097b0692274f059b48e1b7afe3b8c4b28615aed9281db8073d12c"
+      },
+      "inputs_unchanged": true
+    }
+  },
+  "source_hashes": {
+    "src/player.fs": {
+      "bytes": 11039,
+      "sha256": "d5302fa3b66549dce2fc79e4c8843efa04b2c5bbd2ea25e901703b09763b1c0a"
+    },
+    "src/v9938.fs": {
+      "bytes": 25958,
+      "sha256": "ff05153bb39f97850b09871f60280ed2fe06cbd165a46bc351033a5b648ab390"
+    },
+    "src/state.fs": {
+      "bytes": 14202,
+      "sha256": "f04bc37d5ab7b0f2f9f45952992060492d08146d29d3a0b608ba645f9bd203eb"
+    },
+    "tests/startup.fs": {
+      "bytes": 887,
+      "sha256": "ffe0bcd73ac9340f906f315e8ec3265e757c637c3e8408ec5cc3cc2d9f556ebe"
+    },
+    "tests/state-pause.fs": {
+      "bytes": 2747,
+      "sha256": "f1d23076837f88b24420724dabfbf19c7a366b3b5cf3117be62ea2c875dd2ce6"
+    },
+    "tests/state-resume-failure.fs": {
+      "bytes": 2651,
+      "sha256": "bff3d50320c6154d8f62dbc8b437c0475a81fc6d57c0a9bd89a812135111e0a2"
+    },
+    "bench/state-cycles.fs": {
+      "bytes": 2883,
+      "sha256": "0fe6af4f6b2e283a504cb8a855b8add5d2dd4f811fe4b76f21d0c5de326088c0"
+    }
+  },
+  "artifacts": {
+    "build\\r12-final\\native-1\\result.json": {
+      "bytes": 27412,
+      "sha256": "e474a15aacb254d8e7d162aa59114c3be86ea0008707e50436e7042cfec6346a"
+    },
+    "build\\r12-final\\native-1\\run.log": {
+      "bytes": 33260,
+      "sha256": "631d1db20c8cb17fa865d2b4ccc2d9b21577f9e665a0c3c7bc83fe4b9665bd80"
+    },
+    "build\\r12-final\\native-1\\end.mss": {
+      "bytes": 1265310,
+      "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+    },
+    "build\\r12-final\\native-1\\quick.mss": {
+      "bytes": 1265310,
+      "sha256": "0de146941333a302ae0e2bdff338c43cdd85445e4670830449a1dfcfdf5eef7b"
+    },
+    "build\\r12-final\\headless\\result.json": {
+      "bytes": 27431,
+      "sha256": "8e5cc2b0917b1abd86f7e1a34110256d56bfbcbd91dd310e7d49cbb86b3e8d58"
+    },
+    "build\\r12-final\\headless\\run.log": {
+      "bytes": 30258,
+      "sha256": "8432719a4d3bd78cf59e7dbedaa7a6931091c560b8f9200b6458bbd517e1f0ee"
+    },
+    "build\\r12-final\\headless\\end.mss": {
+      "bytes": 1265310,
+      "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+    },
+    "build\\r12-final\\headless\\quick.mss": {
+      "bytes": 1265310,
+      "sha256": "0de146941333a302ae0e2bdff338c43cdd85445e4670830449a1dfcfdf5eef7b"
+    },
+    "build\\r12-final\\native-2\\result.json": {
+      "bytes": 27412,
+      "sha256": "8d65f0c757f467b4d106b1967c611f68630bfffebf2c45b25a31a6e8d775e46f"
+    },
+    "build\\r12-final\\native-2\\run.log": {
+      "bytes": 33259,
+      "sha256": "09bec99a411f40a4186fa9c855006b57bb12361d7abe9ab06841c3394a243656"
+    },
+    "build\\r12-final\\native-2\\end.mss": {
+      "bytes": 1265310,
+      "sha256": "f1ab34c6d783d8b562341c85f9f544fda62e88e1cdb76a63355dd94e5f3537ac"
+    },
+    "build\\r12-final\\native-2\\quick.mss": {
+      "bytes": 1265310,
+      "sha256": "0de146941333a302ae0e2bdff338c43cdd85445e4670830449a1dfcfdf5eef7b"
+    },
+    "build\\r12-final\\native-plus\\result.json": {
+      "bytes": 27444,
+      "sha256": "bfce9eaeebbd6e3d9fb1dec8adc0f9fecbcc00a2d3b32c3dc50e5f88bc21cb15"
+    },
+    "build\\r12-final\\native-plus\\run.log": {
+      "bytes": 32146,
+      "sha256": "1f39d639738dabfac6d7428bb785969e0984dfa4aa82696ea9215aaecaa21f99"
+    },
+    "build\\r12-final\\native-plus\\end.mss": {
+      "bytes": 1265310,
+      "sha256": "c1958b6ac41097b0692274f059b48e1b7afe3b8c4b28615aed9281db8073d12c"
+    },
+    "build\\r12-final\\native-plus\\quick.mss": {
+      "bytes": 1265310,
+      "sha256": "2869c8c4661497404d6e383503fd10957acd084018463eadbaf79a443fa08489"
+    },
+    "build\\r12-final\\headless-plus\\result.json": {
+      "bytes": 27472,
+      "sha256": "53239d971d61d8f452923c8e09e267d3c9096895c9ec431312229e3e55ccab5e"
+    },
+    "build\\r12-final\\headless-plus\\run.log": {
+      "bytes": 29153,
+      "sha256": "4ea538cd48d18b7063483de55959b046205f2d86dcca04aee36eb265a3ba31cc"
+    },
+    "build\\r12-final\\headless-plus\\end.mss": {
+      "bytes": 1265310,
+      "sha256": "c1958b6ac41097b0692274f059b48e1b7afe3b8c4b28615aed9281db8073d12c"
+    },
+    "build\\r12-final\\headless-plus\\quick.mss": {
+      "bytes": 1265310,
+      "sha256": "2869c8c4661497404d6e383503fd10957acd084018463eadbaf79a443fa08489"
+    },
+    "build\\r12-final\\validation\\build\\startup-final.log": {
+      "bytes": 351,
+      "sha256": "df944a4f66e82052ae9ff6fa09021c7f58b3ef72d200f057d7bbb103f035f663"
+    },
+    "build\\r12-final\\validation\\build\\state-pause-final.log": {
+      "bytes": 4256,
+      "sha256": "37ab09830cd3a2131b6f0429834ad5b4986198c261061a091e6dc38bfe2b5cb9"
+    },
+    "build\\r12-final\\validation\\build\\resume-errors-final.log": {
+      "bytes": 3471,
+      "sha256": "e6e221d9edf73f105bd5c6bfc6a96be07acaec79b6965596a1512b141fecf18f"
+    }
+  },
+  "limitations": [
+    "Earlier 50 ms and paint-barrier failures remain recorded, not converted into successes",
+    "Original R06 loss of 90347 samples remains unidentified",
+    "No listening or physical-chip measurement in this completion",
+    "Scanline drawing, synthesized borders and missing historical colors in old indexed saves retain documented approximations"
+  ]
+}

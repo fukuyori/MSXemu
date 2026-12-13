@@ -26,8 +26,9 @@ are retained; Japanese BIOS punctuation differs (`[` produces `@`, `=` produces
 `^`). Scroll Lock sends KANA, but stock C-BIOS 0.33 does not translate kana
 input. See [Japanese profiles](japanese-profile.md) for the mapping and limits.
 
-An intermittent startup audio queue underrun is under investigation on MSX2.
-See the [observed failures and prefill proposal](palette-r12.md).
+MSX2/MSX2+ use 66.7 ms of audio prefill at startup and restore; MSX1 retains
+50 ms. This adds about 16.7 ms of audio output latency on MSX2 profiles.
+See the [approved policy and validation](palette-r12.md).
 
 Experimental MSX2/MSX2+ profiles: `--machine msx2` or `--machine msx2+`. Working now:
 C-BIOS boot, SCREEN 0 to 8 (80 columns included), sprite modes 1 and 2, the
