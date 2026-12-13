@@ -1,0 +1,419 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "6bf57815f720ffde386f3bb50fb414adbee2dc13",
+  "status": "R13-complete-R07-still-open",
+  "product_source_changed": true,
+  "fh_assertions": 270,
+  "old_implementation_fails_check": 2,
+  "final_test_matches_old_failure_test": true,
+  "validation_groups": [
+    {
+      "name": "core 2075 assertions",
+      "passed": true,
+      "seconds": 0.088
+    },
+    {
+      "name": "upstream Z80 default wait regression 61 assertions",
+      "passed": true,
+      "seconds": 0.037
+    },
+    {
+      "name": "keyboard / controls / quick states / palette 29 assertions",
+      "passed": true,
+      "seconds": 0.532
+    },
+    {
+      "name": "normal / ASCII8 / ASCII16 / Konami bank and size coverage",
+      "passed": true,
+      "seconds": 0.102
+    },
+    {
+      "name": "large MegaROM ceilings / highest banks / ZIP and auto / snapshots / rejection",
+      "passed": true,
+      "seconds": 5.552
+    },
+    {
+      "name": "all primary/subslot combinations / AY period zero and retrigger",
+      "passed": true,
+      "seconds": 0.103
+    },
+    {
+      "name": "four video modes / sprites independent reference",
+      "passed": true,
+      "seconds": 0.424
+    },
+    {
+      "name": "16 AY envelopes / PCM independent reference",
+      "passed": true,
+      "seconds": 1.114
+    },
+    {
+      "name": "snapshot restart / rejection / identity / ZIP / CLI",
+      "passed": true,
+      "seconds": 5.626
+    },
+    {
+      "name": "invalid CLI / ambiguous ZIP / oversized input",
+      "passed": true,
+      "seconds": 0.822
+    },
+    {
+      "name": "auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection",
+      "passed": true,
+      "seconds": 1.885
+    },
+    {
+      "name": "MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h",
+      "passed": true,
+      "seconds": 0.138
+    },
+    {
+      "name": "V9938/V9958 FH pulse / IRQ / mode and scroll boundaries / snapshots 270 assertions",
+      "passed": true,
+      "seconds": 2.009
+    },
+    {
+      "name": "V9938 twelve commands / ten logical operations / four bitmap modes",
+      "passed": true,
+      "seconds": 1.884
+    },
+    {
+      "name": "V9938 in-flight CPU transfer snapshots / STOP / CE and TR",
+      "passed": true,
+      "seconds": 1.525
+    },
+    {
+      "name": "MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference",
+      "passed": true,
+      "seconds": 2.811
+    },
+    {
+      "name": "V9958 horizontal scroll / YJK and YAE / RGB independent reference",
+      "passed": true,
+      "seconds": 1.251
+    },
+    {
+      "name": "V9958 non-bitmap commands / silent MSX-MUSIC ports / identification",
+      "passed": true,
+      "seconds": 0.139
+    },
+    {
+      "name": "V9958 RGB and scroll snapshots / palette history / Stage 4 migration",
+      "passed": true,
+      "seconds": 1.213
+    },
+    {
+      "name": "MSX2/MSX2+ C-BIOS boot / SIGMSX02 snapshots / machine mismatch",
+      "passed": true,
+      "seconds": 10.89
+    },
+    {
+      "name": "MSX2 CLI options",
+      "passed": true,
+      "seconds": 0.275
+    },
+    {
+      "name": "Japanese C-BIOS / guest IDs / state isolation / wrapper / keyboard",
+      "passed": true,
+      "seconds": 50.261
+    },
+    {
+      "name": "MSX2/MSX2+ diagnostic ROM CPU startup / video / audio / two-page scroll",
+      "passed": true,
+      "seconds": 9.18
+    }
+  ],
+  "validation_worktree_sources_match_main": true,
+  "snapshot_magic_and_counts_and_size_unchanged": true,
+  "snapshot_size": 1265278,
+  "legacy_actual_game_two_processes_equal": true,
+  "native_headless_state_byte_equal": true,
+  "state_cycles": {
+    "native": {
+      "frames": 600,
+      "saves": 5,
+      "loads": 5,
+      "gaps": 0,
+      "lost": 0,
+      "late": 0,
+      "paint_failed": 0
+    },
+    "headless": {
+      "frames": 600,
+      "saves": 5,
+      "loads": 5,
+      "gaps": 0,
+      "lost": 0,
+      "late": 0,
+      "paint_failed": 0
+    }
+  },
+  "fh_paired_reads_both_high": {
+    "0": 2,
+    "1": 0
+  },
+  "paired_reference_result_reused_from_R07": true,
+  "new_reference_ie_toggle_samples": [
+    [
+      0,
+      0,
+      1,
+      10,
+      1320
+    ],
+    [
+      0,
+      1,
+      0,
+      11,
+      90
+    ],
+    [
+      0,
+      2,
+      0,
+      11,
+      228
+    ],
+    [
+      0,
+      3,
+      0,
+      11,
+      366
+    ],
+    [
+      0,
+      4,
+      0,
+      11,
+      504
+    ],
+    [
+      1,
+      0,
+      1,
+      11,
+      60
+    ],
+    [
+      1,
+      1,
+      1,
+      11,
+      198
+    ],
+    [
+      1,
+      2,
+      0,
+      11,
+      336
+    ],
+    [
+      1,
+      3,
+      0,
+      11,
+      474
+    ],
+    [
+      1,
+      4,
+      0,
+      11,
+      612
+    ]
+  ],
+  "jailbreak_after_fix": {
+    "samples": 210,
+    "material_page": 31,
+    "game_not_fixed": true
+  },
+  "limits": [
+    "CPU-clock rounding of FH edge",
+    "NTSC default-R18 vertical window checked against openMSX, not a physical chip",
+    "existing per-line rendering and mode/BL latch approximations",
+    "legacy raw FH history reconstructed from saved beam and registers",
+    "no product PAL support; Jailbreak rendering issue remains",
+    "no new human listening or long soak test"
+  ],
+  "artifacts": [
+    {
+      "path": "src/v9938.fs",
+      "bytes": 24279,
+      "sha256": "3f0fb5fadb7e872b6b3cac7b997f8be52b67f69e09865b705283e4867d9465fc"
+    },
+    {
+      "path": "src/state.fs",
+      "bytes": 12523,
+      "sha256": "80812c159a4275ef20efda46adfd6a3d2bafd888695682dd846dfd8aa39b09d0"
+    },
+    {
+      "path": "tests/line-irq.fs",
+      "bytes": 4810,
+      "sha256": "90bb769af748cbc271acac31422895a48ddae73a68524d5bd0fb4dc0559fe3e8"
+    },
+    {
+      "path": "tests/validate.py",
+      "bytes": 40972,
+      "sha256": "986d08de1f1d3c30c1da54278db65ce28aef6cabfeaa7f1ec28e8d7234f2ee9a"
+    },
+    {
+      "path": "bench/line_irq_probe.py",
+      "bytes": 5902,
+      "sha256": "ba2ecdce0547ded729ae33f68f9defb6e6724af2f70cabb0ac4d2078c5487800"
+    },
+    {
+      "path": "build/r13-fix/after-final.log",
+      "bytes": 25,
+      "sha256": "7098d3d2cd7bf9b43d4e67c8c7bc8ac5878aaf5d42a1d2d30e480474aa904929"
+    },
+    {
+      "path": "build/r13-fix/before-final-test.log",
+      "bytes": 18,
+      "sha256": "a5d553f5c5f9d4595c9fb377388cf79d800f3a072458e1b4900680370abdce9a"
+    },
+    {
+      "path": "build/r13-fix/validation-final.log",
+      "bytes": 1632,
+      "sha256": "bab00dbb8e255bc6e2590fb78868198b91dec4bdcf3abe42cd1a60c34488d8e0"
+    },
+    {
+      "path": "build/r13-fix/validation/build/validation/results.json",
+      "bytes": 2985,
+      "sha256": "0b55c07514c69da35640b91ec19c27e290a2614a9d6e6db98ad30ed26cf8e0a8"
+    },
+    {
+      "path": "build/r13-fix/validation/build/validation/commands.json",
+      "bytes": 51158,
+      "sha256": "b4a5ff17a02f91ae96a3b98c0c3cfc0cc84247046ecde016497c79cff3260430"
+    },
+    {
+      "path": "build/r13-fix/legacy-final-a.mss",
+      "bytes": 1265278,
+      "sha256": "3421e4640f2a1399d972379e5d635e2c97ed0fe77003008d784c2abeb5c46ab5"
+    },
+    {
+      "path": "build/r13-fix/legacy-final-b.mss",
+      "bytes": 1265278,
+      "sha256": "3421e4640f2a1399d972379e5d635e2c97ed0fe77003008d784c2abeb5c46ab5"
+    },
+    {
+      "path": "build/r07/sigma-end.mss",
+      "bytes": 1265278,
+      "sha256": "2f081b84e11ef72e0f81518a0d824b43391d564700f2168edcb39028a8c98a25"
+    },
+    {
+      "path": "build/r13-fix/reference-final/sigma.fs",
+      "bytes": 965,
+      "sha256": "a785885c1aca41cfd4c28982f607b0a21dbdcb91e3bed91f021ad55762f330db"
+    },
+    {
+      "path": "build/r13-fix/reference-final/sigma.log",
+      "bytes": 197,
+      "sha256": "b60c709b1ef46a0925e53392b1556f0ce46c98cb9370d52efc2fd781348800d0"
+    },
+    {
+      "path": "build/r13-fix/reference-final/ie-toggle.tcl",
+      "bytes": 1208,
+      "sha256": "7a227a7f51210b8c492f05731b38174060011bc2302ca7bfed8d2cedb19463c4"
+    },
+    {
+      "path": "build/r13-fix/reference-final/ie-toggle.tsv",
+      "bytes": 139,
+      "sha256": "733a9d9907b910b9b0e0d4133cc726098da29d36229b2717498e09ba724357bc"
+    },
+    {
+      "path": "build/r13-fix/game-final/probe-v9938.fs",
+      "bytes": 24972,
+      "sha256": "5d54d3d903c9a5d3ec48328230ddf0c71219b4a60046610356f270d29532382c"
+    },
+    {
+      "path": "build/r13-fix/game-final/native-ntsc.fs",
+      "bytes": 1596,
+      "sha256": "cff854e04df3374a9dbf2f382acfe0dcb8d03627946fb007cc228e915afe2e56"
+    },
+    {
+      "path": "build/r13-fix/game-final/native-ntsc.log",
+      "bytes": 33,
+      "sha256": "d07cf3d41f170a603da9f34312caaa4a90bea2f023c53bab71348b69cb1f3750"
+    },
+    {
+      "path": "build/r13-fix/game-final/native-ntsc-body-pages.bin",
+      "bytes": 210,
+      "sha256": "7b6accecffd74a58fd154e2810e7a6d72a4d716223ad3614aca8eecc427b56c6"
+    },
+    {
+      "path": "build/r13-fix/pairs-final/sigma-0.fs",
+      "bytes": 479,
+      "sha256": "f383bac08120786fb8d3688756f9d3fa2eda4fa974d4e198e56a5ba4898b52d8"
+    },
+    {
+      "path": "build/r13-fix/pairs-final/sigma-0.log",
+      "bytes": 15,
+      "sha256": "27437f77290869099f80994e93ff8d18fe4330a3d6499031003c350422f24a07"
+    },
+    {
+      "path": "build/r13-fix/pairs-final/sigma-0.bin",
+      "bytes": 8192,
+      "sha256": "4b1753943e176d9f4ccffb8dee00638121865706610051a0f61d58314bd59ea3"
+    },
+    {
+      "path": "build/r07/fh-probe/ref-0.bin",
+      "bytes": 8192,
+      "sha256": "cd22ac8f49c8cd6ff7240b6bf655bc2d0b36499048bf32bc0650cf7982039f63"
+    },
+    {
+      "path": "build/r07/fh-probe/ref-0.done",
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    {
+      "path": "build/r13-fix/pairs-final/sigma-1.fs",
+      "bytes": 479,
+      "sha256": "a9cd24f16a772c30d7b45f1b36f6aab511578e829242efe4cb2e04f6c8ff3d8e"
+    },
+    {
+      "path": "build/r13-fix/pairs-final/sigma-1.log",
+      "bytes": 15,
+      "sha256": "27437f77290869099f80994e93ff8d18fe4330a3d6499031003c350422f24a07"
+    },
+    {
+      "path": "build/r13-fix/pairs-final/sigma-1.bin",
+      "bytes": 8192,
+      "sha256": "97843d3cb04833241a7aed4066175e2fd801edcab8445099c3cca7474fb86533"
+    },
+    {
+      "path": "build/r07/fh-probe/ref-1.bin",
+      "bytes": 8192,
+      "sha256": "4844af96b095dab3aff8e2bdd83fa780993b5d0042a8b6fe960940030a5b5dd4"
+    },
+    {
+      "path": "build/r07/fh-probe/ref-1.done",
+      "bytes": 5,
+      "sha256": "dc367a959e51680bb90c9fc73f6eec82c9a3d71b133649e387fc125e1f3f8630"
+    },
+    {
+      "path": "build/r13-fix/cycles-final-native/result.json",
+      "bytes": 25606,
+      "sha256": "8ece87fbc53ae0db653cec52a51cf4d6d400bcdd25003c36bfe7ed5e9117d3fc"
+    },
+    {
+      "path": "build/r13-fix/cycles-final-native/end.mss",
+      "bytes": 1265278,
+      "sha256": "f15e1a1ee7a2b67fcde7cf890e7fc6716f862d5388a656e2280902d4ca42da01"
+    },
+    {
+      "path": "build/r13-fix/cycles-final-headless/result.json",
+      "bytes": 25634,
+      "sha256": "c199c0d0bb546d9cda53a0c3eb30a798166e572216b5c2ce93b037cab4f8754b"
+    },
+    {
+      "path": "build/r13-fix/cycles-final-headless/end.mss",
+      "bytes": 1265278,
+      "sha256": "f15e1a1ee7a2b67fcde7cf890e7fc6716f862d5388a656e2280902d4ca42da01"
+    }
+  ],
+  "discarded_candidate": "Enabling IE1 during an existing raw pulse was initially considered a latch trigger; fresh reference CPU reads returned 0, so this behavior was removed before final validation."
+}

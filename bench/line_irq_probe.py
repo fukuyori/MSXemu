@@ -119,6 +119,48 @@ after time 10 probe_next
 set power on
 '''.replace('ROOT', root)
     (out / 'boundary.tcl').write_text(boundary, encoding='utf-8')
+    toggle = '''set renderer none
+set throttle off
+set save_settings_on_exit off
+set save_setup_at_exit_depth none
+set f [open {ROOT/ie-toggle.tsv} w]
+set probe_case -1
+set probe_phase -1
+proc probe_next {} {
+ global probe_case probe_phase f
+ incr probe_case
+ if {$probe_case == 2} {close $f;exit}
+ if {[reg PC] ni {16404 16406}} {puts $f "ERROR: probe ROM not started";close $f;exit}
+ vdpreg 0 [expr {$probe_case == 0 ? 6 : 22}]
+ vdpreg 1 64
+ vdpreg 9 128
+ vdpreg 15 1
+ vdpreg 23 0
+ vdpreg 19 10
+ set probe_phase 0
+}
+proc probe_sample {} {
+ global probe_case probe_phase f
+ if {$probe_phase < 0} {return}
+ set a [expr {[reg A] & 1}]
+ if {$probe_phase == 0 && !$a} {return}
+ puts $f "$probe_case $probe_phase $a [machine_info VDP_msx_y_pos] [machine_info VDP_cycle_in_line]"
+ flush $f
+ if {$probe_case == 0} {
+  if {$probe_phase == 0} {vdpreg 0 22}
+  if {$probe_phase == 2} {vdpreg 0 6}
+ } else {
+  if {$probe_phase == 0} {vdpreg 0 6}
+  if {$probe_phase == 1} {vdpreg 0 22}
+ }
+ incr probe_phase
+ if {$probe_phase == 5} {probe_next}
+}
+debug breakpoint create -address 16406 -command probe_sample
+after time 10 probe_next
+set power on
+'''.replace('ROOT', root)
+    (out / 'ie-toggle.tcl').write_text(toggle, encoding='utf-8')
 
 
 if __name__ == '__main__':

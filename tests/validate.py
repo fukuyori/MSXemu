@@ -354,11 +354,14 @@ T3-INDIRECT
 : T4-STATUS
  1 15 VW! V2-STATUS@ 254 AND 0= ASSERT
  2 15 VW! V2-STATUS@ 12 AND 12 = ASSERT 0 15 VW!
- 16 0 VW! 50 19 VW! 0 23 VW! 0 VLINE ! 0 VSTART ! 0 CYCLES ! NEVER NEVER INT-SET
- 50 LINE-TICKS * V2-TO V2-FH @ 0= ASSERT 51 LINE-TICKS * V2-TO V2-FH @ 1 = ASSERT INT-FROM @ NEVER <> ASSERT
- 1 15 VW! V2-STATUS@ 1 AND 1 = ASSERT V2-FH @ 0= ASSERT INT-FROM @ NEVER = ASSERT 0 15 VW!
- 0 VLINE ! 0 VSTART ! 0 CYCLES ! 10 23 VW! 40 19 VW!
- 30 LINE-TICKS * V2-TO V2-FH @ 0= ASSERT 31 LINE-TICKS * V2-TO V2-FH @ 1 = ASSERT 0 23 VW! 0 0 VW! ;
+ MSX-RESET 16 0 VW! 50 19 VW! 0 23 VW!
+ 50 LINE-TICKS * DUP CYCLES ! DEVICES-TO V2-FH @ 0= ASSERT
+ 50 LINE-TICKS * 214 + DUP CYCLES ! DEVICES-TO V2-FH @ 1 = ASSERT INT-FROM @ NEVER <> ASSERT
+ 1 15 VW! V2-STATUS@ 1 AND 1 = ASSERT V2-FH @ 0= ASSERT
+ INT-FROM @ CYCLES @ > ASSERT 0 15 VW!
+ MSX-RESET 16 0 VW! 10 23 VW! 40 19 VW!
+ 30 LINE-TICKS * DUP CYCLES ! DEVICES-TO V2-FH @ 0= ASSERT
+ 30 LINE-TICKS * 214 + DUP CYCLES ! DEVICES-TO V2-FH @ 1 = ASSERT 0 23 VW! 0 0 VW! ;
 T4-STATUS
 \ GRAPHIC4 commands: HMMV fill, HMMM copy, HMMC stream, CE in S#2.
 : CMDREGS ( dx dy nx ny -- ) 42 VW! 0 43 VW! 40 VW! 0 41 VW! 38 VW! 0 39 VW! 36 VW! 0 37 VW! ;
@@ -688,6 +691,9 @@ try:
     check('invalid CLI / ambiguous ZIP / oversized input',rejected_cli)
     check('auto mapper / raw and ZIP / overrides / ambiguous and SCC rejection',auto_mapper_tests)
     check('MSX2/MSX2+ VDP ports / commands / mapper / RTC / F4h', msx2_port_tests)
+    (ROOT/'build/r13-fix').mkdir(parents=True, exist_ok=True)
+    check('V9938/V9958 FH pulse / IRQ / mode and scroll boundaries / snapshots 270 assertions',
+          lambda: run(['tests/line-irq.fs'], 'FH checks: 270 PASS'))
     check('V9938 twelve commands / ten logical operations / four bitmap modes', lambda: command_tests(ROOT, OUT, msx2_forth))
     check('V9938 in-flight CPU transfer snapshots / STOP / CE and TR', lambda: command_state_tests(ROOT, OUT, msx2_forth))
     check('MSX2 TEXT1-2 / GRAPHIC1-7 / MULTICOLOR / sprite modes 1-2 / page alternation independent reference', msx2_video_tests)

@@ -43,9 +43,46 @@ CREATE G7-SPR 0 C, 1 C, 12 C, 13 C, 96 C, 97 C, 108 C, 109 C,
 \ Mode number M5 M4 M3 M2 M1: G1 0, T1 1, MC 2, G2 4, G3 8, T2 9, G4 12, G5 16, G6 20, G7 28.
 : V2-MODE ( -- mode ) 1 VR@ 4 RSHIFT 1 AND 1 VR@ 2 RSHIFT 2 AND OR 0 VR@ 1 LSHIFT 28 AND OR ;
 : ACTIVE-LINES ( -- n ) MACHINE @ IF 9 VR@ 128 AND IF 212 EXIT THEN THEN 192 ;
-: V2-IRQ ( -- )
+\ FH: published Grauw timing discussion (MRC node 65656), plus R13 probes.
+\ Rounded up to CPU T states: graphics 1282/6, text 1254/6; pulse ends at 202/6.
+: V2-FH-RISE ( -- ticks ) V2-MODE DUP 1 = SWAP 9 = OR IF 209 ELSE 214 THEN ;
+\ Default R#18=0, fixed NTSC profile. These vertical limits were checked against
+\ openMSX with CPU reads (R13); they have not been measured on a physical chip.
+: V2-FH-LINES ( -- n ) 9 VR@ 128 AND IF 245 ELSE 235 THEN ;
+: V2-FH-MATCH? ( line -- flag )
+ DUP 0 V2-FH-LINES WITHIN IF 23 VR@ + 255 AND 19 VR@ = ELSE DROP FALSE THEN ;
+\ VDRAW is the pixel cursor only on MSX1. MSX2 uses its existing snapshot cell:
+\ bit 2 = new FH model, bit 1 = raw pulse, bit 0 = this line's edge processed.
+: V2-FH-RESTORE { | pos flags -- }
+ VDRAW @ 4 AND IF EXIT THEN
+ CYCLES @ VSTART @ - TO pos 4 TO flags
+ pos V2-FH-RISE >= IF 1 flags OR TO flags
+  VLINE @ V2-FH-MATCH? IF 2 flags OR TO flags THEN
+ ELSE pos 34 < IF VLINE @ 1- V2-FH-MATCH? IF 2 flags OR TO flags THEN THEN THEN
+ flags VDRAW ! 0 VR@ 16 AND 0= IF 0 V2-FH ! THEN ;
+: V2-IRQ { | line edge -- }
  VSTATUS @ 128 AND 0<> 1 VR@ 32 AND 0<> AND V2-FH @ 0<> 0 VR@ 16 AND 0<> AND OR
- IF CYCLES @ NEVER INT-SET ELSE NEVER NEVER INT-SET THEN ;
+ IF CYCLES @ NEVER INT-SET EXIT THEN
+ \ Schedule the CPU boundary even when no port I/O occurs at the right border.
+ 0 VR@ 16 AND IF
+  19 VR@ 23 VR@ - 255 AND TO line
+  line V2-FH-LINES < IF
+   VSTART @ VLINE @ LINE-TICKS * - line LINE-TICKS * + V2-FH-RISE + TO edge
+   edge CYCLES @ <= line VLINE @ = VDRAW @ 1 AND 0<> AND OR
+   IF edge FRAME-LINES LINE-TICKS * + TO edge THEN
+   edge NEVER INT-SET EXIT
+  THEN
+ THEN NEVER NEVER INT-SET ;
+: V2-FH-STEP { pos -- }
+ VDRAW @ 1 AND IF EXIT THEN
+ pos 34 >= IF VDRAW @ 2 INVERT AND VDRAW ! THEN
+ pos V2-FH-RISE >= IF
+  VDRAW @ 1 OR VDRAW !
+  VLINE @ V2-FH-MATCH? IF
+   VDRAW @ 2 OR VDRAW !
+   0 VR@ 16 AND IF 1 V2-FH ! V2-IRQ THEN
+  THEN
+ THEN ;
 \ The address counter carries into R#14 except in TEXT1, GRAPHIC1, GRAPHIC2 and MULTICOLOR.
 : V2-INC ( -- )
  V2-ADDR @ V2-MODE DUP 3 < SWAP 4 = OR IF
@@ -207,6 +244,7 @@ CREATE G7-SPR 0 C, 1 C, 12 C, 13 C, 96 C, 97 C, 108 C, 109 C,
 : V2-REG! { value reg -- }
  CMD-UPDATE reg 47 >= IF EXIT THEN value reg VREG + C!
  reg CASE
+  0 OF value 16 AND 0= IF 0 V2-FH ! THEN ENDOF
   14 OF V2-ADDR @ 16383 AND value 7 AND 14 LSHIFT OR V2-ADDR ! ENDOF
   16 OF 0 V2-PALLATCH ! ENDOF
   44 OF CMD @ DUP 15 = SWAP 11 = OR IF value STREAM-PUT THEN ENDOF
@@ -231,7 +269,8 @@ CREATE G7-SPR 0 C, 1 C, 12 C, 13 C, 96 C, 97 C, 108 C, 109 C,
  0 VLATCH ! CMD-UPDATE
  15 VR@ 15 AND CASE
   0 OF VSTATUS @ 31 VSTATUS ! V2-IRQ ENDOF
-  1 OF V2-FH @ 0<> 1 AND MACHINE @ 2 = IF 4 OR THEN 0 V2-FH ! V2-IRQ ENDOF
+  1 OF 0 VR@ 16 AND IF V2-FH @ 0<> 1 AND 0 V2-FH ! V2-IRQ
+   ELSE VDRAW @ 2 AND 0<> 1 AND THEN MACHINE @ 2 = IF 4 OR THEN ENDOF
   2 OF CMD-TR @ IF 128 ELSE 0 THEN VLINE @ ACTIVE-LINES >= IF 64 OR THEN
    V2-HR? IF 32 OR THEN V2-BD @ IF 16 OR THEN 12 OR CMD @ 0<> 1 AND OR ENDOF
   3 OF S2-X @ 255 AND ENDOF 4 OF S2-X @ 8 RSHIFT 1 AND 254 OR ENDOF
@@ -431,18 +470,19 @@ CREATE SPR2 256 ALLOT
 INCLUDE src/v9958.fs
 : V2-TO { tick | edge line -- }
  BEGIN VSTART @ LINE-TICKS + TO edge tick edge >= WHILE
+  LINE-TICKS V2-FH-STEP
   VLINE @ TO line
   line ACTIVE-LINES < IF line MACHINE @ 2 = IF V3-LINE ELSE V2-LINE THEN THEN
-  line 256 < IF line 23 VR@ + 255 AND 19 VR@ = IF 1 V2-FH ! V2-IRQ THEN THEN
   edge VSTART !
+  VDRAW @ 6 AND VDRAW !
   line 1+ DUP FRAME-LINES = IF DROP 0 1 VFRAMES +! THEN DUP VLINE !
   ACTIVE-LINES = IF
    VSTATUS @ 128 OR VSTATUS ! V2-BORDERS MACHINE @ 2 = IF RGB-BORDERS THEN
    V2-MODE 28 = 1 AND SHOW-G7 ! BLINK-STEP V2-IRQ
   THEN
- REPEAT CMD-UPDATE ;
+ REPEAT tick VSTART @ - V2-FH-STEP CMD-UPDATE ;
 : V2-RESET ( -- )
- V-RESET 0 V2-ADDR ! 0 V2-FH ! 0 V2-PALLATCH ! 0 V2-PALFIRST ! 0 V2-S7 !
+ V-RESET 4 VDRAW ! 0 V2-ADDR ! 0 V2-FH ! 0 V2-PALLATCH ! 0 V2-PALFIRST ! 0 V2-S7 !
  0 CMD ! 0 CMD-TR ! 0 CMD-END ! -1 G4T-KEY ! -1 G5T-KEY ! -1 G7T-KEY ! PAL-RESET
  0 CMD-X ! 0 CMD-Y ! 0 CMD-LEFT ! 0 CMD-ROWS ! 0 CMD-NXB ! 0 V2-BD ! 0 V2-BX !
  RGB-PICTURE RGB-PICTURE# ERASE
