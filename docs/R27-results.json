@@ -1,4 +1,5 @@
 {
+  "numeric_collection_status_note": "known_signal_recheck.status records the numeric collection time and does not supersede R26 user listening approval. accepted_R26_PCM_24_and_WAV_3_byte_identical records that the accepted audio bytes are unchanged; the collected numeric result is preserved unchanged.",
   "base_commit": "91efc1550950ee9a117948359b868cfd2a3f80c3",
   "platform": "Windows-11-10.0.26300-SP0",
   "sources": {

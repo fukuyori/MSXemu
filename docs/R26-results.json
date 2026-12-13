@@ -3,6 +3,7 @@
   "status": "passed",
   "listening_confirmed": true,
   "task_completed": true,
+  "numeric_collection_status_note": "known_signals_and_WAVs.status records the numeric collection time before user listening approval. Final listening approval is recorded by listening_confirmed and user_listening; the collected numeric result is preserved unchanged.",
   "base_commit": "c7c7e9e968614b4561912ce368c84a8dd2a5f5f0",
   "known_signals_and_WAVs": {
     "status": "numeric-passed-listening-pending",
