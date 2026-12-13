@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-13",
+  "task": 2013,
+  "original": {
+    "sigma_sha256": "db2e05b0526058e00ca244474991af4d70eda48104ceae3f7891b0e61ffb4a5f",
+    "bytes": 2578680,
+    "version_in_narrative": "0.15.0",
+    "runtime_version_output_not_recorded": true,
+    "lost": 90347,
+    "gaps": 0,
+    "late": 0,
+    "paint": 0,
+    "maximum_queue": 8192,
+    "per_frame_trace_missing": true
+  },
+  "current": {
+    "sigma_sha256": "2b58c53298f2f2da060fff141864eae88bc8ab60e82701b1edbffc1059ec162c",
+    "display_version": "0.15.2"
+  },
+  "old_binary_matches_in_build_dist": 0,
+  "repo_exe_files_checked": 6,
+  "public_windows_zip": {
+    "release": "v0.15.1",
+    "url": "https://github.com/fukuyori/ForthSigma/releases/download/v0.15.1/sigma-0.15.1-windows-x86_64.zip",
+    "archive_sha256": "0dbca713faf08584cea73271325659f533e3c800970a6fb0dc41214b255f19c5",
+    "archive_digest_verified": true,
+    "member": "sigma-0.15.1-windows-x86_64/sigma.exe",
+    "exe_bytes": 2580216,
+    "exe_sha256": "3a123ad24684e67c52f785c4a246cc93606b5c61ea819fbfe82657f283568ebb",
+    "matches_original_db2e05": false,
+    "matches_current_2b58c5": false,
+    "executed": false,
+    "installed": false,
+    "extracted": false
+  },
+  "R05_trial_limit_exhausted": true,
+  "new_game_trials": 0,
+  "original_cause_identified": false
+}
