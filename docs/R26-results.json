@@ -1,0 +1,603 @@
+{
+  "date": "2026-12-13",
+  "status": "passed",
+  "listening_confirmed": true,
+  "task_completed": true,
+  "base_commit": "c7c7e9e968614b4561912ce368c84a8dd2a5f5f0",
+  "known_signals_and_WAVs": {
+    "status": "numeric-passed-listening-pending",
+    "base_commit": "c7c7e9e968614b4561912ce368c84a8dd2a5f5f0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy_version": "2.5.1",
+    "sigma_version": "0.15.2",
+    "sources": {
+      "src/files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+      "src/input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+      "src/machine.fs": "4876e2835a878380e70fe5c5e2ac45ea7dadeac28286352d67cde92075495af4",
+      "src/mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+      "src/msx.fs": "d22bd870cf52807ce5b9016eb0566e8db7241ceece824444957936fb929ccdb9",
+      "src/music.fs": "d4bfda226954bdddb8f654d843339dee6b00ff29c15d1021daefa8a9e81333c8",
+      "src/opll-tables.fs": "b435bb48e32757b6c598d6876db7229e238da67f7b22e3156573a0fdc9d3688f",
+      "src/opll.fs": "611f8d026bc3318711f1268da40d2c69ec562dc340e5cf9c627b26b27079d9e4",
+      "src/player.fs": "c83c5198b52201d01d5cba1cb5ab8698362773d87db354631eddebf39eb305c8",
+      "src/psg.fs": "6daa3356d43123989069aed69d1c21c7e665533866048626cae8181d447d77ed",
+      "src/state.fs": "a968684dc559adc05701aeaac07d68b505f7a46718977839b8f423fd23be922f",
+      "src/v9938.fs": "2b8c96d79742f37ef491133e4788e5f191012dbbe599eb7e2247b19ec8844216",
+      "src/v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+      "src/vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+      "vendor/forth-sigma/ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+      "vendor/forth-sigma/bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+      "vendor/forth-sigma/cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+      "vendor/forth-sigma/zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b",
+      "bench/fm_review.py": "cab5f5c163db428e317b028e77ebd4d4e2477401b23b52847ff3b4c0fe0d06e1"
+    },
+    "signals": [
+      {
+        "name": "pitch-b2-m0",
+        "block": 2,
+        "multiple": 0.5,
+        "register": 0,
+        "expected_hz": 54.9988243314955,
+        "measured_hz": 54.99872817423446,
+        "error_hz": -9.615726104073019e-05,
+        "rms": 600.5439086886378,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b2-m1",
+        "block": 2,
+        "multiple": 1,
+        "register": 1,
+        "expected_hz": 109.997648662991,
+        "measured_hz": 109.99745572624806,
+        "error_hz": -0.00019293674293408003,
+        "rms": 686.1808203890588,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b2-m2",
+        "block": 2,
+        "multiple": 2,
+        "register": 2,
+        "expected_hz": 219.995297325982,
+        "measured_hz": 219.99491242902513,
+        "error_hz": -0.00038489695685939296,
+        "rms": 713.960048590612,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b3-m0",
+        "block": 3,
+        "multiple": 0.5,
+        "register": 0,
+        "expected_hz": 109.997648662991,
+        "measured_hz": 109.99745572624806,
+        "error_hz": -0.00019293674293408003,
+        "rms": 686.1808203890588,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b3-m1",
+        "block": 3,
+        "multiple": 1,
+        "register": 1,
+        "expected_hz": 219.995297325982,
+        "measured_hz": 219.99491242902513,
+        "error_hz": -0.00038489695685939296,
+        "rms": 713.960048590612,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b3-m2",
+        "block": 3,
+        "multiple": 2,
+        "register": 2,
+        "expected_hz": 439.990594651964,
+        "measured_hz": 439.98982705470615,
+        "error_hz": -0.0007675972578340406,
+        "rms": 721.3161628624282,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b4-m0",
+        "block": 4,
+        "multiple": 0.5,
+        "register": 0,
+        "expected_hz": 219.995297325982,
+        "measured_hz": 219.99491242902513,
+        "error_hz": -0.00038489695685939296,
+        "rms": 713.960048590612,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b4-m1",
+        "block": 4,
+        "multiple": 1,
+        "register": 1,
+        "expected_hz": 439.990594651964,
+        "measured_hz": 439.98982705470615,
+        "error_hz": -0.0007675972578340406,
+        "rms": 721.3161628624282,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b4-m2",
+        "block": 4,
+        "multiple": 2,
+        "register": 2,
+        "expected_hz": 879.981189303928,
+        "measured_hz": 879.979676796438,
+        "error_hz": -0.0015125074900197433,
+        "rms": 722.6683125424556,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b5-m0",
+        "block": 5,
+        "multiple": 0.5,
+        "register": 0,
+        "expected_hz": 439.990594651964,
+        "measured_hz": 439.98982705470615,
+        "error_hz": -0.0007675972578340406,
+        "rms": 721.3161628624282,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b5-m1",
+        "block": 5,
+        "multiple": 1,
+        "register": 1,
+        "expected_hz": 879.981189303928,
+        "measured_hz": 879.979676796438,
+        "error_hz": -0.0015125074900197433,
+        "rms": 722.6683125424556,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b5-m2",
+        "block": 5,
+        "multiple": 2,
+        "register": 2,
+        "expected_hz": 1759.962378607856,
+        "measured_hz": 1759.9595356156158,
+        "error_hz": -0.0028429922401755903,
+        "rms": 720.9090026620382,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b6-m0",
+        "block": 6,
+        "multiple": 0.5,
+        "register": 0,
+        "expected_hz": 879.981189303928,
+        "measured_hz": 879.979676796438,
+        "error_hz": -0.0015125074900197433,
+        "rms": 722.6683125424556,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b6-m1",
+        "block": 6,
+        "multiple": 1,
+        "register": 1,
+        "expected_hz": 1759.962378607856,
+        "measured_hz": 1759.9595356156158,
+        "error_hz": -0.0028429922401755903,
+        "rms": 720.9090026620382,
+        "key_off_tail_rms": 0.0
+      },
+      {
+        "name": "pitch-b6-m2",
+        "block": 6,
+        "multiple": 2,
+        "register": 2,
+        "expected_hz": 3519.924757215712,
+        "measured_hz": 3519.92054726654,
+        "error_hz": -0.004209949172036431,
+        "rms": 712.165674191326,
+        "key_off_tail_rms": 0.0
+      }
+    ],
+    "volumes": [
+      {
+        "name": "volume-0",
+        "volume": 0,
+        "rms": 721.3166471222911,
+        "ratio_to_volume_0": 1.0,
+        "nominal_3dB_ratio": 1.0
+      },
+      {
+        "name": "volume-1",
+        "volume": 1,
+        "rms": 510.0906782577378,
+        "ratio_to_volume_0": 0.707166097292716,
+        "nominal_3dB_ratio": 0.7079457843841379
+      },
+      {
+        "name": "volume-2",
+        "volume": 2,
+        "rms": 360.6689754599631,
+        "ratio_to_volume_0": 0.5000147672992993,
+        "nominal_3dB_ratio": 0.5011872336272722
+      },
+      {
+        "name": "volume-4",
+        "volume": 4,
+        "rms": 180.33206650245504,
+        "ratio_to_volume_0": 0.2500040269719184,
+        "nominal_3dB_ratio": 0.251188643150958
+      },
+      {
+        "name": "volume-8",
+        "volume": 8,
+        "rms": 45.049507229442014,
+        "ratio_to_volume_0": 0.062454550867733376,
+        "nominal_3dB_ratio": 0.06309573444801933
+      }
+    ],
+    "listening": [
+      {
+        "name": "01-fm-tones",
+        "seconds": 15.0,
+        "peak": 1651,
+        "clipped": 0,
+        "sha256": "0bcf42b3e379207d5e0ad20cdbf9970fc159fd018fdfa294ac4c3102dcca756a"
+      },
+      {
+        "name": "02-rhythm-chord",
+        "seconds": 8.0,
+        "peak": 7165,
+        "clipped": 0,
+        "sha256": "1bc81cc889fe738b5a288eb829c19ba89eb27f2d7b702c2c344c0048424872e3"
+      },
+      {
+        "name": "03-psg-fm-balance",
+        "seconds": 6.0,
+        "peak": 5461,
+        "clipped": 0,
+        "sha256": "ef5584c85f549e0daf4fcf351973867e4b75c8e9d73d8bec8b6177c7fa385a01"
+      }
+    ],
+    "component_test_without_CPU_or_VDP": true,
+    "PCM_normalized_or_faded": false
+  },
+  "two_process_PCM_files_exact": 24,
+  "DSP_sources_unchanged_from_R24": true,
+  "R25_sources_unchanged": true,
+  "R23_R24_native_cases": {
+    "cases": 30,
+    "samples": 466096,
+    "unmodified_reference_cases": 29,
+    "unmodified_reference_samples": 454096,
+    "transition_control_cases": 1,
+    "transition_control_samples": 12000
+  },
+  "R24_load_trials": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "sources": {
+      "src/files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+      "src/input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+      "src/machine.fs": "4876e2835a878380e70fe5c5e2ac45ea7dadeac28286352d67cde92075495af4",
+      "src/mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+      "src/msx.fs": "d22bd870cf52807ce5b9016eb0566e8db7241ceece824444957936fb929ccdb9",
+      "src/music.fs": "d4bfda226954bdddb8f654d843339dee6b00ff29c15d1021daefa8a9e81333c8",
+      "src/opll-tables.fs": "b435bb48e32757b6c598d6876db7229e238da67f7b22e3156573a0fdc9d3688f",
+      "src/opll.fs": "611f8d026bc3318711f1268da40d2c69ec562dc340e5cf9c627b26b27079d9e4",
+      "src/player.fs": "d5302fa3b66549dce2fc79e4c8843efa04b2c5bbd2ea25e901703b09763b1c0a",
+      "src/psg.fs": "6daa3356d43123989069aed69d1c21c7e665533866048626cae8181d447d77ed",
+      "src/state.fs": "0028b7115ed47cc675c309ca1f0d87f002f2ad99306fd20e7fe67799ddcdbdf4",
+      "src/v9938.fs": "2b8c96d79742f37ef491133e4788e5f191012dbbe599eb7e2247b19ec8844216",
+      "src/v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+      "src/vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc",
+      "vendor/forth-sigma/ay.fs": "62bf9ca764d5c191e7acc41670bd9726489f7d169efc2ebcd9b76eb67d64ecc6",
+      "vendor/forth-sigma/bus.fs": "a9c7f177ff4a685e78409fb9052ce7fb277d85b5a3d14a2b22755055f6566fc3",
+      "vendor/forth-sigma/cpu.fs": "e20953d0cfe4a44830a0586498f470e6ebf5699bba972438fb7c76d40075e4f0",
+      "vendor/forth-sigma/zx-ay-levels.fs": "0ceaf2dfa568d807f1f8091813775f25c500ff65222f9be9de2073a75acfc89b",
+      "bench/music_probe.py": "00af48a0f0aed68346b14fb191d461f0b9b505ea3b6d234ac513d58dfd7e10ee",
+      "bench/music_modes.py": "6811b1608a038244650850cc2d574b36212ad5343e613ede2bdf0909171ef6a4"
+    },
+    "probe_sha256": "51417e63e2a49f484f6a78e2c21f4de0ad5b610cdb7a563dd888d4d9fee7447d",
+    "frames_requested": 600,
+    "synthetic_audio_silenced_after_mixing": true,
+    "trials": [
+      {
+        "frames": 600,
+        "wall_us": 8525135,
+        "cpu_us": 8515625,
+        "work_us": 8525015,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "mode": 0,
+        "end_guest_sha256": "2f15e414e4da25a3ef0501f9d844ca2f9748b699ed8e8c0247904de0e9f5457c",
+        "end_fm_sha256": "0fd1ba2340d326779a83d36f8659a5105eedbdc7b424c8251ce267a80bb36aa6"
+      },
+      {
+        "frames": 600,
+        "wall_us": 10012772,
+        "cpu_us": 9828125,
+        "work_us": 8782139,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "mode": 1,
+        "end_guest_sha256": "2f15e414e4da25a3ef0501f9d844ca2f9748b699ed8e8c0247904de0e9f5457c",
+        "end_fm_sha256": "0fd1ba2340d326779a83d36f8659a5105eedbdc7b424c8251ce267a80bb36aa6"
+      },
+      {
+        "frames": 600,
+        "wall_us": 10021125,
+        "cpu_us": 9296875,
+        "work_us": 8193170,
+        "gaps": 0,
+        "lost": 0,
+        "late": 0,
+        "paint_failed": 0,
+        "mode": 2,
+        "end_guest_sha256": "2f15e414e4da25a3ef0501f9d844ca2f9748b699ed8e8c0247904de0e9f5457c",
+        "end_fm_sha256": "0fd1ba2340d326779a83d36f8659a5105eedbdc7b424c8251ce267a80bb36aa6"
+      }
+    ],
+    "sources_unchanged": true,
+    "guest_and_fm_end_states_exact": true,
+    "diagnostics_zero": true
+  },
+  "R25_integrated_cycles": {
+    "trials": [
+      {
+        "mode": "native",
+        "command": [
+          "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+          "bench/state-cycles.fs",
+          "--machine",
+          "msx2+",
+          "--mapper",
+          "normal",
+          "--cart",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\r25-82rkrtvz\\probe\\probe.rom",
+          "--load-state",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\r25-82rkrtvz\\base.mss",
+          "--state",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\native-quick.mss",
+          "--frames",
+          "600",
+          "--save-on-exit",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\native-end.mss"
+        ],
+        "seconds": 10.86502240000118,
+        "metrics": [
+          600,
+          5,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pauses": [
+          {
+            "us": 197753,
+            "error": 0
+          },
+          {
+            "us": 3884,
+            "error": 0
+          },
+          {
+            "us": 61286,
+            "error": 0
+          },
+          {
+            "us": 4245,
+            "error": 0
+          },
+          {
+            "us": 45027,
+            "error": 0
+          },
+          {
+            "us": 3939,
+            "error": 0
+          },
+          {
+            "us": 42662,
+            "error": 0
+          },
+          {
+            "us": 4125,
+            "error": 0
+          },
+          {
+            "us": 47912,
+            "error": 0
+          },
+          {
+            "us": 3996,
+            "error": 0
+          }
+        ],
+        "end_sha256": "6802215a568b6fb8ac9e104a277a0303a1da7a19d2d71e70c2179a3428ccc77d"
+      },
+      {
+        "mode": "headless",
+        "command": [
+          "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+          "bench/state-cycles.fs",
+          "--machine",
+          "msx2+",
+          "--mapper",
+          "normal",
+          "--cart",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\r25-82rkrtvz\\probe\\probe.rom",
+          "--load-state",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\r25-82rkrtvz\\base.mss",
+          "--state",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\headless-quick.mss",
+          "--frames",
+          "600",
+          "--save-on-exit",
+          "D:\\home\\source\\forth\\msx1\\build\\r25\\headless-end.mss",
+          "--headless"
+        ],
+        "seconds": 9.083023300001514,
+        "metrics": [
+          600,
+          5,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pauses": [
+          {
+            "us": 47312,
+            "error": 0
+          },
+          {
+            "us": 3773,
+            "error": 0
+          },
+          {
+            "us": 197514,
+            "error": 0
+          },
+          {
+            "us": 3740,
+            "error": 0
+          },
+          {
+            "us": 51266,
+            "error": 0
+          },
+          {
+            "us": 3914,
+            "error": 0
+          },
+          {
+            "us": 59312,
+            "error": 0
+          },
+          {
+            "us": 3720,
+            "error": 0
+          },
+          {
+            "us": 59209,
+            "error": 0
+          },
+          {
+            "us": 3709,
+            "error": 0
+          }
+        ],
+        "end_sha256": "6802215a568b6fb8ac9e104a277a0303a1da7a19d2d71e70c2179a3428ccc77d"
+      }
+    ],
+    "cart_sha256": "6a50ae3044d67ec8533f566e7bbc2a4e1a114c06f25eca5deaa8807360482b08",
+    "start_sha256": "7d90aed89f885c42522279d4a1f7a546617431b0a0e33f7f9d18d865f7500dc9",
+    "end_states_exact": true,
+    "sources_unchanged": true,
+    "source_hashes": {
+      "src/files.fs": "8898084894e91ab88b7166f1c102eec923c35cbdc02ab8bbf0caa5359b405e59",
+      "src/input.fs": "eaa6db6697d59fdbd84a7838cf226079b0a269d3a53e9b42391760d2691a5e95",
+      "src/machine.fs": "4876e2835a878380e70fe5c5e2ac45ea7dadeac28286352d67cde92075495af4",
+      "src/mapper.fs": "af401b2869de9dde4a0890cba9b8b0338d2a0793842a225171b8a6869a7bd6eb",
+      "src/msx.fs": "d22bd870cf52807ce5b9016eb0566e8db7241ceece824444957936fb929ccdb9",
+      "src/music.fs": "d4bfda226954bdddb8f654d843339dee6b00ff29c15d1021daefa8a9e81333c8",
+      "src/opll-tables.fs": "b435bb48e32757b6c598d6876db7229e238da67f7b22e3156573a0fdc9d3688f",
+      "src/opll.fs": "611f8d026bc3318711f1268da40d2c69ec562dc340e5cf9c627b26b27079d9e4",
+      "src/player.fs": "c83c5198b52201d01d5cba1cb5ab8698362773d87db354631eddebf39eb305c8",
+      "src/psg.fs": "6daa3356d43123989069aed69d1c21c7e665533866048626cae8181d447d77ed",
+      "src/state.fs": "a968684dc559adc05701aeaac07d68b505f7a46718977839b8f423fd23be922f",
+      "src/v9938.fs": "2b8c96d79742f37ef491133e4788e5f191012dbbe599eb7e2247b19ec8844216",
+      "src/v9958.fs": "fd50aab2245d429735a13d439763188cf209687c0c338d296ca3bcd5296fe944",
+      "src/vdp.fs": "a754cafe170dea2ab5a11ea824075eb5f199cf1f3a109139a9e75ef9e9e402fc"
+    }
+  },
+  "R26_player_muted_unfocused": {
+    "command": [
+      "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+      "D:\\home\\source\\forth\\msx1\\build\\r26\\player-muted.fs",
+      "--machine",
+      "msx2+",
+      "--mapper",
+      "normal",
+      "--cart",
+      "D:\\home\\source\\forth\\msx1\\build\\r25\\r25-82rkrtvz\\probe\\probe.rom",
+      "--load-state",
+      "D:\\home\\source\\forth\\msx1\\build\\r25\\r25-82rkrtvz\\base.mss",
+      "--state",
+      "D:\\home\\source\\forth\\msx1\\build\\r26\\player-quick.mss",
+      "--mute",
+      "--frames",
+      "600",
+      "--save-on-exit",
+      "D:\\home\\source\\forth\\msx1\\build\\r26\\player-muted-end.mss"
+    ],
+    "seconds": 10.55562330000248,
+    "metrics": [
+      600,
+      38527441,
+      0,
+      0,
+      0
+    ],
+    "paint_failed": 0,
+    "focused_polls": 0,
+    "total_polls": 600
+  },
+  "R26_player_muted_input_gate_true": {
+    "command": [
+      "C:\\Program Files\\FORTH Sigma\\sigma.exe",
+      "D:\\home\\source\\forth\\msx1\\build\\r26\\player-muted-focused-gate.fs",
+      "--machine",
+      "msx2+",
+      "--mapper",
+      "normal",
+      "--cart",
+      "D:\\home\\source\\forth\\msx1\\build\\r25\\r25-82rkrtvz\\probe\\probe.rom",
+      "--load-state",
+      "D:\\home\\source\\forth\\msx1\\build\\r25\\r25-82rkrtvz\\base.mss",
+      "--state",
+      "D:\\home\\source\\forth\\msx1\\build\\r26\\player-gate-quick.mss",
+      "--mute",
+      "--frames",
+      "600",
+      "--save-on-exit",
+      "D:\\home\\source\\forth\\msx1\\build\\r26\\player-muted-gate-end.mss"
+    ],
+    "seconds": 10.542935900004522,
+    "metrics": [
+      600,
+      38527441,
+      0,
+      0,
+      0
+    ],
+    "paint_failed": 0,
+    "focus_gate_forced_true": true,
+    "scan_and_gamepad_backends_real": true,
+    "gate_true_polls": 600,
+    "total_polls": 600
+  },
+  "WAVs": [
+    "build/r26/review-final/01-fm-tones.wav",
+    "build/r26/review-final/02-rhythm-chord.wav",
+    "build/r26/review-final/03-psg-fm-balance.wav"
+  ],
+  "pending_user_check": null,
+  "not_claimed": [
+    "Physical YM2413 or analog DAC calibration",
+    "All-game or long-run coverage",
+    "Physical key/gamepad presses repeated in the focus-gate benchmark"
+  ],
+  "user_listening": {
+    "date": "2026-12-13",
+    "response": "問題無し",
+    "scope": "All three WAVs, 29 seconds: clipping, abnormal noise/dropouts and FM/PSG balance"
+  }
+}
