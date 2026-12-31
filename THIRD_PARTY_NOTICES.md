@@ -46,16 +46,16 @@ FORTH Sigma runtime. Its MIT license is retained in
 third-party notices and full license texts are retained in
 [ForthSigma-runtime-third-party-notices.md](licenses/ForthSigma-runtime-third-party-notices.md).
 These include CORE-MATH, musl, Misaki font data, Unicode data and the adapted
-SDL physical keyboard tables. The runtime notice also describes optional
+SDL physical keyboard tables, and ymfm (BSD-3-Clause). The runtime notice also describes optional
 components and examples from the upstream distribution; the ZX Spectrum ROMs,
 z80test files and Linux-only stb_truetype implementation are not bundled in
 this Windows application.
 
-The two runtime license files and [SDL3.txt](licenses/SDL3.txt) were copied
-without modification from the installed FORTH Sigma 0.15.2 runtime in
-`C:\Program Files\FORTH Sigma`, alongside the runtime used for SAVESYS.
-The source runtime executable has SHA256
-`2b58c53298f2f2da060fff141864eae88bc8ab60e82701b1edbffc1059ec162c`.
+The two runtime license files and [SDL3.txt](licenses/SDL3.txt) match the
+original files in the FORTH Sigma 0.15.10 installation at
+`C:\Program Files\FORTH Sigma` byte for byte (verified 2026-12-31).
+The installed sigma.exe has SHA256
+`0f1cdcee4f90e14f01c81cdfc9d74956ee9133cc9e616a2cd67e2ec81590785f`.
 These license copies were not taken from an installer archive.
 
 The standalone directory also redistributes `SDL3.dll`, used by the runtime
