@@ -83,12 +83,12 @@ def write(path, data):
     tmp.replace(path)
 
 
-def run_case(args, case):
+def run_case(args, case, cases=CASES, make_source=setup):
     roots = {'A': args.root_a.resolve(), 'B': (args.root_b or args.root_a).resolve()}
-    source = setup(case)
-    rom = CASES[case]['rom']
+    source = make_source(case)
+    rom = cases[case]['rom']
     output = args.output / (case + '.json')
-    data = dict(case=case, spec=CASES[case], environment={**environment(args.sigma), 'affinity': affinity()},
+    data = dict(case=case, spec=cases[case], environment={**environment(args.sigma), 'affinity': affinity()},
                 started=datetime.now(timezone.utc).isoformat(), warmup=args.warmup,
                 frames=args.frames, status='incomplete', pairs=[], failures=[])
 
@@ -148,9 +148,9 @@ def run_case(args, case):
         write(output, data)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--case', choices=CASES, action='append', required=True)
+def main(cases=CASES, make_source=setup, description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument('--case', choices=cases, action='append', required=True)
     parser.add_argument('--root-a', type=Path, default=ROOT)
     parser.add_argument('--root-b', type=Path, help='candidate root, requires --baseline')
     parser.add_argument('--baseline', type=Path, help='directory from same-version calibration')
@@ -167,7 +167,7 @@ def main():
         parser.error('invalid warmup or frame count')
     args.output.mkdir(parents=True)
     for case in args.case:
-        run_case(args, case)
+        run_case(args, case, cases, make_source)
 
 
 if __name__ == '__main__':
