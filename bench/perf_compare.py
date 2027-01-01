@@ -83,6 +83,18 @@ def write(path, data):
     tmp.replace(path)
 
 
+def total(replays):
+    """Sum several processes per sample to average differences between processes."""
+    def sample(*args):
+        runs = [measure(*args) for _ in range(replays)]
+        result = dict(elapsed_ns=sum(r['elapsed_ns'] for r in runs), runs=runs)
+        if args[-1]:
+            for key in ('frame_us', 'budget_us'):
+                result[key] = [x for r in runs for x in r.pop(key)]
+        return result
+    return sample
+
+
 def run_case(args, case, cases=CASES, make_source=setup, sample=None):
     sample = sample or measure
     roots = {'A': args.root_a.resolve(), 'B': (args.root_b or args.root_a).resolve()}
@@ -159,6 +171,7 @@ def main(cases=CASES, make_source=setup, description=__doc__):
     parser.add_argument('--sigma', default='sigma')
     parser.add_argument('--warmup', type=int, default=120)
     parser.add_argument('--frames', type=int, default=600)
+    parser.add_argument('--replays', type=int, default=1, help='processes summed per sample')
     args = parser.parse_args()
     if bool(args.root_b) != bool(args.baseline):
         parser.error('provide --root-b and --baseline together')
@@ -166,9 +179,15 @@ def main(cases=CASES, make_source=setup, description=__doc__):
         parser.error('duplicate case')
     if not 0 <= args.warmup <= 36000 or not 1 <= args.frames <= 36000:
         parser.error('invalid warmup or frame count')
+    if not 1 <= args.replays <= 10:
+        parser.error('invalid replay count')
+    sample = None
+    if args.replays > 1:
+        cases = {k: {**v, 'replays': args.replays} for k, v in cases.items()}
+        sample = total(args.replays)
     args.output.mkdir(parents=True)
     for case in args.case:
-        run_case(args, case, cases, make_source)
+        run_case(args, case, cases, make_source, sample)
 
 
 if __name__ == '__main__':

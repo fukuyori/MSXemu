@@ -51,6 +51,14 @@ class Gates(unittest.TestCase):
         with self.assertRaises(ValueError):
             pc.summarize(pairs([0]*10)[::-1])
 
+    @patch('perf_compare.measure')
+    def test_total(self, measure):
+        measure.side_effect = lambda *args: {'elapsed_ns': 10, 'frame_us': [1, 2], 'budget_us': [3, 3]}
+        detail = pc.total(3)('root', 'sigma', '', 0, 2, True)
+        self.assertEqual((measure.call_count, detail['elapsed_ns'], len(detail['runs'])), (3, 30, 3))
+        self.assertEqual((detail['frame_us'], detail['budget_us']), ([1, 2]*3, [3]*6))
+        self.assertNotIn('frame_us', pc.total(2)('root', 'sigma', '', 0, 2, False))
+
     @patch('perf_compare.environment', return_value={})
     @patch('perf_compare.start_hash', return_value='same')
     @patch('perf_compare.snapshot', return_value={'files': {}})
