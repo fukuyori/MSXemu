@@ -15,7 +15,7 @@ SCENES = ('b1', 'b2', 'b3', 'c1', 'c2', 'c3')
 COUNTERS = ('T-SAVE', 'T-SKIP', 'T-HIT', 'T-SAME', 'T-YJK', 'T-PAL', 'T-CLEAR',
             'T-R0', 'T-R1', 'T-R9', 'T-R25')
 # Compare each indexed row with the previous frame even while the trial pauses.
-# T-GEN counts palette changes and, unlike RC-GEN, is never reset by RC-CLEAR.
+# T-GEN counts palette changes and, unlike RC-GEN, is never reset by RC-FLUSH.
 PROBE = r"""
 CREATE T-PIX 108544 ALLOT CREATE T-TAG 212 CELLS ALLOT T-TAG 212 CELLS ERASE
 : T-PROBE { row table | tag slot old -- }
@@ -31,10 +31,10 @@ def instrument(root):
     path = root / 'src/v9938.fs'
     s = path.read_text(encoding='utf8')
     for before, after in [
-            (': RC-CLEAR ( -- )', ' '.join('VARIABLE ' + w for w in COUNTERS) +
-             ' VARIABLE T-GEN 1 T-GEN !\n: RC-CLEAR ( -- ) 1 T-CLEAR +!'),
+            (': RC-FLUSH ( -- )', ' '.join('VARIABLE ' + w for w in COUNTERS) +
+             ' VARIABLE T-GEN 1 T-GEN !\n: RC-FLUSH ( -- ) 1 T-CLEAR +!'),
             ('<> IF RC-ADVANCE THEN', '<> IF 1 T-GEN +! 1 T-PAL +! RC-ADVANCE THEN'),
-            ('value reg VR@ <> IF RC-CLEAR THEN', """value reg VR@ <> IF RC-CLEAR
+            ('value reg VR@ <> IF RC-FLUSH THEN', """value reg VR@ <> IF RC-FLUSH
    reg 0 = IF 1 T-R0 +! THEN reg 1 = IF 1 T-R1 +! THEN
    reg 9 = IF 1 T-R9 +! THEN reg 25 = IF 1 T-R25 +! THEN THEN""")]:
         if s.count(before) != 1:

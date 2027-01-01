@@ -8,8 +8,10 @@ CREATE RC-TAGS 212 CELLS ALLOT
 CREATE RC-PIX 108544 ALLOT
 CREATE RC-OUT 434176 ALLOT
 VARIABLE RC-GEN VARIABLE RC-ROWS VARIABLE RC-HITS VARIABLE RC-SKIP
-: RC-CLEAR ( -- )
- RC-TAGS 212 CELLS ERASE 1 RC-GEN ! 0 RC-ROWS ! 0 RC-HITS ! 0 RC-SKIP ! ;
+\ Games may change display registers in every frame. Drop the stored rows, but
+\ keep the sampling counters and pause, or conversion would never be paused.
+: RC-FLUSH ( -- ) RC-TAGS 212 CELLS ERASE 1 RC-GEN ! ;
+: RC-CLEAR ( -- ) RC-FLUSH 0 RC-ROWS ! 0 RC-HITS ! 0 RC-SKIP ! ;
 RC-CLEAR
 : RC-ADVANCE ( -- )
  RC-GEN @ 2147483647 = IF RC-CLEAR ELSE 1 RC-GEN +! THEN ;
@@ -47,7 +49,7 @@ def apply(root: Path):
             (': PAL-ALL ( -- )', ': PAL-ALL ( -- ) RC-CLEAR'),
             (': V2-RESET ( -- )', ': V2-RESET ( -- ) RC-CLEAR'),
             (' value reg VREG + C!', ''' reg 2 < reg 9 = OR reg 25 = OR IF
-  value reg VR@ <> IF RC-CLEAR THEN
+  value reg VR@ <> IF RC-FLUSH THEN
  THEN
  value reg VREG + C!'''),
             ('THEN INDEX-RGB ;', 'THEN RC-INDEX ;')],

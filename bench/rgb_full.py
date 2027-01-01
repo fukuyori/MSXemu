@@ -12,8 +12,11 @@ MODES = {'msx2': ('g4', 'g7'), 'msx2plus': ('g4', 'g7', 'yjk', 'yae')}
 FRAMES = 48
 
 
-def full(machine, mode, recovery):
-    """Scroll one line per frame, optionally stopping for ten frames in every 24."""
+def full(machine, mode, recovery, split=False):
+    """Scroll one line per frame, optionally stopping for ten frames in every 24.
+
+    With split, toggle R#1 sprite size at lines 0 and 106 as split-screen games do.
+    """
     if mode not in MODES[machine]:
         raise ValueError((machine, mode))
     prefix, marker, _ = setup(machine + '-static').partition(': PERF-FRAME')
@@ -27,13 +30,19 @@ def full(machine, mode, recovery):
     if recovery:
         shift = f'VFRAMES @ 24 MOD 14 < IF {shift} THEN'
     r25 = {'yjk': 8, 'yae': 24}.get(mode, 0)
+    frame = 'RUN-FRAME'
+    if split:
+        frame = """0 PCM# ! 66 1 V2-REG!
+ BEGIN VLINE @ 106 < WHILE VSTART @ LINE-TICKS + RUN CYCLES @ DEVICES-TO REPEAT
+ 64 1 V2-REG!
+ BEGIN VLINE @ WHILE VSTART @ LINE-TICKS + RUN CYCLES @ DEVICES-TO REPEAT"""
     return prefix + f"""
 {6 if mode == 'g4' else 14} 0 V2-REG! 31 2 V2-REG!
 128 9 V2-REG! V2-TIMING-RESET
 {f'{r25} 25 V2-REG!' if machine == 'msx2plus' else ''}
 : INIT-FULL 256 0 DO {rows} LOOP ;
 INIT-FULL
-: PERF-FRAME {shift} RUN-FRAME ;
+: PERF-FRAME {shift} {frame} ;
 """
 
 
@@ -51,8 +60,8 @@ OBSERVE
 """
 
 
-def check_rows(root, machine, mode, recovery):
-    values = inspect(root, full(machine, mode, recovery) + OBSERVE)
+def check_rows(root, machine, mode, recovery, split):
+    values = inspect(root, full(machine, mode, recovery, split) + OBSERVE)
     rows = list(zip(*[iter(values)] * 7, strict=True))
     if len(rows) != FRAMES:
         raise ValueError('incomplete frame log')
@@ -63,18 +72,22 @@ def check_rows(root, machine, mode, recovery):
         if mode in ('g4', 'g7'):
             # Two evaluation frames, eight paused. After stopping, frame 21
             # refreshes the stale cache before the first hit on frame 22.
-            if recovery and phase > 21:
-                hits = 212
+            if split:
+                # Every frame drops the history, so only the pause repeats.
+                pos = (frame - 1) % 10 + 1
             else:
                 pos = (phase - 1) % 10 + 1
+            if recovery and phase > 21 and not split:
+                hits = 212
+            else:
                 saved = 212 if pos <= 2 else 0
                 skipped = 212 - saved
                 remaining = 212 * (10 - pos) if pos >= 2 else 0
         expected = (12 if mode == 'g4' else 28, {'yjk': 8, 'yae': 24}.get(mode, 0),
                     saved, skipped, hits, remaining, same)
         if actual != expected:
-            raise ValueError((machine, mode, recovery, frame, actual, expected))
-    print(machine, mode, 'recovery' if recovery else 'scroll',
+            raise ValueError((machine, mode, recovery, split, frame, actual, expected))
+    print(machine, mode, 'recovery' if recovery else 'scroll', 'split' if split else '',
           'saved/skipped/hits/same RGB', [sum(r[i] for r in rows) for i in (2, 3, 4, 6)])
 
 
@@ -88,13 +101,14 @@ def main():
         for machine in MODES:
             rom = Path('build/fixtures') / (machine + '-demo.rom')
             shutil.copyfile(ROOT / rom, root / rom)
-        cases = [(m, mode, recovery) for m in MODES for mode in MODES[m]
+        cases = [(m, mode, recovery, False) for m in MODES for mode in MODES[m]
                  for recovery in (False, True)]
-        for machine, mode, recovery in cases:
-            report = compare(ROOT, root, SIGMA, full(machine, mode, recovery), FRAMES, 16)
+        cases += [(m, 'g4', recovery, True) for m in MODES for recovery in (False, True)]
+        for case in cases:
+            report = compare(ROOT, root, SIGMA, full(*case), FRAMES, 16)
             if report['pcm_bytes'] != 76900:
                 raise ValueError(report)
-            print(machine, mode, recovery, report['end_mss_sha256'], flush=True)
+            print(*case, report['end_mss_sha256'], flush=True)
 
         # Only instrument the disposable copy after all byte comparisons.
         inject(root, ': RC-SAMPLE', 'VARIABLE T-SAVE VARIABLE T-SKIP VARIABLE T-HIT\n: RC-SAMPLE')
