@@ -83,7 +83,8 @@ def write(path, data):
     tmp.replace(path)
 
 
-def run_case(args, case, cases=CASES, make_source=setup):
+def run_case(args, case, cases=CASES, make_source=setup, sample=None):
+    sample = sample or measure
     roots = {'A': args.root_a.resolve(), 'B': (args.root_b or args.root_a).resolve()}
     source = make_source(case)
     rom = cases[case]['rom']
@@ -122,7 +123,7 @@ def run_case(args, case, cases=CASES, make_source=setup):
                 try:
                     for mode in pair:
                         for side in order:
-                            pair[mode][side] = measure(roots[side], args.sigma, source,
+                            pair[mode][side] = sample(roots[side], args.sigma, source,
                                                        args.warmup, args.frames, mode == 'detail')
                     break
                 except (ValueError, OSError, subprocess.SubprocessError) as error:
