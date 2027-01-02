@@ -1,8 +1,10 @@
 """Line-by-line differential check of sprite mode 2 on random register/VRAM inputs.
-usage: linediff.py CASES SEED"""
+MIT 2026 fukuyori
+
+usage, from the repository root: sprite_linediff.py CASES SEED ROOT-A ROOT-B"""
 import random, subprocess, sys, tempfile, pathlib
 N, seed = int(sys.argv[1]), int(sys.argv[2])
-rnd = random.Random(seed); here = pathlib.Path('build/spr4476').resolve()
+rnd = random.Random(seed); here = pathlib.Path('build').resolve()
 tmp = pathlib.Path(tempfile.mkdtemp(dir=here, prefix='ld-'))
 MODES = [8, 12, 16, 20, 28]; cases = []; blob = bytearray()
 for n in range(N):
@@ -54,7 +56,7 @@ for m, regs, vs in cases:
     src += f'{m} MACHINE ! PAL-ALL VRAM 131072 FH READ-FILE THROW DROP ' + ' '.join(f'{x} VREG {r} + C!' for r, x in regs.items()) + f' {vs} VSTATUS ! LINES\n'
 (tmp/'t.fs').write_text(src + 'BYE\n')
 out = []
-for root in ('.', 'build/spr4476/trial'):
+for root in sys.argv[3:5]:
     p = subprocess.run(['sigma', str(tmp/'t.fs')], cwd=root, capture_output=True, timeout=900)
     assert p.returncode == 0, p.stderr[-1500:]
     out.append(p.stdout)

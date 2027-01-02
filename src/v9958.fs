@@ -115,8 +115,11 @@ YJK-INIT
  RGB-SCROLL rgb left 4 * + 512 left - 4 * origin 4 * mask 1+ 4 * SCROLL-COPY ;
 : YJK-SPRITES { vy rgb -- }
  8 VR@ 2 AND IF EXIT THEN vy SPRITE-LINE2
- 256 0 DO SPR2 I + C@ ?DUP IF 15 AND CELLS V2-RGB + @
-  DUP 32 LSHIFT OR rgb I 8 * + ! THEN LOOP ;
+ SPR2-ANY @ 0= IF EXIT THEN
+ 32 0 DO SPR2 I 8 * + @ IF
+  I 8 * DUP 8 + SWAP DO SPR2 I + C@ ?DUP IF 15 AND CELLS V2-RGB + @
+   DUP 32 LSHIFT OR rgb I 8 * + ! THEN LOOP
+ THEN LOOP ;
 : V3-LINE { y | row rgb vy mode -- }
  PICTURE y V2-OFFSET + 512 * + TO row
  RGB-PICTURE y V2-OFFSET + 2048 * + TO rgb

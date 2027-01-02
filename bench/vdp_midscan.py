@@ -1,4 +1,7 @@
-"""Random mid-scanline VRAM/register writes: compare two source trees. MIT 2026 fukuyori"""
+"""Random mid-scanline VRAM/register writes: compare two source trees. MIT 2026 fukuyori
+
+usage, from the repository root: vdp_midscan.py ROOT-A ROOT-B
+"""
 import hashlib, subprocess, sys
 from pathlib import Path
 SRC = '''INCLUDE src/msx.fs
@@ -45,13 +48,13 @@ GO BYE
 a, b = sys.argv[1:3]
 bad = 0
 for seed in (1, 1983, 4475):
-    f = Path(f'build/bg4475/midscan-{seed}.fs'); f.write_text(SRC % seed, encoding='utf-8')
+    f = Path(f'build/midscan-{seed}.fs'); f.write_text(SRC % seed, encoding='utf-8')
     out = []
     for root in (a, b):
         r = subprocess.run(['sigma', str(f.resolve())], cwd=root, capture_output=True, stdin=subprocess.DEVNULL)
         assert r.returncode == 0 and len(r.stdout) > 80*49152, (root, r.returncode, r.stdout[-300:], r.stderr[-500:])
         out.append(r.stdout)
-    same = out[0] == out[1]; bad |= not same
+    f.unlink(); same = out[0] == out[1]; bad |= not same
     print(seed, 'same' if same else 'DIFFERENT', len(out[0]), 'mid-line events, at non-cell x, table/colour regs:',
           out[0][80*49152+8:].decode(), 'colours', len(set(out[0][:80*49152])), hashlib.sha256(out[0]).hexdigest()[:16])
 sys.exit(bad)

@@ -1,24 +1,19 @@
 # 背景とスプライトの試作（#4475、#4476）
 
-2027-01-02　[高速化計画](performance-plan.md)の Phase 4 で、製品（9569886）の複製に対して2つの試作を作った。製品には適用していない。試作の節の指標は `sigma --profile --no-native-code` の命令数で、命令比から短縮時間は予測できない。実行時間は末尾の「速度」の節で測った。
+2027-01-02　[高速化計画](performance-plan.md)の Phase 4 で、製品（9569886）の複製に対して2つの試作を作り、#4477 の速度測定を経て、#4865 で両方を製品へ組み込んだ。試作の節の指標は `sigma --profile --no-native-code` の命令数で、命令比から短縮時間は予測できない。実行時間は「速度」の節で測った。以下の「試作」「製品」は、組み込み前の記録である。
 
 ## 再現手順
 
-試作で変更したファイルは [bench/trials](../bench/trials) に置いた。リポジトリのルートで、製品の複製を作ってから上書きする。
+組み込み前の製品は 22445c4（`src/` は 9569886 と同じ）である。その複製を比較元にして、組み込み後の製品と照合する。リポジトリのルートで実行する。
 
 ```powershell
-foreach ($t in 'bg4475','spr4476') {
-    $d = "build/$t/trial"; New-Item -ItemType Directory $d -ErrorAction Stop | Out-Null
-    Copy-Item -Recurse src,vendor,firmware,play.fs,run.ps1,tests,scripts,VERSION,bench $d
-    New-Item -ItemType Directory "$d/build" | Out-Null; Copy-Item -Recurse build/fixtures,build/scenes "$d/build"
-    Copy-Item "bench/trials/$t/src/*" "$d/src"
-}
-python bench/trials/bg4475/midscan.py . build/bg4475/trial
-python bench/trials/spr4476/linediff.py 300 20270102
+git worktree add build/draw-base 22445c4
+New-Item -ItemType Directory build/draw-base/build | Out-Null
+Copy-Item -Recurse build/fixtures,build/scenes build/draw-base/build
+python bench/vdp_midscan.py build/draw-base .
+python bench/sprite_linediff.py 300 20270102 build/draw-base .
+python bench/perf_oracle.py --root-a build/draw-base --case msx1-demo --frames 120 --split 60
 ```
-
-試作のファイルは製品の 9569886 を基にしている。製品の `src/vdp.fs`、`src/v9938.fs`、`src/v9958.fs` が変わった後は、そのまま上書きせず差分を取り込み直す。
-
 ## MSX1 の背景（#4475）
 
 対象は [src/vdp.fs](../src/vdp.fs) の FAST-DATA と DRAW-TO-X。変更は `src/vdp.fs` の1ファイル（63行追加、38行削除）。
@@ -44,7 +39,7 @@ DRAW-TO-X は呼び出し先を含めて、診断 ROM で134,528,975から37,906
 | [フレーム照合](perf-oracle.md)。msx1 の demo・static・zero・change、msx2-demo、msx2plus-demo。各120フレーム、60で相互復元 | 画素、PCM、MSS が一致 |
 | [実ゲーム](game-replay.md)8場面、中間で相互復元 | 一致 |
 | 試作の複製で tests/validate.py | 全36群に合格 |
-| [走査途中の書き換え](../bench/trials/bg4475/midscan.py)。乱数の時刻に VRAM、画面モード、表の番地、色のレジスターを書き換える。3種の乱数 × 80フレーム | 一致。表示行の途中の書き換えは約14万回、うち約12.4万回は8画素の境界以外 |
+| [走査途中の書き換え](../bench/vdp_midscan.py)。乱数の時刻に VRAM、画面モード、表の番地、色のレジスターを書き換える。3種の乱数 × 80フレーム | 一致。表示行の途中の書き換えは約14万回、うち約12.4万回は8画素の境界以外 |
 
 走査途中の書き換えは、ルートでも同じコマンドを実行して一致を確かめた。
 
@@ -81,7 +76,7 @@ c1 と c2 は SPRITE-LINE2 を呼ばないため変わらない。診断 ROM は
 | 実ゲーム8場面、中間で相互復元 | 一致 |
 | 試作の複製で tests/validate.py | 全36群に合格。tests/sprite_mode2.py の254ケース（画素、S#0、S#3〜S#6、衝突保持中の保存復元）を含む |
 | bench/sprite_status_cpu_probe.py | 製品と試作の出力が同一 |
-| [行単位の照合](../bench/trials/spr4476/linediff.py)。乱数のレジスターと VRAM で、1行ごとに画素、RGB、S#0、衝突座標を比べる。1,200ケース、242,700行 | 差は0。スプライトのある行65,327、衝突ビットのある行22,060、超過ビットのある行11,656、YJK 18,048 |
+| [行単位の照合](../bench/sprite_linediff.py)。乱数のレジスターと VRAM で、1行ごとに画素、RGB、S#0、衝突座標を比べる。1,200ケース、242,700行 | 差は0。スプライトのある行65,327、衝突ビットのある行22,060、超過ビットのある行11,656、YJK 18,048 |
 | 動くスプライトの下で S#2〜S#6 を読み続け、走査線割り込みと VBlank 割り込みを受ける Z80 プログラム。19構成 | 読んだ値、割り込み時の R レジスター、MSS が一致 |
 
 行単位の照合は、別の乱数の種（20270102）の300ケース、60,720行でもルートで実行し、差は0だった。
@@ -117,3 +112,20 @@ c1 と c2 は SPRITE-LINE2 を呼ばないため変わらない。診断 ROM は
 - スプライトの試作は、MSX1 の3条件で遅延の自動判定が不通過だった。p99 の増加が a2 で207 µs（校正幅123 µs）、頻繁な書換で127 µs（同104 µs）、持続音で58 µs（同43 µs）、持続音の最大値の増加が1,963 µs（同165 µs）。時間枠超過はない。MSX1 はスプライトの試作が変えた処理（SPRITE-LINE2、SPR2-PUT、YJK-SPRITES）を実行しないため、測定のばらつきと推測される。
 - どの条件にも、試作で新たに再現した時間枠超過はない。MSX2 のデモでは、製品同士の校正の1巡に超過が1回あった（最大23,284 µs）。
 - 2つの試作を同時に適用した版は測っていない。変更するファイルが重ならず、背景は MSX1、スプライトは MSX2 系だけに効く。
+
+## 採否と製品への組み込み（#4477、#4865、2027-01-02）
+
+速度の結果を受けて、レモンが**両方を採用候補とする**と決めた。#4865 で `src/vdp.fs`、`src/v9938.fs`、`src/v9958.fs` に組み込んだ。内容は試作と同じである。保存形式と PCM は変えていない。
+
+適用前の製品（22445c4）を `build/draw4865/base` に複製し、組み込み後の製品と照合した。
+
+| 検査 | 結果 |
+|---|---|
+| 診断入力12条件（3機種の demo・static・zero・change）。各120フレーム、60で相互復元 | 画素、PCM、MSS が一致 |
+| 実ゲーム8場面の全区間、中間で相互復元 | 一致 |
+| [走査途中の書き換え](../bench/vdp_midscan.py)。3種の乱数 × 80フレーム | 一致 |
+| [スプライトの行単位の照合](../bench/sprite_linediff.py)。1,200ケース、242,120行 | 差は0。スプライトのある行60,507、衝突ビットのある行19,487、超過ビットのある行12,066、YJK 16,756 |
+| tests/validate.py | 全36群に合格 |
+| bench の単体検査（test_rgb_trial.py、test_ay_batch.py、test_ay_period.py） | 合格 |
+
+2つの検査スクリプトは、比較する2つのルートを引数に取る形に改めて `bench/` へ移した。試作の節の制限は組み込み後も同じである。

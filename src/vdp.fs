@@ -110,47 +110,72 @@ CREATE MASK8 256 CELLS ALLOT
 : MASK8-INIT ( -- )
  256 0 DO 0 8 0 DO J 128 I RSHIFT AND IF 255 I 8 * LSHIFT OR THEN LOOP MASK8 I CELLS + ! LOOP ;
 MASK8-INIT
-VARIABLE C-MODE VARIABLE C-ON VARIABLE C-BACK VARIABLE C-NAME VARIABLE C-PAT VARIABLE C-COL
-VARIABLE C-PMASK VARIABLE C-PHIGH VARIABLE C-CMASK VARIABLE C-CHIGH
-: CACHE-REGS ( -- )
- V-MODE C-MODE ! 1 VR@ 64 AND C-ON ! BACKDROP C-BACK !
- 2 VR@ 15 AND 1024 * C-NAME ! 4 VR@ 7 AND 2048 * C-PAT ! 3 VR@ 64 * C-COL !
- 4 VR@ 3 AND 2048 * 2047 OR C-PMASK ! 4 VR@ 4 AND 2048 * C-PHIGH !
- 3 VR@ 127 AND 64 * 63 OR C-CMASK ! 3 VR@ 128 AND 64 * C-CHIGH ! ;
-: OPQ ( color -- color ) ?DUP 0= IF C-BACK @ THEN ;
-: FAST-DATA { x y | cell offset bits pair -- bits foreground background }
- C-ON @ 0= IF 0 C-BACK @ DUP EXIT THEN
- C-NAME @ y 3 RSHIFT 5 LSHIFT + x 3 RSHIFT + V@ TO cell
- C-MODE @ 3 = IF
-  C-PAT @ cell 3 LSHIFT + y 28 AND 2 RSHIFT + V@ TO pair
-  240 pair 4 RSHIFT OPQ pair 15 AND OPQ EXIT
+\ Colour pairs for every backdrop: cell 0 = background bytes, cell 1 = foreground XOR
+\ background. Colour 0 shows the backdrop. Constant after loading, never invalidated.
+CREATE PAIR-CELLS 65536 ALLOT
+: PAIR-CELLS-INIT ( -- )
+ 16 0 DO 256 0 DO
+  I 15 AND ?DUP 0= IF J THEN I 4 RSHIFT ?DUP 0= IF J THEN { back fore -- }
+  PAIR-CELLS J 12 LSHIFT + I 4 LSHIFT + back ONES * OVER ! fore back XOR ONES * SWAP CELL+ !
+ LOOP LOOP ;
+PAIR-CELLS-INIT
+\ Each row word draws the whole cells covering [from, until) from the current VRAM.
+: ROW-G1 { name pats cols pairs -- } ( end out -- )
+ DO
+  name C@ DUP 3 RSHIFT cols + C@ 4 LSHIFT pairs +
+  SWAP 3 LSHIFT pats + C@ CELLS MASK8 + @ OVER CELL+ @ AND SWAP @ XOR I !
+  1 +TO name
+ 8 +LOOP ;
+: ROW-G2 { name pats cols cmask pairs -- } ( end out -- )
+ DO
+  name C@ 3 LSHIFT DUP cmask AND cols + C@ 4 LSHIFT pairs +
+  SWAP pats + C@ CELLS MASK8 + @ OVER CELL+ @ AND SWAP @ XOR I !
+  1 +TO name
+ 8 +LOOP ;
+: ROW-MC { name pats pairs -- } ( end out -- )
+ DO
+  name C@ 3 LSHIFT pats + C@ 4 LSHIFT pairs +
+  DUP CELL+ @ $FFFFFFFF AND SWAP @ XOR I !
+  1 +TO name
+ 8 +LOOP ;
+: BG-CELLS { from until row mode | y name pairs offset -- }
+ 1 VR@ 64 AND 0= IF row from + until from - BACKDROP FILL EXIT THEN
+ VLINE @ TO y BACKDROP 12 LSHIFT PAIR-CELLS + TO pairs
+ 2 VR@ 15 AND 10 LSHIFT y 3 RSHIFT 5 LSHIFT + VRAM + from 3 RSHIFT + TO name
+ row until + row from +
+ mode 2 = IF
+  y 6 RSHIFT 11 LSHIFT y 7 AND + TO offset
+  name
+  4 VR@ DUP 3 AND 11 LSHIFT 2047 OR offset AND SWAP 4 AND 11 LSHIFT OR VRAM +
+  3 VR@ DUP 127 AND 6 LSHIFT 63 OR DUP offset AND ROT 128 AND 6 LSHIFT OR VRAM + SWAP
+  pairs ROW-G2 EXIT
  THEN
- C-MODE @ 2 = IF
-  y 6 RSHIFT 11 LSHIFT cell 3 LSHIFT + y 7 AND + TO offset
-  offset C-PMASK @ AND C-PHIGH @ OR V@ TO bits
-  offset C-CMASK @ AND C-CHIGH @ OR V@ TO pair
- ELSE
-  C-PAT @ cell 3 LSHIFT + y 7 AND + V@ TO bits
-  C-COL @ cell 3 RSHIFT + V@ TO pair
- THEN bits pair 4 RSHIFT OPQ pair 15 AND OPQ ;
-: OVERLAY8 { x row -- }
- SPR-OCCUPIED x + @ 0= IF EXIT THEN
- 8 0 DO SPR-OCCUPIED x I + + C@ ?DUP IF
-   2 = IF VSTATUS @ 32 OR VSTATUS ! THEN
-   SPR-COLOR x I + + C@ row x I + + C!
+ name 4 VR@ 7 AND 11 LSHIFT VRAM +
+ mode 3 = IF y 28 AND 2 RSHIFT + pairs ROW-MC EXIT THEN
+ y 7 AND + 3 VR@ 6 LSHIFT VRAM + pairs ROW-G1 ;
+: OVERLAY { from until row -- }
+ until from DO SPR-OCCUPIED I + C@ ?DUP IF
+  2 = IF VSTATUS @ 32 OR VSTATUS ! THEN
+  SPR-COLOR I + C@ row I + C!
  THEN LOOP ;
-: DRAW-TO-X { until | x row bits foreground background -- }
+\ Cells straddling the beam are drawn whole, then the bytes outside [x, until) put back.
+: DRAW-TO-X { until | x row mode left right lp rp n -- }
  VLINE @ 192 >= IF EXIT THEN
- until 0 MAX 256 MIN TO until VDRAW @ TO x
- x until < IF CACHE-REGS THEN PICTURE VLINE @ 256 * + TO row
- BEGIN x until < WHILE
-  x 7 AND 0= until x - 8 >= AND C-MODE @ 0<> AND IF
-   x VLINE @ FAST-DATA TO background TO foreground TO bits
-   background ONES * foreground background XOR ONES * MASK8 bits CELLS + @ AND XOR row x + !
-   x row OVERLAY8
-   x 8 + TO x
-  ELSE x VLINE @ BG-PIXEL x PUT-PIXEL x 1+ TO x THEN
- REPEAT until VDRAW ! ;
+ until 0 MAX 256 MIN TO until VDRAW @ TO x until VDRAW !
+ x until >= IF EXIT THEN
+ PICTURE VLINE @ 8 LSHIFT + TO row V-MODE TO mode
+ mode 0= IF until x DO I VLINE @ BG-PIXEL I PUT-PIXEL LOOP EXIT THEN
+ x 7 AND until 7 AND OR IF
+  x 7 INVERT AND row + TO lp until 1- 7 INVERT AND row + TO rp
+  lp @ TO left rp @ TO right
+  x 7 INVERT AND until 7 + 7 INVERT AND row mode BG-CELLS
+  x 7 AND 3 LSHIFT TO n -1 n LSHIFT lp @ left XOR AND left XOR lp !
+  until 7 AND ?DUP IF 3 LSHIFT TO n -1 n LSHIFT rp @ right XOR AND rp @ XOR rp ! THEN
+ ELSE x until row mode BG-CELLS THEN
+ until 7 + 3 RSHIFT x 3 RSHIFT DO
+  SPR-OCCUPIED I CELLS + @ IF I 3 LSHIFT x MAX I 3 LSHIFT 8 + until MIN row OVERLAY THEN
+ LOOP ;
+
 : V-TO { tick | edge -- }
  BEGIN VSTART @ LINE-TICKS + TO edge tick edge >= WHILE
   256 DRAW-TO-X edge VSTART ! 0 VDRAW !

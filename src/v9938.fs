@@ -497,45 +497,52 @@ CREATE SPR2-GROUP 256 ALLOT
  THEN
  e IF ic 0= IF e 32 AND IF px y SPR2-HIT THEN e 32 OR SPR2 px + C! THEN EXIT THEN
  c 16 OR ic 0= IF 32 OR THEN SPR2 px + C! group SPR2-GROUP px + C! ;
-: SPRITE-LINE2 { y | count height mag address sy row sx pat cbyte c cc ic shown px -- }
- SPR2 256 ERASE
- VSTATUS @ 191 AND VSTATUS !
- 1 VR@ 2 AND IF 16 ELSE 8 THEN TO height 1 VR@ 1 AND 1+ TO mag
+VARIABLE SPR2-ANY
+: SPRITE-LINE2 { y | count height mag size attr list row sx pat cbyte c cc ic shown px py bits last -- }
+ SPR2 256 ERASE 0 SPR2-ANY !
+ 1 VR@ 2 AND IF 16 ELSE 8 THEN TO height 1 VR@ 1 AND 1+ TO mag height mag * TO size
+ \ The attribute list is 512-byte aligned, so its 128 bytes never wrap in VRAM.
+ SPR2-ATTR TO attr VRAM attr + TO list 31 TO last
  32 0 DO
-  VSTATUS @ 224 AND I OR VSTATUS !
-  SPR2-ATTR I 4 * + TO address address SV@ TO sy
-  sy 216 = IF LEAVE THEN
-  y sy - 1- 255 AND TO row
-  row height mag * < IF
-   count 8 = IF VSTATUS @ 224 AND 64 OR I OR VSTATUS ! LEAVE THEN
-   count 1+ TO count row mag / TO row
-   address 1+ SV@ TO sx address 2 + SV@ TO pat
-   SPR2-ATTR 512 - I 16 * + row + SV@ TO cbyte
+  list I 4 * + C@ DUP 216 = IF DROP I TO last LEAVE THEN
+  y SWAP - 1- 255 AND DUP size < IF
+   \ The ninth sprite sets the overflow flag and ends the search.
+   count 8 = IF DROP I 64 OR TO last LEAVE THEN
+   count 1+ TO count mag / TO row
+   list I 4 * + DUP 1+ C@ TO sx 2 + C@ TO pat
+   attr 512 - I 16 * + row + SV@ TO cbyte
    cbyte 15 AND TO c cbyte 64 AND TO cc cbyte 32 AND TO ic
    cbyte 128 AND IF sx 32 - TO sx THEN
    height 16 = IF pat 252 AND TO pat THEN
    cc 0= shown OR IF
     cc 0= IF I 1+ TO shown THEN
     c B-TP @ OR IF
-     height 0 DO
-      pat 8 * row + I 8 / 16 * + SPR-PAT-BASE + SV@ 128 I 7 AND RSHIFT AND IF
-       mag 0 DO sx J mag * + I + TO px
-        px 0 256 WITHIN IF px y 23 VR@ - 255 AND c cc ic shown SPR2-DOT THEN
-       LOOP
-      THEN
+     1 SPR2-ANY !
+     y 23 VR@ - 255 AND TO py
+     height 8 / 0 DO
+      pat 8 * row + I 16 * + SPR-PAT-BASE + SV@ TO bits
+      bits IF 8 0 DO
+       bits 128 I RSHIFT AND IF
+        mag 0 DO sx K 8 * J + mag * + I + TO px
+         px 0 256 WITHIN IF px py c cc ic shown SPR2-DOT THEN
+        LOOP
+       THEN
+      LOOP THEN
      LOOP
     THEN
    THEN
-  THEN
- LOOP ;
+  ELSE DROP THEN
+ LOOP
+ \ Nothing reads the searched sprite number before the line ends; write it once.
+ VSTATUS @ 160 AND last OR VSTATUS ! ;
 \ GRAPHIC5 sprite dots: colour bits 3-2 on the even dot and 1-0 on the odd dot (tiling).
 : SPR2-PUT { row mode | c -- }
- 256 0 DO SPR2 I + C@ ?DUP IF 15 AND TO c
-  mode CASE
-   16 OF c 2 RSHIFT row I 2* + C! c 3 AND row I 2* + 1+ C! ENDOF
-   28 OF G7-SPR c + C@ $0101 * row I 2* + W! ENDOF
-   c $0101 * row I 2* + W!
-  ENDCASE
+ SPR2-ANY @ 0= IF EXIT THEN
+ 32 0 DO SPR2 I 8 * + @ IF
+  I 8 * DUP 8 + SWAP DO SPR2 I + C@ ?DUP IF 15 AND TO c
+   mode 16 = IF c 2 RSHIFT row I 2* + C! c 3 AND row I 2* + 1+ C!
+   ELSE mode 28 = IF G7-SPR c + C@ ELSE c THEN $0101 * row I 2* + W! THEN
+  THEN LOOP
  THEN LOOP ;
 : SPRITES2 ( vy row mode -- )
  8 VR@ 2 AND IF DROP 2DROP EXIT THEN ROT SPRITE-LINE2 SPR2-PUT ;
