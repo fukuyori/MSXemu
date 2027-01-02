@@ -16,15 +16,17 @@
 
 ## 適用と復元
 
-[適用スクリプト](../bench/ay_period.py)はリポジトリの build 下の独立したコピーに限定する。併用時は一括処理を先に適用する。既存ディレクトリを使い回さず、ルートから以下を実行する。
+2027-01-02 の #4817 で、併用案を製品に組み込んだ。組み込み後の[スクリプト](../bench/ay_period.py)は、リポジトリの build 下の独立した複製から周期共有を外す。`--restore` を付けると、外した複製に戻す。外す順は周期共有、一括処理。戻す順は一括処理、周期共有。既存ディレクトリを使い回さず、ルートから以下を実行する。
 
 ```powershell
-foreach ($name in 'period-trial','both-trial') {
+# plain は両方を外した比較元。period は周期共有だけの複製
+foreach ($name in 'plain-check','period-check') {
     $dest = "build/$name"
     New-Item -ItemType Directory $dest -ErrorAction Stop
     Copy-Item -Recurse src,vendor,firmware,play.fs,run.ps1,tests,scripts,VERSION,bench $dest
-    if ($name -eq 'both-trial') { python bench/ay_batch.py $dest }
     python bench/ay_period.py $dest
+    python bench/ay_batch.py $dest
+    if ($name -eq 'period-check') { python bench/ay_period.py --restore $dest }
 }
 python -W error bench/test_ay_period.py -v
 ```
@@ -36,7 +38,7 @@ python -W error bench/test_ay_period.py -v
 
 ## 互換性の検査方法（#4472）
 
-診断用カートリッジを用意したリポジトリのルートで `python -W error bench/check_ay_candidates.py --frames 120` を実行する。[検査スクリプト](../bench/check_ay_candidates.py)は候補ごとに独立したコピーを用意し、製品版、周期1の一括処理、周期共有、併用の違いを検査する。実行速度は測らない。
+診断用カートリッジを用意したリポジトリのルートで `python -W error bench/check_ay_candidates.py --frames 120` を実行する。[検査スクリプト](../bench/check_ay_candidates.py)は候補ごとに独立したコピーを用意し、製品版、周期1の一括処理、周期共有、併用の違いを検査する。実行速度は測らない。組み込み後は、両方を外した複製を比較元とし、併用は製品の複製そのもの、ほかの2案は製品の複製から片方を外して作る。
 
 1. 修正前の ZX-SLOW と各試作の出力を比較する。周期4095から0への短縮、非ゼロカウンター、消音と復帰、ノイズ、16種のエンベロープ、書き込みとサンプルの境界を含む。状態と PCM の比較量は各案375,032バイト。
 2. MSX2+ の R1、R3、R5 に上位ビットを設定して保存する。現行の SIGMSX03 と、FM 領域を取り除いて長さ・ブロック数・CRC を更新した旧形式 SIGMSX02 を読み込む。16フレームの PCM と MSS を照合し、7フレーム後の保存データも相互復元する。
@@ -144,3 +146,21 @@ python -W error bench/test_ay_period.py -v
 - 遅延の校正幅と変化は、フレーム別記録2巡から求めた。従来の10組より少ない。
 - 持続音 MSX1 の併用は1巡だけ6.04%悪化した。
 - 一括処理単独の値は方法と日が異なり、ほかの2案と直接は比べられない。
+
+## 製品への組み込み（#4817、2027-01-02）
+
+採否（#4473）を受けて、併用案を製品に組み込んだ。変更は `vendor/forth-sigma/ay.fs`、`src/state.fs`、`vendor/forth-sigma/ORIGIN.md` の3ファイルで、測定に使った `build/both4471` と同じ内容である（ORIGIN.md の記載だけ「Trial」を「MSXemu」に改めた）。保存形式と PCM は変えていない。周期の保存値は MSS に含めず、復元時に再構築する。MIT のライセンスファイルは変更していない。
+
+適用前の製品（RGB 行再利用を組み込んだ e852836）を `build/psg4817/base` に複製し、組み込み後の製品と照合した。速度は測っていない。
+
+| 検査 | 結果 |
+|---|---|
+| 診断入力12条件（3機種の demo・static・zero・change）。各120フレーム、60フレームで相互復元 | 全フレームの PCM と MSS が一致 |
+| [実ゲーム](game-replay.md)8場面（a1〜c3）の全区間、中間で相互復元 | PCM と MSS が一致。終了 MSS は #4580 の記録とも一致 |
+| 単体検査（[一括処理](../bench/test_ay_batch.py)、[周期共有](../bench/test_ay_period.py)） | 各2件合格。1クロック刻みの基準と375,032バイトが一致。両方を外して戻すと元のソースに一致 |
+| [互換性の検査](../bench/check_ay_candidates.py)（一括処理、周期共有、併用の3案、各120フレーム） | 各案とも12条件と上位ビット付きの現行・旧形式の保存データで一致 |
+| tests/validate.py | 全36群に合格 |
+
+検査スクリプトは、組み込み後の製品に合わせて改めた（#4825）。[bench/ay_batch.py](../bench/ay_batch.py) と [bench/ay_period.py](../bench/ay_period.py) は、製品の複製から変更を外す処理（既定）と戻す処理（`--restore`）を持つ。
+
+残る制限は採否の節と同じである。組み込み後の速度は #4828 で測る。

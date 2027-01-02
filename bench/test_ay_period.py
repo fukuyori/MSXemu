@@ -39,8 +39,9 @@ S" restored.mss" MSX-SAVE .S BYE
 
 class TestPeriod(unittest.TestCase):
     def test_guard(self):
-        with self.assertRaises(ValueError):
-            ay_period.apply(ROOT)
+        for change in (ay_period.apply, ay_period.revert):
+            with self.assertRaises(ValueError):
+                change(ROOT)
 
     def test_periods(self):
         (ROOT / 'build').mkdir(exist_ok=True)
@@ -49,9 +50,11 @@ class TestPeriod(unittest.TestCase):
                 root = Path(tmp)
                 for name in ('vendor', 'src', 'firmware'):
                     shutil.copytree(ROOT / name, root / name)
-                if batch:
-                    ay_batch.apply(root)
-                ay_period.apply(root)
+                # The product has both changes. Rebuild the cache alone without batching.
+                if not batch:
+                    ay_period.revert(root)
+                    ay_batch.revert(root)
+                    ay_period.apply(root)
                 with self.assertRaises(ValueError):
                     ay_period.apply(root)
                 (root / 'check.fs').write_text(CHECK, encoding='utf8')

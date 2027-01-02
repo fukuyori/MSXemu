@@ -7,11 +7,13 @@ import tempfile
 import unittest
 
 import ay_batch
+import ay_period
 
 
 ROOT = ay_batch.ROOT
 VENDOR = Path('vendor/forth-sigma')
 BASE = ROOT / 'build' / 'batch4470'
+CHANGED = (VENDOR / 'ay.fs', VENDOR / 'ORIGIN.md', Path('src/state.fs'))
 
 PROBE = r"""
 INCLUDE vendor/forth-sigma/ay.fs
@@ -70,40 +72,58 @@ class TestBatch(unittest.TestCase):
         BASE.mkdir(parents=True, exist_ok=True)
         tmp = tempfile.TemporaryDirectory(dir=BASE)
         self.addCleanup(tmp.cleanup)
-        self.trial = Path(tmp.name)
-        (self.trial / VENDOR).mkdir(parents=True)
-        for filename in ('ay.fs', 'zx-ay-levels.fs', 'LICENSE', 'ORIGIN.md'):
-            shutil.copyfile(ROOT / VENDOR / filename, self.trial / VENDOR / filename)
+        # `trial` is the product. `plain` steps every clock and derives each period.
+        self.trial, self.plain = Path(tmp.name) / 'trial', Path(tmp.name) / 'plain'
+        for root in (self.trial, self.plain):
+            (root / VENDOR).mkdir(parents=True)
+            (root / 'src').mkdir()
+            for filename in ('ay.fs', 'zx-ay-levels.fs', 'LICENSE', 'ORIGIN.md'):
+                shutil.copyfile(ROOT / VENDOR / filename, root / VENDOR / filename)
+            shutil.copyfile(ROOT / 'src/state.fs', root / 'src/state.fs')
+        ay_period.revert(self.plain)
+        ay_batch.revert(self.plain)
 
-    def run_probe(self, reference):
-        script = self.trial / 'probe.fs'
+    def run_probe(self, root, reference, limit):
+        script = root / 'probe.fs'
         script.write_text(f'{int(reference)} CONSTANT REFERENCE?\n' + PROBE, encoding='utf8')
-        result = subprocess.run([os.environ.get('SIGMA', 'sigma'), script.name], cwd=self.trial,
+        result = subprocess.run([os.environ.get('SIGMA', 'sigma'), script.name], cwd=root,
                                 capture_output=True, timeout=45, text=True, encoding='utf8',
                                 errors='replace')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertEqual(result.stdout.split(), ['1' if reference else '12', '<0>'])
-        output = self.trial / 'probe.bin'
+        self.assertEqual(result.stdout.split(), [limit, '<0>'])
+        output = root / 'probe.bin'
         data = output.read_bytes()
         output.unlink()
         self.assertEqual(len(data), (66 * 4 * 3 * 2 + 5 + 16) * 19 * 8 + 16 * 8192)
         return data
 
-    def test_state_and_pcm(self):
-        expected = self.run_probe(True)
-        ay_batch.apply(self.trial)
-        actual = self.run_probe(False)
+    def same(self, expected, actual):
         if expected != actual:
             index = next(i for i, (a, b) in enumerate(zip(expected, actual)) if a != b)
             self.fail(f'first difference at byte {index}: {expected[index]} != {actual[index]}')
 
+    def test_state_and_pcm(self):
+        expected = self.run_probe(self.plain, True, '1')
+        self.same(expected, self.run_probe(self.trial, False, '12'))
+        ay_batch.apply(self.plain)
+        self.same(expected, self.run_probe(self.plain, False, '12'))
+
     def test_restrict_patch_and_retain_license(self):
+        def texts(root):
+            return [(root / name).read_text(encoding='utf8') for name in CHANGED]
+
+        for change in (ay_batch.apply, ay_batch.revert):
+            with self.assertRaises(ValueError):
+                change(ROOT)
+        self.assertFalse(any('#447' in text or 'ZX-PERIODS' in text for text in texts(self.plain)))
         with self.assertRaises(ValueError):
-            ay_batch.apply(ROOT)
-        ay_batch.apply(self.trial)
+            ay_batch.revert(self.plain)
+        ay_batch.apply(self.plain)
         with self.assertRaises(ValueError):
-            ay_batch.apply(self.trial)
-        self.assertIn('#4470', (self.trial / VENDOR / 'ORIGIN.md').read_text(encoding='utf8'))
+            ay_batch.apply(self.plain)
+        self.assertIn('#4470', (self.plain / VENDOR / 'ORIGIN.md').read_text(encoding='utf8'))
+        ay_period.apply(self.plain)
+        self.assertEqual(texts(self.plain), texts(self.trial))
         self.assertEqual((ROOT / VENDOR / 'LICENSE').read_bytes(),
                          (self.trial / VENDOR / 'LICENSE').read_bytes())
 

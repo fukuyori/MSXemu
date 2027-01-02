@@ -1,12 +1,13 @@
 # 実効周期1の一括処理（#4470）
 
-[高速化計画](performance-plan.md)の Phase 3 で使う試作。製品の音源にはまだ適用していない。
+[高速化計画](performance-plan.md)の Phase 3 で試作した。2027-01-02 の #4817 で、[周期共有](ay-period.md)と合わせて製品の音源に組み込んだ。以下の「試作」は組み込み前の記録である。
 
 ## 適用方法
 
-[適用スクリプト](../bench/ay_batch.py)の `apply(root)` に、このリポジトリの `build/` 配下に用意した試作用コピーのルートを渡す。コマンドの例は次のとおり。
+組み込み後の[スクリプト](../bench/ay_batch.py)は、このリポジトリの `build/` 配下に用意した製品の複製から一括処理を外す（`revert(root)`）。`--restore` を付けると、外した複製に戻す（`apply(root)`）。周期共有も含む複製では、先に `bench/ay_period.py` で周期共有を外す。コマンドの例は次のとおり。
 
 ```powershell
+python bench/ay_period.py build/batch4470/candidate
 python bench/ay_batch.py build/batch4470/candidate
 python -W error bench/test_ay_batch.py -v
 ```
@@ -21,7 +22,7 @@ python -W error bench/test_ay_batch.py -v
 
 ## 機能試験
 
-[テスト](../bench/test_ay_batch.py)は作業用コピーを自動作成し、変更前の `ZX-SLOW` による1クロック刻みの実行と、変更後の一括処理を別プロセスで比較する。時間は計測しない。
+[テスト](../bench/test_ay_batch.py)は作業用コピーを自動作成し、変更前の `ZX-SLOW` による1クロック刻みの実行と、変更後の一括処理を別プロセスで比較する。時間は計測しない。組み込み後は、一括処理と周期共有を外した複製で1クロック刻みの基準を作り、製品の複製と、一括処理だけを戻した複製の両方と比較する。
 
 - 周期0〜3、出力 −1／0／1、カウンター0／4095、進め幅0〜65の全組み合わせを検査する。周期4095から0への書き換えと、16クロック境界の前後も比較する。
 - 16種類のエンベロープで各4,096サンプルの16ビットPCMを出力する。同一時刻の複数の書き込み、消音と復帰、ノイズ周期や音程の変更を含む。

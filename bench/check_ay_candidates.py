@@ -20,6 +20,14 @@ SIGMA = os.environ.get('SIGMA', 'sigma')
 CANDIDATES = {'batch': (ay_batch,), 'period': (ay_period,), 'both': (ay_batch, ay_period)}
 
 
+def copy(root):
+    for directory in ('src', 'vendor', 'firmware'):
+        shutil.copytree(ROOT / directory, root / directory)
+    (root / 'build/fixtures').mkdir(parents=True)
+    for rom in {case['rom'] for case in CASES.values()}:
+        shutil.copyfile(ROOT / rom, root / rom)
+
+
 def execute(root, source, expected):
     script = root / 'check.fs'
     script.write_text(source, encoding='utf8')
@@ -30,32 +38,35 @@ def execute(root, source, expected):
 
 def check(name, frames):
     with tempfile.TemporaryDirectory(dir=ROOT / 'build') as folder:
-        root = Path(folder)
-        for directory in ('src', 'vendor', 'firmware'):
-            shutil.copytree(ROOT / directory, root / directory)
-        (root / 'build/fixtures').mkdir(parents=True)
-        for rom in {case['rom'] for case in CASES.values()}:
-            shutil.copyfile(ROOT / rom, root / rom)
+        # The product has both changes. `plain` has neither and is the reference.
+        plain, root = Path(folder) / 'plain', Path(folder) / 'candidate'
+        for target in (plain, root):
+            copy(target)
+        ay_period.revert(plain)
+        ay_batch.revert(plain)
 
-        # Generate the reference before any source changes.
-        execute(root, '1 CONSTANT REFERENCE?\n' + PROBE, b'1 <0>')
-        expected = (root / 'probe.bin').read_bytes()
+        execute(plain, '1 CONSTANT REFERENCE?\n' + PROBE, b'1 <0>')
+        expected = (plain / 'probe.bin').read_bytes()
         if len(expected) != 375032:
             raise ValueError('short reference')
-        (root / 'probe.bin').unlink()
+        (plain / 'probe.bin').unlink()
 
         # Preserve the unmasked high bytes. No emulated time passes between
         # direct writes and saving. Both roots load the same external files.
         source = setup('msx2plus-static')
-        execute(root, source + """
+        execute(plain, source + """
 PERF-FRAME
 240 ZX-REGS 1 CELLS + ! 255 ZX-REGS 3 CELLS + ! 241 ZX-REGS 5 CELLS + !
 0 ZX-REGS ! 255 ZX-REGS 2 CELLS + ! 7 ZX-REGS 4 CELLS + !
 S" upper.mss" MSX-SAVE .S BYE
 """, b'<0>')
-        (root / 'legacy.mss').write_bytes(sigmsx02((root / 'upper.mss').read_bytes()))
-        for module in CANDIDATES[name]:
-            module.apply(root)
+        (plain / 'legacy.mss').write_bytes(sigmsx02((plain / 'upper.mss').read_bytes()))
+        # `both` is the unchanged copy of the product. The others drop one change.
+        if name != 'both':
+            ay_period.revert(root)
+        if name == 'period':
+            ay_batch.revert(root)
+            ay_period.apply(root)
         if (root / VENDOR / 'LICENSE').read_bytes() != (ROOT / VENDOR / 'LICENSE').read_bytes():
             raise ValueError('vendor license changed')
         note = (root / VENDOR / 'ORIGIN.md').read_text(encoding='utf8')
@@ -67,11 +78,11 @@ S" upper.mss" MSX-SAVE .S BYE
         if (root / 'probe.bin').read_bytes() != expected:
             raise ValueError('AY state or PCM mismatch')
         for file in ('upper.mss', 'legacy.mss'):
-            load = f'S" {(root / file).as_posix()}" MSX-LOAD\n'
-            compare(ROOT, root, SIGMA, source + load, 16, 7)
+            load = f'S" {(plain / file).as_posix()}" MSX-LOAD\n'
+            compare(plain, root, SIGMA, source + load, 16, 7)
             print(name, file, 'OK', flush=True)
         for case in CASES:
-            report = compare(ROOT, root, SIGMA, setup(case), frames, timeout=300)
+            report = compare(plain, root, SIGMA, setup(case), frames, timeout=300)
             print(name, case, report['frames'], report['pcm_bytes'], flush=True)
 
 
