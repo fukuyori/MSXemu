@@ -8,7 +8,7 @@ import tempfile
 
 from perf_inputs import setup
 from perf_oracle import ROOT, compare
-from rgb_trial import apply
+from rgb_trial import revert
 
 SIGMA = os.environ.get('SIGMA', 'sigma')
 SCROLL = """
@@ -62,20 +62,28 @@ def inspect(root, source):
     return list(map(int, r.stdout.strip()[:-3].split()))
 
 
+def copies(folder, roms, extra=()):
+    """Copy the product twice. `plain` converts every row, `reuse` can be instrumented."""
+    plain, reuse = Path(folder) / 'plain', Path(folder) / 'reuse'
+    for root in (plain, reuse):
+        for name in ('src', 'vendor', 'firmware', *extra):
+            shutil.copytree(ROOT / name, root / name)
+        (root / 'build/fixtures').mkdir(parents=True, exist_ok=True)
+        for rom in roms:
+            shutil.copyfile(ROOT / rom, root / rom)
+    revert(plain)
+    return plain, reuse
+
+
 def main():
     (ROOT / 'build').mkdir(exist_ok=True)
+    machines = ('msx2', 'msx2plus')
     with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
-        root = Path(tmp)
-        for name in ('src', 'vendor', 'firmware'):
-            shutil.copytree(ROOT / name, root / name)
-        (root / 'build/fixtures').mkdir(parents=True)
-        apply(root)
-        for machine in ('msx2', 'msx2plus'):
-            rom = Path('build/fixtures') / (machine + '-demo.rom')
-            shutil.copyfile(ROOT / rom, root / rom)
+        plain, root = copies(tmp, [Path('build/fixtures') / (m + '-demo.rom') for m in machines])
+        for machine in machines:
             for edges in (False, True):
                 source = partial(machine, edges)
-                report = compare(ROOT, root, SIGMA, source, 48, 11)
+                report = compare(plain, root, SIGMA, source, 48, 11)
                 if report['pcm_bytes'] != 76900:
                     raise ValueError('expected 48 complete NTSC audio frames')
                 print(machine, edges, json.dumps(report), flush=True)

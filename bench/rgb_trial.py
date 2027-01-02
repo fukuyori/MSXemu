@@ -1,4 +1,8 @@
-"""Apply the indexed RGB experiment to a disposable build copy. MIT 2026 fukuyori."""
+"""Remove or restore indexed RGB row reuse in a disposable build copy. MIT 2026 fukuyori.
+
+The product includes the reuse since #4760. Checks compare it with a copy that
+converts every row, which revert() prepares.
+"""
 import argparse
 from pathlib import Path
 
@@ -37,33 +41,37 @@ CACHE = r"""
 """
 
 
-def apply(root: Path):
+EDITS = {
+    'v9938.fs': [
+        (': PAL-RGB!', STATE + ': PAL-RGB!'),
+        ('V2-RGB i CELLS + ! ;', 'V2-RGB i CELLS + 2DUP @ <> IF RC-ADVANCE THEN ! ;'),
+        (': PAL-ALL ( -- )', ': PAL-ALL ( -- ) RC-CLEAR'),
+        (': V2-RESET ( -- )', ': V2-RESET ( -- ) RC-CLEAR'),
+        (' value reg VREG + C!', ''' reg 2 < reg 9 = OR reg 25 = OR IF
+  value reg VR@ <> IF RC-FLUSH THEN
+ THEN
+ value reg VREG + C!'''),
+        ('THEN INDEX-RGB ;', 'THEN RC-INDEX ;')],
+    'v9958.fs': [
+        ('\\ Used only to migrate', CACHE + '\\ Used only to migrate'),
+        ('THEN INDEX-RGB\n', 'THEN RC-INDEX\n')],
+}
+
+
+def rewrite(root: Path, restore: bool):
     root = root.resolve()
     build = ROOT / 'build'
     if build.resolve() != build or root == build or not root.is_relative_to(build):
         raise ValueError('expected disposable copy under build/')
-    edits = {
-        'v9938.fs': [
-            (': PAL-RGB!', STATE + ': PAL-RGB!'),
-            ('V2-RGB i CELLS + ! ;', 'V2-RGB i CELLS + 2DUP @ <> IF RC-ADVANCE THEN ! ;'),
-            (': PAL-ALL ( -- )', ': PAL-ALL ( -- ) RC-CLEAR'),
-            (': V2-RESET ( -- )', ': V2-RESET ( -- ) RC-CLEAR'),
-            (' value reg VREG + C!', ''' reg 2 < reg 9 = OR reg 25 = OR IF
-  value reg VR@ <> IF RC-FLUSH THEN
- THEN
- value reg VREG + C!'''),
-            ('THEN INDEX-RGB ;', 'THEN RC-INDEX ;')],
-        'v9958.fs': [
-            ('\\ Used only to migrate', CACHE + '\\ Used only to migrate'),
-            ('THEN INDEX-RGB\n', 'THEN RC-INDEX\n')],
-    }
     changes = {}
-    for name, rules in edits.items():
+    for name, rules in EDITS.items():
         path = root / 'src' / name
         if path.resolve() != path or path.stat().st_nlink != 1:
             raise ValueError(f'not an independent copy: {path}')
         source = path.read_text(encoding='utf8')
-        for before, after in rules:
+        # Undo in the opposite order, because later rules match text that earlier ones add.
+        for plain, reuse in rules if restore else rules[::-1]:
+            before, after = (plain, reuse) if restore else (reuse, plain)
             if source.count(before) != 1:
                 raise ValueError(f'check {name}: {before}')
             source = source.replace(before, after)
@@ -72,7 +80,19 @@ def apply(root: Path):
         path.write_text(source, encoding='utf8')
 
 
+def revert(root: Path):
+    """Turn a copy of the product into the reference that converts every row."""
+    rewrite(root, False)
+
+
+def apply(root: Path):
+    """Restore the reuse in a reverted copy."""
+    rewrite(root, True)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
-    apply(parser.parse_args().root)
+    parser.add_argument('--restore', action='store_true', help='apply the reuse to a reverted copy')
+    args = parser.parse_args()
+    rewrite(args.root, args.restore)

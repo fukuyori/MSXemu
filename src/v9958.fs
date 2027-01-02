@@ -31,6 +31,23 @@ YJK-INIT
  256 0 DO
   row I 2* + C@ CELLS table + @ row I 2* + 1+ C@ CELLS table + @ 32 LSHIFT OR
   rgb I CELLS + ! LOOP ;
+
+\ Provisional cost model: require one hit per eight conversions over two screens.
+: RC-SAMPLE ( -- )
+ 1 RC-ROWS +! RC-ROWS @ 424 = IF
+  RC-HITS @ 8 * 424 < IF 1696 RC-SKIP ! THEN
+  0 RC-ROWS ! 0 RC-HITS !
+ THEN ;
+: RC-INDEX { row rgb table | tag slot old saved -- }
+ RC-SKIP @ IF -1 RC-SKIP +! row rgb table INDEX-RGB EXIT THEN
+ table G7-RGB = IF -1 ELSE RC-GEN @ THEN TO tag
+ row PICTURE - DUP RC-PIX + TO old 512 / CELLS RC-TAGS + TO slot
+ rgb RGB-PICTURE - RC-OUT + TO saved
+ slot @ tag = IF row 512 old 512 COMPARE 0= IF
+  saved rgb 2048 MOVE 1 RC-HITS +! RC-SAMPLE EXIT
+ THEN THEN
+ row rgb table INDEX-RGB
+ row old 512 MOVE rgb saved 2048 MOVE tag slot ! RC-SAMPLE ;
 \ Used only to migrate old files whose stored picture predates RGB output.
 : RGB-RESTORE ( -- )
  212 0 DO PICTURE I 512 * + RGB-PICTURE I 2048 * +
@@ -116,7 +133,7 @@ YJK-INIT
   ELSE 1 VR@ 64 AND V3-SCROLL? AND IF
    vy row SCROLL-INDEX vy row V3-SPRITES
   ELSE y V2-LINE THEN THEN
-  row rgb mode 28 = IF G7-RGB ELSE V2-RGB THEN INDEX-RGB
+  row rgb mode 28 = IF G7-RGB ELSE V2-RGB THEN RC-INDEX
  THEN
  \ MSK is an output mask, so it also hides sprite dots at the left edge.
  mode 1 <> mode 9 <> AND 25 VR@ 2 AND AND IF

@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import unittest
 
-from rgb_trial import ROOT, apply
+from rgb_trial import EDITS, ROOT, apply, revert
 
 CHECK = r"""
 INCLUDE src/msx.fs
@@ -56,8 +56,9 @@ CHECK-CACHE .S BYE
 
 class RGBTrial(unittest.TestCase):
     def test_guard(self):
-        with self.assertRaises(ValueError):
-            apply(ROOT)
+        for change in (apply, revert):
+            with self.assertRaises(ValueError):
+                change(ROOT)
 
     def test_transitions(self):
         (ROOT / 'build').mkdir(exist_ok=True)
@@ -65,9 +66,20 @@ class RGBTrial(unittest.TestCase):
             root = Path(folder)
             for name in ('src', 'vendor'):
                 shutil.copytree(ROOT / name, root / name)
-            apply(root)
+
+            def sources():
+                return [(root / 'src' / name).read_text(encoding='utf8') for name in EDITS]
+
+            # The product already reuses rows. Removing and restoring must round-trip.
+            product = sources()
             with self.assertRaises(ValueError):
                 apply(root)
+            revert(root)
+            self.assertFalse(any('RC-' in source for source in sources()))
+            with self.assertRaises(ValueError):
+                revert(root)
+            apply(root)
+            self.assertEqual(sources(), product)
             (root / 'check.fs').write_text(CHECK, encoding='utf8')
             p = subprocess.run(['sigma', 'check.fs'], cwd=root, capture_output=True, timeout=60)
             self.assertEqual(p.returncode, 0, p.stdout + p.stderr)

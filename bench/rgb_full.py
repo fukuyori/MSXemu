@@ -1,12 +1,10 @@
 """Full-screen scrolling and RGB recovery checks without timing. MIT 2027 fukuyori."""
-import shutil
 import tempfile
 from pathlib import Path
 
 from perf_inputs import setup
 from perf_oracle import ROOT, compare
-from rgb_partial import SIGMA, inject, inspect
-from rgb_trial import apply
+from rgb_partial import SIGMA, copies, inject, inspect
 
 MODES = {'msx2': ('g4', 'g7'), 'msx2plus': ('g4', 'g7', 'yjk', 'yae')}
 FRAMES = 48
@@ -93,19 +91,12 @@ def check_rows(root, machine, mode, recovery, split):
 
 def main():
     with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
-        root = Path(tmp)
-        for name in ('src', 'vendor', 'firmware'):
-            shutil.copytree(ROOT / name, root / name)
-        (root / 'build/fixtures').mkdir(parents=True)
-        apply(root)
-        for machine in MODES:
-            rom = Path('build/fixtures') / (machine + '-demo.rom')
-            shutil.copyfile(ROOT / rom, root / rom)
+        plain, root = copies(tmp, [Path('build/fixtures') / (m + '-demo.rom') for m in MODES])
         cases = [(m, mode, recovery, False) for m in MODES for mode in MODES[m]
                  for recovery in (False, True)]
         cases += [(m, 'g4', recovery, True) for m in MODES for recovery in (False, True)]
         for case in cases:
-            report = compare(ROOT, root, SIGMA, full(*case), FRAMES, 16)
+            report = compare(plain, root, SIGMA, full(*case), FRAMES, 16)
             if report['pcm_bytes'] != 76900:
                 raise ValueError(report)
             print(*case, report['end_mss_sha256'], flush=True)

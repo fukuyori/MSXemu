@@ -1,20 +1,20 @@
 # RGB 行再利用の試作（#4468）
 
-[高速化計画](performance-plan.md)の Phase 2 で比較する候補。製品の描画経路は維持し、独立した作業用コピーのみに適用する。
+[高速化計画](performance-plan.md)の Phase 2 で比較した候補。2027-01-02 の #4760 で、改良版（#4660）を製品の `src/v9938.fs` と `src/v9958.fs` に組み込んだ。以下の各節の「試作」「独立コピー」は、組み込み前の測定と検査の記録である。組み込みの内容は末尾の節を参照。
 
 ## 再現手順
 
-リポジトリのルートで新しい作業ディレクトリを使う。次の例は機能検査のみを行う。
+組み込み後は、製品の複製から再利用を外したものを比較元にする。リポジトリのルートで新しい作業ディレクトリを使う。次の例は機能検査のみを行う。
 
 ```powershell
-$dest = 'build/rgb4468-check'
+$dest = 'build/rgb-plain-check'
 New-Item -ItemType Directory $dest -ErrorAction Stop
 Copy-Item -Recurse src,vendor,firmware,play.fs,run.ps1,tests,scripts,VERSION,bench $dest
-python bench/rgb_trial.py $dest
+python bench/rgb_trial.py $dest          # 複製から再利用を外す。--restore で戻す
 python -W error bench/test_rgb_trial.py -v
-python "$dest/tests/validate.py"
+python tests/validate.py
 # 両方のルートに build/fixtures の診断入力がある状態で照合する
-python bench/perf_oracle.py --root-b $dest --case msx2plus-change --frames 32 --split 13
+python bench/perf_oracle.py --root-a $dest --case msx2plus-change --frames 32 --split 13
 ```
 
 ## 判定方法
@@ -393,3 +393,22 @@ python bench/perf_full.py --case "$m-full" --frames 1200 --replays 3 --baseline 
 - 追加データ領域は544,448バイト。一致率12.5%の切り替え閾値は仮値のままである。
 
 検討した選択肢は、採用候補とする、保留して追加測定する、不採用とする、の3つである。
+
+## 製品への組み込み（#4760、2027-01-02）
+
+採否（#4659）を受けて、改良版を製品に組み込んだ。変更は `src/v9938.fs` と `src/v9958.fs` の2ファイルで、測定に使った `build/rgb4660-trial` と同じ内容である。保存形式、画素、PCM は変えていない。再利用の履歴は MSS に保存しない。
+
+適用前の製品を `build/rgb4760/base` に複製し、組み込み後の製品と照合した。速度は測っていない。
+
+| 検査 | 結果 |
+|---|---|
+| 診断入力10条件（MSX1 の demo・change、MSX2 と MSX2+ の demo・static・zero・change）。各32フレーム、13フレームで相互復元 | 全フレームの PCM と MSS が一致 |
+| [実ゲーム](game-replay.md)8場面（a1〜c3）の全区間、中間で相互復元 | PCM と MSS が一致。終了 MSS は #4580 の記録とも一致 |
+| [単体検査](../bench/test_rgb_trial.py) | 2件合格。再利用を外して戻すと元のソースに一致 |
+| [部分スクロール](../bench/rgb_partial.py) | 4入力で一致。再利用1,648行、休止3,392行、直前と一致2,112行は #4634 と同じ |
+| [全画面スクロール](../bench/rgb_full.py) | 16条件で一致。保存、休止、再利用の行数は期待値どおり |
+| tests/validate.py | 全36群に合格 |
+
+検査スクリプトは、組み込み後の製品に合わせて改めた（#4819）。[bench/rgb_trial.py](../bench/rgb_trial.py) は、製品の複製から再利用を外す処理（既定）と戻す処理（`--restore`）を持つ。部分スクロールと全画面スクロールの検査は、再利用を外した複製を比較元にする。
+
+残る制限は採否の節と同じである。追加データ領域は544,448バイト、切り替え閾値12.5%は仮値のまま。組み込み後の速度は #4822 で測る。

@@ -9,7 +9,6 @@ import tempfile
 
 from game_replay import ROOT, workload
 from rgb_partial import inject, inspect
-from rgb_trial import apply
 
 SCENES = ('b1', 'b2', 'b3', 'c1', 'c2', 'c3')
 COUNTERS = ('T-SAVE', 'T-SKIP', 'T-HIT', 'T-SAME', 'T-YJK', 'T-PAL', 'T-CLEAR',
@@ -56,7 +55,6 @@ def count(scene):
         root = Path(tmp)
         for name in ('src', 'vendor', 'firmware', base):
             shutil.copytree(ROOT / name, root / name)
-        apply(root)
         instrument(root)
         words = ' '.join(f'0 {w} !' for w in COUNTERS)
         shown = ' '.join(f'{w} @ .' for w in COUNTERS)
